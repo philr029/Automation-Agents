@@ -46,3 +46,11 @@ export interface CrmProvider {
   createLead(ctx: SyncContext, input: { firstName?: string; lastName: string; email?: string; phone?: string; company?: string; subject: string; description?: string; sourceRef?: string }): Promise<{ id: string }>;
   createTask(ctx: SyncContext, input: { subject: string; description?: string; dueAt?: Date; priority?: number; category?: string; regarding: { type: "lead" | "contact" | "account"; id: string }; ownerId?: string; ownerType?: "systemuser" | "team" }): Promise<{ id: string }>;
 }
+
+/** Dataverse columns LeadFlow's queries read. The metadata check compares these with the environment's real schema. */
+export const DATAVERSE_COLUMNS: Record<string, string[]> = {
+  lead: ["leadid", "fullname", "emailaddress1", "telephone1", "mobilephone", "companyname", "subject", "description", "createdon", "modifiedon", "statecode", "leadsourcecode", "ownerid", "parentcontactid", "parentaccountid"],
+  task: ["activityid", "subject", "description", "scheduledend", "actualend", "statecode", "prioritycode", "category", "createdon", "regardingobjectid", "ownerid"],
+  contact: ["contactid", "fullname", "emailaddress1", "telephone1", "createdon", "parentcustomerid"],
+  account: ["accountid", "name", "emailaddress1", "telephone1", "createdon"],
+};

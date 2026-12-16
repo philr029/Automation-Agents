@@ -1,0 +1,138 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { reclassify, reopenEnquiry, resolveEnquiry } from "@/app/actions";
+import { getDb } from "@/db/client";
+import { ActionCard } from "@/components/actions";
+import { flagLabel } from "@/components/enquiries";
+import { Badge, Card, Notice, PageHeader, StatusBadge, fmt, sourceLabel } from "@/components/ui";
+import { CATEGORIES, type Category, type CrmLead, type CrmTask } from "@/domain/types";
+import { normEmail, normPhone, nameSimilarity } from "@/lib/normalise";
+import { enquiryDetail } from "@/lib/queries";
+import { can, requireUser } from "@/lib/session";
+
+export const metadata = { title: "Enquiry" };
+
+export default async function EnquiryPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ notice?: string }> }) {
+  const user = await requireUser("view");
+  const { id } = await params, { notice } = await searchParams;
+  const d = /^[0-9a-f-]{36}$/.test(id) ? await enquiryDetail(await getDb(), id) : null;
+  if (!d) notFound();
+  const { e } = d, review = can(user, "review");
+  const lead = d.crm.find((r) => r.entity === "lead" && r.id === e.dynamicsLeadId)?.data as unknown as CrmLead | undefined;
+  const others = d.crm.filter((r) => r.entity !== "task" && r.id !== e.dynamicsLeadId);
+  const tasks = d.crm.filter((r) => r.entity === "task").map((r) => r.data as unknown as CrmTask);
+  const eq = (a?: string | null, b?: string | null, kind?: "email" | "phone" | "name") =>
+    !a || !b ? null : kind === "email" ? normEmail(a) === normEmail(b) : kind === "phone" ? normPhone(a) === normPhone(b) : nameSimilarity(a, b) >= 0.8;
+  const compare: [string, string | null | undefined, string | null | undefined, boolean | null][] = [
+    ["Contact name", e.contactName, lead?.fullName, eq(e.contactName, lead?.fullName)],
+    ["Email address", e.email, lead?.email, eq(e.email, lead?.email, "email")],
+    ["Telephone", e.phone, lead?.phone ?? lead?.mobile, eq(e.phone, lead?.phone ?? lead?.mobile, "phone")],
+    ["Company", e.company, lead?.company, eq(e.company, lead?.company)],
+    ["Enquiry / topic", e.description, lead ? [lead.subject, lead.description].filter(Boolean).join(" — ") : undefined, null],
+    ["Received / created", fmt(e.submittedAt), lead ? fmt(lead.createdOn) : undefined, null],
+    ["Owner", "—", lead ? d.owners.get(lead.ownerId ?? "") ?? lead.ownerId ?? "none" : undefined, null],
+  ];
+  return (
+    <>
+      <PageHeader title={`ENQ-${e.ref} · ${e.contactName ?? e.email ?? "Unknown contact"}`} description={`${sourceLabel(e.originalSource)}${e.website ? ` · ${e.website}` : ""}${e.formName ? ` · ${e.formName}` : ""} · received ${fmt(e.submittedAt)} UTC`}>
+        <Link className="btn" href="/enquiries">Back to list</Link>
+      </PageHeader>
+      <Notice text={notice} />
+      <div className="card mb-4 p-4">
+        <div className="flex flex-wrap items-center gap-2">
+          <StatusBadge status={e.status} /><Badge>{CATEGORIES[e.category as Category] ?? e.category}</Badge>
+          {e.department && <Badge>{e.department}</Badge>}{e.resolvedAt && <Badge tone="ok">Resolved: {e.resolution?.replaceAll("_", " ")} by {e.resolvedBy}</Badge>}
+          {e.flags.map((f) => <Badge key={f} tone="warn">{flagLabel(f)}</Badge>)}
+        </div>
+        <p className="mt-3 text-sm text-slate-800">{e.explanation}</p>
+        {e.recommendation && e.recommendation.action !== "none" && <p className="mt-2 text-sm"><span className="font-medium">Recommended action:</span> {e.recommendation.summary}</p>}
+        <p className="mt-2 text-xs text-slate-500">Last reconciled {fmt(e.lastReconciledAt)} UTC · match confidence {e.matchConfidence != null ? `${Math.round(e.matchConfidence * 100)}%` : "n/a"}</p>
+      </div>
+
+      <div className="grid gap-4 xl:grid-cols-3">
+        <div className="space-y-4 xl:col-span-2">
+          <Card title="Source submission compared with Dynamics 365">
+            <table className="w-full border-collapse text-sm">
+              <thead><tr><th className="th w-40">Field</th><th className="th">Original source</th><th className="th">Dynamics lead {lead ? "" : "(none matched)"}</th><th className="th w-24">Match</th></tr></thead>
+              <tbody>{compare.map(([label, a, b, ok]) => (
+                <tr key={label}><td className="td text-slate-600">{label}</td><td className="td break-words whitespace-pre-wrap">{a || "—"}</td><td className="td break-words whitespace-pre-wrap">{b ?? "—"}</td>
+                  <td className="td">{ok == null ? "" : ok ? <Badge tone="ok">Same</Badge> : <Badge tone="bad">Differs</Badge>}</td></tr>
+              ))}</tbody>
+            </table>
+            {(e.campaign || e.consent) && <dl className="mt-3 grid grid-cols-[10rem_1fr] gap-y-1 text-xs">
+              {e.campaign && <><dt className="text-slate-500">Marketing campaign</dt><dd>{Object.entries(e.campaign).map(([k, v]) => `${k}=${v}`).join(" · ")}</dd></>}
+              {e.consent && <><dt className="text-slate-500">Consent recorded</dt><dd>{Object.entries(e.consent).map(([k, v]) => `${k}: ${String(v)}`).join(" · ")}</dd></>}
+            </dl>}
+            {e.inferred.length > 0 && <p className="mt-3 text-xs text-amber-800">Inferred rather than supplied by the source: {e.inferred.join(", ")}.</p>}
+          </Card>
+
+          <Card title="Evidence">
+            {e.evidence.length ? <ul className="space-y-2 text-sm">{e.evidence.map((x, i) => (<li key={i}><span className="font-medium">{x.label}:</span> {x.detail}{x.ref && <span className="ml-1 font-mono text-xs text-slate-400">{x.ref}</span>}</li>))}</ul> : <p className="text-sm text-slate-500">No supporting records were found.</p>}
+          </Card>
+
+          <Card title={`Related source events (${d.events.length})`}>
+            <ul className="space-y-3">{d.events.map(({ ev, sourceName }) => (
+              <li key={ev.id} className="rounded-md border border-slate-200 p-3 text-sm">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="font-medium">{sourceName ?? "Unknown source"} <span className="font-normal text-slate-500">· {ev.ingestionChannel} · {fmt(ev.occurredAt)} UTC</span></div>
+                  <div className="flex gap-1.5"><Badge tone={ev.role === "primary" ? "info" : "muted"}>{ev.role === "primary" ? "Original submission" : "Duplicate notification"}</Badge>
+                    {ev.data.extraction && <Badge>{ev.data.extraction.method} {Math.round(ev.data.extraction.confidence * 100)}%</Badge>}</div>
+                </div>
+                <div className="mt-1 text-xs text-slate-500">Source record id <span className="font-mono">{ev.sourceRecordId}</span>
+                  {ev.link && /^https:\/\//.test(ev.link) && <> · <a className="link" href={ev.link} target="_blank" rel="noopener noreferrer">open original</a></>}
+                  {ev.correlation && <> · grouped at {Math.round(ev.correlation.confidence * 100)}%: {ev.correlation.reasons.join("; ")}</>}</div>
+                {ev.data.description && <p className="mt-2 break-words whitespace-pre-wrap text-slate-700">{ev.data.description}</p>}
+                {ev.data.categoryReasons && <p className="mt-1 text-xs text-slate-500">Classification: {ev.data.categoryReasons.join("; ")}</p>}
+                {ev.data.meta && <p className="mt-1 text-xs text-slate-500">{Object.entries(ev.data.meta).filter(([, v]) => v != null && typeof v !== "object").map(([k, v]) => `${k}: ${v}`).join(" · ")}</p>}
+              </li>
+            ))}</ul>
+          </Card>
+
+          <Card title="Matching Dynamics records and tasks">
+            {!lead && !others.length && !tasks.length && <p className="text-sm text-slate-500">None.</p>}
+            <ul className="space-y-1.5 text-sm">
+              {lead && <li><Badge tone="ok">Lead</Badge> {lead.fullName} · {lead.email} · {lead.state} · created {fmt(lead.createdOn)} <span className="font-mono text-xs text-slate-400">{lead.id}</span></li>}
+              {others.map((r) => { const x = r.data as { fullName?: string; name?: string; email?: string }; return <li key={r.id}><Badge>{r.entity}</Badge> {x.fullName ?? x.name} {x.email && `· ${x.email}`} <span className="font-mono text-xs text-slate-400">{r.id}</span></li>; })}
+              {tasks.map((t) => <li key={t.id}><Badge tone={t.state === "open" ? "info" : "muted"}>Task · {t.state}</Badge> {t.subject} · owner {d.owners.get(t.ownerId ?? "") ?? "none"} · due {fmt(t.scheduledEnd)}</li>)}
+            </ul>
+          </Card>
+        </div>
+
+        <div className="space-y-4">
+          <Card title="Recommended actions">
+            <div className="space-y-3">{d.actions.map((a) => <ActionCard key={a.id} a={a} canReview={review} returnTo={`/enquiries/${e.id}`} />)}</div>
+            {!d.actions.length && <p className="text-sm text-slate-500">No automation rule has proposed anything for this enquiry.</p>}
+          </Card>
+          <Card title="Validation results">
+            <ul className="space-y-1 text-sm">{e.validation.map((v) => <li key={v.field} className="flex items-start gap-2"><Badge tone={v.ok ? "ok" : "warn"}>{v.ok ? "OK" : "Check"}</Badge><span><span className="font-medium">{v.field}</span>: {v.message}</span></li>)}</ul>
+          </Card>
+          {review && (
+            <Card title="Resolve or reclassify">
+              {e.resolvedAt ? (
+                <form action={reopenEnquiry}><input type="hidden" name="id" value={e.id} /><button className="btn">Reopen</button></form>
+              ) : (
+                <form action={resolveEnquiry} className="space-y-2">
+                  <input type="hidden" name="id" value={e.id} />
+                  <select name="resolution" className="input" aria-label="Resolution"><option value="resolved_in_dynamics">Fixed in Dynamics</option><option value="accepted_as_is">Accepted as it is</option><option value="not_actionable">Not actionable</option><option value="duplicate">Duplicate</option></select>
+                  <textarea name="note" className="input" rows={2} maxLength={1000} placeholder="Why (recorded in the audit log)" required />
+                  <button className="btn btn-primary">Mark resolved</button>
+                </form>
+              )}
+              <form action={reclassify} className="mt-4 flex items-end gap-2 border-t border-slate-200 pt-3">
+                <input type="hidden" name="id" value={e.id} />
+                <label className="flex-1"><span className="label">Category</span><select name="category" className="input" defaultValue={e.category}>{Object.entries(CATEGORIES).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></label>
+                <button className="btn">Reclassify</button>
+              </form>
+            </Card>
+          )}
+          <Card title="Processing history">
+            <ol className="space-y-2 text-xs">{d.history.map((h) => (
+              <li key={h.seq} className="border-l-2 border-slate-200 pl-2"><div className="font-medium text-slate-800">{h.action}</div><div className="text-slate-500">{fmt(h.at)} · {h.actor}</div>
+                <div className="break-words text-slate-600">{Object.entries(h.detail).filter(([k]) => ["from", "to", "explanation", "message", "note", "resolution"].includes(k)).map(([k, v]) => `${k}: ${v}`).join(" · ")}</div></li>
+            ))}{!d.history.length && <li className="text-slate-500">No history yet.</li>}</ol>
+          </Card>
+        </div>
+      </div>
+    </>
+  );
+}

@@ -1,4 +1,4 @@
-import { desc, eq } from "drizzle-orm";
+import { desc, eq, sql } from "drizzle-orm";
 import { type Db, schema } from "@/db/client";
 import { parseSettings, type Settings } from "@/domain/settings";
 import { sha256 } from "./crypto";
@@ -21,12 +21,18 @@ export async function saveSettings(db: Db, next: unknown, actor: string): Promis
  * Append to the hash-chained audit log. Each row commits to the previous row's hash, so any
  * later edit or deletion is detectable with verifyAuditChain(). Detail must never contain secrets.
  */
+/** Stable JSON: the database (jsonb) does not preserve key order, so hashing must not depend on it. */
+const canonical = (v: unknown): string => JSON.stringify(v, (_k, x) => x && typeof x === "object" && !Array.isArray(x) ? Object.fromEntries(Object.entries(x as object).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))) : x);
+
 export async function audit(db: Db, actor: string, action: string, entity?: { type: string; id: string } | null, detail: Record<string, unknown> = {}) {
   await db.transaction(async (tx) => {
-    const [last] = await tx.select({ hash: schema.auditLog.hash }).from(schema.auditLog).orderBy(desc(schema.auditLog.seq)).limit(1).for("update");
+    // Serialise writers: without this two concurrent entries could both chain from the same predecessor.
+    await tx.execute(sql`select pg_advisory_xact_lock(727274001)`);
+    const [last] = await tx.select({ hash: schema.auditLog.hash }).from(schema.auditLog).orderBy(desc(schema.auditLog.seq)).limit(1);
     const prevHash = last?.hash ?? "genesis";
     const at = new Date();
-    const hash = sha256([prevHash, at.toISOString(), actor, action, entity?.type ?? "", entity?.id ?? "", JSON.stringify(detail)].join("|"));
+    detail = JSON.parse(JSON.stringify(detail)); // exactly what the database will hold (no undefined, dates as strings)
+    const hash = sha256([prevHash, at.toISOString(), actor, action, entity?.type ?? "", entity?.id ?? "", canonical(detail)].join("|"));
     await tx.insert(schema.auditLog).values({ at, actor, action, entityType: entity?.type, entityId: entity?.id, detail, prevHash, hash });
   });
 }
@@ -35,7 +41,7 @@ export async function verifyAuditChain(db: Db): Promise<{ ok: boolean; rows: num
   const rows = await db.select().from(schema.auditLog).orderBy(schema.auditLog.seq);
   let prev = "genesis";
   for (const r of rows) {
-    const expect = sha256([prev, r.at.toISOString(), r.actor, r.action, r.entityType ?? "", r.entityId ?? "", JSON.stringify(r.detail)].join("|"));
+    const expect = sha256([prev, r.at.toISOString(), r.actor, r.action, r.entityType ?? "", r.entityId ?? "", canonical(r.detail)].join("|"));
     if (r.prevHash !== prev || r.hash !== expect) return { ok: false, rows: rows.length, brokenAtSeq: r.seq };
     prev = r.hash;
   }

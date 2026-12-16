@@ -1,4 +1,5 @@
 /** MOCK CONNECTORS — serve the synthetic scenario. Selected when a source's mode is "mock". */
+import { DATAVERSE_COLUMNS } from "@/connectors/types";
 import { ConnectorError } from "@/lib/http";
 import { parseEmail } from "@/engine/emailParse";
 import { ticketToEvent } from "@/connectors/freshdesk";
@@ -49,7 +50,7 @@ export const mockConnectors: Partial<Record<SourceKind, Connector>> = {
 
 export const mockCrmProvider: CrmProvider = {
   async describeMetadata() {
-    return { lead: ["companyname", "createdon", "description", "emailaddress1", "fullname", "leadid", "mobilephone", "ownerid", "subject", "telephone1"], task: ["activityid", "category", "regardingobjectid", "scheduledend", "subject"] };
+    return Object.fromEntries(Object.entries(DATAVERSE_COLUMNS).map(([k, v]) => [k, [...v].sort()]));
   },
   async fetchSnapshot(ctx) {
     simulateFailure(ctx);

@@ -71,7 +71,7 @@ export type ExecOutcome = { status: Action["status"] | "blocked"; message: strin
 export function writeGate(st: Awaited<ReturnType<typeof getSettings>>, crm?: { mode: string; enabled: boolean }): string | null {
   if (st.automation.killSwitch) return "the emergency stop is engaged";
   if (!crm?.enabled) return "no enabled Dynamics 365 connection";
-  if (!st.automation.writesEnabled) return "Dynamics writes are switched off in Administration";
+  if (!st.automation.writesEnabled) return "Dynamics writes are switched off (Automation Rules page)";
   if (crm.mode !== "mock" && !env.dynamicsWriteEnabled) return "the DYNAMICS_WRITE_ENABLED environment gate is not set for this deployment";
   return null;
 }

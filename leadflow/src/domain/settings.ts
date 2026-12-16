@@ -64,7 +64,7 @@ export const DEFAULT_EMAIL_TEMPLATES: EmailTemplate[] = [
   {
     id: "cf7-default", name: "Contact Form 7 notification (default mail template)", originalSource: "wordpress_form",
     match: { body: "This (e-mail|email|is a notification that a contact form) " },
-    fields: { name: "^From:\\s*(.+?)\\s*<", email: "^From:.*<([^>\\s]+)>", phone: "^(?:Phone|Telephone|Tel):\\s*(.+)$", company: "^Company:\\s*(.+)$", formName: "subject:^(?:\\[[^\\]]+\\]\\s*)?(.+)$", description: "Message Body:\\s*([\\s\\S]+?)(?:\\n-- ?\\n|$)", website: "(https?://[^\\s/]+)[^\\s]*\\)?\\s*$" },
+    fields: { name: "^From:\\s*(.+?)\\s*<", email: "^From:.*<([^>\\s]+)>", phone: "^(?:Phone|Telephone|Tel):\\s*(.+)$", company: "^Company:\\s*(.+)$", formName: "subject:^(?:\\[[^\\]]+\\]\\s*)?(.+)$", description: "Message Body:\\s*([\\s\\S]+?)(?:\\n-- ?\\n|$)", website: "(https?://[^\\s/)]+)[^\\s]*\\)?\\s*$" },
   },
   {
     id: "leadpages-notification", name: "Leadpages lead notification", originalSource: "leadpages",

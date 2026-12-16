@@ -1,0 +1,34 @@
+import { redirect } from "next/navigation";
+import { devSignIn } from "@/app/actions";
+import { env } from "@/lib/env";
+import { getUser } from "@/lib/session";
+
+export const dynamic = "force-dynamic";
+const ERRORS: Record<string, string> = {
+  no_role: "Your account is not assigned a LeadFlow role. Ask an administrator to assign you one in Microsoft Entra ID.",
+  wrong_tenant: "Sign in with your organisation account.", state: "The sign-in attempt expired. Please try again.", signin_failed: "Sign-in could not be completed. Please try again.",
+};
+
+export default async function Login({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
+  if (await getUser()) redirect("/");
+  const { error } = await searchParams;
+  const dev = env.authMode === "dev";
+  return (
+    <main className="grid min-h-screen place-items-center bg-brand-900 p-6">
+      <div className="card w-full max-w-sm p-6">
+        <h1 className="text-lg font-semibold">LeadFlow</h1>
+        <p className="mt-1 text-sm text-slate-600">Lead automation and reconciliation centre. Internal use only.</p>
+        {error && <p role="alert" className="mt-4 rounded-md border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-900">{ERRORS[error] ?? ERRORS.signin_failed}</p>}
+        {dev ? (
+          <form action={devSignIn} className="mt-5 space-y-3">
+            <p className="rounded-md border border-amber-300 bg-amber-50 px-3 py-2 text-xs text-amber-900"><b>Development sign-in.</b> Microsoft Entra ID is not configured in this environment. This page is refused when LEADFLOW_ENV=production.</p>
+            <label className="block"><span className="label">Sign in as</span>
+              <select name="role" className="input" defaultValue="admin"><option value="admin">Administrator</option><option value="reviewer">Reviewer</option><option value="viewer">Viewer (read-only)</option></select>
+            </label>
+            <button className="btn btn-primary w-full">Continue</button>
+          </form>
+        ) : (<a href="/api/auth/login" className="btn btn-primary mt-5 w-full">Sign in with Microsoft</a>)}
+      </div>
+    </main>
+  );
+}
