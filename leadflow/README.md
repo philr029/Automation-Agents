@@ -1,6 +1,13 @@
-# LeadFlow — Omnichannel Lead Automation & Reconciliation Centre
+# PR AI — Dynamics Automation Suite
 
-An internal application that collects every enquiry from every channel, works out which records
+An internal automation platform for Microsoft Dynamics 365. It began as **LeadFlow**, the
+Omnichannel Lead Automation & Reconciliation Centre, which is now the suite's lead automation
+module. Around it the suite adds a workflow builder and execution engine, specialist AI agents, an
+Integration Centre, an automation health dashboard and a Testing Centre. The folder, package and
+some internal identifiers (cookie, header and environment-variable names) keep the `leadflow` name
+so existing deployments and integrations do not break.
+
+The lead module collects every enquiry from every channel, works out which records
 describe the same enquiry, and checks that each one has been recorded and followed up in
 Microsoft Dynamics 365. It reports what is missing, unassigned, overdue or uncertain, and
 recommends the next step. People approve anything that would write to Dynamics.
@@ -21,6 +28,14 @@ Internal use only: there is no public registration, pricing or billing.
 | Connectors: Microsoft Graph mail, Dataverse, Freshdesk, WordPress (via companion plugin), Leadpages webhook, custom webhook, CSV | Written against official documentation; **not yet run against live systems** — no credentials were available |
 | Mock connectors and synthetic data | Built; labelled MOCK everywhere they appear |
 | Optional AI suggestions (Azure OpenAI) | Built, off by default; output validation tested, live call not exercised |
+| Lead automation steps: extraction, classification, validation, de-duplication, qualification and scoring, assignment | Built, tested |
+| Workflow builder (drag-and-drop canvas, conditions, templates, description-to-draft) and engine (background runs, retries with back-off, dead-letter queue, idempotency, cancellation, dry run, simulation) | Built, tested |
+| Draft → testing → production with immutable versions and rollback; manual, schedule, webhook, lead and email triggers; approval checkpoints | Built, tested |
+| Eight specialist AI agents with per-agent tool permissions; propose-only CRM tools; prompt-injection defences | Built, tested with built-in rules and a scripted model; **no real model call was made** |
+| Integration Centre: Microsoft Graph, Dataverse, OAuth 2.0, REST, MCP, outbound webhook, Claude, OpenAI, Azure OpenAI, Gemini | Built; request handling tested with stubbed responses; **not run against any live service** |
+| Automation health dashboard, AI token and API usage metering | Built, tested |
+| Testing Centre: synthetic leads, 17-case regression pack, mock responses, failure simulation, agent evaluation, connectivity checks | Built, tested |
+| PR AI design tokens, light and dark themes, responsive navigation | Built; logo files are placeholders until the official assets are supplied |
 
 Everything shown by a fresh development install comes from **mock connectors with synthetic
 data**. The yellow "MOCK DATA" banner stays on screen while any mock source is enabled. See
@@ -59,10 +74,17 @@ src/automation/    rules → proposed actions → approval → gated, idempotent
 src/jobs/          database-backed job queue and scheduler
 src/reports/       daily report
 src/ai/            optional, validated AI suggestions
+src/modules/       the suite's modules, each independent of the others' internals:
+  workflows/         definition types, validation, step handlers, engine, versions, triggers, templates, generator
+  agents/            agent roles, tool registry, runtime, model providers, injection guard
+  integrations/      Integration Centre kinds, encrypted store, connectivity checks, MCP client
+  leads/             lead pipeline: extract, classify, validate, de-duplicate, score, assign
+  testing/           synthetic lead generator, regression cases, test runner
+  seed.ts            creates built-in agents, template workflows and test cases at start-up
 src/lib/           sessions, crypto, audit log, HTTP + SSRF guard, webhook pipeline, queries
-src/app/           Next.js pages, server actions and API routes
+src/app/           Next.js pages, server actions (actions.ts, suite-actions.ts) and API routes
 wordpress-plugin/  read-only companion plugin for Flamingo / Contact Form 7
-tests/             scenario, security and automation tests
+tests/             scenario, security, automation, workflow and platform tests
 docs/              architecture, security, integrations, deployment, runbook and more
 ```
 
@@ -70,6 +92,9 @@ docs/              architecture, security, integrations, deployment, runbook and
 
 | Document | For |
 | --- | --- |
+| [ROADMAP](docs/ROADMAP.md) | What is built, what comes next, and what needs credentials, licences or infrastructure |
+| [WORKFLOWS](docs/WORKFLOWS.md) | Building, publishing, running and rolling back workflows |
+| [AI-AGENTS](docs/AI-AGENTS.md) | What agents may do, when a model is used, injection defences |
 | [ARCHITECTURE](docs/ARCHITECTURE.md) | How it fits together, data flows, hosting options |
 | [SECURITY](docs/SECURITY.md) | Controls, data protection, threat model |
 | [INTEGRATIONS](docs/INTEGRATIONS.md) | Each platform: what was verified, permissions, setup |

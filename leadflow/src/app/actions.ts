@@ -65,8 +65,10 @@ export async function decide(fd: FormData) {
   const id = z.string().uuid().parse(str(fd, "actionId")), decision = z.enum(["approved", "rejected"]).parse(str(fd, "decision"));
   const row = await decideAction(db, id, decision, actor, str(fd, "note"));
   if (!row) back(returnTo(fd, "/review"), "That item has already been decided.");
-  if (decision === "rejected") back(returnTo(fd, "/review"), "Rejected. Nothing was changed.");
+  const { settleWaitingRuns } = await import("@/modules/workflows/engine");
+  if (decision === "rejected") { await settleWaitingRuns(db); back(returnTo(fd, "/review"), "Rejected. Nothing was changed."); }
   const out = await executeAction(db, id, actor);
+  await settleWaitingRuns(db); // a workflow run waiting on this decision is put back on the queue
   if (out.retryable) await enqueue(db, "execute_action", { actionId: id, actor }, { runAt: new Date(Date.now() + 60_000) });
   back(returnTo(fd, "/review"), out.retryable ? `Approved. First attempt failed (${out.message}); it will be retried automatically.` : out.message);
 }
@@ -250,4 +252,14 @@ export async function aiSuggest(fd: FormData) {
     message = `AI suggestion (not applied): ${CATEGORIES[sug.category]}, ${Math.round(sug.confidence * 100)}% — ${sug.rationale}${sug.discarded.length ? ` Unverifiable values were discarded: ${sug.discarded.join(", ")}.` : ""} Use Reclassify if you agree.`;
   } catch (err) { message = `No AI suggestion: ${(err as Error).message.slice(0, 160)}`; }
   back(`/enquiries/${id}`, message);
+}
+
+/** Colour theme preference. A display setting only: no permission beyond being able to load the page. */
+export async function setTheme(fd: FormData) {
+  const { brand } = await import("@/lib/brand");
+  const { cookies } = await import("next/headers");
+  const choice = str(fd, "theme"), jar = await cookies();
+  if (choice === "light" || choice === "dark") jar.set(brand.themeCookie, choice, { path: "/", maxAge: 31536000, sameSite: "lax", secure: env.isProd, httpOnly: true });
+  else jar.delete(brand.themeCookie);
+  revalidatePath("/", "layout");
 }

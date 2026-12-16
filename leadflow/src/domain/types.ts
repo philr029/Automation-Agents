@@ -67,6 +67,7 @@ export const SOURCE_KINDS = {
   leadpages: "Leadpages",
   wordpress: "WordPress / Flamingo / Contact Form 7",
   webhook: "Custom webhook",
+  rest_api: "Custom REST API (polled)",
   csv: "CSV import",
 } as const;
 export type SourceKind = keyof typeof SOURCE_KINDS;
@@ -125,6 +126,7 @@ export const ACTION_TYPES = {
   merge_enquiries: "Group as one enquiry",
   notify: "Send internal notification",
   escalate: "Escalate overdue enquiry",
+  workflow_approval: "Workflow approval checkpoint",
 } as const;
 export type ActionType = keyof typeof ACTION_TYPES;
 /** Actions that write to Dynamics and therefore sit behind every write gate. */

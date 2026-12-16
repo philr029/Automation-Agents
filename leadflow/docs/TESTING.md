@@ -2,7 +2,7 @@
 
 ## Automated tests
 
-`npm test` — 42 tests in three files, run against an in-memory PostgreSQL-compatible database with
+`npm test` — 79 tests in five files, run against an in-memory PostgreSQL-compatible database with
 mock connectors. No network, no credentials.
 
 ### `tests/scenarios.test.ts` — reconciliation (14 tests)
@@ -45,6 +45,36 @@ throttling backs off without failing authentication; daily report content, incom
 escaping, storage and audit; job de-duplication, retry with backoff and parking; retention deletion
 and payload redaction.
 
+### `tests/workflows.test.ts` — workflow engine (20 tests)
+
+Validation (cycles, missing trigger, unknown steps, wrong branch labels); templates validate and
+simulate end to end with no side effects; draft and testing never run live; run-key idempotency;
+a live run pauses for approval, creates Dynamics records only through the Review Queue and resumes
+(inline and from the background queue); retry with back-off, dead-lettering and re-queue;
+cancellation withdraws the pending review item; emergency stop; versions, promotion, rollback and
+refusal to publish an invalid draft; schedule slots and once-per-slot dispatch; one lead-triggered
+run per enquiry; signed webhook accepted once, forgeries and replays rejected; description-to-draft
+generation, and an invalid model draft falling back to the built-in generator.
+
+### `tests/platform.test.ts` — agents, integrations, REST source, Testing Centre (17 tests)
+
+Built-in logic unless a model is configured and AI is on; tools outside the agent's, step's or
+enquiry's scope refused; agents propose and never write, idempotently; injected instructions
+detected and fenced; a model that fabricates contact details or inflates a score is overruled;
+model errors, refusals and junk fall back to rules; token metering; credentials only in headers,
+never in the prompt; secrets encrypted and never returned or logged; internal addresses and
+off-host requests refused; REST, OAuth 2.0 and Dataverse `WhoAmI` checks with stubbed responses;
+the REST lead source polls read-only, resumes from its checkpoint and treats a malformed or failed
+response as a failure rather than zero enquiries; synthetic leads are repeatable and cannot be real
+people; the whole regression pack passes without touching the Review Queue.
+
+### Testing Centre (in the application)
+
+`/testing` runs the same engine in simulation: 17 built-in cases (10 workflow regression including
+two failure simulations, 4 agent output evaluations, 3 duplicate detection), custom cases with mock
+responses per step, a seeded synthetic lead generator with batch runs, and connectivity checks.
+Run it after changing a workflow and before publishing.
+
 ### Also run in CI
 
 Type check, ESLint, production build, PHP syntax check of the WordPress plugin, `npm audit` on
@@ -58,7 +88,25 @@ the enquiry reconciles; rejecting; generating a report and downloading its CSV; 
 emergency stop on/off; metadata inspection; audit integrity check; a viewer sees no approve buttons
 and is turned away from admin pages; an anonymous export request gets 401.
 
+## Browser checks performed on the suite build
+
+Headless Chromium against the development server with mock data: every page loads without server
+or console errors; a workflow was generated from a description, a step dragged from the palette
+onto the canvas, connected, configured, saved, published, promoted and run in simulation, dry run
+and live; live runs were picked up by the background worker and paused at the Review Queue with a
+proposal; the regression pack and a synthetic batch were run from the Testing Centre; an
+integration was saved and its secret confirmed absent from the returned page; its connectivity
+check failed honestly because the host was unreachable; light and dark themes; no sideways
+scrolling at 390 px on nine pages.
+
 ## Not tested — be clear about this
+
+- **No real model call** (Claude, OpenAI, Azure OpenAI, Gemini), **no real MCP server**, **no real
+  REST or OAuth 2.0 endpoint** and **no real Dataverse `WhoAmI`** was made. The OpenAI, Azure
+  OpenAI and Gemini request formats were written from memory of their documentation, which could
+  not be opened from the build environment — see [INTEGRATIONS](INTEGRATIONS.md#integration-centre).
+- **No DAST scan**: the StackHawk API key was not available.
+- Approving a workflow proposal through to a Dynamics write was tested against the mock connector only.
 
 | Area | Why | How to close |
 | --- | --- | --- |

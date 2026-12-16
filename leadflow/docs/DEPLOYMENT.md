@@ -85,3 +85,21 @@ give the runtime login DML rights only.
 | Data corruption in LeadFlow | Point-in-time restore of the database. Dynamics and the source systems remain the systems of record; a historical reconciliation rebuilds LeadFlow's view. |
 | Compromised secret | Rotate in Key Vault / the vendor; restart. For the encryption key, re-enter connector secrets afterwards. |
 | Full withdrawal | Disable all sources, remove the application user from Dataverse and the Exchange role assignment, remove webhook URLs from Leadpages/Freshdesk/WordPress, deactivate the WordPress plugin. |
+
+## Automation suite
+
+- **Migration.** `drizzle/0001_*` adds the suite's tables and two columns on `enquiries`. It is
+  additive; apply it with the normal migration step before starting the new build.
+- **Start-up seeding.** The application creates the built-in agents, the template workflows (as
+  drafts) and the test cases if they are missing. Nothing is published or enabled for production
+  automatically outside the mock sandbox.
+- **Background work.** Workflow runs use the existing job queue, so the same rule applies: run the
+  in-process scheduler on an always-on instance, or `scripts/worker.ts`, or call
+  `POST /api/internal/tick` on a timer. Schedules are evaluated on each tick, in UTC.
+- **Network.** Allow outbound HTTPS to each Integration Centre host you configure (model provider,
+  REST APIs, MCP servers, webhook receivers). `/api/workflows/hooks/*` must be reachable by the
+  systems that call workflow webhooks and by nothing else where you can restrict it.
+- **No new environment variables.** Integration credentials are stored encrypted in the database
+  with the existing encryption key; keep that key in Key Vault.
+- **Sandbox first.** Point the Dataverse integration and source at the sandbox environment, keep
+  `DYNAMICS_WRITE_ENABLED` unset, and leave AI switched off until Stage 2 of the [ROADMAP](ROADMAP.md) is complete.

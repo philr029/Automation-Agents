@@ -103,3 +103,6 @@ export const Field = ({ label, children, hint }: { label: string; children: Reac
 
 /** UTC calendar day n days before now, as YYYY-MM-DD (for date inputs). */
 export const isoDay = (daysAgo = 0) => new Date(Date.now() - daysAgo * 86400_000).toISOString().slice(0, 10);
+
+/** A date `days` ago. Kept here so server components stay free of direct clock calls. */
+export const daysAgo = (days: number) => new Date(Date.now() - days * 86400_000);

@@ -131,7 +131,42 @@ sign-in, a missing session secret or encryption key, the embedded database, and 
 sources. Use separate Entra app registrations, databases, Key Vaults and a Dynamics **sandbox**
 environment for testing.
 
+## Workflows, agents and integrations
+
+| Control | Where |
+| --- | --- |
+| Workflow pages need `view`; dry runs and tests need `review`; editing, publishing, rollback, live runs, agent and integration changes need `admin`. Checked in every server action | `src/app/suite-actions.ts` |
+| Definitions are validated data: no code, no evaluated expressions, no cycles, at most 60 steps | `validate.ts`, `template.ts` |
+| Only the production version runs live; draft and testing are forced to dry run server-side | `engine.ts#startRun` |
+| Every run has a unique idempotency key; schedule slots, enquiries and webhook deliveries map to one run each | `engine.ts`, `triggers.ts` |
+| Workflow webhooks: timestamped HMAC-SHA256 over the raw body (five-minute tolerance), constant-time comparison, delivery-id replay protection, rate limit, rejected when no secret is stored | `triggers.ts#handleWorkflowHook` |
+| CRM steps and agent tools only create Review Queue proposals; the existing write gates and approval apply unchanged | `nodes.ts`, `agents/tools.ts`, `automation/engine.ts` |
+| Emergency stop blocks new live runs, cancels running ones and stops trigger dispatch and model calls | `engine.ts`, `triggers.ts`, `agents/runtime.ts` |
+| Integration secrets encrypted with AES-256-GCM, write-only in the interface, omitted from audit entries (only the names of replaced fields are logged) | `integrations/admin.ts` |
+| Outbound integration URLs pass the SSRF guard and must stay on the integration's own origin | `integrations/store.ts`, `lib/http.ts` |
+| Untrusted text is fenced; answers are schema-checked, grounded and sanitised; tools are an allow-list intersection | `agents/guard.ts`, `agents/runtime.ts` |
+| Model calls happen only when AI is switched on, and never in simulation | `agents/runtime.ts` |
+| Mock model and scripted-model tests are refused in production | `integrations/admin.ts`, `testing/runner.ts` |
+| Workflow runs and usage records are covered by retention | `jobs/runner.ts` |
+
+Data protection notes for the DPIA: when a model provider is connected and AI is switched on,
+enquiry text (which contains personal data) is sent to that provider for the agents that use it.
+Record the provider as a processor, confirm the region and retention terms, and prefer a service
+inside the organisation's own tenant. With AI off, no enquiry text leaves the suite. Token usage
+records contain no message content. Run history stores step inputs and outputs, including contact
+details, for the retention period above.
+
 ## Known limitations
+
+- **No dynamic security scan was run on this build.** The HawkScan DAST step could not start
+  because no StackHawk API key is configured in the build environment. Run it against the test
+  deployment before go-live.
+- No model provider, MCP server or REST integration has been called for real; their handling of
+  errors and unusual responses is tested with stubs only.
+- A step interrupted by a process stop is executed again on recovery. Proposals and notifications
+  are keyed against duplication; a plain REST call may be repeated.
+- The canvas library needs inline styles, which the existing `style-src 'unsafe-inline'` policy
+  already allowed. Script policy is unchanged.
 
 - The rate limiter is in-memory and per instance. Put Azure Front Door / Application Gateway WAF limits in front for production.
 - CSP allows `'unsafe-inline'` scripts (see above).

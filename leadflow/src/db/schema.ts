@@ -1,5 +1,6 @@
 import { pgTable, text, integer, boolean, timestamp, jsonb, real, serial, uniqueIndex, index, primaryKey } from "drizzle-orm/pg-core";
 import type { Evidence, Recommendation, NormalisedEvent } from "@/domain/types";
+import type { WorkflowDefinition } from "@/modules/workflows/types";
 
 const ts = (name: string) => timestamp(name, { withTimezone: true, mode: "date" });
 const id = () => text("id").primaryKey().$defaultFn(() => crypto.randomUUID());
@@ -79,6 +80,9 @@ export const enquiries = pgTable("enquiries", {
   dynamicsTaskIds: jsonb("dynamics_task_ids").$type<string[]>().notNull().default([]),
   assignedOwner: text("assigned_owner"),
   recommendation: jsonb("recommendation").$type<Recommendation>(),
+  /** Qualification score 0–100 with the reasons behind it (set by the lead.qualify workflow step). */
+  score: integer("score"),
+  scoreReasons: jsonb("score_reasons").$type<string[]>(),
   /** field -> source event id that supplied it; lets the UI separate original from inferred data */
   provenance: jsonb("provenance").$type<Record<string, string>>().notNull().default({}),
   inferred: jsonb("inferred").$type<string[]>().notNull().default([]),
@@ -225,3 +229,133 @@ export const webhookDeliveries = pgTable("webhook_deliveries", {
   deliveryId: text("delivery_id").notNull(),
   receivedAt: ts("received_at").notNull().defaultNow(),
 }, (t) => [primaryKey({ columns: [t.sourceId, t.deliveryId] })]);
+
+/* ───────────── PR AI — Dynamics Automation Suite: workflow, agent, integration and testing modules ───────────── */
+
+export const workflows = pgTable("workflows", {
+  id: id(),
+  key: text("key").notNull().unique(),
+  name: text("name").notNull(),
+  description: text("description"),
+  module: text("module").notNull().default("lead"), // which business module owns it
+  enabled: boolean("enabled").notNull().default(true),
+  draft: jsonb("draft").$type<WorkflowDefinition>().notNull(),
+  draftUpdatedAt: ts("draft_updated_at").notNull().defaultNow(),
+  draftUpdatedBy: text("draft_updated_by"),
+  testingVersion: integer("testing_version"),
+  productionVersion: integer("production_version"),
+  productionSince: ts("production_since"),
+  webhookSecretEnc: text("webhook_secret_enc"),
+  lastScheduledAt: ts("last_scheduled_at"),
+  createdAt: ts("created_at").notNull().defaultNow(),
+});
+
+/** Immutable published definitions. Promotion and rollback only move the testing/production pointers. */
+export const workflowVersions = pgTable("workflow_versions", {
+  id: id(),
+  workflowId: text("workflow_id").notNull(),
+  version: integer("version").notNull(),
+  definition: jsonb("definition").$type<WorkflowDefinition>().notNull(),
+  note: text("note"),
+  createdBy: text("created_by").notNull(),
+  createdAt: ts("created_at").notNull().defaultNow(),
+}, (t) => [uniqueIndex("wf_version").on(t.workflowId, t.version)]);
+
+export const workflowRuns = pgTable("workflow_runs", {
+  id: id(),
+  workflowId: text("workflow_id").notNull(),
+  version: integer("version"), // null = draft
+  environment: text("environment").notNull(), // draft | testing | production
+  mode: text("mode").notNull(), // live | dry_run | simulation
+  status: text("status").notNull().default("queued"), // queued | running | waiting_approval | succeeded | failed | dead | cancelled
+  triggerType: text("trigger_type").notNull(),
+  idempotencyKey: text("idempotency_key").notNull().unique(),
+  enquiryId: text("enquiry_id"),
+  definition: jsonb("definition").$type<WorkflowDefinition>().notNull(), // snapshot: a run never changes shape mid-flight
+  context: jsonb("context").$type<Record<string, unknown>>().notNull().default({}),
+  frontier: jsonb("frontier").$type<string[]>().notNull().default([]),
+  mocks: jsonb("mocks").$type<Record<string, unknown>>(),
+  cancelRequested: boolean("cancel_requested").notNull().default(false),
+  error: text("error"),
+  startedBy: text("started_by").notNull().default("system"),
+  createdAt: ts("created_at").notNull().defaultNow(),
+  startedAt: ts("started_at"),
+  finishedAt: ts("finished_at"),
+}, (t) => [index("wf_runs_wf").on(t.workflowId, t.createdAt), index("wf_runs_status").on(t.status)]);
+
+export const workflowRunSteps = pgTable("workflow_run_steps", {
+  id: id(),
+  runId: text("run_id").notNull(),
+  nodeId: text("node_id").notNull(),
+  nodeType: text("node_type").notNull(),
+  status: text("status").notNull(), // running | succeeded | failed | waiting | skipped | retrying
+  attempts: integer("attempts").notNull().default(0),
+  input: jsonb("input").$type<Record<string, unknown>>(),
+  output: jsonb("output").$type<Record<string, unknown>>(),
+  error: text("error"),
+  actionId: text("action_id"),
+  startedAt: ts("started_at").notNull().defaultNow(),
+  finishedAt: ts("finished_at"),
+}, (t) => [uniqueIndex("wf_step").on(t.runId, t.nodeId), index("wf_step_action").on(t.actionId)]);
+
+export const agents = pgTable("agents", {
+  id: id(),
+  key: text("key").notNull().unique(),
+  name: text("name").notNull(),
+  role: text("role").notNull(),
+  description: text("description"),
+  instructions: text("instructions").notNull().default(""),
+  integrationId: text("integration_id"), // LLM provider; null = deterministic built-in logic only
+  model: text("model"),
+  allowedTools: jsonb("allowed_tools").$type<string[]>().notNull().default([]),
+  maxSteps: integer("max_steps").notNull().default(6),
+  enabled: boolean("enabled").notNull().default(true),
+  builtin: boolean("builtin").notNull().default(false),
+  updatedAt: ts("updated_at").notNull().defaultNow(),
+});
+
+export const integrations = pgTable("integrations", {
+  id: id(),
+  key: text("key").notNull().unique(),
+  name: text("name").notNull(),
+  kind: text("kind").notNull(),
+  config: jsonb("config").$type<Record<string, string>>().notNull().default({}),
+  secretsEnc: text("secrets_enc"), // AES-256-GCM; write-only from the UI, never sent to the browser or a model
+  enabled: boolean("enabled").notNull().default(true),
+  status: text("status").notNull().default("unknown"), // healthy | failed | unknown
+  lastCheckedAt: ts("last_checked_at"),
+  lastError: text("last_error"),
+  lastLatencyMs: integer("last_latency_ms"),
+  createdAt: ts("created_at").notNull().defaultNow(),
+});
+
+/** One row per model call or outbound integration call: token and API consumption monitoring. */
+export const usageEvents = pgTable("usage_events", {
+  id: serial("id").primaryKey(),
+  at: ts("at").notNull().defaultNow(),
+  kind: text("kind").notNull(), // llm | api | mcp
+  provider: text("provider").notNull(),
+  integrationId: text("integration_id"),
+  model: text("model"),
+  agentKey: text("agent_key"),
+  runId: text("run_id"),
+  inputTokens: integer("input_tokens").notNull().default(0),
+  outputTokens: integer("output_tokens").notNull().default(0),
+  ok: boolean("ok").notNull().default(true),
+  ms: integer("ms").notNull().default(0),
+}, (t) => [index("usage_at").on(t.at)]);
+
+export const testCases = pgTable("test_cases", {
+  id: id(),
+  key: text("key").notNull().unique(),
+  name: text("name").notNull(),
+  kind: text("kind").notNull(), // workflow | agent | duplicate
+  target: text("target").notNull(), // workflow key or agent key
+  input: jsonb("input").$type<Record<string, unknown>>().notNull().default({}),
+  mocks: jsonb("mocks").$type<Record<string, unknown>>().notNull().default({}),
+  expect: jsonb("expect").$type<Record<string, unknown>>().notNull().default({}),
+  builtin: boolean("builtin").notNull().default(false),
+  lastStatus: text("last_status"), // passed | failed
+  lastRunAt: ts("last_run_at"),
+  lastResult: jsonb("last_result").$type<Record<string, unknown>>(),
+});

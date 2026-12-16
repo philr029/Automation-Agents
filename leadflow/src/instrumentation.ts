@@ -14,6 +14,8 @@ export async function register() {
     const { seedMock } = await import("@/mock/seed");
     if (await seedMock(db)) console.log("[leadflow] seeded MOCK sources and synthetic data");
   }
+  // Built-in agents, workflow templates and the regression pack (idempotent; no customer data).
+  await (await import("@/modules/seed")).ensureSuite(db);
   const inProcess = process.env.LEADFLOW_INPROCESS_WORKER ?? (env.isProd ? "false" : "true");
   if (inProcess !== "true") return;
   let busy = false;

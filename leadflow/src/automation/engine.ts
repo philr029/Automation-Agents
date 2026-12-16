@@ -152,6 +152,7 @@ export async function executeAction(db: Db, actionId: string, actor: string, now
       await sendMail({ sender: st.reports.senderMailbox, to, subject: String(p.subject), html: `<p>${String(p.subject)}</p><p><a href="${env.baseUrl}/enquiries/${a.enquiryId}">Open in LeadFlow</a></p>`, getToken: getAppToken });
       return finish("executed", `Notification sent to ${to.length} recipient(s).`, { delivered: true });
     }
+    if (a.type === "workflow_approval") return finish("executed", "Approval recorded. The workflow run continues from this checkpoint.");
     if (a.type === "assign_owner") return finish("executed", "Recommendation acknowledged. LeadFlow does not change lead ownership; reassign in Dynamics.");
     return finish("failed", `Unsupported action type ${a.type}`);
   } catch (err) {

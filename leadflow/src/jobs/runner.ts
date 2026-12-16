@@ -5,6 +5,8 @@ import { reconcile } from "@/engine/reconcile";
 import { syncSource } from "@/engine/sync";
 import { runDailyReport } from "@/reports/daily";
 import { audit, getSettings } from "@/lib/store";
+import { advanceRun, settleWaitingRuns } from "@/modules/workflows/engine";
+import { dispatchEnquiryTriggers, dispatchSchedules } from "@/modules/workflows/triggers";
 
 const { jobs, sources, enquiries, sourceEvents, eventRefs, crmRecords, webhookDeliveries, syncRuns, actions } = schema;
 type Job = typeof jobs.$inferSelect;
@@ -31,6 +33,7 @@ const handlers: Record<string, (db: Db, job: Job) => Promise<Record<string, unkn
     // Transient failures are retried with backoff; auth/config failures wait for a person.
     if (!r.ok && (r.errorKind === "unavailable") && job.attempts < job.maxAttempts) throw new Error(r.error);
     if (r.ok) await enqueue(db, "reconcile_open", {}, { dedupeKey: `reconcile:${Math.floor(Date.now() / 60000)}` });
+    if (r.ok) await dispatchEnquiryTriggers(db);
     return r;
   },
   async reconcile_open(db) {
@@ -51,7 +54,13 @@ const handlers: Record<string, (db: Db, job: Job) => Promise<Record<string, unkn
   async execute_action(db, job) {
     const r = await executeAction(db, String(job.payload.actionId), String(job.payload.actor ?? "system:worker"));
     if (r.retryable) throw new Error(r.message);
+    await settleWaitingRuns(db);
     return r;
+  },
+  /** Advance one workflow run. A re-delivered job (worker died mid-step) recovers the run. */
+  async workflow_run(db, job) {
+    const run = await advanceRun(db, String(job.payload.runId), { recover: job.attempts > 1 });
+    return { runId: run?.id, status: run?.status };
   },
   async retention(db) {
     const st = await getSettings(db), now = Date.now(), day = 86400_000;
@@ -70,6 +79,10 @@ const handlers: Record<string, (db: Db, job: Job) => Promise<Record<string, unkn
     await db.delete(webhookDeliveries).where(lt(webhookDeliveries.receivedAt, new Date(now - 7 * day)));
     await db.delete(syncRuns).where(lt(syncRuns.startedAt, new Date(now - 90 * day)));
     await db.delete(jobs).where(and(inArray(jobs.status, ["done", "dead"]), lt(jobs.createdAt, new Date(now - 30 * day))));
+    // Workflow run history (which can quote enquiry text) and usage metering follow the same clock as enquiries / sync history.
+    const oldRuns = (await db.select({ id: schema.workflowRuns.id }).from(schema.workflowRuns).where(lt(schema.workflowRuns.createdAt, new Date(now - Math.min(st.retention.enquiryDays, 180) * day)))).map((r) => r.id);
+    if (oldRuns.length) { await db.delete(schema.workflowRunSteps).where(inArray(schema.workflowRunSteps.runId, oldRuns)); await db.delete(schema.workflowRuns).where(inArray(schema.workflowRuns.id, oldRuns)); }
+    await db.delete(schema.usageEvents).where(lt(schema.usageEvents.at, new Date(now - 400 * day)));
     await audit(db, "system:retention", "retention.applied", null, { enquiriesDeleted: ids.length, payloadsRedacted: stripped.length });
     return { enquiriesDeleted: ids.length, payloadsRedacted: stripped.length };
   },
@@ -88,6 +101,10 @@ export async function tick(db: Db, now = new Date()) {
   if (now.getUTCHours() >= st.reports.sendHourUtc) await enqueue(db, "daily_report", { date: yesterday }, { dedupeKey: `report:${yesterday}`, maxAttempts: 3 });
   await enqueue(db, "reconcile_open", {}, { dedupeKey: `reconcile-daily:${today}` });
   await enqueue(db, "retention", {}, { dedupeKey: `retention:${today}`, maxAttempts: 2 });
+  // Workflows: timetables, new-enquiry triggers, and runs whose approval has been decided.
+  await dispatchSchedules(db, now);
+  await dispatchEnquiryTriggers(db, now);
+  await settleWaitingRuns(db);
   // Jobs whose worker died are returned to the queue.
   await db.update(jobs).set({ status: "queued", lockedAt: null, lockedBy: null, lastError: "worker stopped responding; requeued" }).where(and(eq(jobs.status, "running"), lt(jobs.lockedAt, new Date(now.getTime() - 15 * 60_000))));
 }

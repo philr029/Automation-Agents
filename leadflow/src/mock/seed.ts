@@ -38,5 +38,6 @@ export async function seedMock(db: Db, base = new Date()): Promise<boolean> {
     { name: "Escalate overdue follow-up", description: "Dry run: logs who would be notified.", trigger: "overdue_follow_up", action: "escalate", params: { subject: "Overdue follow-up: {{ref}} {{contactName}}" }, dryRun: true, requiresApproval: true, sortOrder: 50 },
   ]);
   await audit(db, "system:seed", "mock.seeded", null, { note: "Synthetic sources and data only" });
+  await (await import("@/modules/seed")).ensureSuite(db, { sandbox: true });
   return true;
 }

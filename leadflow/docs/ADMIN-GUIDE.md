@@ -104,3 +104,23 @@ missing records; missing tasks; potential duplicates; unassigned; overdue; sourc
 automation failures; approvals waiting; each outstanding exception with its reason and recommended
 action; and a link to the review queue. If any source failed, the subject and body say **Incomplete**.
 In a mock deployment the report is stored and nothing is emailed.
+
+## Automation suite pages
+
+| Page | Use it to | Who |
+| --- | --- | --- |
+| Automation Health | See run outcomes, the dead-letter queue, runs in progress, the background queue, AI token and API usage, and failing connections. Retry or cancel runs | View; retry and cancel: administrator |
+| Workflows | Create from a template or a description; open the canvas; pause or resume triggers | View; create and edit: administrator |
+| Workflow (canvas) | Drag steps from the palette, connect them from the dots on their right edge, select a step to configure it, save, publish to testing, promote to production, roll back, start a run | Runs: reviewer (dry run, simulation), administrator (live) |
+| Workflow run | Follow each step, its branch, attempts and output; cancel or retry | View |
+| AI Agents | Choose a model provider, tick permitted tools, add instructions, try the agent on sample text (always a dry run) | Try: reviewer; change: administrator |
+| Integration Centre | Add, edit, disable and check connections. Stored secrets can be replaced, never viewed | Administrator |
+| Testing Centre | Run the regression pack, generate synthetic leads, run a batch through a draft, add your own cases, run connectivity checks | Reviewer; add cases: administrator |
+
+The theme switch at the bottom of the navigation chooses system, light or dark.
+
+A sensible routine for changing a workflow: edit the draft → save → run it in simulation → run the
+Testing Centre pack → publish to testing → dry run against a real enquiry → promote. If production
+misbehaves, roll back from the Versions table; if in doubt, use the emergency stop in Automation Rules.
+
+More detail: [WORKFLOWS](WORKFLOWS.md), [AI-AGENTS](AI-AGENTS.md).

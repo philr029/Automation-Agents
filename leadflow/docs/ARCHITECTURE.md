@@ -111,3 +111,53 @@ shadcn/ui rather than the generated library, to keep the dependency surface smal
   recomputed every cycle from evidence.
 - **One table for proposals and execution log.** `actions` carries the idempotency key, approval, attempts
   and result, so there is a single history per action.
+
+## Suite modules (PR AI — Dynamics Automation Suite)
+
+The suite was added to this application rather than built beside it, so there is one database, one
+job queue, one sign-in, one audit log and one Review Queue. Reasons: the lead module already had
+the hard-won safety machinery (write gates, idempotent actions, emergency stop), and a second
+service would have needed its own copy.
+
+```
+            triggers (manual · schedule · signed webhook · new enquiry)
+                                   │
+   Workflow definition ──► startRun ──► workflow_runs ──► job queue ──► advanceRun
+   (draft / version N)      │ snapshot, mode, idempotency key              │ one step at a time
+                            │                                               ▼
+                            │                    step handlers (src/modules/workflows/nodes.ts)
+                            │                    ├─ lead pipeline        (src/modules/leads)
+                            │                    ├─ agent runtime        (src/modules/agents) ─► model provider (optional)
+                            │                    ├─ integrations         (src/modules/integrations) ─► REST · MCP · webhook
+                            │                    └─ CRM / approval / notify ─► actions (Review Queue)
+                            ▼                                               │
+                  workflow_run_steps (history)          reviewer approves ─► executeAction ─► Dynamics (gated)
+                                                                            │
+                                                        settleWaitingRuns resumes the run
+```
+
+| Module | Owns | Depends on |
+| --- | --- | --- |
+| `leads` | Extraction, classification, validation, duplicate scoring, qualification, assignment | Lead engine and settings |
+| `workflows` | Definitions, validation, engine, versions, triggers, templates, generator | Job queue, Review Queue, other modules through step handlers |
+| `agents` | Roles, tool registry, runtime, providers, guard | `integrations` for model credentials, `leads` for built-in rules |
+| `integrations` | Kinds, encrypted store, checks, MCP client, usage metering | Crypto, SSRF guard |
+| `testing` | Synthetic leads, cases, runner | `workflows`, `agents`, `leads` in simulation |
+
+New tables: `workflows`, `workflow_versions`, `workflow_runs`, `workflow_run_steps`, `agents`,
+`integrations`, `usage_events`, `test_cases` (migration `drizzle/0001_*`). `enquiries` gained
+`score` and `score_reasons`.
+
+Changes to existing behaviour, each necessary for the suite:
+
+| Change | Why |
+| --- | --- |
+| Product renamed in the interface to PR AI — Dynamics Automation Suite; LeadFlow becomes the lead module | Requested. Internal identifiers were kept to avoid breaking deployments |
+| New action type `workflow_approval`; `executeAction` records it and returns | Approval checkpoints reuse the Review Queue instead of a second approval system. It performs no write |
+| `decide`, the `execute_action` job and every tick call `settleWaitingRuns` | Resumes runs waiting on a reviewer |
+| Source sync and tick dispatch workflow triggers | Lead, email and schedule triggers |
+| Retention also deletes workflow runs (the enquiry period, capped at 180 days) and usage events (400 days) | Data minimisation |
+| A lead with no usable email or phone is capped at a score of 30 | Found by the regression pack: an uncontactable enquiry was scoring as qualified |
+| New lead source kind `rest_api` | Custom REST APIs as lead sources |
+| Styles moved to PR AI design tokens with light and dark themes | Requested; shared with the WealthOS design system |
+| Dependencies added: `@xyflow/react` (canvas), `@anthropic-ai/sdk` (Claude), `@modelcontextprotocol/sdk` (MCP client) | |

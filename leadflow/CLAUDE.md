@@ -1,4 +1,4 @@
-# LeadFlow — notes for AI coding agents
+# PR AI — Dynamics Automation Suite (folder `leadflow/`) — notes for AI coding agents
 
 Read `AGENTS.md` first: this is Next.js 16, which differs from older versions (middleware is
 `src/proxy.ts`; `cookies()`, `params` and `searchParams` are async). Check `node_modules/next/dist/docs`
@@ -34,6 +34,31 @@ npm run db:generate # after editing src/db/schema.ts — commit the generated dr
 8. **Secrets** go through `encryptJson` and are never sent to the browser or written to the audit log.
 9. **Mailboxes are read-only**: the Graph connector issues GET requests only, plus `sendMail` for reports.
 10. **AI output is untrusted**: it passes `validateAiOutput` and is only ever a suggestion to a reviewer.
+11. **Workflows are data.** Definitions pass `validateWorkflow`; conditions are structured rules and
+    templates are text substitution. Never add `eval`, `Function`, or a step that runs user-supplied code.
+12. **Only production runs live.** Draft and testing runs are forced to dry run in `startRun`. Published
+    versions are immutable; promotion and rollback only move pointers.
+13. **Workflow and agent CRM steps propose.** They insert Review Queue `actions` rows with an
+    idempotency key and wait. They never call a connector's write method (rule 3 still holds).
+14. **Agent tools are an allow-list intersection** (role ∩ agent ∩ step). New tools are `read` or
+    `propose`; never add a tool that writes, sends to a customer, approves, merges or deletes.
+15. **Integration secrets are write-only.** Pages use `publicView`; secrets go to providers in headers
+    and never into prompts, logs, audit entries or client components.
+16. **Simulation touches nothing external.** Any new step with a side effect or outbound call must set
+    `sideEffect` (or be stubbed in `executeNode`) so simulations and the Testing Centre stay offline.
+17. **Synthetic test leads are never stored as enquiries.**
+
+## Suite modules
+
+`src/modules/{workflows,agents,integrations,leads,testing}`; actions in `src/app/suite-actions.ts`;
+pages under `src/app/(app)/{workflows,agents,integrations,health,testing}`. A new business module
+adds a folder under `src/modules/`, registers its steps in `NODE_TYPES` + `nodes.ts`, and adds
+templates and test cases — without editing the lead module. Add a case to
+`src/modules/testing/cases.ts` for every new step or template. See `docs/ROADMAP.md`.
+
+Design: PR AI tokens in `src/app/globals.css` (shared with `wealthos/`); use token classes
+(`bg-surface`, `text-ink`, `border-line`, `text-accent`) in new code. Legacy `slate-*` utilities are
+remapped for dark mode. Brand assets in `public/brand/` are placeholders: do not redesign them.
 
 ## Conventions
 

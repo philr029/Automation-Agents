@@ -209,6 +209,42 @@ approved region; Microsoft states that prompts and completions are not used to t
 models. ⚠ No API version is assumed by the code — set one your resource supports. See SECURITY.md
 for the safeguards.
 
+## Integration Centre
+
+Connections that workflows and agents use (as opposed to lead *sources*, above). Each is created
+by an administrator at `/integrations`; secrets are encrypted and write-only.
+
+**Verification status.** Microsoft items were checked against Microsoft Learn during the first
+build. The Anthropic integration follows the official SDK's current documentation. The OpenAI,
+Gemini and Azure OpenAI request and response formats were **written from memory of the vendors'
+documentation, which could not be opened from the build environment** ⚠. None of these has been
+called for real. Run the connectivity check and the agent evaluation cases against each service
+you intend to use, and correct the mapping in `src/modules/agents/providers.ts` if a vendor's
+format differs.
+
+| Kind | What the suite calls | Check performed | Needs |
+| --- | --- | --- | --- |
+| Microsoft Graph | Existing Graph connector (client credentials) | Obtains an application token for `https://graph.microsoft.com/.default` | Entra app registration, admin consent |
+| Dataverse Web API | `{environment}/api/data/v9.2/…` with an application token | `GET …/api/data/v9.2/WhoAmI` | Application user with a least-privilege role; sandbox first |
+| OAuth 2.0 | `POST` to the configured token endpoint, `grant_type=client_credentials` | Requests a token | Client id and secret from the API owner |
+| REST API | Requests under the configured base URL only; auth none / bearer / header / basic / OAuth 2.0 integration | `GET` the configured health path | Base URL and credential |
+| MCP server | Streamable HTTP transport through the official `@modelcontextprotocol/sdk` client; list tools, call tool | Lists tools | Server URL, optional bearer token |
+| Outbound webhook | Signed `POST` (same HMAC scheme as inbound) | Configuration only: no request is sent, to avoid triggering the receiver | Destination URL, shared secret |
+| Claude | Official `@anthropic-ai/sdk`, Messages API with tool use, adaptive thinking, refusal fallbacks enabled | `models.retrieve` for the configured model | Anthropic API key approved for this data |
+| OpenAI ⚠ | `POST https://api.openai.com/v1/chat/completions` with function tools, bearer key | `GET /v1/models/{model}` | API key, model id |
+| Azure OpenAI ⚠ | `POST {endpoint}/openai/deployments/{deployment}/chat/completions?api-version=…`, `api-key` header or Entra token for `https://cognitiveservices.azure.com/.default` | Configuration, and token issue when no key is stored; no completion is requested | Azure OpenAI resource and deployment |
+| Gemini ⚠ | `POST https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent`, `x-goog-api-key` header | `GET /v1beta/models/{model}` | API key, model id |
+| Mock model | Nothing external | Always healthy | Sandbox only |
+
+The deployment's outbound network rules must allow each host you use.
+
+### Custom REST API as a lead source
+
+Source kind `rest_api` polls a JSON endpoint read-only (`GET` only). Configuration: base URL, path,
+the JSON path of the list, optional "since" query parameter, field mapping and auth. A response
+that is not a list, or any HTTP error, marks the source failed — it is never treated as "no
+enquiries". Records without an id are skipped and counted.
+
 ## Adding a new source
 
 1. Implement `Connector` in `src/connectors/<name>.ts` (throw `ConnectorError` on failure; never return an empty list for a failed call).

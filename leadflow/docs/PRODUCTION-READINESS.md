@@ -55,6 +55,15 @@ Optional, any time after Phase 1 and separate approval: AI suggestions.
 - [ ] App role assignment required; users and groups assigned; leavers process covers LeadFlow
 - [ ] `audit_log` UPDATE/DELETE revoked for the application role; log forwarding decided
 
+**Automation suite**
+- [ ] Each integration in use shows *healthy* from a real connectivity check; provider request formats marked ⚠ confirmed
+- [ ] AI provider approved, recorded as a processor, region confirmed; or AI left switched off
+- [ ] Testing Centre regression pack passes in the test environment with production-like settings
+- [ ] Every workflow promoted to production was run in testing against sandbox data and reviewed by a second administrator
+- [ ] Workflow webhook secrets set; unused webhook-triggered workflows paused
+- [ ] Official PR AI logo files placed in `public/brand/`
+- [ ] Alerts on dead-lettered runs and failing integrations
+
 **Operations**
 - [ ] Availability test on `/api/health`; alert on failing sources and on scheduler inactivity
 - [ ] Backup restore tested

@@ -45,6 +45,7 @@ export const mockConnectors: Partial<Record<SourceKind, Connector>> = {
     return [...s.flamingo.map((f) => submissionToEvent(f, site, ctx.now)), ...s.cf7.map((f) => submissionToEvent(f, site, ctx.now))];
   }),
   leadpages: mock((ctx, s) => s.leadpages.map((r) => looseToEvent(r, { originalSource: "leadpages", channel: "leadpages_webhook", now: ctx.now, idPrefix: "lp:" }))),
+  rest_api: mock(() => []), // the sandbox has no REST lead API; mock mode never calls a real host
   webhook: mock((ctx, s) => s.webhook.map((r) => looseToEvent(r, { originalSource: "referral_partner", channel: "webhook", now: ctx.now }))),
 };
 
