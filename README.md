@@ -295,3 +295,9 @@ Two things are worth knowing if you're on a Mac:
 
 CLI flags (`--apply`, `--workspace`, `--model`, `--max-steps`) override these
 per run.
+
+## Also in this repository
+
+[`PRAIWallpaperStudio/`](PRAIWallpaperStudio/) holds **PR AI — Wallpaper
+Studio**, a separate native iOS app. It shares nothing with the Python
+project above; see its own [README](PRAIWallpaperStudio/README.md).
