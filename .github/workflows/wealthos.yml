@@ -1,0 +1,76 @@
+name: WealthOS
+
+on:
+  push:
+    branches: [main]
+    paths: ["wealthos/**", ".github/workflows/wealthos.yml"]
+  pull_request:
+    paths: ["wealthos/**", ".github/workflows/wealthos.yml"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wealthos-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: wealthos
+
+jobs:
+  check:
+    name: Lint, types, unit tests, build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: wealthos/package-lock.json
+      - run: npm ci
+      - name: Dependency vulnerability scan
+        run: npm audit --audit-level=high
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - name: Build (demonstration mode, synthetic data only)
+        run: npm run build
+        env:
+          WEALTHOS_DEMO_MODE: "true"
+
+  database:
+    name: Migrations and row-level security
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install PostgreSQL server binaries
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends postgresql
+      - run: npm run test:db
+
+  e2e:
+    name: End-to-end (production build, demonstration mode)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: wealthos/package-lock.json
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build
+        env:
+          WEALTHOS_DEMO_MODE: "true"
+      - run: npm run e2e -- --trace off
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: wealthos/playwright-report
+          retention-days: 7
