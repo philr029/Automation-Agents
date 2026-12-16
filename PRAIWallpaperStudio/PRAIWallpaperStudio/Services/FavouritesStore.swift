@@ -13,10 +13,14 @@ final class FavouritesStore {
     /// Favourited wallpaper IDs, most recently added first.
     private(set) var favouriteIDs: [String] = []
 
+    /// Held so the context stays valid: a context whose container has been
+    /// released is reset, which invalidates every model fetched from it.
+    @ObservationIgnored private let container: ModelContainer
     @ObservationIgnored private let context: ModelContext
     @ObservationIgnored private var lookup: Set<String> = []
 
     init(container: ModelContainer) {
+        self.container = container
         self.context = container.mainContext
         reload()
     }

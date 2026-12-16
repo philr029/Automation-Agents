@@ -9,10 +9,13 @@ final class PreferencesStore {
     private(set) var appearance: AppearanceMode = .system
     private(set) var hapticsEnabled = true
 
+    /// Held so the context, and the settings row fetched from it, stay valid.
+    @ObservationIgnored private let container: ModelContainer
     @ObservationIgnored private let context: ModelContext
     @ObservationIgnored private var record: UserPreferences
 
     init(container: ModelContainer) {
+        self.container = container
         let context = container.mainContext
         self.context = context
         if let existing = try? context.fetch(FetchDescriptor<UserPreferences>()).first {
