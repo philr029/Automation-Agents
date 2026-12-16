@@ -1,0 +1,116 @@
+import { and, eq, inArray, lt, sql } from "drizzle-orm";
+import { type Db, schema } from "@/db/client";
+import { executeAction, proposeActions } from "@/automation/engine";
+import { reconcile } from "@/engine/reconcile";
+import { syncSource } from "@/engine/sync";
+import { runDailyReport } from "@/reports/daily";
+import { audit, getSettings } from "@/lib/store";
+
+const { jobs, sources, enquiries, sourceEvents, eventRefs, crmRecords, webhookDeliveries, syncRuns, actions } = schema;
+type Job = typeof jobs.$inferSelect;
+const WORKER = `worker-${process.pid}-${Math.random().toString(36).slice(2, 8)}`;
+const OPEN_STATUSES = ["awaiting_processing", "missing_dynamics_record", "missing_dynamics_task", "unassigned_lead", "incorrect_assignment", "incorrect_field_mapping", "overdue_follow_up", "source_unavailable", "requires_manual_review", "potential_duplicate_lead", "synchronisation_failure", "successfully_reconciled", "existing_customer_enquiry"];
+
+export async function enqueue(db: Db, type: string, payload: Record<string, unknown> = {}, opts: { dedupeKey?: string; runAt?: Date; maxAttempts?: number } = {}) {
+  const [row] = await db.insert(jobs).values({ type, payload, dedupeKey: opts.dedupeKey, runAt: opts.runAt ?? new Date(), maxAttempts: opts.maxAttempts ?? 5 }).onConflictDoNothing().returning({ id: jobs.id });
+  return row?.id;
+}
+
+/** After new data arrives: re-check the affected enquiries plus everything still open, then let rules propose actions. */
+export async function reconcileAndPropose(db: Db, opts: { ids?: string[]; from?: Date; to?: Date; actor?: string; now?: Date } = {}) {
+  const now = opts.now ?? new Date();
+  const summary = await reconcile(db, { ...opts, now });
+  const targets = await db.select({ id: enquiries.id }).from(enquiries).where(and(sql`${enquiries.resolvedAt} is null`, opts.ids ? inArray(enquiries.id, opts.ids.length ? opts.ids : [""]) : sql`true`));
+  const proposed = await proposeActions(db, targets.map((t) => t.id), now);
+  return { ...summary, proposed };
+}
+
+const handlers: Record<string, (db: Db, job: Job) => Promise<Record<string, unknown>>> = {
+  async sync_source(db, job) {
+    const r = await syncSource(db, String(job.payload.sourceId), { trigger: String(job.payload.trigger ?? "schedule") });
+    // Transient failures are retried with backoff; auth/config failures wait for a person.
+    if (!r.ok && (r.errorKind === "unavailable") && job.attempts < job.maxAttempts) throw new Error(r.error);
+    if (r.ok) await enqueue(db, "reconcile_open", {}, { dedupeKey: `reconcile:${Math.floor(Date.now() / 60000)}` });
+    return r;
+  },
+  async reconcile_open(db) {
+    const since = new Date(Date.now() - 45 * 86400_000);
+    const open = await db.select({ id: enquiries.id }).from(enquiries).where(and(sql`${enquiries.resolvedAt} is null`, inArray(enquiries.status, OPEN_STATUSES), sql`${enquiries.submittedAt} >= ${since}`));
+    return reconcileAndPropose(db, { ids: open.map((o) => o.id) });
+  },
+  async reconcile_range(db, job) {
+    // Historical reconciliation: re-pull every pollable source for the window, then reconcile it.
+    const from = new Date(String(job.payload.from)), to = new Date(String(job.payload.to));
+    const all = await db.select().from(sources).where(eq(sources.enabled, true));
+    const failed: string[] = [];
+    for (const s of all.sort((a) => (a.kind === "dataverse" ? 1 : -1))) { const r = await syncSource(db, s.id, { trigger: "historical", range: { from, to } }); if (!r.ok && r.error !== "source is disabled") failed.push(`${s.name}: ${r.error}`); }
+    const summary = await reconcileAndPropose(db, { from, to, actor: String(job.payload.actor ?? "system") });
+    return { ...summary, sourcesFailed: failed };
+  },
+  async daily_report(db, job) { const row = await runDailyReport(db, String(job.payload.date)); return { reportId: row.id, delivery: row.delivery }; },
+  async execute_action(db, job) {
+    const r = await executeAction(db, String(job.payload.actionId), String(job.payload.actor ?? "system:worker"));
+    if (r.retryable) throw new Error(r.message);
+    return r;
+  },
+  async retention(db) {
+    const st = await getSettings(db), now = Date.now(), day = 86400_000;
+    const old = await db.select({ id: enquiries.id }).from(enquiries).where(lt(enquiries.submittedAt, new Date(now - st.retention.enquiryDays * day)));
+    const ids = old.map((o) => o.id);
+    if (ids.length) {
+      await db.delete(eventRefs).where(inArray(eventRefs.enquiryId, ids));
+      await db.delete(sourceEvents).where(inArray(sourceEvents.enquiryId, ids));
+      await db.delete(actions).where(inArray(actions.enquiryId, ids));
+      await db.delete(enquiries).where(inArray(enquiries.id, ids));
+    }
+    // Older source payloads are reduced to identifiers: enough to keep de-duplication working, no personal data.
+    const stripped = await db.update(sourceEvents).set({ data: sql`jsonb_build_object('sourceRecordId', ${sourceEvents.data}->'sourceRecordId', 'originalSource', ${sourceEvents.data}->'originalSource', 'ingestionChannel', ${sourceEvents.data}->'ingestionChannel', 'occurredAt', ${sourceEvents.data}->'occurredAt', 'contact', '{}'::jsonb, 'redacted', true)`, emailNorm: null, phoneNorm: null })
+      .where(and(lt(sourceEvents.occurredAt, new Date(now - st.retention.eventPayloadDays * day)), sql`${sourceEvents.data}->>'redacted' is null`)).returning({ id: sourceEvents.id });
+    await db.delete(crmRecords).where(lt(crmRecords.seenAt, new Date(now - st.retention.crmSnapshotDays * day)));
+    await db.delete(webhookDeliveries).where(lt(webhookDeliveries.receivedAt, new Date(now - 7 * day)));
+    await db.delete(syncRuns).where(lt(syncRuns.startedAt, new Date(now - 90 * day)));
+    await db.delete(jobs).where(and(inArray(jobs.status, ["done", "dead"]), lt(jobs.createdAt, new Date(now - 30 * day))));
+    await audit(db, "system:retention", "retention.applied", null, { enquiriesDeleted: ids.length, payloadsRedacted: stripped.length });
+    return { enquiriesDeleted: ids.length, payloadsRedacted: stripped.length };
+  },
+};
+
+/** Decide what is due. Idempotent: time-bucketed dedupe keys mean concurrent tickers cannot double-schedule. */
+export async function tick(db: Db, now = new Date()) {
+  const st = await getSettings(db);
+  for (const s of await db.select().from(sources).where(eq(sources.enabled, true))) {
+    if (s.kind === "csv" || (s.throttledUntil && s.throttledUntil > now)) continue;
+    const every = Math.max(1, s.pollMinutes) * 60_000;
+    if (s.lastAttemptAt && now.getTime() - s.lastAttemptAt.getTime() < every) continue;
+    await enqueue(db, "sync_source", { sourceId: s.id }, { dedupeKey: `sync:${s.id}:${Math.floor(now.getTime() / every)}`, maxAttempts: 3 });
+  }
+  const today = now.toISOString().slice(0, 10), yesterday = new Date(now.getTime() - 86400_000).toISOString().slice(0, 10);
+  if (now.getUTCHours() >= st.reports.sendHourUtc) await enqueue(db, "daily_report", { date: yesterday }, { dedupeKey: `report:${yesterday}`, maxAttempts: 3 });
+  await enqueue(db, "reconcile_open", {}, { dedupeKey: `reconcile-daily:${today}` });
+  await enqueue(db, "retention", {}, { dedupeKey: `retention:${today}`, maxAttempts: 2 });
+  // Jobs whose worker died are returned to the queue.
+  await db.update(jobs).set({ status: "queued", lockedAt: null, lockedBy: null, lastError: "worker stopped responding; requeued" }).where(and(eq(jobs.status, "running"), lt(jobs.lockedAt, new Date(now.getTime() - 15 * 60_000))));
+}
+
+/** Claim and run one due job. SKIP LOCKED lets several workers share the queue safely. */
+export async function runOne(db: Db, now = new Date()): Promise<Job | null> {
+  const claimed = await db.execute(sql`update jobs set status = 'running', locked_at = ${now}, locked_by = ${WORKER}, attempts = attempts + 1
+    where id = (select id from jobs where status = 'queued' and run_at <= ${now} order by run_at limit 1 for update skip locked) returning id`);
+  const id = (claimed as unknown as { rows: { id?: string }[] }).rows[0]?.id;
+  if (!id) return null;
+  const [job] = await db.select().from(jobs).where(eq(jobs.id, id));
+  try {
+    const h = handlers[job.type];
+    if (!h) throw new Error(`No handler for job type ${job.type}`);
+    const result = await h(db, job);
+    await db.update(jobs).set({ status: "done", finishedAt: new Date(), result: JSON.parse(JSON.stringify(result ?? {})), lastError: null }).where(eq(jobs.id, id));
+  } catch (e) {
+    const dead = job.attempts >= job.maxAttempts, msg = (e as Error).message.slice(0, 500);
+    // Exponential backoff: 1, 2, 4, 8… minutes.
+    await db.update(jobs).set({ status: dead ? "dead" : "queued", lastError: msg, runAt: new Date(now.getTime() + 2 ** (job.attempts - 1) * 60_000), lockedAt: null, finishedAt: dead ? new Date() : null }).where(eq(jobs.id, id));
+    if (dead) await audit(db, "system:worker", "job.dead", { type: "job", id }, { type: job.type, error: msg });
+  }
+  return job;
+}
+
+export async function drain(db: Db, max = 50, now = new Date()) { let n = 0; while (n < max && (await runOne(db, now))) n++; return n; }

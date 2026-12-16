@@ -1,0 +1,227 @@
+import { pgTable, text, integer, boolean, timestamp, jsonb, real, serial, uniqueIndex, index, primaryKey } from "drizzle-orm/pg-core";
+import type { Evidence, Recommendation, NormalisedEvent } from "@/domain/types";
+
+const ts = (name: string) => timestamp(name, { withTimezone: true, mode: "date" });
+const id = () => text("id").primaryKey().$defaultFn(() => crypto.randomUUID());
+
+export const sources = pgTable("sources", {
+  id: id(),
+  key: text("key").notNull().unique(), // url-safe, used in webhook paths
+  name: text("name").notNull(),
+  kind: text("kind").notNull(),
+  mode: text("mode").notNull().default("mock"), // live | mock
+  enabled: boolean("enabled").notNull().default(true),
+  department: text("department"),
+  config: jsonb("config").$type<Record<string, unknown>>().notNull().default({}),
+  secretsEnc: text("secrets_enc"), // AES-256-GCM envelope; never returned to the browser
+  pollMinutes: integer("poll_minutes").notNull().default(15),
+  // health / checkpoint state
+  status: text("status").notNull().default("unknown"), // healthy | degraded | failed | unknown | disabled
+  authStatus: text("auth_status").notNull().default("unknown"), // ok | failed | unknown
+  lastAttemptAt: ts("last_attempt_at"),
+  lastSuccessAt: ts("last_success_at"),
+  lastRecordAt: ts("last_record_at"),
+  lastError: text("last_error"),
+  consecutiveFailures: integer("consecutive_failures").notNull().default(0),
+  checkpoint: jsonb("checkpoint").$type<Record<string, unknown>>(),
+  throttledUntil: ts("throttled_until"),
+  throttleCount: integer("throttle_count").notNull().default(0),
+  lastLatencyMs: integer("last_latency_ms"),
+  recordsRetrieved: integer("records_retrieved").notNull().default(0),
+  recordsProcessed: integer("records_processed").notNull().default(0),
+  createdAt: ts("created_at").notNull().defaultNow(),
+});
+
+export const syncRuns = pgTable("sync_runs", {
+  id: id(),
+  sourceId: text("source_id").notNull(),
+  startedAt: ts("started_at").notNull(),
+  finishedAt: ts("finished_at"),
+  status: text("status").notNull(), // success | failed | throttled
+  trigger: text("trigger").notNull().default("schedule"),
+  retrieved: integer("retrieved").notNull().default(0),
+  created: integer("created").notNull().default(0),
+  duplicates: integer("duplicates").notNull().default(0),
+  error: text("error"),
+}, (t) => [index("sync_runs_source").on(t.sourceId, t.startedAt)]);
+
+export const enquiries = pgTable("enquiries", {
+  id: id(),
+  ref: serial("ref"),
+  originalSource: text("original_source").notNull(),
+  ingestionChannel: text("ingestion_channel").notNull(),
+  website: text("website"),
+  formName: text("form_name"),
+  contactName: text("contact_name"),
+  email: text("email"),
+  emailNorm: text("email_norm"),
+  phone: text("phone"),
+  phoneNorm: text("phone_norm"),
+  company: text("company"),
+  description: text("description"),
+  productService: text("product_service"),
+  department: text("department"),
+  submittedAt: ts("submitted_at").notNull(),
+  ingestedAt: ts("ingested_at").notNull().defaultNow(),
+  campaign: jsonb("campaign").$type<Record<string, string>>(),
+  consent: jsonb("consent").$type<Record<string, unknown>>(),
+  category: text("category").notNull().default("new_sales_enquiry"),
+  categoryConfidence: real("category_confidence"),
+  status: text("status").notNull().default("awaiting_processing"),
+  explanation: text("explanation").notNull().default("Received; not yet reconciled."),
+  evidence: jsonb("evidence").$type<Evidence[]>().notNull().default([]),
+  flags: jsonb("flags").$type<string[]>().notNull().default([]),
+  validation: jsonb("validation").$type<{ field: string; ok: boolean; message: string }[]>().notNull().default([]),
+  matchConfidence: real("match_confidence"),
+  dynamicsLeadId: text("dynamics_lead_id"),
+  dynamicsContactId: text("dynamics_contact_id"),
+  dynamicsAccountId: text("dynamics_account_id"),
+  dynamicsTaskIds: jsonb("dynamics_task_ids").$type<string[]>().notNull().default([]),
+  assignedOwner: text("assigned_owner"),
+  recommendation: jsonb("recommendation").$type<Recommendation>(),
+  /** field -> source event id that supplied it; lets the UI separate original from inferred data */
+  provenance: jsonb("provenance").$type<Record<string, string>>().notNull().default({}),
+  inferred: jsonb("inferred").$type<string[]>().notNull().default([]),
+  lastReconciledAt: ts("last_reconciled_at"),
+  firstReconciledOkAt: ts("first_reconciled_ok_at"),
+  resolvedAt: ts("resolved_at"),
+  resolvedBy: text("resolved_by"),
+  resolution: text("resolution"),
+}, (t) => [
+  index("enq_status").on(t.status), index("enq_submitted").on(t.submittedAt),
+  index("enq_email").on(t.emailNorm), index("enq_phone").on(t.phoneNorm),
+]);
+
+export const sourceEvents = pgTable("source_events", {
+  id: id(),
+  sourceId: text("source_id").notNull(),
+  sourceRecordId: text("source_record_id").notNull(),
+  enquiryId: text("enquiry_id"),
+  role: text("role").notNull().default("primary"), // primary | duplicate_notification
+  originalSource: text("original_source").notNull(),
+  ingestionChannel: text("ingestion_channel").notNull(),
+  occurredAt: ts("occurred_at").notNull(),
+  ingestedAt: ts("ingested_at").notNull().defaultNow(),
+  emailNorm: text("email_norm"),
+  phoneNorm: text("phone_norm"),
+  data: jsonb("data").$type<Omit<NormalisedEvent, "occurredAt"> & { occurredAt: string }>().notNull(),
+  correlation: jsonb("correlation").$type<{ confidence: number; reasons: string[]; candidateEnquiryId?: string }>(),
+  link: text("link"),
+}, (t) => [
+  uniqueIndex("event_dedupe").on(t.sourceId, t.sourceRecordId),
+  index("event_enquiry").on(t.enquiryId), index("event_email").on(t.emailNorm), index("event_time").on(t.occurredAt),
+]);
+
+/** Exact-match identifiers shared between systems (ticket ids, submission hashes, message ids). */
+export const eventRefs = pgTable("event_refs", {
+  eventId: text("event_id").notNull(),
+  enquiryId: text("enquiry_id").notNull(),
+  key: text("key").notNull(),
+  value: text("value").notNull(),
+}, (t) => [primaryKey({ columns: [t.eventId, t.key] }), index("ref_lookup").on(t.key, t.value)]);
+
+/** Minimal projection of Dynamics rows needed for reconciliation. Refreshed on each CRM sync. */
+export const crmRecords = pgTable("crm_records", {
+  entity: text("entity").notNull(),
+  id: text("id").notNull(),
+  data: jsonb("data").$type<Record<string, unknown>>().notNull(),
+  emailNorm: text("email_norm"),
+  phoneNorm: text("phone_norm"),
+  nameNorm: text("name_norm"),
+  sourceRef: text("source_ref"),
+  regardingId: text("regarding_id"),
+  createdOn: ts("created_on"),
+  seenAt: ts("seen_at").notNull().defaultNow(),
+}, (t) => [
+  primaryKey({ columns: [t.entity, t.id] }),
+  index("crm_email").on(t.entity, t.emailNorm), index("crm_phone").on(t.entity, t.phoneNorm),
+  index("crm_ref").on(t.sourceRef), index("crm_regarding").on(t.regardingId), index("crm_created").on(t.entity, t.createdOn),
+]);
+
+/** Proposed actions: the human approval centre and the execution log in one table. */
+export const actions = pgTable("actions", {
+  id: id(),
+  enquiryId: text("enquiry_id"),
+  type: text("type").notNull(),
+  ruleId: text("rule_id"),
+  summary: text("summary").notNull(),
+  payload: jsonb("payload").$type<Record<string, unknown>>().notNull().default({}),
+  idempotencyKey: text("idempotency_key").notNull().unique(),
+  status: text("status").notNull().default("pending"), // pending | approved | rejected | executed | dry_run | failed | superseded
+  dryRun: boolean("dry_run").notNull().default(true),
+  attempts: integer("attempts").notNull().default(0),
+  result: jsonb("result").$type<Record<string, unknown>>(),
+  error: text("error"),
+  createdAt: ts("created_at").notNull().defaultNow(),
+  decidedBy: text("decided_by"),
+  decidedAt: ts("decided_at"),
+  decisionNote: text("decision_note"),
+  executedAt: ts("executed_at"),
+}, (t) => [index("actions_status").on(t.status), index("actions_enquiry").on(t.enquiryId)]);
+
+export const automationRules = pgTable("automation_rules", {
+  id: id(),
+  name: text("name").notNull(),
+  description: text("description"),
+  trigger: text("trigger").notNull(), // enquiry status that fires the rule, or "any"
+  conditions: jsonb("conditions").$type<{ department?: string; originalSource?: string; category?: string; minAgeMinutes?: number }>().notNull().default({}),
+  action: text("action").notNull(),
+  params: jsonb("params").$type<Record<string, unknown>>().notNull().default({}),
+  enabled: boolean("enabled").notNull().default(true),
+  dryRun: boolean("dry_run").notNull().default(true),
+  requiresApproval: boolean("requires_approval").notNull().default(true),
+  sortOrder: integer("sort_order").notNull().default(100),
+});
+
+export const settings = pgTable("settings", {
+  key: text("key").primaryKey(),
+  value: jsonb("value").$type<unknown>().notNull(),
+  updatedAt: ts("updated_at").notNull().defaultNow(),
+  updatedBy: text("updated_by"),
+});
+
+export const jobs = pgTable("jobs", {
+  id: id(),
+  type: text("type").notNull(),
+  payload: jsonb("payload").$type<Record<string, unknown>>().notNull().default({}),
+  dedupeKey: text("dedupe_key").unique(),
+  status: text("status").notNull().default("queued"), // queued | running | done | failed | dead
+  runAt: ts("run_at").notNull().defaultNow(),
+  attempts: integer("attempts").notNull().default(0),
+  maxAttempts: integer("max_attempts").notNull().default(5),
+  lockedAt: ts("locked_at"),
+  lockedBy: text("locked_by"),
+  lastError: text("last_error"),
+  result: jsonb("result").$type<Record<string, unknown>>(),
+  createdAt: ts("created_at").notNull().defaultNow(),
+  finishedAt: ts("finished_at"),
+}, (t) => [index("jobs_due").on(t.status, t.runAt)]);
+
+/** Append-only, hash-chained. Application code never updates or deletes rows here. */
+export const auditLog = pgTable("audit_log", {
+  seq: serial("seq").primaryKey(),
+  at: ts("at").notNull().defaultNow(),
+  actor: text("actor").notNull(),
+  action: text("action").notNull(),
+  entityType: text("entity_type"),
+  entityId: text("entity_id"),
+  detail: jsonb("detail").$type<Record<string, unknown>>().notNull().default({}),
+  prevHash: text("prev_hash").notNull(),
+  hash: text("hash").notNull(),
+}, (t) => [index("audit_entity").on(t.entityType, t.entityId), index("audit_at").on(t.at)]);
+
+export const reports = pgTable("reports", {
+  id: id(),
+  reportDate: text("report_date").notNull().unique(), // YYYY-MM-DD (UTC day covered)
+  generatedAt: ts("generated_at").notNull().defaultNow(),
+  data: jsonb("data").$type<Record<string, unknown>>().notNull(),
+  delivery: text("delivery").notNull().default("not_sent"), // sent | not_sent | mock | failed
+  deliveryDetail: text("delivery_detail"),
+});
+
+/** Webhook replay protection: one row per accepted delivery id. */
+export const webhookDeliveries = pgTable("webhook_deliveries", {
+  sourceId: text("source_id").notNull(),
+  deliveryId: text("delivery_id").notNull(),
+  receivedAt: ts("received_at").notNull().defaultNow(),
+}, (t) => [primaryKey({ columns: [t.sourceId, t.deliveryId] })]);
