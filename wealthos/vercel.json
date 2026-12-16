@@ -1,0 +1,37 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "crons": [
+    {
+      "path": "/api/cron/daily_dashboard",
+      "schedule": "10 5 * * *"
+    },
+    {
+      "path": "/api/cron/weekly_spending",
+      "schedule": "20 6 * * 1"
+    },
+    {
+      "path": "/api/cron/monthly_report",
+      "schedule": "30 6 1 * *"
+    },
+    {
+      "path": "/api/cron/renewal_reminders",
+      "schedule": "5 7 * * *"
+    },
+    {
+      "path": "/api/cron/goal_review",
+      "schedule": "40 6 2 * *"
+    },
+    {
+      "path": "/api/cron/contribution_reminders",
+      "schedule": "15 7 25 * *"
+    },
+    {
+      "path": "/api/cron/backup_check",
+      "schedule": "30 4 * * 0"
+    },
+    {
+      "path": "/api/cron/health_check",
+      "schedule": "0 12 * * *"
+    }
+  ]
+}
