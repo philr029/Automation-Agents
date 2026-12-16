@@ -1,0 +1,106 @@
+# Administrator and user guide
+
+## Roles
+
+| Role | Can |
+| --- | --- |
+| Viewer | See every page except Audit Logs and Administration; export CSV |
+| Reviewer | Also: approve / reject actions, resolve / reopen / reclassify enquiries, run a reconciliation, check a source now, import CSV, generate a report |
+| Administrator | Also: sources, automation rules, write switches, settings, audit log |
+
+## Pages
+
+**Overview** — headline figures for the selected period: unique enquiries, source events, reconciled,
+missing records and tasks, overdue, unassigned, invalid contact details, failed synchronisations,
+pending approvals, average time for Dynamics to hold the lead, and estimated checking time saved.
+Every figure links to the enquiries behind it. Filter by date range, original source, department or
+search text. "Enquiries by original source" answers *where did the customer come from*; "Events by
+connection" answers *which system told us*. A connection that is failing shows **unknown**, not 0.
+
+**All Enquiries** — every enquiry with filters and CSV export.
+
+**An enquiry** — the status and its explanation; the submission side by side with the matched
+Dynamics lead, field by field; the evidence; every source event that reported it (original
+submission or duplicate notification); matched Dynamics records and tasks; validation results;
+recommended actions; processing history. Reviewers can approve or reject an action, mark the enquiry
+resolved (fixed in Dynamics / accepted / not actionable / duplicate) with a reason, reopen it, or
+change its category.
+
+**Lead Reconciliation** — everything not yet confirmed as correctly handled, with *Reconcile now* and
+*Historical reconciliation*.
+
+**Missing Leads** — sales enquiries with no Dynamics record, plus counts of those that could not be
+verified and those still inside the processing allowance.
+
+**Dynamics Tasks** — enquiries needing follow-up and findings across all tasks.
+
+**Duplicate Detection** — enquiries seen through several channels, uncertain groupings awaiting a
+decision, and possible duplicate Dynamics leads. LeadFlow groups its own records; it never merges or
+deletes anything in Dynamics.
+
+**Validation Centre** — incomplete or invalid details, wrong field values in Dynamics, assignment problems.
+
+**Review Queue** — proposed actions awaiting approval; approved but blocked; failed; outcome unknown;
+and enquiries needing manual review.
+
+**Automation Rules** — the emergency stop, the write switches, the rules and the execution log.
+
+**Source Connections** — add, configure, enable or disable connections; webhook addresses; CSV import.
+
+**Monitoring** — health of every connection, synchronisation history and background jobs.
+
+**Daily Reports** — history, on-demand generation, CSV export.
+
+**Audit Logs** — who did what and when, with an integrity check.
+
+**Administration** — settings, Dynamics metadata check, access, retention, environment.
+
+## Automation rules
+
+A rule says: *when an enquiry has status X (optionally for a department, optionally after N
+minutes), propose action Y*. Actions: create Dynamics lead, create Dynamics task, recommend owner
+assignment, send internal notification, escalate.
+
+Each rule has three switches:
+
+| Switch | Meaning |
+| --- | --- |
+| Enabled | Whether the rule is evaluated |
+| Dry run | On: the proposal is logged only ("what would have happened"). Off: it enters the review queue. |
+| Approval required | Always on for rules that create Dynamics records; it cannot be switched off for them. |
+
+New rules start disabled, dry-run and approval-required. A rule proposes at most one action per
+enquiry. Recommended introduction: run in dry-run for two weeks and compare the log with what the
+sales team did by hand → switch off dry-run so proposals need approval → only then, in the test
+environment first, enable Dynamics writes.
+
+**Why "Approved, but not executed"?** One of the gates is closed: the emergency stop is on, the
+in-app *Dynamics writes* switch is off, or the environment gate is off. The action waits and can be
+executed from the queue once the gates are open.
+
+## Settings reference
+
+Settings are one validated document. Sections:
+
+| Section | Contents |
+| --- | --- |
+| `matching` | Correlation window and thresholds; CRM match thresholds and time window; processing and task allowances |
+| `crm` | `sourceIdField`; `unassignedOwnerIds`; `departmentOwners`; `staleAfterMinutes`; `lookbackDays` |
+| `tasks` | `allowedCategories`; `completedNoFollowUpDays`; `inappropriateOwnerIds` |
+| `departments` | Name and keywords used to assign a department from the form, page or text |
+| `reports` | `recipients`, `senderMailbox`, `sendHourUtc` |
+| `retention` | `enquiryDays`, `eventPayloadDays`, `crmSnapshotDays` |
+| `metrics` | `minutesSavedPerEnquiry` — the estimate behind "admin time saved" |
+| `ai` | `enabled` and what it may assist with |
+| `emailTemplates` | How notification emails are recognised and parsed |
+
+The emergency stop and write switch are not part of this document; they have their own audited controls.
+
+## Daily report
+
+Generated after `sendHourUtc` for the previous UTC day and emailed from `senderMailbox` to
+`recipients`. Contents: total unique enquiries; by original source and by connection; reconciled;
+missing records; missing tasks; potential duplicates; unassigned; overdue; source failures;
+automation failures; approvals waiting; each outstanding exception with its reason and recommended
+action; and a link to the review queue. If any source failed, the subject and body say **Incomplete**.
+In a mock deployment the report is stored and nothing is emailed.

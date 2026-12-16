@@ -295,3 +295,9 @@ Two things are worth knowing if you're on a Mac:
 
 CLI flags (`--apply`, `--workspace`, `--model`, `--max-steps`) override these
 per run.
+
+## LeadFlow
+
+[`leadflow/`](leadflow/README.md) is a separate application in this repository: an internal lead
+automation and reconciliation centre (Next.js / TypeScript). It has its own dependencies, tests and
+documentation and does not use the Python agent kit.

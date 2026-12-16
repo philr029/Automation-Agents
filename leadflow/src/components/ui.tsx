@@ -100,3 +100,6 @@ export function BarList({ rows }: { rows: { label: string; value: number | null;
 export const Field = ({ label, children, hint }: { label: string; children: ReactNode; hint?: string }) => (
   <label className="block"><span className="label">{label}</span>{children}{hint && <span className="mt-1 block text-xs text-slate-500">{hint}</span>}</label>
 );
+
+/** UTC calendar day n days before now, as YYYY-MM-DD (for date inputs). */
+export const isoDay = (daysAgo = 0) => new Date(Date.now() - daysAgo * 86400_000).toISOString().slice(0, 10);

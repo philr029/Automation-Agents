@@ -233,3 +233,21 @@ export async function generateReport(fd: FormData) {
   try { const r = await runDailyReport(db, date, { actor, send: str(fd, "send") === "true" }); back(`/reports/${r.id}`, `Report generated. ${r.deliveryDetail ?? ""}`); }
   catch (e) { if ((e as { digest?: string }).digest?.startsWith("NEXT_REDIRECT")) throw e; back("/reports", (e as Error).message); }
 }
+
+/** Reviewer-requested AI suggestion. Advisory only: it is shown and audited, and changes nothing by itself. */
+export async function aiSuggest(fd: FormData) {
+  const { db, actor } = await gate("review");
+  const id = z.string().uuid().parse(str(fd, "id"));
+  const st = await getSettings(db);
+  const { aiConfigured, suggest } = await import("@/ai/assist");
+  if (!st.ai.enabled || !aiConfigured()) return back(`/enquiries/${id}`, "AI assistance is switched off for this deployment.");
+  const [e] = await db.select().from(schema.enquiries).where(eq(schema.enquiries.id, id));
+  if (!e?.description) return back(`/enquiries/${id}`, "There is no enquiry text to analyse.");
+  let message: string;
+  try {
+    const sug = await suggest({ subject: e.formName ?? undefined, body: e.description });
+    await audit(db, actor, "ai.suggestion", { type: "enquiry", id }, { category: sug.category, confidence: sug.confidence, discardedFields: sug.discarded });
+    message = `AI suggestion (not applied): ${CATEGORIES[sug.category]}, ${Math.round(sug.confidence * 100)}% — ${sug.rationale}${sug.discarded.length ? ` Unverifiable values were discarded: ${sug.discarded.join(", ")}.` : ""} Use Reclassify if you agree.`;
+  } catch (err) { message = `No AI suggestion: ${(err as Error).message.slice(0, 160)}`; }
+  back(`/enquiries/${id}`, message);
+}

@@ -1,0 +1,140 @@
+# Security
+
+This describes the controls built into LeadFlow and the ones the organisation must supply. It is a
+design description, not a certification: an independent review and penetration test are on the
+[production readiness checklist](PRODUCTION-READINESS.md).
+
+## Identity and access
+
+| Control | Implementation |
+| --- | --- |
+| Single-tenant sign-in | Microsoft Entra ID, authorization-code flow with PKCE (`src/lib/entra.ts`). The token's tenant id must equal `ENTRA_TENANT_ID`. |
+| No self-registration | Access is granted only by assigning an Entra app role. A user with no LeadFlow role is refused. |
+| Roles | `LeadFlow.Viewer` (read), `LeadFlow.Reviewer` (approve, resolve, sync, import, report), `LeadFlow.Admin` (sources, rules, settings, write switches, audit log). |
+| Server-side authorisation | Every page calls `requireUser`, every server action calls `gate`, every API route checks the session or its own secret. Hiding a button is never the control. |
+| Session | Signed (HS256) cookie, `HttpOnly`, `SameSite=Lax`, `Secure` in production, 8 hours. No tokens from Microsoft are stored in the browser. |
+| Development sign-in | A role picker, available only when `AUTH_MODE=dev`; start-up fails if that is combined with `LEADFLOW_ENV=production`. |
+| CSRF | Server actions are same-origin POSTs checked by Next.js; the session cookie is `SameSite=Lax`; CSP `form-action` is restricted. |
+
+### Application identities (least privilege)
+
+| Identity | Permissions | Notes |
+| --- | --- | --- |
+| LeadFlow app registration → Microsoft Graph | `Mail.Read` (application) **scoped to the approved mailbox** with Exchange Online RBAC for Applications; `Mail.Send` scoped to the report sender mailbox | Do not grant tenant-wide `Mail.Read` in Entra ID: an unscoped grant overrides the mailbox scope. |
+| LeadFlow app registration → Dataverse | Application user with a **custom security role**: read on lead, contact, account, task, user, team; create on lead and task only when approved writes are introduced | Never System Administrator. No delete, merge or assign privileges are needed. |
+| Freshdesk | API key of a dedicated agent with the lowest role that can view tickets | |
+| WordPress | Service account in the plugin's `LeadFlow Reader` role with an Application Password | The role holds one capability; it cannot log in to do anything else useful. |
+| Database | Application login with DML rights on the LeadFlow schema only | |
+
+A Global Administrator account must never be used as a runtime credential. Administrator consent is
+needed once, to grant the application permissions above.
+
+## Secrets
+
+- Connector credentials are encrypted with AES-256-GCM before they are stored (`src/lib/crypto.ts`). The
+  key (`LEADFLOW_ENCRYPTION_KEY`) is supplied by the platform — in Azure, as a Key Vault reference.
+- Secret fields are write-only in the UI: stored values are never sent to the browser.
+- The audit log records *which* secret changed, never its value.
+- Prefer a certificate credential for the Entra application; a client secret is supported as a fallback.
+- Rotation: replace the value in Key Vault / the source's Configure form. Rotating the encryption key
+  requires re-entering connector secrets (documented in the runbook).
+
+## Inbound webhooks
+
+Pipeline (`src/lib/webhook.ts`): rate limit → 256 KB size limit → source lookup → authenticity →
+replay check → parse → idempotent ingest.
+
+| Source | Authenticity | Replay protection |
+| --- | --- | --- |
+| Custom webhook, WordPress plugin | `X-LeadFlow-Signature: t=<unix>,v1=<HMAC-SHA256(secret, "t.body")>`, constant-time comparison, ±5 minutes | `X-LeadFlow-Delivery` id stored and refused on reuse |
+| Leadpages | HMAC-SHA256 of the body when a secret and header name are configured; otherwise a long random URL token | Idempotent ingest (same submission id is stored once) |
+| Freshdesk | Shared secret in a custom header set by the automation rule (Freshdesk does not sign webhooks) | Idempotent ingest (ticket id) |
+
+Failures return a generic 401/404 and the reason is written to the audit log. An unknown source key
+and a disabled source both return 404.
+
+## Outbound requests
+
+Administrator-entered hosts pass `assertSafeUrl`: https only, no loopback, link-local or private
+ranges. Freshdesk and Azure OpenAI hosts are additionally matched against the vendor's domain. This
+check is on the hostname; pair it with egress restrictions at the network layer.
+
+## Untrusted content
+
+Email bodies, form fields and ticket text are attacker-controlled.
+
+- Rendered as text everywhere; no HTML from a source is ever injected into a page. Report emails escape it.
+- Links from sources are shown only if they are `https:` and open with `rel="noopener noreferrer"`.
+- CSV exports prefix cells starting with `= + - @` to stop spreadsheet formula injection.
+- Classification and email parsing are deterministic (patterns and templates); text cannot instruct them.
+- **AI (optional, off by default):** enquiry text is sent as delimited data with no tools available.
+  The response must match a strict schema with a closed category list; any contact value not present
+  verbatim in the source is discarded; markup and links are stripped. The result is a suggestion shown
+  to a reviewer. No code path lets AI output create, delete, merge or disqualify a CRM record, change a
+  status, or approve an action.
+
+## Dynamics write safety
+
+Reads are the default. A write requires **all** of: a rule that is enabled and not dry-run → a proposed
+action → a named reviewer's approval → emergency stop off → in-app write switch on →
+`DYNAMICS_WRITE_ENABLED=true` in the environment. Then:
+
+- the action is claimed atomically, so two workers cannot both execute it;
+- a lead is re-checked against the latest Dynamics data immediately before creation;
+- each rule can propose one action per enquiry, ever (unique idempotency key);
+- an attempt whose outcome is unknown is parked as "Outcome unknown" and needs a person to confirm in
+  Dynamics before it can be sent again;
+- lead creation sends `MSCRM.SuppressDuplicateDetection: false` so Dynamics duplicate rules still apply.
+
+LeadFlow has no code that updates, merges, deletes, reassigns or disqualifies a Dynamics record.
+
+## Mailbox safety
+
+The Graph connector issues GET requests against the configured folders of the approved mailbox only.
+It does not move, delete, flag or mark messages as read, and has no code path to do so. Messages that
+match no enquiry template are skipped without storing their content.
+
+## Audit log
+
+Append-only table. Each entry stores the hash of the previous entry; the Audit Logs page verifies the
+whole chain on every view and reports the first altered or missing entry. For stronger protection,
+revoke `UPDATE`/`DELETE` on `audit_log` from the application's database role and export entries to
+the organisation's SIEM.
+
+## Data protection (UK GDPR)
+
+| Principle | How it is addressed |
+| --- | --- |
+| Purpose limitation | Data is used only to verify that enquiries were recorded and followed up. |
+| Data minimisation | Only recognised enquiry fields are kept; unrecognised webhook/CSV fields are dropped; Freshdesk custom fields need an allow-list; the WordPress plugin never returns IP addresses, user agents or uploads; Dynamics contacts/accounts are fetched only for emails already present in enquiries; unrelated mailbox messages are not stored. |
+| Storage limitation | Configurable retention: enquiries (default 730 days), raw event content (180 days, then reduced to identifiers), Dynamics snapshot (30 days). Applied by a daily job and audited. |
+| Integrity and confidentiality | Controls in this document; TLS everywhere; encryption at rest from the Azure platform. |
+| Accountability | Audit log; this documentation; data flow diagrams in ARCHITECTURE.md. |
+| Data subject requests | Search by email in All Enquiries; delete through the retention job or a controlled database operation (see RUNBOOK). Dynamics remains the system of record. |
+
+The organisation should record LeadFlow in its record of processing activities and complete a DPIA
+before production use. Third parties involved: Microsoft (Azure, Microsoft 365, Dynamics 365, and
+Azure OpenAI if enabled), Freshworks, Leadpages, and the WordPress hosts — all existing processors;
+LeadFlow adds no new one.
+
+## HTTP hardening
+
+`Content-Security-Policy` (self only, no framing, restricted form targets), `Strict-Transport-Security`,
+`X-Content-Type-Options`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`,
+`robots.txt` disallowing all crawling. The policy currently allows inline scripts because the framework
+injects them; moving to a nonce-based policy is a listed hardening item.
+
+## Environment separation
+
+`LEADFLOW_ENV` distinguishes development, test and production. Production refuses: development
+sign-in, a missing session secret or encryption key, the embedded database, and creation of mock
+sources. Use separate Entra app registrations, databases, Key Vaults and a Dynamics **sandbox**
+environment for testing.
+
+## Known limitations
+
+- The rate limiter is in-memory and per instance. Put Azure Front Door / Application Gateway WAF limits in front for production.
+- CSP allows `'unsafe-inline'` scripts (see above).
+- The SSRF guard does not resolve DNS; rely on network egress rules as the second layer.
+- No automated DAST scan has been run against this build (the scanner configured for the build environment had no API key).
+- Not yet independently penetration tested.

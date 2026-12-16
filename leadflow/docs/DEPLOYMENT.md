@@ -1,0 +1,87 @@
+# Deployment
+
+Target: Azure, in the organisation's tenant, on approved infrastructure. Nothing here has been
+deployed yet — these are the intended steps, to be executed first in a **test** environment.
+
+## Environments
+
+| | Test | Production |
+| --- | --- | --- |
+| `LEADFLOW_ENV` | `test` | `production` |
+| Entra app registration | separate | separate |
+| Dynamics | sandbox environment | production environment |
+| Mailbox | test shared mailbox | approved enquiries mailbox |
+| Database, Key Vault | separate | separate |
+| `DYNAMICS_WRITE_ENABLED` | may be `true` after read-only testing | `false` until Phase 3 sign-off |
+
+## Resources
+
+1. **Azure Database for PostgreSQL – Flexible Server** (private access, TLS required, backups with point-in-time restore).
+2. **Azure Key Vault** for `SESSION_SECRET`, `LEADFLOW_ENCRYPTION_KEY`, `WORKER_SECRET`, the database URL and the Entra certificate key.
+3. **App Service (Linux, Always On) or Container Apps (min replicas 1)** with a system-assigned managed identity that has *Key Vault Secrets User* on the vault.
+4. **Application Insights / Log Analytics** for platform logs and availability tests on `/api/health`.
+5. Optional: Front Door or Application Gateway with WAF; restrict the app to corporate network or Entra Application Proxy / Conditional Access as policy requires. Webhook paths (`/api/webhooks/*`) must remain reachable by the sending platforms.
+
+## Entra ID
+
+1. Register **LeadFlow** (single tenant). Redirect URI (Web): `https://<host>/api/auth/callback`.
+2. Add app roles `LeadFlow.Admin`, `LeadFlow.Reviewer`, `LeadFlow.Viewer`; assign users or groups in Enterprise applications; set *Assignment required*.
+3. Upload a certificate (preferred) for the client credential.
+4. Grant access as described in INTEGRATIONS.md (Dataverse application user; Exchange RBAC for Applications). Do not grant tenant-wide mail permissions.
+
+## Build and release
+
+```bash
+cd leadflow
+docker build -t <registry>/leadflow:<version> .
+docker push <registry>/leadflow:<version>
+```
+
+The image runs `node server.js` (Next.js standalone output) as a non-root user on port 3000. The
+Dockerfile has not been built in the development environment; build it in CI first.
+
+Without containers: `npm ci && npm run build`, deploy `.next/standalone` plus `.next/static`,
+`public` and `drizzle`, start with `node server.js`.
+
+## Configuration
+
+Set the variables in [`.env.example`](../.env.example) as application settings, with secrets as
+Key Vault references:
+
+```
+SESSION_SECRET=@Microsoft.KeyVault(SecretUri=https://<vault>.vault.azure.net/secrets/session-secret/)
+```
+
+Production start-up fails fast if `SESSION_SECRET`, `LEADFLOW_ENCRYPTION_KEY` or `DATABASE_URL` is
+missing or if `AUTH_MODE=dev`.
+
+**Database migrations** run automatically at start-up from `drizzle/` and are forward-only and
+additive. For stricter change control run them as a release step with a migration-capable login and
+give the runtime login DML rights only.
+
+**Scheduler** — choose one:
+- single always-on instance: `LEADFLOW_INPROCESS_WORKER=true`;
+- separate worker container: same image/config, command `npm run worker` (needs the source tree) — or
+- a timer (Azure Functions timer trigger or Logic App) calling `POST https://<host>/api/internal/tick`
+  with `Authorization: Bearer <WORKER_SECRET>` every minute.
+
+## First start
+
+1. Open the site, sign in as an administrator.
+2. Source Connections → add Dynamics 365 (Live). Administration → Inspect metadata.
+3. Add the mailbox, Freshdesk, WordPress and Leadpages sources one at a time; use *Check now* and confirm *healthy* on Monitoring after each.
+4. Administration → Settings: departments, owners, report recipients and sender mailbox, thresholds.
+5. Lead Reconciliation → Historical reconciliation for the last 7 days; review results with the sales team.
+6. Leave every automation rule in dry-run until the results are trusted.
+
+## Rollback
+
+| Situation | Action |
+| --- | --- |
+| Bad release | Swap the deployment slot back / activate the previous Container Apps revision. Migrations are additive, so the previous version runs against the newer schema. |
+| Automation misbehaving | Automation Rules → **Emergency stop** (immediate, no deploy). Then set `DYNAMICS_WRITE_ENABLED=false`. |
+| A connector misbehaving | Source Connections → Disable. Its checkpoint is kept; re-enable resumes from the same point. |
+| Records created in Dynamics in error | LeadFlow never deletes. Audit Logs → filter `action.executed` to list the ids created, then correct them in Dynamics. |
+| Data corruption in LeadFlow | Point-in-time restore of the database. Dynamics and the source systems remain the systems of record; a historical reconciliation rebuilds LeadFlow's view. |
+| Compromised secret | Rotate in Key Vault / the vendor; restart. For the encryption key, re-enter connector secrets afterwards. |
+| Full withdrawal | Disable all sources, remove the application user from Dataverse and the Exchange role assignment, remove webhook URLs from Leadpages/Freshdesk/WordPress, deactivate the WordPress plugin. |

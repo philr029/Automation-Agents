@@ -1,0 +1,84 @@
+# Testing
+
+## Automated tests
+
+`npm test` — 42 tests in three files, run against an in-memory PostgreSQL-compatible database with
+mock connectors. No network, no credentials.
+
+### `tests/scenarios.test.ts` — reconciliation (14 tests)
+
+The synthetic scenario in `src/mock/scenarios.ts` is fed through the real ingestion, correlation,
+reconciliation and rule engine.
+
+| Requirement | Covered by |
+| --- | --- |
+| Leadpages submission missing from Dynamics | one enquiry from webhook + notification email, reported missing, original source stays Leadpages |
+| Flamingo submission without an email notification | flagged `no_email_notification` / `mail_failed` |
+| Freshdesk sales enquiry without a CRM record; non-sales tickets | sales ticket missing; support, complaint, spam not leads; ambiguous → manual review |
+| One WordPress submission in Flamingo, Outlook, Freshdesk and Dynamics | four events, one reconciled enquiry |
+| Dynamics lead without a task | `missing_dynamics_task` with a create-task recommendation |
+| Two legitimate enquiries from the same customer | kept separate; the second is not hidden by the first lead |
+| Incorrect lead assignment; unassigned lead | `incorrect_assignment`, `unassigned_lead` |
+| Overdue task; wrong field values; existing customer; incomplete submission | respective statuses with evidence |
+| Duplicate webhook delivery | stored once |
+| Delayed CRM processing | `awaiting_processing`, then reconciled when the lead appears |
+| Expired credentials | source failed, checkpoint untouched, never counted as zero |
+| Idempotent re-run | no new events, enquiries or proposals |
+| Routine enquiries | reconcile with no false positives |
+| Rules | produce pending / dry-run proposals only; nothing is written |
+
+### `tests/security.test.ts` — security and authorisation (15 tests)
+
+Session forgery and tampering; permission matrix; webhook signature, altered body, stale timestamp,
+missing delivery id, replay, unknown source, missing secret, oversize body; secret encryption and
+tamper detection; SSRF guard; rate limiter; CSV formula injection and parsing; audit chain
+verification after edit and delete; AI output validation (prompt-injected values discarded, schema
+violations rejected, markup stripped).
+
+### `tests/automation.test.ts` — automation, outages, reporting, jobs (13 tests)
+
+Approval alone does not write; each write gate blocks; exactly-once execution and idempotent
+proposals; rejected actions never execute; no lead created if one appeared since the proposal;
+temporary outage stays retryable while a hard failure becomes a synchronisation failure; emergency
+stop halts proposals; Dynamics outage yields `source_unavailable` (never "missing") and recovers;
+throttling backs off without failing authentication; daily report content, incomplete marking,
+escaping, storage and audit; job de-duplication, retry with backoff and parking; retention deletion
+and payload redaction.
+
+### Also run in CI
+
+Type check, ESLint, production build, PHP syntax check of the WordPress plugin, `npm audit` on
+production dependencies.
+
+## Manual checks performed on this build
+
+With the development server and mock data, in a headless browser: all 14 pages render for an
+administrator; approving a "create lead" action with the write switch on creates the (mock) lead and
+the enquiry reconciles; rejecting; generating a report and downloading its CSV; resolving an enquiry;
+emergency stop on/off; metadata inspection; audit integrity check; a viewer sees no approve buttons
+and is turned away from admin pages; an anonymous export request gets 401.
+
+## Not tested — be clear about this
+
+| Area | Why | How to close |
+| --- | --- | --- |
+| Every live connector (Graph, Dataverse, Freshdesk, WordPress plugin, Leadpages webhook) | No credentials or test tenants were available | Steps below |
+| Entra ID sign-in against a real tenant | Same | Sign in with a user in each role and one with no role |
+| Email delivery of the daily report | Same | Generate with "Also email it" in the test environment |
+| Azure OpenAI call | Same; optional feature | Enable in test only, after security approval |
+| Container image build and Azure deployment | Not available in the build environment | CI build; deploy to test |
+| DAST scan, penetration test, load test | Scanner had no API key; out of scope for the build | Run in test before go-live |
+| Accessibility audit | Semantic HTML and labels are used, but no formal audit | Run an automated and manual check |
+
+## Testing against real systems
+
+Use authorised **test** environments only. Keep `DYNAMICS_WRITE_ENABLED=false` throughout steps 1–6.
+
+1. **Dataverse sandbox.** Add the source; *Inspect metadata* shows all expected columns; *Check now* is healthy; compare lead and task counts for a day with an Advanced Find in Dynamics.
+2. **Mailbox.** Point at a test shared mailbox; run `Test-ServicePrincipalAuthorization`; send sample notification emails from each form; confirm each becomes an event with the right fields, and that unrelated mail is ignored. Confirm the app **cannot** read another mailbox (expect 403).
+3. **WordPress staging.** Install the plugin; anonymous request to `/wp-json/leadflow/v1/submissions` returns 401; a subscriber's Application Password returns 403; the service account returns submissions. Submit a form: one enquiry with Flamingo + CF7 push + email events.
+4. **Freshdesk.** Use a sandbox or a filtered view; confirm paging, the 429 behaviour, and classification on real tickets with the support lead.
+5. **Leadpages.** Send a test webhook; record the signature header name and payload keys; update the source and, if needed, the field patterns; import a CSV export.
+6. **Parallel run.** Run read-only for at least two weeks. Each day compare the daily report with the team's manual check. Tune thresholds; record false positives and negatives.
+7. **Approved writes (sandbox only).** Enable the write gates in test; approve a create-lead and a create-task; verify the records, owner, regarding link and duplicate-detection behaviour in Dynamics; kill the process mid-execution and confirm "Outcome unknown" handling.
+8. **Failure rehearsal.** Revoke a credential, block a host, exhaust a rate limit; confirm the alerts and that nothing is reported as zero.

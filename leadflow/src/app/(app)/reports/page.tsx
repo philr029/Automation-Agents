@@ -2,7 +2,7 @@ import Link from "next/link";
 import { desc } from "drizzle-orm";
 import { generateReport } from "@/app/actions";
 import { getDb, schema } from "@/db/client";
-import { Badge, Card, Notice, PageHeader, Table, fmt } from "@/components/ui";
+import { Badge, Card, Notice, PageHeader, Table, fmt, isoDay } from "@/components/ui";
 import type { DailyReport } from "@/reports/daily";
 import { can, requireUser } from "@/lib/session";
 import { getSettings } from "@/lib/store";
@@ -14,7 +14,7 @@ export default async function Reports({ searchParams }: { searchParams: Promise<
   const user = await requireUser("view"), sp = await searchParams, db = await getDb();
   const rows = await db.select().from(schema.reports).orderBy(desc(schema.reports.reportDate)).limit(120);
   const st = (await getSettings(db)).reports;
-  const yesterday = new Date(Date.now() - 86400_000).toISOString().slice(0, 10);
+  const yesterday = isoDay(1);
   return (
     <>
       <PageHeader title="Daily Reports" description={`A summary of each day is generated at ${String(st.sendHourUtc).padStart(2, "0")}:00 UTC and emailed through Microsoft 365 to ${st.recipients.length ? st.recipients.join(", ") : "nobody yet — add recipients in Administration"}.`} />
@@ -22,7 +22,7 @@ export default async function Reports({ searchParams }: { searchParams: Promise<
       {can(user, "review") && (
         <Card title="Generate a report" className="mb-4">
           <form action={generateReport} className="flex flex-wrap items-end gap-3">
-            <label><span className="label">Day (UTC)</span><input type="date" name="date" className="input" defaultValue={yesterday} max={new Date().toISOString().slice(0, 10)} required /></label>
+            <label><span className="label">Day (UTC)</span><input type="date" name="date" className="input" defaultValue={yesterday} max={isoDay()} required /></label>
             <label className="flex items-center gap-1.5 pb-2 text-sm"><input type="checkbox" name="send" value="true" /> Also email it to the recipients</label>
             <button className="btn btn-primary">Generate</button>
           </form>

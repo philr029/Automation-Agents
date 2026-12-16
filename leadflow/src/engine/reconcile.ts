@@ -1,4 +1,4 @@
-import { and, eq, gte, inArray, isNull, lte, ne, notInArray, or, sql } from "drizzle-orm";
+import { and, eq, gte, inArray, isNull, lte, notInArray, or, sql } from "drizzle-orm";
 import type { AnyPgColumn } from "drizzle-orm/pg-core";
 import { type Db, schema } from "@/db/client";
 import type { Category, CrmAccount, CrmContact, CrmLead, CrmOwner, CrmTask, EnquiryStatus } from "@/domain/types";

@@ -38,26 +38,30 @@ function RuleForm({ rule, departments }: { rule?: Rule; departments: string[] })
   );
 }
 
+function Switch({ which, on, onText, offText, admin }: { which: string; on: boolean; onText: string; offText: string; admin: boolean }) {
+  // For both switches "on" is the state that needs attention (automation halted, or writes possible).
+  return (
+    <form action={setAutomationSwitch} className="flex items-center justify-between gap-3">
+      <input type="hidden" name="which" value={which} /><input type="hidden" name="value" value={String(!on)} />
+      <div className="text-sm"><Badge tone={on ? "bad" : "ok"}>{on ? onText : offText}</Badge></div>
+      {admin && <button className={on ? "btn btn-sm" : "btn btn-sm btn-danger"}>{on ? "Turn off" : "Turn on"}</button>}
+    </form>
+  );
+}
+
 export default async function Automation({ searchParams }: { searchParams: Promise<Record<string, string>> }) {
   const user = await requireUser("view"), sp = await searchParams, db = await getDb(), admin = can(user, "admin");
   const st = await getSettings(db), a = st.automation;
   const rules = await db.select().from(schema.automationRules).orderBy(schema.automationRules.sortOrder, schema.automationRules.name);
   const log = await db.select().from(schema.actions).where(inArray(schema.actions.status, ["executed", "dry_run", "failed", "rejected", "superseded"])).orderBy(desc(schema.actions.createdAt)).limit(100);
   const departments = st.departments.map((d) => d.name);
-  const Switch = ({ which, on, onText, offText, danger }: { which: string; on: boolean; onText: string; offText: string; danger: boolean }) => (
-    <form action={setAutomationSwitch} className="flex items-center justify-between gap-3">
-      <input type="hidden" name="which" value={which} /><input type="hidden" name="value" value={String(!on)} />
-      <div className="text-sm"><Badge tone={on === danger ? "bad" : "ok"}>{on ? onText : offText}</Badge></div>
-      {admin && <button className={on === danger ? "btn btn-sm" : "btn btn-sm btn-danger"}>{on ? `Turn off` : `Turn on`}</button>}
-    </form>
-  );
   return (
     <>
       <PageHeader title="Automation Rules" description="Rules propose actions; people approve them. Every new rule starts disabled, in dry-run and requiring approval." />
       <Notice text={sp.notice} />
       <div className="mb-4 grid gap-4 lg:grid-cols-3">
-        <Card title="Emergency stop"><Switch which="killSwitch" on={a.killSwitch} onText="ENGAGED — all automation halted" offText="Not engaged" danger /><p className="mt-2 text-xs text-slate-600">Stops every rule proposing and every action executing, immediately.</p></Card>
-        <Card title="Dynamics writes (application setting)"><Switch which="writesEnabled" on={a.writesEnabled} onText="On" offText="Off (default)" danger /><p className="mt-2 text-xs text-slate-600">Applies to approved actions only. Both this and the environment gate must be on.</p></Card>
+        <Card title="Emergency stop"><Switch which="killSwitch" on={a.killSwitch} onText="ENGAGED — all automation halted" offText="Not engaged" admin={admin} /><p className="mt-2 text-xs text-slate-600">Stops every rule proposing and every action executing, immediately.</p></Card>
+        <Card title="Dynamics writes (application setting)"><Switch which="writesEnabled" on={a.writesEnabled} onText="On" offText="Off (default)" admin={admin} /><p className="mt-2 text-xs text-slate-600">Applies to approved actions only. Both this and the environment gate must be on.</p></Card>
         <Card title="Dynamics writes (environment gate)"><Badge tone={env.dynamicsWriteEnabled ? "bad" : "ok"}>{env.dynamicsWriteEnabled ? "DYNAMICS_WRITE_ENABLED = true" : "Off (default)"}</Badge><p className="mt-2 text-xs text-slate-600">Set by infrastructure, not from this screen. Environment: <b>{env.leadflowEnv}</b>. Mock Dynamics sources ignore this gate because nothing real is written.</p></Card>
       </div>
 

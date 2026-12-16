@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { reclassify, reopenEnquiry, resolveEnquiry } from "@/app/actions";
+import { aiSuggest, reclassify, reopenEnquiry, resolveEnquiry } from "@/app/actions";
+import { aiConfigured } from "@/ai/assist";
+import { getSettings } from "@/lib/store";
 import { getDb } from "@/db/client";
 import { ActionCard } from "@/components/actions";
 import { flagLabel } from "@/components/enquiries";
@@ -18,6 +20,7 @@ export default async function EnquiryPage({ params, searchParams }: { params: Pr
   const d = /^[0-9a-f-]{36}$/.test(id) ? await enquiryDetail(await getDb(), id) : null;
   if (!d) notFound();
   const { e } = d, review = can(user, "review");
+  const aiOn = review && aiConfigured() && (await getSettings(await getDb())).ai.enabled;
   const lead = d.crm.find((r) => r.entity === "lead" && r.id === e.dynamicsLeadId)?.data as unknown as CrmLead | undefined;
   const others = d.crm.filter((r) => r.entity !== "task" && r.id !== e.dynamicsLeadId);
   const tasks = d.crm.filter((r) => r.entity === "task").map((r) => r.data as unknown as CrmTask);
@@ -123,6 +126,7 @@ export default async function EnquiryPage({ params, searchParams }: { params: Pr
                 <label className="flex-1"><span className="label">Category</span><select name="category" className="input" defaultValue={e.category}>{Object.entries(CATEGORIES).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></label>
                 <button className="btn">Reclassify</button>
               </form>
+              {aiOn && <form action={aiSuggest} className="mt-3"><input type="hidden" name="id" value={e.id} /><button className="btn btn-sm">Ask AI for a suggestion</button><p className="mt-1 text-xs text-slate-500">Sends this enquiry&apos;s text to the organisation&apos;s Azure OpenAI resource. The answer is advisory and changes nothing.</p></form>}
             </Card>
           )}
           <Card title="Processing history">

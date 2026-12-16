@@ -1,7 +1,7 @@
 import { reconcileHistorical, reconcileNow } from "@/app/actions";
 import { getDb } from "@/db/client";
 import { EnquiryTable, FilterBar } from "@/components/enquiries";
-import { Card, Notice, PageHeader, Pager } from "@/components/ui";
+import { Card, Notice, PageHeader, Pager, isoDay } from "@/components/ui";
 import { EXCEPTION_STATUSES } from "@/domain/types";
 import { crmAvailability } from "@/engine/reconcile";
 import { PAGE_SIZE, dashboard, listEnquiries, parseFilters } from "@/lib/queries";
@@ -16,7 +16,7 @@ export default async function Reconciliation({ searchParams }: { searchParams: P
   const { rows, total } = await listEnquiries(db, { ...f, status: f.status ?? [...EXCEPTION_STATUSES, "awaiting_processing"], unresolved: true });
   const { departments } = await dashboard(db, { from: new Date() });
   const crm = await crmAvailability(db, new Date()), m = (await getSettings(db)).matching;
-  const today = new Date().toISOString().slice(0, 10), weekAgo = new Date(Date.now() - 7 * 86400_000).toISOString().slice(0, 10);
+  const today = isoDay(), weekAgo = isoDay(7);
   return (
     <>
       <PageHeader title="Lead Reconciliation" description="Every open enquiry that is not yet confirmed as correctly handled in Dynamics 365, with the reason and the recommended next step.">
