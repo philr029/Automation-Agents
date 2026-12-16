@@ -81,15 +81,23 @@ final class WallpaperStudioUITests: XCTestCase {
     }
 
     func testCategoryChipFiltersTheGallery() {
-        let chip = element("categoryChip-space")
-        var swipes = 0
-        while !(chip.exists && chip.isHittable) && swipes < 8 {
-            app.swipeUp()
-            swipes += 1
+        // The chip bar sits below the fold. Scroll in short drags so it
+        // cannot be flicked past, until it is clear of the bars.
+        let chip = element("categoryChip-abstract")
+        let screen = app.windows.firstMatch.frame
+        var drags = 0
+        while !(chip.exists && chip.frame.minY > 120 && chip.frame.maxY < screen.height - 140) && drags < 20 {
+            let start = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.65))
+            let end = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.35))
+            start.press(forDuration: 0.05, thenDragTo: end)
+            drags += 1
         }
+        XCTAssertTrue(chip.exists, "The category bar was not found")
         chip.tap()
-        XCTAssertTrue(element("gallery-eclipse").waitForExistence(timeout: 5))
+        XCTAssertTrue(element("gallery-silk-current").waitForExistence(timeout: 5))
         XCTAssertFalse(element("gallery-aurora-mesh").exists)
+        XCTAssertFalse(element("gallery-eclipse").exists)
+        attachScreenshot("Gallery filtered by category")
     }
 
     func testSearchFindsAWallpaperByName() {
@@ -138,7 +146,9 @@ final class WallpaperStudioUITests: XCTestCase {
         tab("Favourites").tap()
         XCTAssertTrue(labelled("No Favourites Yet").waitForExistence(timeout: 5))
         attachScreenshot("Favourites empty")
-        element("browseWallpapersButton").tap()
+        let browse = element("browseWallpapersButton")
+        XCTAssertTrue(browse.waitForExistence(timeout: 5))
+        browse.tap()
         XCTAssertTrue(app.navigationBars["Discover"].waitForExistence(timeout: 5))
     }
 

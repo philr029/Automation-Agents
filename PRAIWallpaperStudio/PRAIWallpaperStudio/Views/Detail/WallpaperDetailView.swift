@@ -115,7 +115,7 @@ struct WallpaperDetailView: View {
                 Text("\(wallpaper.category.title) · \(wallpaper.resolutionText)")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
-                    .accessibilityLabel("\(wallpaper.category.title), \(wallpaper.width) by \(wallpaper.height) pixels")
+                    .accessibilityLabel(Text(verbatim: "\(wallpaper.category.title), \(wallpaper.width) by \(wallpaper.height) pixels"))
                     .accessibilityIdentifier("wallpaperDetails")
             }
 

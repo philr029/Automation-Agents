@@ -50,6 +50,5 @@ struct FavouritesView: View {
             .buttonBorderShape(.capsule)
             .accessibilityIdentifier("browseWallpapersButton")
         }
-        .accessibilityIdentifier("favouritesEmptyState")
     }
 }
