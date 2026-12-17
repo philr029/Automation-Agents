@@ -1,5 +1,52 @@
 # Changelog
 
+## Unreleased — completion increment (17 December 2026)
+
+Builds every backlog item that did not need the organisation's credentials, tenant or decisions.
+Tested on synthetic data only: 145 automated tests and browser checks. BACKLOG.md lists what is still
+open and why.
+
+### Added
+
+- **Lead Assistant** (`/assistant`): answers questions from application data through six read-only
+  look-ups, under the asker's permissions and department, with links to the records used. A follow-up
+  can be proposed into the Approval Centre. Optional model mode sends a model counts, statuses and
+  ENQ references only, and discards an answer that names a record that was not looked up.
+- **Configurable validation rules** (`/validation`): administrators add checks (required, pattern,
+  length, blocked domain) with severity, message and recommended action. Findings carry rule id,
+  evidence, detection and resolution times. Unsafe patterns are refused.
+- **Task templates** (`/tasks`): wording, priority and a working-hours due time for proposed tasks.
+- **Rule analysis** (`/automation`): warnings for overlapping and unreachable rules; replay of a rule
+  against open enquiries of the last 30 days without proposing anything.
+- **Department-level access**: Entra app roles map to departments; lists, counts, exports, enquiry
+  pages, approvals, alerts, the assistant and reports are limited accordingly.
+- **Server-side sessions**: a session row backs each cookie; administrators can end a session.
+- **Separate service identity**: optional `ENTRA_SERVICE_*` registration for unattended access.
+- **Reliability**: scheduled polling of a failing connection backs off (circuit breaker); each outage
+  is recorded as an incident with a timeline; a mock source refuses to run in production.
+- **SLA escalation**: one second-level alert per breach after a per-policy delay, with extra recipients.
+- **Microsoft Teams alerts** through a Workflows webhook (Adaptive Card), with a test-alert button.
+- **Allocation**: per-rule limit on open leads; owners can be marked as away.
+- **Excel import**: `.xlsx` files through the existing import, with archive size and entry limits.
+- **Enrichment**: email-domain classification, optional MX look-up and website check behind an SSRF
+  guard that resolves DNS, refuses private addresses, pins the connection and re-checks redirects.
+- **Erasure**: an administrator can erase one enquiry; source events become identifier-only tombstones.
+- **Audit retention** with hash anchors, and CSV export of the audit log for auditors.
+- **Executive report** (`/executive`) with previous-period comparison and CSV; **Search** with saved views.
+
+### Changed
+
+- Every table now shows UK time (Europe/London). The usage-by-day table on Automation Health still
+  groups by UTC day and is labelled.
+- `/api/internal/tick` is limited to 12 requests a minute per address.
+- Saving a validation rule re-checks open enquiries straight away.
+
+### Not done, and why
+
+- Nothing has run against a live service; Teams, email, model mode, MX and website checks included.
+- No revenue or conversion measures: the application holds no data to count them from.
+- No DAST scan: the scanner in the build environment has no API key.
+
 ## Unreleased — operations increment (December 2026)
 
 Tested on synthetic data only. See BACKLOG.md for what is partial, mocked or waiting.

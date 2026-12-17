@@ -55,6 +55,14 @@ SESSION_SECRET=@Microsoft.KeyVault(SecretUri=https://<vault>.vault.azure.net/sec
 Production start-up fails fast if `SESSION_SECRET`, `LEADFLOW_ENCRYPTION_KEY` or `DATABASE_URL` is
 missing or if `AUTH_MODE=dev`.
 
+**Service identity** — set `ENTRA_SERVICE_CLIENT_ID` with a certificate (`ENTRA_SERVICE_CERT_THUMBPRINT_SHA256`,
+`ENTRA_SERVICE_CERT_PRIVATE_KEY`) or `ENTRA_SERVICE_CLIENT_SECRET` so unattended access uses its own
+registration ([ENTRA-APP-REGISTRATION](ENTRA-APP-REGISTRATION.md)).
+
+**Outbound access** — the host needs to reach Microsoft Graph, Dataverse and each configured source.
+It needs DNS and general HTTPS egress only if enrichment's MX look-up or website check is switched on,
+and the Teams Workflows host (shown in the flow's URL) only if Teams alerts are on.
+
 **Database migrations** run automatically at start-up from `drizzle/` and are forward-only and
 additive. For stricter change control run them as a release step with a migration-capable login and
 give the runtime login DML rights only.

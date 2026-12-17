@@ -23,20 +23,32 @@ documentation*.
 | Role claim | `roles` in the ID token, mapped by `APP_ROLE_MAP` | `src/lib/session.ts` |
 | Background tokens | Client credentials, scope `https://graph.microsoft.com/.default` or `{Dataverse environment URL}/.default` | `src/lib/tokens.ts`, `src/connectors/` |
 
-### One registration, two uses
+### Two registrations: one for people, one for the service
 
-The code builds **one** MSAL client from `ENTRA_TENANT_ID` and `ENTRA_CLIENT_ID` and uses it for both:
+The code reads two sets of variables:
 
-1. **Interactive sign-in** — a person signs in; only an ID token is used; no Microsoft token is kept
-   in the browser.
-2. **Unattended background identity** — the scheduler obtains app-only tokens with the client
-   credentials grant to read the mailbox, send the daily report and call Dataverse.
+1. **Sign-in registration** — `ENTRA_CLIENT_ID` and its credential. A person signs in; only an ID
+   token is used; no Microsoft token is kept in the browser. This registration needs **no application
+   permissions** once the second one exists.
+2. **Service registration** — `ENTRA_SERVICE_CLIENT_ID` with `ENTRA_SERVICE_CERT_THUMBPRINT_SHA256` and
+   `ENTRA_SERVICE_CERT_PRIVATE_KEY` (or `ENTRA_SERVICE_CLIENT_SECRET`). The scheduler uses it for
+   app-only tokens to read the mailbox, send reports and alerts, and call Dataverse. It has no
+   redirect URI and nobody signs in with it.
 
-There is no separate set of environment variables for a second, background-only registration. If
-your organisation requires the unattended identity to be a different registration from the sign-in
-one, that is a code change, not a configuration option. What the existing documents do require is a
-**separate registration per environment** (test and production), each with its own database and Key
-Vault ([DEPLOYMENT](DEPLOYMENT.md#environments), [SECURITY](SECURITY.md#environment-separation)).
+If `ENTRA_SERVICE_CLIENT_ID` is not set, the sign-in registration is used for both, as before. That is
+acceptable for development; use two registrations in test and production, and a **separate pair per
+environment** ([DEPLOYMENT](DEPLOYMENT.md#environments), [SECURITY](SECURITY.md#environment-separation)).
+Grant the permissions in step 5 to the service registration, not the sign-in one. This split has not
+been exercised with real tokens.
+
+### Department app roles (optional)
+
+To limit managers, reviewers and read-only users to their department, add one app role per department
+to the sign-in registration (for example value `Dept.Commercial`), assign it to people or groups
+alongside their LeadFlow role, and map the value to the department name in Settings →
+`access.departmentRoles`. App roles arrive in the `roles` claim; Microsoft recommends them over the
+`groups` claim for in-app authorisation (learn.microsoft.com/security/zero-trust/develop/configure-tokens-group-claims-app-roles).
+Administrators, automation administrators and auditors are never restricted.
 
 ## Rules that are not negotiable
 

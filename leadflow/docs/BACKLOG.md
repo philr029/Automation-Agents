@@ -7,7 +7,9 @@ Last reviewed: 17 December 2026.
 
 **Nothing in this application has been run against a live Leadpages, Freshdesk, WordPress, Microsoft
 Graph, Dataverse or AI provider account.** Everything marked "Built" below is exercised by automated
-tests and browser checks on synthetic data only. See "Not yet verified" at the end.
+tests and browser checks on synthetic data only. Everything that could be built without the
+organisation's credentials, tenant or decisions has now been built; what remains is listed under
+"Still open" and is blocked on one of those. See "Not yet verified" at the end.
 
 ## How to read the status column
 
@@ -36,12 +38,12 @@ Gaps and risks found, and what was done:
 | An approval could be applied after the enquiry had changed | Built (stale-record refusal) |
 | An automation rule could mark a Dynamics write as pre-approved | Fixed: rules can never approve a Dynamics write |
 | Stored daily reports were never deleted by retention | Fixed |
-| One Entra app registration does both user sign-in and background access | Open — see backlog item 3 |
-| `audit_log` is not pruned by retention | Open — decision needed (item 9) |
-| Sessions last 8 hours and cannot be revoked individually | Open (item 10) |
-| `/api/internal/tick` has no rate limit (it does require a 24+ character secret) | Open (item 11) |
-| Mock sources are blocked at creation in production, not at run time | Open (item 12) |
-| Older tables label times "UTC"; newer pages show UK time | Open (item 13) |
+| One Entra app registration does both user sign-in and background access | Built: optional second registration (`ENTRA_SERVICE_*`). Creating it is an Entra administrator task |
+| `audit_log` is not pruned by retention | Built: `retention.auditDays` with hash anchors. Default is still "keep": the period is a decision |
+| Sessions last 8 hours and cannot be revoked individually | Built: server-side sessions, ended from Administration |
+| `/api/internal/tick` has no rate limit (it does require a 24+ character secret) | Built: 12 requests a minute per address |
+| Mock sources are blocked at creation in production, not at run time | Built: a mock source fails its sync in production |
+| Older tables label times "UTC"; newer pages show UK time | Built: UK time throughout, except the usage-by-day table on Automation Health, which groups by UTC day and says so |
 
 ## Readiness by specification section
 
@@ -49,100 +51,97 @@ Gaps and risks found, and what was done:
 | --- | --- | --- | --- |
 | 3 | Connector registry (sources) | Built | `/sources`; kinds in `src/connectors/registry.ts` |
 | 3 | Leadpages, Freshdesk, WordPress/Flamingo/CF7, shared mailbox, Dataverse, webhook, REST, CSV | Mock only | Live connectors follow vendor documentation recorded in INTEGRATIONS.md; none run live |
-| 3 | Excel import | Not built | CSV import works. Export the sheet as CSV meanwhile |
-| 3 | Microsoft Teams | Awaiting | See "Teams" below |
+| 3 | Excel import | Built | `.xlsx` only (first worksheet, values only). `.xls` and `.xlsb` are refused with a message |
+| 3 | Microsoft Teams | Built, unverified | Alerts post an Adaptive Card to a Workflows webhook. Never run against a tenant — see "Teams" below |
 | 3 | Referral partners | Partial | Arrive through the signed webhook or CSV; no partner-specific connector |
 | 4 | Command Centre | Built | Observed/estimate labels, date range, source and department filters, drill-down, per-day chart, incomplete-data warning |
 | 4 | Remaining command-centre metrics (conversion, revenue, per-owner performance) | Not built | Need Dynamics opportunity data and agreed definitions |
 | 5 | Universal ingestion | Built | Idempotent events, grouping, checkpoints, failed source ≠ zero |
-| 6 | Email processing | Partial | Read-only mailbox connector, parser rules, original source kept separate from channel. No attachment handling, no thread view |
+| 6 | Email processing | Partial | Read-only mailbox connector, parser rules, original source kept separate from channel. No attachment handling, no thread view (both would store more personal data and need a decision) |
 | 7–9 | Leadpages / Freshdesk / WordPress | Mock only | Freshdesk tickets are classified; not every ticket is treated as a sales enquiry. WordPress plugin source is in `wordpress-plugin/`, never installed |
 | 10 | Dynamics / Dataverse | Mock only | Read-only by default; metadata inspection page; writes behind four gates |
 | 11 | Unified enquiry model | Built | |
 | 12 | Reconciliation engine | Built | |
 | 13 | Duplicate detection | Built | Never merges or deletes CRM records |
-| 14 | Validation engine | Partial | Fixed set of checks with explanation and evidence. Administrators cannot add or edit validation rules without code |
+| 14 | Validation engine | Built | Built-in checks plus administrator rules on `/validation` (rule id, severity, fields, evidence, recommended action, detected and resolved times). Custom rules flag; they never change a status |
 | 15 | Missed Lead Recovery | Built | Recovered count tracked from this release onward (`everMissingAt`) |
-| 16 | Dynamics task automation | Partial | Missing/overdue task findings, approval-gated task creation. No task templates, no task-quality scoring |
-| 17 | Lead allocation | Built (recommendation only) | Rules, round robin / fewest open leads, fallback owner, reasons shown. Does not check owner absence or capacity limits |
+| 16 | Dynamics task automation | Built (recommendation only) | Findings, approval-gated creation, task templates with working-hours due times. No task-quality scoring |
+| 17 | Lead allocation | Built (recommendation only) | Rules, round robin / fewest open leads, fallback owner, reasons shown, per-rule limit on open leads, owners marked as away by hand. Does not read calendars or out-of-office status |
 | 18 | Lead journey | Built | Observed, inferred, expected and missing steps are labelled |
-| 19 | SLA and escalation | Built | UK working hours, bank holidays entered by an administrator, policy per department/source/priority, grace, at-risk warning. No multi-level escalation chain |
-| 20 | Automation rules | Built (simple) | Condition → proposed action, dry run by default, SLA triggers. No conflict detection, no replay against history |
+| 19 | SLA and escalation | Built | UK working hours, bank holidays entered by an administrator, policy per department/source/priority, grace, at-risk warning, one escalation level per policy with extra recipients. No longer chain than that |
+| 20 | Automation rules | Built (simple) | Condition → proposed action, dry run by default, SLA triggers, overlap and unreachable-rule warnings, replay against open enquiries of the last 30 days. Replay uses each enquiry's current state, not its past state |
 | 21 | AI lead intelligence | Mock only | Classification and scoring validated and labelled as suggestions; no live model call made |
-| 22 | AI Lead Assistant | Not built | Phase 3 |
-| 23 | Lead enrichment | Not built | Phase 3. Must include SSRF protection before any website check is added |
+| 22 | AI Lead Assistant | Built (built-in engine); model mode mock only | `/assistant`. Read-only look-ups under the asker's permissions and department, links to records, follow-ups go to the Approval Centre. Model mode has only been run with a fake provider in tests |
+| 23 | Lead enrichment | Built | Domain classification; optional MX look-up and SSRF-guarded website check, both off by default and never run against the internet from this build. Suggestions only |
 | 24 | Approval Centre | Built | Current vs proposed values, bulk decisions with per-item checks, expiry, reopen, stale-record refusal, notes |
-| 25 | Integration reliability | Partial | Retries with backoff, dead-letter queue, health page, failure alerts. No circuit breaker, no incident timeline |
+| 25 | Integration reliability | Partial | Retries with backoff, dead-letter queue, health page, failure alerts, circuit breaker on scheduled polling, incident timeline. Status reads "Partial" only because no live service has failed against it |
 | 26 | Scheduled automation | Built | UK time, DST-safe, no overlapping jobs, history. No administrator-editable schedule beyond source intervals and report hour |
 | 27 | Daily reports | Built | Email delivery never exercised |
-| 28 | Executive reporting | Partial | Time-saved estimate with formula and net figure on the Command Centre. No separate executive report or trend export |
-| 29 | Notification Centre | Partial | In-app built; Outlook email written, never sent; Teams awaiting |
+| 28 | Executive reporting | Built | `/executive`: period against previous period, observed/estimate labels, incomplete-data warnings, CSV. No revenue or conversion figures (no data to count them from) |
+| 29 | Notification Centre | Partial | In-app built; Outlook email and Teams written, neither ever delivered to a real tenant. "Send a test alert" is there to check them |
 | 30 | Testing Lab | Built | Synthetic leads are never stored as enquiries |
-| 31 | Security architecture | Partial | See SECURITY.md and THREAT-MODEL.md. Open items 3, 9–12 |
-| 32 | Roles | Partial | Six roles enforced on the server. **Department-level restriction is not built**: every signed-in user sees all departments |
-| 33 | Audit | Built | Hash-chained; visible to auditors and administrators |
-| 35–36 | Design and navigation | Built | Five menu groups. No global search, no saved views |
-| 37 | Testing | Built | 106 automated tests. No automated browser suite in CI |
+| 31 | Security architecture | Partial | See SECURITY.md and THREAT-MODEL.md. Remaining gaps are external: penetration test, DAST scan, WAF, mailbox scoping |
+| 32 | Roles | Built | Six roles plus department restriction from Entra app roles, enforced on every page, export and action. Off until `access.departmentRoles` is filled in |
+| 33 | Audit | Built | Hash-chained; visible to auditors and administrators; CSV export; optional retention with anchors |
+| 35–36 | Design and navigation | Built | Five menu groups, enquiry search, private saved views |
+| 37 | Testing | Built | 145 automated tests. No automated browser suite in CI |
 | 38 | Cloud readiness | Partial | Dockerfile and deployment guide written; image never built or deployed |
 | 40 | Documentation | Built | Index in README |
 
-## Prioritised backlog
+## Still open
 
-### Phase 1 — needed for January launch (read-only monitoring)
+Everything here is waiting on something outside the code. Items the earlier list numbered 3, 6, 9–13
+and 17–28 are built and have moved to the tables above.
+
+### Needed before a read-only launch
 
 | # | Item | Blocked by |
 | --- | --- | --- |
 | 1 | Connect each source to a non-production account and run the live checks in TESTING.md | Credentials for Leadpages, Freshdesk, WordPress admin, a test shared mailbox |
 | 2 | Connect to the development Dynamics environment, inspect metadata, confirm field mapping | Application user in the dev environment (DYNAMICS-TRIAL-SETUP.md) |
-| 3 | Split the Entra app registration: one for interactive sign-in, one for unattended Graph/Dataverse access | Entra administrator; code change to read two client ids |
+| 3 | Create the second (service) Entra registration and set `ENTRA_SERVICE_*` | Entra administrator |
 | 4 | Restrict Graph mailbox access to the named mailboxes and prove it with a denied read | Exchange administrator |
-| 5 | Agree SLA targets, working hours and bank holidays; enter them | Business owner. Shipped targets (2 h lead, 4 h task) are placeholders |
-| 6 | Department-level access restriction | Decision on how departments map to Entra groups |
+| 5 | Agree SLA targets, escalation delays, working hours and bank holidays; enter them | Business owner. Shipped targets (2 h lead, 4 h task) are placeholders |
+| 6 | Create department app roles in Entra, map them in `access.departmentRoles`, assign people | Decision on who sees which department |
 | 7 | Build and deploy the container to approved hosting; run the scheduler from the platform timer | Hosting decision |
-| 8 | Confirm the daily report email with a real mailbox | Mail.Send consent for the sender mailbox |
-| 9 | Decide the audit-log retention period and implement pruning or archiving | Security / data-protection owner |
-| 10 | Session revocation (server-side session list) | — |
-| 11 | Rate-limit `/api/internal/tick` | — |
-| 12 | Refuse to run a mock source when `LEADFLOW_ENV=production` (today refused only at creation) | — |
-| 13 | Show UK time on the remaining tables that still say "UTC" | — |
-| 14 | Replace placeholder logo with the approved asset | Brand owner |
-| 15 | Run a DAST scan (HawkScan is configured in this workspace but has no API key) | StackHawk API key |
+| 8 | Confirm report and alert email with a real mailbox | Mail.Send consent for the sender mailbox |
+| 9 | Decide the audit-log retention period and set `retention.auditDays` | Security / data-protection owner |
+| 10 | Replace placeholder logo with the approved asset | Brand owner |
+| 11 | Run a DAST scan and a penetration test | StackHawk API key; a tester |
 
-### Phase 2 — controlled automation
+### Needed before controlled automation
 
 | # | Item | Blocked by |
 | --- | --- | --- |
-| 16 | Approved lead and task creation in the dev Dynamics environment; verify duplicate-detection behaviour | Item 2, write authorisation |
-| 17 | Validate allocation rules against real owner lists; add absence and capacity limits | Business rules |
-| 18 | Teams alerts through a Workflows webhook | See "Teams" |
-| 19 | Multi-level escalation (second alert to a manager after N working minutes) | Agreed escalation path |
-| 20 | Administrator-editable validation rules | — |
-| 21 | Task templates per department | Business input |
-| 22 | Rule conflict detection and replay of a rule against past enquiries | — |
-| 23 | Excel (.xlsx) import | — |
-| 24 | Circuit breaker per source and an incident timeline | — |
+| 12 | Approved lead and task creation in the dev Dynamics environment; verify duplicate-detection behaviour | Item 2, write authorisation |
+| 13 | Validate allocation rules, limits and task templates against real owner lists | Business rules |
+| 14 | Create the Teams Workflows flow, add its URL in the Integration Centre, send a test alert | Someone with rights to create the flow |
 
-### Phase 3 — intelligence
+### Needs data or a decision that does not exist yet
 
 | # | Item | Blocked by |
 | --- | --- | --- |
-| 25 | AI Lead Assistant (read-only tools, user's permissions, links to records) | Approved AI provider |
-| 26 | Enrichment (domain checks with SSRF protection; never proof a mailbox exists) | Approval of data sources |
-| 27 | Executive report with trends | Agreed measures |
-| 28 | Global search and saved views | — |
+| 15 | Conversion, revenue and per-owner performance measures | Dynamics opportunity data and agreed definitions |
+| 16 | Model-worded assistant answers and AI classification on real enquiries | An approved AI provider and its key |
+| 17 | MX look-ups and website checks for enrichment | Approval for outbound DNS and HTTPS from the host |
+| 18 | Email attachments and thread view | Data-protection decision (more personal data stored) |
+| 19 | Unattended low-risk Dynamics writes | Explicit business authorisation per rule; deliberately not possible today |
+| 20 | Browser test suite in CI | — (browser checks are run by hand and recorded in TESTING.md) |
 
 ## Teams
 
-Checked against Microsoft Learn on 16 December 2026:
+Checked against Microsoft Learn on 16–17 December 2026 (sources in INTEGRATIONS.md):
 
 - Sending a channel message through Microsoft Graph with application permissions is supported only
-  for data migration (`Teamwork.Migrate.All`), so an unattended service cannot post alerts that way.
+  for data migration, so an unattended service cannot post alerts that way.
 - Office 365 connectors and their incoming webhooks are retired.
-- The supported route is a Teams **Workflows** (Power Automate) flow with the trigger "When a Teams
-  webhook request is received", which accepts an HTTPS POST.
+- The supported route is a Teams **Workflows** flow with the trigger "When a Teams webhook request is
+  received", which accepts an HTTPS POST of an Adaptive Card message.
 
-Teams delivery is therefore **not built**. It needs someone to create the flow in the tenant, and the
-exact payload it accepts has to be confirmed against that flow before code is written.
+Teams delivery is **built to that documented payload and has never been run against a tenant**. The
+flow has to be created by someone in the organisation; its URL is stored encrypted as a
+"Microsoft Teams (Workflows webhook)" connection. Use "Send a test alert" on the Notification Centre
+to confirm it. Cards carry the alert title, text and a link — never customer details.
 
 ## Not yet verified
 
@@ -155,5 +154,10 @@ exact payload it accepts has to be confirmed against that flow before code is wr
 - The WordPress plugin has never been installed on a site.
 - The Mermaid diagrams in DATA-FLOWS.md have not been rendered.
 - No DAST scan has been run.
+- Teams delivery, the Lead Assistant's model mode, MX look-ups and the website check have run only
+  against test doubles. The website check's DNS pinning has not been exercised against the internet.
+- The Excel reader was tested with workbooks built in the test suite, not with files saved by Excel,
+  Numbers or Google Sheets.
+- Department restriction and the second Entra registration have not been exercised with real tokens.
 - UK GDPR and Cyber Essentials: the design takes them into account. No assessment has been made and
   no compliance is claimed.

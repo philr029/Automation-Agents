@@ -193,11 +193,18 @@ X-LeadFlow-Delivery:  <unique id per delivery>
 Recognised field names include `name` / `first_name` + `last_name`, `email`, `phone`, `company`,
 `message`, `form`, `page`, `utm_*`, `id`, `submitted_at`. Unrecognised fields are discarded.
 
-## CSV import
+## CSV and Excel import
 
 Source Connections → a CSV source → Import CSV (reviewer role, 3 MB limit). Columns are recognised by
 the same conventional names. Rows are identified by their id column, or by a hash of the row, so the
 same file can be imported twice safely.
+
+Excel workbooks (`.xlsx`) go through the same button. The reader is part of this application
+(`src/connectors/xlsx.ts`, no library): it reads cell values from the first worksheet only, never
+evaluates formulas or macros, and refuses encrypted files, ZIP64 archives, more than 2,000 archive
+entries or more than 40 MB once expanded. The format is the published Office Open XML
+SpreadsheetML (ECMA-376). It has been tested with workbooks built by the test suite, not with files
+saved by Excel itself. `.xls` and `.xlsb` are not supported: save as `.xlsx` or CSV.
 
 ## Optional: Azure OpenAI
 
@@ -245,19 +252,39 @@ the JSON path of the list, optional "since" query parameter, field mapping and a
 that is not a list, or any HTTP error, marks the source failed — it is never treated as "no
 enquiries". Records without an id are skipped and counted.
 
-## Microsoft Teams alerts (not implemented)
+## Microsoft Teams alerts (Workflows webhook)
 
-Checked on Microsoft Learn, 16 December 2026:
+Checked on Microsoft Learn, 16–17 December 2026:
 
 | Fact | Source |
 | --- | --- |
 | `POST /teams/{id}/channels/{id}/messages` accepts application permission only as `Teamwork.Migrate.All`, which is for migration, not for sending new messages unattended | learn.microsoft.com — Graph API reference, "Send chatMessage in a channel or a chat" |
-| Office 365 connectors (incoming webhooks) in Teams are retired | learn.microsoft.com — Teams platform, "Create incoming webhooks" / connectors retirement notice |
-| A Workflows (Power Automate) flow with the trigger "When a Teams webhook request is received" accepts an HTTPS POST and can post to a channel | learn.microsoft.com — Teams platform, "Create incoming webhooks with Workflows for Microsoft Teams" |
+| Office 365 connectors (incoming webhooks) in Teams are retired | learn.microsoft.com/microsoftteams/platform/webhooks-and-connectors/how-to/connectors-using |
+| A Workflows flow with the trigger "When a Teams webhook request is received" accepts an HTTPS POST and can post to a channel | learn.microsoft.com/microsoftteams/platform/webhooks-and-connectors/how-to/add-incoming-webhook |
+| The body is `{"type":"message","attachments":[{"contentType":"application/vnd.microsoft.card.adaptive","content":{…Adaptive Card…}}]}`; `Action.OpenUrl` is supported | same pages |
 
-Consequence: the only supported unattended route is a Workflows webhook created in the tenant. The
-payload that flow accepts has not been confirmed against a real flow, so no Teams delivery code
-exists. Alerts are in-app, with optional Outlook email through the existing `sendMail` call.
+What the code does (`src/modules/notifications`, `teamsPayload` and `sendTeams`): one POST of that
+envelope with an Adaptive Card 1.4 holding the alert title, text, severity and an "Open in LeadFlow"
+button. The webhook URL is a secret: it is stored encrypted as a connection of kind
+`teams_workflow`, must be https and public, is never logged and never appears in an error. Redirects
+are not followed. Nothing is read from Teams.
+
+**Not verified**: no flow existed to post to, so the request has only been made against a test double.
+Card rendering, the flow template needed and throttling behaviour are unconfirmed. Set-up: create the
+flow in Teams (Workflows → "Post to a channel when a webhook request is received"), copy its URL into
+Integration Centre → new connection → "Microsoft Teams (Workflows webhook)", choose it on the
+Notification Centre and press "Send a test alert".
+
+## Enrichment look-ups
+
+| Look-up | What is called | Default |
+| --- | --- | --- |
+| Domain classification | Nothing: a built-in list of free-mail and disposable providers | On |
+| Mail servers | A DNS MX query for the email domain through the host's resolver (Node `dns.resolveMx`) | Off |
+| Website | One HTTPS GET to `https://<email domain>/`, at most three redirects, 5 seconds, 64 KB | Off |
+
+No third-party enrichment service is used and none is implied. An MX record shows a domain accepts
+mail; it never shows that a mailbox exists.
 
 ## UK bank holidays (administrator-entered)
 

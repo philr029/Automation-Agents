@@ -80,15 +80,24 @@ service, **E**levation of privilege.
 1. No independent security review, penetration test or DAST scan has been carried out.
 2. No connector, the Entra sign-in flow, or any model provider has run against a live system.
 3. Rate limiting is per instance and in memory; no WAF is included.
-4. The SSRF guard does not resolve DNS; egress filtering is not included.
+4. The SSRF guard for integration and webhook URLs does not resolve DNS (the enrichment website check
+   does, and pins the address); egress filtering is not included.
 5. CSP allows inline scripts.
-6. No server-side session revocation.
-7. The approval-required rule for CRM-write rules is enforced at the screen's server action rather
-   than in the proposal engine (threat 13).
+6. Roles and departments are read at sign-in and held for the 8-hour session; ending the session is a
+   manual step for an administrator.
+7. (Closed) Approval for CRM-write actions is forced in the proposal engine whatever a rule says.
 8. No platform alerting or SIEM forwarding is built.
-9. The audit log and stored daily reports are not covered by the retention job (see
-   [DATA-FLOWS](DATA-FLOWS.md#what-personal-data-is-stored-and-for-how-long)).
+9. Audit retention is off until a period is set. Reviewers' free-text notes in audit entries survive
+   an enquiry's erasure (see [DATA-RETENTION](DATA-RETENTION.md#requests-from-individuals)).
 10. Least privilege for the application identity depends on grants made outside the code.
+
+11. New surfaces added in the completion increment, with their controls in
+    [SECURITY](SECURITY.md#added-in-the-completion-increment): uploaded Excel archives (zip bombs,
+    malformed XML), the outbound website check (SSRF, DNS rebinding, redirect to internal hosts),
+    administrator-written regular expressions (denial of service), the Lead Assistant (prompt
+    injection through enquiry text, data leaving to a model, cross-department disclosure) and the
+    Teams webhook URL (a leaked URL lets anyone post to the channel). Each control is unit-tested;
+    none has been attacked by a tester.
 
 Each should be closed, or accepted in writing by the risk owner, before production use. See the
 go-live checklist in [PRODUCTION-READINESS](PRODUCTION-READINESS.md).

@@ -24,6 +24,8 @@ Roles with export permission: department manager, auditor, system administrator.
 refused. Compared in constant time. Returns a summary of what ran. Not rate limited (backlog item 11);
 keep it reachable only from the platform scheduler.
 
+Limited to 12 requests a minute per client address (429 with `Retry-After` beyond that).
+
 ## `/api/webhooks/{key}`
 
 `{key}` is the source's key from the Lead Sources page. Limits: 120 requests a minute per source and
@@ -41,6 +43,17 @@ sending it again does not create a second event.
 ## `/api/workflows/hooks/{key}`
 
 Same signature scheme as above with the workflow's own secret. 60 requests a minute, 256 KB.
+
+## Exports (signed-in users)
+
+| Route | Permission | Notes |
+| --- | --- | --- |
+| `GET /api/export/enquiries` | `export` | Same filters as All Enquiries; limited to the caller's departments; 5,000 rows |
+| `GET /api/export/executive?days=7\|30\|90\|365` | `export` | The executive report, with incomplete-data notes and assumptions as rows |
+| `GET /api/export/audit?q=&actor=` | `audit` | Audit entries, newest first, 20,000 rows |
+| `GET /api/reports/{id}/csv` | `export` | Refused (403) for people limited to a department |
+
+Each returns 401 without a session and 403 without the permission, and writes an audit entry.
 
 ## Errors
 

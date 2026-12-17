@@ -170,7 +170,7 @@ details, for the retention period above.
 
 - The rate limiter is in-memory and per instance. Put Azure Front Door / Application Gateway WAF limits in front for production.
 - CSP allows `'unsafe-inline'` scripts (see above).
-- The SSRF guard does not resolve DNS; rely on network egress rules as the second layer.
+- The SSRF guard for integration and webhook URLs (`assertSafeUrl`) checks the address as written and does not resolve DNS; rely on network egress rules as the second layer. The enrichment website check uses a stricter guard that does resolve and pin (below).
 - No automated DAST scan has been run against this build (the scanner configured for the build environment had no API key).
 - Not yet independently penetration tested.
 
@@ -189,3 +189,31 @@ details, for the retention period above.
   sessions cannot be revoked individually; the audit log is not pruned; the scheduler endpoint is not
   rate limited. All are in BACKLOG.md with owners to be assigned. See also THREAT-MODEL.md.
 - No DAST scan has been run. No compliance or certification is claimed.
+
+## Added in the completion increment
+
+- **Sessions are server-side.** The signed cookie carries a session id; every request checks that the
+  session row exists, belongs to that user, has not expired and has not been revoked. Administrators
+  end sessions on the Administration page. Roles are fixed for the life of a session (8 hours): to
+  remove someone's access at once, end their session as well as removing the Entra assignment.
+- **Department scope** is applied in the query layer (`src/lib/scope.ts`, `where()` in
+  `src/lib/queries.ts`) and re-checked in every action that names an enquiry or proposal. Enquiries
+  with no department are visible only to unrestricted roles. Daily reports, their CSV, the audit log
+  and Dynamics-wide task findings are not shown to restricted users because they span departments.
+- **Interactive and unattended identities are separate** when `ENTRA_SERVICE_*` is set.
+- **Website check (enrichment)**: https on port 443 only; host names only; every resolved address
+  must be public (private, loopback, link-local, CGNAT, multicast and IPv4-mapped ranges refused);
+  the connection is made to the address that was checked, so a second DNS answer cannot redirect it;
+  each redirect is validated the same way; 5 seconds and 64 KB at most. Only a plain-text page title
+  is kept, and it is never given to a model.
+- **Excel import** parses untrusted archives with hard limits and never evaluates content.
+- **Administrator-written patterns** are length-limited, refused if they nest repetition or use
+  back-references, and run on at most 2,000 characters.
+- **Lead Assistant**: read-only look-ups; the asker's scope on every look-up; a model never receives
+  contact details or enquiry text; model output is sanitised and discarded if it cites a record that
+  was not looked up; the question is not written to the audit log; 20 questions a minute per person.
+- **Teams webhook URL** is treated as a secret (encrypted, write-only, never logged).
+- **Circuit breaker** only delays scheduled polling. It never re-authenticates, widens permissions or
+  switches a control off to recover.
+- **Erasure** is administrator-only, needs a typed confirmation and is audited by reference.
+- **Still true**: no DAST scan and no penetration test have been run on this build.

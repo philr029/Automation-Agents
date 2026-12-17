@@ -12,7 +12,7 @@ import { z } from "zod";
 import { getDb, schema } from "@/db/client";
 import { enrichEnquiry } from "@/engine/enrichment";
 import { ruleProblem } from "@/engine/validationRules";
-import { enqueue } from "@/jobs/runner";
+import { drain, enqueue } from "@/jobs/runner";
 import { eraseEnquiry } from "@/lib/erase";
 import { rateLimit } from "@/lib/ratelimit";
 import { OutOfScopeError, assertEnquiryInScope } from "@/lib/scope";
@@ -73,7 +73,8 @@ export async function saveValidationRule(fd: FormData) {
     await audit(db, actor, "validation.rule_saved", { type: "validation_rule", id: r.id }, r);
   } catch (e) { return back("/validation?view=rules", `Not saved: ${fail(e)}`); }
   await enqueue(db, "reconcile_open", {});
-  back("/validation?view=rules", "Rule saved. Enquiries are being re-checked in the background; results appear here shortly.");
+  await drain(db, 3);
+  back("/validation?view=rules", "Rule saved and open enquiries re-checked. A failing rule adds a finding and a flag; it does not change an enquiry’s status.");
 }
 
 export async function deleteValidationRule(fd: FormData) {
@@ -82,7 +83,8 @@ export async function deleteValidationRule(fd: FormData) {
   await saveSettings(db, { ...st, validation: { rules: st.validation.rules.filter((x) => x.id !== id) } }, actor);
   await audit(db, actor, "validation.rule_deleted", { type: "validation_rule", id }, {});
   await enqueue(db, "reconcile_open", {});
-  back("/validation?view=rules", "Rule removed. Its findings clear when enquiries are next re-checked.");
+  await drain(db, 3);
+  back("/validation?view=rules", "Rule removed and open enquiries re-checked.");
 }
 
 /* ───────────── Task templates ───────────── */

@@ -1,5 +1,5 @@
 import { getDb } from "@/db/client";
-import { Badge, Card, Notice, PageHeader, Table } from "@/components/ui";
+import { Badge, Card, Notice, PageHeader, Table, sourceLabel } from "@/components/ui";
 import { executiveReport, type ExecMetric } from "@/reports/executive";
 import { scopeFor } from "@/lib/scope";
 import { can, requireUser } from "@/lib/session";
@@ -29,7 +29,7 @@ export default async function Executive({ searchParams }: { searchParams: Promis
       </Table>
       <div className="mt-4 grid gap-4 lg:grid-cols-2">
         <Card title="Enquiries by original source">
-          <Table head={["Source", "This period", "Previous"]} empty={!r.bySource.length}>{r.bySource.map((s) => <tr key={s.source}><td className="td">{s.source}</td><td className="td tabular-nums">{s.current}</td><td className="td tabular-nums text-slate-600">{s.previous}</td></tr>)}</Table>
+          <Table head={["Source", "This period", "Previous"]} empty={!r.bySource.length}>{r.bySource.map((s) => <tr key={s.source}><td className="td">{sourceLabel(s.source)}</td><td className="td tabular-nums">{s.current}</td><td className="td tabular-nums text-slate-600">{s.previous}</td></tr>)}</Table>
         </Card>
         <Card title="How to read this">
           <ul className="list-disc space-y-1.5 pl-5 text-sm text-slate-700">{r.assumptions.map((a) => <li key={a}>{a}</li>)}

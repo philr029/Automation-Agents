@@ -55,10 +55,25 @@ npm run db:generate # after editing src/db/schema.ts — commit the generated dr
 20. **Alerts carry no customer details.** `notify()` titles and bodies use ENQ references and a link.
 21. **Allocation recommends.** `recommendOwner` is pure; it never writes an owner anywhere.
 22. **Bank holidays are entered by an administrator**, never hard-coded.
+23. **Scope every read and action by department.** List queries take `scope` (`scopeFor(db, user)`);
+    actions that name an enquiry or proposal call `assertEnquiryInScope` / `assertActionInScope`.
+    A page that spans departments is closed to restricted users rather than left unfiltered.
+24. **The assistant reads.** `ASSISTANT_TOOLS` are look-ups that return a non-personal `model` payload;
+    never add contact details or enquiry text to it, and never add a tool that writes. Proposals go
+    through `proposeFollowUp` into the Review Queue.
+25. **Outbound requests to addresses derived from customer data go through `safeFetch`** (DNS-resolved,
+    pinned, public https only). Integration URLs entered by administrators use `assertSafeUrl`.
+26. **Custom validation rules flag; they never change a status.** Patterns go through `compilePattern`.
+27. **The circuit breaker only delays polling.** Recovery code never re-authenticates, widens
+    permissions or disables a control.
+28. **Erasure goes through `eraseEnquiry`**, which leaves identifier-only tombstones. Audit pruning
+    goes through `pruneAudit`, which anchors the chain. Do not delete from either table elsewhere.
 
 Permissions (`src/lib/session.ts`): `view`, `review`, `export`, `audit`, `automation`, `admin` across
 six roles. Pick the narrowest one for a new page or action. Operations code: `src/engine/{sla,slaRun,
-calendar,allocation,journey}.ts`, `src/modules/notifications`, actions in `src/app/ops-actions.ts`.
+calendar,allocation,journey,validationRules,enrichment}.ts`, `src/modules/{notifications,assistant}`,
+`src/automation/analysis.ts`, `src/reports/executive.ts`, `src/lib/{scope,safeFetch,erase}.ts`; actions in
+`src/app/ops-actions.ts` and `src/app/platform-actions.ts`.
 Keep `docs/BACKLOG.md` and `docs/CHANGELOG.md` current in the same change.
 
 ## Suite modules
@@ -80,5 +95,5 @@ remapped for dark mode. Brand assets in `public/brand/` are placeholders: do not
 - All customer-supplied text is rendered as text (never `dangerouslySetInnerHTML`); emails escape it.
 - Times are stored in UTC. Scheduling, day boundaries, SLA clocks and new pages use Europe/London
   through `src/lib/time.ts` (`fmtLocal`, `dayBounds`, `zonedToUtc`); never do date arithmetic by hand.
-  Older tables still label and show UTC (`fmt`); convert them rather than adding new UTC displays.
+  `fmt` in `src/components/ui.tsx` renders UK time; do not add UTC displays.
 - Add a scenario to `src/mock/scenarios.ts` and a test in `tests/` for every new reconciliation rule.

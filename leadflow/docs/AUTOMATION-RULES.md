@@ -29,6 +29,37 @@ enquiry produces one proposal.
 
 Not available yet: rule conflict detection, and replaying a rule against past enquiries.
 
+### Checking a rule set
+
+The page warns when two enabled rules could propose the same kind of action for the same enquiry
+(duplicate tasks or emails) and when a rule cannot fire as written. Warnings do not block anything.
+
+**Replay** shows how many open enquiries from the last 30 days a rule matches as they stand now, how
+many already have a proposal from it, and a sample. It proposes nothing. It cannot show what an
+enquiry looked like in the past.
+
+### Task templates (`/tasks`)
+
+A template sets the subject, description, priority and a due time in working minutes. For a
+"create task" rule, the template named in the rule's parameters (`{"templateId":"callback"}`) is used;
+if the rule has no subject of its own, the most specific enabled template for the enquiry's
+department and category is used. The due time is counted on the working calendar. Tasks are still
+proposals: a reviewer approves each one.
+
+## Validation rules (`/validation`)
+
+Administrators add checks on contact name, email, telephone, company, enquiry text, product, website
+or form name: must be present, must (or must not) match a pattern, minimum or maximum length, or must
+not use listed domains. Each has a severity, a message for the reviewer and an optional recommended
+action, and can be limited to a department or source.
+
+- A failing warning or error rule adds a finding and the "Custom rules failed" flag. A "note" rule
+  adds a finding only.
+- Custom rules never change an enquiry's status and never trigger a Dynamics write.
+- A finding records when it was first found and, once the rule passes, when it was resolved.
+- Patterns are limited to 200 characters; nested repetition such as `(a+)+` and back-references are
+  refused.
+
 ## Working calendar (`/sla`)
 
 - Working days and hours are set once for the organisation (default Monday–Friday, 09:00–17:30).
@@ -64,6 +95,13 @@ real ones.
 Clocks are re-evaluated after every synchronisation and every 15 minutes. Compliance is
 `met ÷ (met + met late + breached)` and is shown with the counts behind it.
 
+### Escalation
+
+A policy can set "Escalate after breach (minutes)". If a breached step is still outstanding that long
+after its due time, one critical "escalated" alert is raised for the enquiry and also emailed to the
+escalation recipients set on the Notification Centre. Minutes are elapsed time, not working time.
+There is one escalation level.
+
 ## Allocation (`/allocation`)
 
 Recommendation only. LeadFlow never changes an owner in Dynamics by itself.
@@ -77,6 +115,10 @@ Recommendation only. LeadFlow never changes an owner in Dynamics by itself.
   what the current rules would recommend for recent enquiries before anything is proposed.
 
 Not checked yet: absence, working pattern, capacity limits.
+
+A rule can set the most open leads an owner may hold; owners at the limit are not suggested. Owners
+can be marked as away until a date (entered by hand; calendars are not read). Both only shape the
+recommendation.
 
 ## Approvals (`/review`)
 
@@ -108,6 +150,9 @@ Not checked yet: absence, working pattern, capacity limits.
 - **Channels.** In-app always. Outlook email is optional (off by default) from the report sender
   mailbox, above a chosen severity; it is never sent from a deployment running on mock data. Teams is
   not available yet (see BACKLOG.md).
+
+Teams delivery, escalation recipients and the test alert are set at the foot of the Notification
+Centre by an administrator. See INTEGRATIONS.md for what Teams delivery does and that it is unverified.
 
 ## Schedules (`/schedules`)
 

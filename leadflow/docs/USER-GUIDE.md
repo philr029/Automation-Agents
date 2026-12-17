@@ -226,6 +226,27 @@ A later change in this release adds service-level (SLA) tracking, notifications 
 timeline for each enquiry. They are documented in [AUTOMATION-RULES](AUTOMATION-RULES.md) and are
 not described here.
 
+## Added on 17 December 2026
+
+- **Search** finds an enquiry by name, email address, company or reference across the last year. Save
+  a search you use often; saved views are private to you.
+- **Lead Assistant** answers questions such as "What is happening with ENQ-42?" or "Which leads are
+  missing from Dynamics this week?". It answers only from what LeadFlow holds, lists the records it
+  used, and cannot change anything. Answers marked "AI-generated" were worded by a language model:
+  check the linked records before relying on them. Reviewers can turn an answer into a follow-up
+  proposal, which waits in the Approval Centre like any other.
+- **Executive Report** compares a period with the one before it. "Observed" figures are counted from
+  records; "Estimate" is a calculation from an assumption shown on the page. Yellow notes at the top
+  say when figures are incomplete.
+- **Enrichment** on an enquiry's page gives hints about the email domain. They are unverified, never
+  applied automatically, and a mail-server check never shows that a mailbox exists.
+- **Validation results** may now include your organisation's own rules, with the rule's name, what
+  was observed and what to do.
+- **Your department.** If your account is limited to a department you see only its enquiries,
+  approvals and alerts. Daily Reports and Dynamics-wide task findings are not available to you.
+- All times are UK time.
+- You can import an Excel workbook (`.xlsx`) as well as CSV on Lead Sources.
+
 ## Good to know
 
 - Nothing here has yet been run against the organisation's live systems; see

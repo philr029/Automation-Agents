@@ -2,7 +2,7 @@
 
 ## Automated tests
 
-`npm test` — 106 tests in six files, run against an in-memory PostgreSQL-compatible database with
+`npm test` — 145 tests in seven files, run against an in-memory PostgreSQL-compatible database with
 mock connectors. No network, no credentials.
 
 ### `tests/scenarios.test.ts` — reconciliation (14 tests)
@@ -77,6 +77,22 @@ the REST lead source polls read-only, resumes from its checkpoint and treats a m
 response as a failure rather than zero enquiries; synthetic leads are repeatable and cannot be real
 people; the whole regression pack passes without touching the Review Queue.
 
+### `tests/enterprise.test.ts` — completion increment (39 tests)
+
+Allocation absence and capacity; validation rules (unsafe patterns refused, evidence without customer
+text, detected/resolved times, status never changed); task templates; circuit-breaker timing, incident
+timeline and paused polling; mock source refused in production; SLA escalation (once per enquiry, no
+customer details); Teams card shape, delivery threshold, failure without leaking the URL; Excel
+reader (shared and inline strings, dates, sparse rows, encrypted and oversized files refused); SSRF
+guard (private ranges, non-https, credentials, private DNS answers, redirect to an internal host,
+redirect limit, address pinning); enrichment (no network unless switched on, MX is not proof of a
+mailbox, markup in a title dropped, enquiry unchanged); sessions (expiry, revocation, wrong user);
+department scope in lists, counts, detail and actions; audit pruning with anchors and refusal on a
+broken chain; erasure (tombstones hold no contact details, not re-imported); rule overlap and replay;
+Lead Assistant (planning, links, scope, model never sees contact details, invented records and
+unknown tools rejected, follow-up proposed once); executive report (labels, period bounds, mock and
+incomplete-data flags, scope).
+
 ### Testing Centre (in the application)
 
 `/testing` runs the same engine in simulation: 17 built-in cases (10 workflow regression including
@@ -150,3 +166,22 @@ Audit and Administration; auditor can open Audit but not Administration; a revie
 request returns 403. Two defects were found and fixed (invalid field pattern; table overflow on phones).
 
 Not run: DAST scan (no StackHawk API key in the build environment); any check against a live system.
+
+## Browser checks (17 December 2026, completion increment)
+
+Headless Chromium against the production build (`next build`, `next start`) on mock data.
+
+- Seventeen pages as administrator at 1366 px and as reviewer at 390 px: all returned 200, none
+  scrolled sideways, no console errors.
+- Exercised: asking the assistant; adding a validation rule (and an unsafe pattern being refused);
+  adding a task template; saving a search; marking an owner away; sending a test alert; rule replay;
+  executive and audit CSV; enrichment; erasure with a wrong and then a correct confirmation (the
+  enquiry page then returned 404).
+- A reviewer limited to "Commercial" saw 2 of 30 enquiries, was turned away from Daily Reports and
+  Administration, and received 403 from the audit and executive exports. Ending that session from
+  Administration sent the browser to the sign-in page at its next request.
+- Without a session the audit export returned 401.
+- Under `next dev` only, React logged an intermittent hydration warning on first load of two pages.
+  It did not appear in the production build and was not traced to application code.
+
+Not checked in a browser: Entra sign-in, real Teams or email delivery, model mode, live connectors.

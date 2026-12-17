@@ -36,3 +36,16 @@ Likelihood / impact: L low, M medium, H high. Owner roles are suggestions for th
 | 30 | Alert fatigue or missed alerts (in-app only until email/Teams are proven) | M | M | Grouping, cooldown, severity threshold for email | Test email delivery; build Teams via Workflows webhook | Operations |
 | 31 | No department-level access restriction | M | M | Role permissions enforced on the server; exports limited and audited | Decide group mapping and build (BACKLOG 6) | Security |
 | 32 | One app registration for sign-in and background access | M | M | Least-privilege permissions; mailbox scoping documented | Split registrations (BACKLOG 3) | Entra administrator |
+
+## Added 17 December 2026
+
+| Risk | Likelihood | Impact | Mitigation | Owner |
+| --- | --- | --- | --- | --- |
+| Department mapping left empty, so everyone still sees every department | Medium | Medium | Stated on the Administration page; item 6 in BACKLOG | System administrator |
+| A person's role is removed in Entra but their session continues for up to 8 hours | Low | Medium | End the session on the Administration page | System administrator |
+| Teams flow URL is leaked and used to post false alerts into the channel | Low | Low | Stored encrypted, never logged; recreate the flow to rotate | System administrator |
+| A custom validation rule floods reviewers with flags | Medium | Low | Rules never change status; disable or delete the rule and enquiries are re-checked | Automation administrator |
+| Assistant answer is trusted without opening the records | Medium | Medium | Records linked under every answer; model answers labelled; no action without approval | Managers |
+| Audit retention switched on before an archive exists | Low | High | Off by default; export to CSV first; anchors keep the remainder verifiable | Security owner |
+| Erasure treated as complete when Dynamics and mailbox copies remain | Medium | High | Stated on the form, in the confirmation and in DATA-RETENTION | Data-protection owner |
+| Website check enabled on a host with access to internal services | Low | High | Off by default; DNS-resolving, pinning guard; egress rules as second layer | Infrastructure |

@@ -146,3 +146,38 @@ Details: [AUTOMATION-RULES](AUTOMATION-RULES.md). Settings added: `scheduling.ti
 `notifications`, `allocation`, `approvals`, `metrics.minutesPerReview`.
 
 New pages show UK time. Older tables whose headings say "UTC" still show UTC (BACKLOG item 13).
+
+## Added on 17 December 2026
+
+| Page | What an administrator does there |
+| --- | --- |
+| Validation Centre → Custom validation rules | Add, edit and remove checks (automation administrator). Saving re-checks open enquiries |
+| Dynamics Tasks → Task templates | Wording, priority and working-hours due time for proposed tasks |
+| Automation Rules | Read overlap warnings; replay a rule against the last 30 days |
+| Lead Allocation | Set a limit on open leads per rule; mark owners as away |
+| SLA Monitoring | Set "Escalate after breach" on a policy |
+| Notification Centre → Delivery | Teams on/off and connection, escalation recipients, "Send a test alert" |
+| Integration Health | Incidents (one per outage) and whether scheduled checks are paused |
+| Administration | End signed-in sessions; see the department-role mapping and retention periods |
+| Audit Logs | Export CSV; see whether older entries were removed under retention |
+| An enquiry's page | Erase the enquiry (system administrator); run an enrichment check (reviewer) |
+| Executive Report | Period comparison and CSV |
+
+Settings added (Administration → Settings): `access.departmentRoles`, `access.requireDepartment`,
+`assistant.integrationKey`, `enrichment.enabled` / `mxLookup` / `websiteCheck`, `retention.auditDays`,
+`reliability.circuitFailures` / `circuitBaseMinutes` / `circuitMaxMinutes`,
+`notifications.teams`, `notifications.escalationRecipients`, `tasks.templates`, `validation.rules`,
+`allocation.unavailable`. The pages above edit most of these; the rest are changed in the settings
+document.
+
+**Circuit breaker.** After `circuitFailures` failed checks in a row (default 3) scheduled polling of
+that connection pauses for `circuitBaseMinutes` (5), doubling each further failure up to
+`circuitMaxMinutes` (60). "Check now" always works. A success clears the pause and closes the incident.
+
+**Department access.** Nothing is restricted until `access.departmentRoles` maps at least one Entra
+app role to a department and that role is assigned. With `requireDepartment` on, a manager, reviewer
+or read-only user with no department role sees no enquiries.
+
+**Lead Assistant model mode.** Off unless AI is enabled, the emergency stop is off and
+`assistant.integrationKey` names a connection in the Integration Centre. Without it the assistant
+answers with built-in logic.
