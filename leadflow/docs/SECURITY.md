@@ -186,8 +186,12 @@ details, for the retention period above.
   records as ENQ-n and link to the page, which applies the reader's permissions.
 - **Export is a separate permission** and every export is audited with its filters and row count.
 - **Known gaps**: one Entra app registration serves both interactive sign-in and background access;
-  sessions cannot be revoked individually; the audit log is not pruned; the scheduler endpoint is not
-  rate limited. All are in BACKLOG.md with owners to be assigned. See also THREAT-MODEL.md.
+  sessions cannot be revoked individually; the audit log is not pruned; rate limits (sign-in,
+  intake, scheduler endpoint) are held in memory per instance, so they are weaker on a host that runs
+  several instances. All are in BACKLOG.md with owners to be assigned. See also THREAT-MODEL.md.
+- **Scheduler endpoint** (`/api/internal/tick`): `POST` needs `WORKER_SECRET`; `GET` (for schedulers
+  that cannot post, such as Vercel's) needs `CRON_SECRET` or `WORKER_SECRET`. Secrets under 24
+  characters are refused. It returns only a count of jobs run.
 - No DAST scan has been run. No compliance or certification is claimed.
 
 ## Added in the completion increment

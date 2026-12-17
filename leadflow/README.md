@@ -59,7 +59,7 @@ mock sources are seeded, and the scheduler runs in-process. Sign in through the 
 in any of the six roles. Delete `.data/` to start again.
 
 ```bash
-npm test             # 199 tests, in-memory database, no network
+npm test             # 203 tests, in-memory database, no network
 npm run typecheck
 npm run lint
 npm run build
@@ -116,6 +116,7 @@ docs/              architecture, security, integrations, deployment, runbook and
 | [DATA-MAPPING](docs/DATA-MAPPING.md) | Field mappings from each source to the enquiry model and Dynamics |
 | [RECONCILIATION-RULES](docs/RECONCILIATION-RULES.md) | Matching, statuses and thresholds |
 | [DEPLOYMENT](docs/DEPLOYMENT.md) | Azure deployment, configuration, rollback |
+| [DEPLOYMENT-VERCEL](docs/DEPLOYMENT-VERCEL.md) | Vercel settings step by step (prepared, not tested) |
 | [RUNBOOK](docs/RUNBOOK.md) | Day-to-day operation and incident handling |
 | [ADMIN-GUIDE](docs/ADMIN-GUIDE.md) | Using the application |
 | [TESTING](docs/TESTING.md) | Test coverage and how to test against real systems |
