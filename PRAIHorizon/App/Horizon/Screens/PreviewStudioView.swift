@@ -10,6 +10,16 @@ struct PreviewStudioView: View {
     enum Surface: String, CaseIterable, Identifiable {
         case lock = "Lock Screen", home = "Home Screen", iPad, mac = "Mac", watch = "Watch"
         var id: String { rawValue }
+        /// Short enough for five segments on a narrow iPhone.
+        var shortName: String {
+            switch self {
+            case .lock: return "Lock"
+            case .home: return "Home"
+            case .iPad: return "iPad"
+            case .mac: return "Mac"
+            case .watch: return "Watch"
+            }
+        }
     }
 
     @Environment(AppModel.self) private var model
@@ -27,7 +37,7 @@ struct PreviewStudioView: View {
         NavigationStack {
             VStack(spacing: 16) {
                 Picker("Surface", selection: $surface) {
-                    ForEach(Surface.allCases) { Text($0.rawValue).tag($0) }
+                    ForEach(Surface.allCases) { Text($0.shortName).accessibilityLabel($0.rawValue).tag($0) }
                 }
                 .pickerStyle(.segmented)
                 .padding(.horizontal, HZLayout.screenMargin)
@@ -157,7 +167,7 @@ struct PreviewStudioView: View {
             artwork(aspect: aspect)
                 .overlay(alignment: .topTrailing) {
                     if showWidgets {
-                        Text(Date.now, format: .dateTime.hour().minute())
+                        Text(Date.now, format: .dateTime.hour(.defaultDigits(amPM: .omitted)).minute())
                             .font(.system(size: height * 0.16, weight: .semibold, design: .rounded))
                             .foregroundStyle(.white)
                             .padding(height * 0.08)
@@ -177,7 +187,7 @@ private struct LockOverlay: View {
         VStack(spacing: 4 * scale) {
             Text(Date.now, format: .dateTime.weekday(.wide).day().month(.wide))
                 .font(.system(size: 20 * scale, weight: .semibold))
-            Text(Date.now, format: .dateTime.hour().minute())
+            Text(Date.now, format: .dateTime.hour(.defaultDigits(amPM: .omitted)).minute())
                 .font(.system(size: 92 * scale, weight: .semibold, design: .rounded))
                 .monospacedDigit()
             HStack(spacing: 12 * scale) {
