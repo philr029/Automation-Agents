@@ -59,8 +59,8 @@ export default async function Sources({ searchParams }: { searchParams: Promise<
               </div>
               {review && s.kind === "csv" && s.enabled && (
                 <form action={importCsv} className="mt-3 flex flex-wrap items-center gap-2 border-t border-slate-200 pt-3">
-                  <input type="hidden" name="sourceId" value={s.id} /><input type="file" name="file" accept=".csv,text/csv" required className="text-sm" aria-label="CSV file" />
-                  <button className="btn btn-sm">Import CSV</button><span className="text-xs text-slate-500">Up to 3 MB. Re-importing the same file does not create duplicates.</span>
+                  <input type="hidden" name="sourceId" value={s.id} /><input type="file" name="file" accept=".csv,text/csv,.xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" required className="text-sm" aria-label="CSV or Excel file" />
+                  <button className="btn btn-sm">Import file</button><span className="text-xs text-slate-500">CSV or Excel (.xlsx, first worksheet), up to 3 MB. Re-importing the same file does not create duplicates.</span>
                 </form>
               )}
               {admin && <details className="mt-3"><summary className="link cursor-pointer text-sm">Configure</summary><div className="mt-3"><SourceForm s={s} kind={s.kind} /></div></details>}

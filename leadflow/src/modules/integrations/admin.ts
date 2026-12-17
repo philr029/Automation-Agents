@@ -26,6 +26,7 @@ export async function saveIntegration(db: Db, input: IntegrationInput, actor: st
   // A blank secret field means "keep what is stored".
   const secrets = existing ? decryptJson(existing.secretsEnc) : {}, changed: string[] = [];
   for (const f of spec.secrets) { const v = input.secrets[f.key] ?? ""; if (v) { secrets[f.key] = v.slice(0, 4000); changed.push(f.key); } }
+  if (kind === "teams_workflow" && secrets.url) assertSafeUrl(secrets.url);
   const secretsEnc = Object.keys(secrets).length ? encryptJson(secrets) : null;
   if (existing) {
     await db.update(integrations).set({ name, config, secretsEnc, status: "unknown", lastError: null }).where(eq(integrations.id, existing.id));

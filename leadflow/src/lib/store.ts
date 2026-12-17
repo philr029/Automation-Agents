@@ -37,13 +37,41 @@ export async function audit(db: Db, actor: string, action: string, entity?: { ty
   });
 }
 
-export async function verifyAuditChain(db: Db): Promise<{ ok: boolean; rows: number; brokenAtSeq?: number }> {
+export async function verifyAuditChain(db: Db): Promise<{ ok: boolean; rows: number; brokenAtSeq?: number; anchoredAfterSeq?: number; removed?: number }> {
+  // After retention removed older rows the chain continues from the recorded anchor (the hash of the last removed row).
+  const [anchor] = await db.select().from(schema.auditAnchors).orderBy(desc(schema.auditAnchors.uptoSeq)).limit(1);
   const rows = await db.select().from(schema.auditLog).orderBy(schema.auditLog.seq);
-  let prev = "genesis";
+  const removed = anchor ? (await db.select({ n: sql<number>`coalesce(sum(${schema.auditAnchors.rowsRemoved}),0)::int` }).from(schema.auditAnchors))[0].n : 0;
+  const extra = anchor ? { anchoredAfterSeq: anchor.uptoSeq, removed } : {};
+  let prev = anchor?.hash ?? "genesis";
   for (const r of rows) {
+    if (anchor && r.seq <= anchor.uptoSeq) return { ok: false, rows: rows.length, brokenAtSeq: r.seq, ...extra }; // a row that retention removed has reappeared
     const expect = sha256([prev, r.at.toISOString(), r.actor, r.action, r.entityType ?? "", r.entityId ?? "", canonical(r.detail)].join("|"));
-    if (r.prevHash !== prev || r.hash !== expect) return { ok: false, rows: rows.length, brokenAtSeq: r.seq };
+    if (r.prevHash !== prev || r.hash !== expect) return { ok: false, rows: rows.length, brokenAtSeq: r.seq, ...extra };
     prev = r.hash;
   }
-  return { ok: true, rows: rows.length };
+  return { ok: true, rows: rows.length, ...extra };
+}
+
+/**
+ * Remove audit entries older than `days` and record where the chain now starts. Off unless retention.auditDays > 0.
+ * The chain is verified first: a log that already fails verification is never pruned (that would destroy the evidence).
+ */
+export async function pruneAudit(db: Db, days: number, now = new Date()): Promise<{ removed: number; skipped?: string }> {
+  if (!(days > 0)) return { removed: 0 };
+  if (!(await verifyAuditChain(db)).ok) return { removed: 0, skipped: "the audit chain does not verify, so nothing was removed" };
+  const cutoff = new Date(now.getTime() - days * 86400_000);
+  return db.transaction(async (tx) => {
+    await tx.execute(sql`select pg_advisory_xact_lock(727274001)`);
+    const [last] = await tx.select({ seq: schema.auditLog.seq, hash: schema.auditLog.hash }).from(schema.auditLog).where(sql`${schema.auditLog.at} < ${cutoff}`).orderBy(desc(schema.auditLog.seq)).limit(1);
+    if (!last) return { removed: 0 };
+    // Only a prefix may go: stop at the first row that is not older than the cutoff, so the remaining rows stay contiguous.
+    const [firstKept] = await tx.select({ seq: schema.auditLog.seq }).from(schema.auditLog).where(sql`${schema.auditLog.at} >= ${cutoff}`).orderBy(schema.auditLog.seq).limit(1);
+    const upto = firstKept ? Math.min(last.seq, firstKept.seq - 1) : last.seq;
+    const [edge] = await tx.select({ seq: schema.auditLog.seq, hash: schema.auditLog.hash }).from(schema.auditLog).where(sql`${schema.auditLog.seq} <= ${upto}`).orderBy(desc(schema.auditLog.seq)).limit(1);
+    if (!edge) return { removed: 0 };
+    const gone = await tx.delete(schema.auditLog).where(sql`${schema.auditLog.seq} <= ${edge.seq}`).returning({ seq: schema.auditLog.seq });
+    await tx.insert(schema.auditAnchors).values({ uptoSeq: edge.seq, hash: edge.hash, rowsRemoved: gone.length, at: now });
+    return { removed: gone.length };
+  });
 }

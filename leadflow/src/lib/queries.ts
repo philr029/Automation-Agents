@@ -5,7 +5,7 @@ import { getSettings } from "./store";
 import { localDay } from "./time";
 
 const { enquiries, sourceEvents, sources, actions, crmRecords } = schema;
-export type Filters = { from?: Date; to?: Date; source?: string; department?: string; status?: string[]; q?: string; flag?: string; page?: number; unresolved?: boolean; sla?: string[]; recovered?: boolean };
+export type Filters = { from?: Date; to?: Date; source?: string; department?: string; status?: string[]; q?: string; flag?: string; page?: number; unresolved?: boolean; sla?: string[]; recovered?: boolean; /** Department restriction of the signed-in person; null or absent = all. */ scope?: string[] | null };
 type SP = Record<string, string | string[] | undefined>;
 const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) || undefined;
 
@@ -25,6 +25,7 @@ export function parseFilters(sp: SP, defaults: { days?: number } = {}): Filters 
 
 function where(f: Filters): SQL | undefined {
   const c: (SQL | undefined)[] = [sql`${enquiries.resolution} is distinct from 'merged'`];
+  if (f.scope) c.push(f.scope.length ? inArray(enquiries.department, f.scope) : sql`false`);
   if (f.from) c.push(gte(enquiries.submittedAt, f.from));
   if (f.to) c.push(lte(enquiries.submittedAt, f.to));
   if (f.source) c.push(eq(enquiries.originalSource, f.source));
@@ -66,7 +67,7 @@ export async function dashboard(db: Db, f: Filters) {
   const leads = leadIds.length ? await db.select({ id: crmRecords.id, data: crmRecords.data }).from(crmRecords).where(and(eq(crmRecords.entity, "lead"), inArray(crmRecords.id, leadIds))) : [];
   const created = new Map(leads.map((l) => [l.id, new Date((l.data as unknown as CrmLead).createdOn).getTime()]));
   const lags = rows.filter((r) => r.leadId && created.has(r.leadId)).map((r) => (created.get(r.leadId!)! - r.submittedAt.getTime()) / 60000).filter((x) => x >= 0);
-  const departments = [...new Set((await db.selectDistinct({ d: enquiries.department }).from(enquiries)).map((r) => r.d).filter(Boolean))] as string[];
+  const departments = ([...new Set((await db.selectDistinct({ d: enquiries.department }).from(enquiries)).map((r) => r.d).filter(Boolean))] as string[]).filter((d) => !f.scope || f.scope.includes(d));
   const failing = srcs.filter((s) => s.enabled && s.status === "failed");
   // ---- SLA: counted from the stored evaluation of each enquiry, so every figure opens the enquiries behind it ----
   const slaCount: Record<string, number> = {};
@@ -91,7 +92,7 @@ export async function dashboard(db: Db, f: Filters) {
     unique: rows.length, events: evs.reduce((s, e) => s + e.n, 0), duplicates: evs.reduce((s, e) => s + e.dup, 0),
     byStatus, bySource: Object.entries(bySource).sort((a, b) => b[1] - a[1]),
     byConnection: srcs.filter((s) => s.kind !== "dataverse").map((s) => ({ source: s, events: evs.find((e) => e.sourceId === s.id)?.n ?? 0 })),
-    invalidContact: rows.filter((r) => r.validation.some((v) => (v.field === "email" || v.field === "phone" || v.field === "contactable") && !v.ok && !/^No (email|telephone)/.test(v.message))).length,
+    invalidContact: rows.filter((r) => r.validation.some((v) => !v.ruleId && (v.field === "email" || v.field === "phone" || v.field === "contactable") && !v.ok && !/^No (email|telephone)/.test(v.message))).length,
     exceptions: rows.filter((r) => (EXCEPTION_STATUSES as string[]).includes(r.status) && !r.resolvedAt).length,
     pendingApprovals, failedActions, sources: srcs, failing, departments,
     avgProcessingMin: lags.length ? lags.reduce((a, b) => a + b, 0) / lags.length : null, lagSample: lags.length,
@@ -99,9 +100,9 @@ export async function dashboard(db: Db, f: Filters) {
   };
 }
 
-export async function enquiryDetail(db: Db, id: string) {
+export async function enquiryDetail(db: Db, id: string, scope: string[] | null = null) {
   const [e] = await db.select().from(enquiries).where(eq(enquiries.id, id));
-  if (!e) return null;
+  if (!e || (scope && !(e.department && scope.includes(e.department)))) return null;
   const events = await db.select({ ev: sourceEvents, sourceName: sources.name }).from(sourceEvents).leftJoin(sources, eq(sources.id, sourceEvents.sourceId)).where(eq(sourceEvents.enquiryId, id)).orderBy(sourceEvents.occurredAt);
   const crmIds = [e.dynamicsLeadId, e.dynamicsContactId, e.dynamicsAccountId, ...e.dynamicsTaskIds, ...e.evidence.map((x) => x.ref)].filter(Boolean) as string[];
   const crm = crmIds.length ? await db.select().from(crmRecords).where(inArray(crmRecords.id, crmIds)) : [];

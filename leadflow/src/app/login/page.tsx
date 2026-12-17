@@ -29,6 +29,10 @@ export default async function Login({ searchParams }: { searchParams: Promise<{ 
             <label className="block"><span className="label">Sign in as</span>
               <select name="role" className="input" defaultValue="admin">{ROLES.map((r) => <option key={r} value={r}>{ROLE_LABELS[r]}</option>)}</select>
             </label>
+            <label className="block"><span className="label">Department (optional)</span>
+              <input name="department" className="input" maxLength={80} placeholder="Leave blank for all departments" />
+              <span className="mt-1 block text-xs text-slate-500">Reviewer, manager and viewer sign-ins are then limited to that department, as they would be with an Entra department role.</span>
+            </label>
             <button className="btn btn-primary w-full">Continue</button>
           </form>
         ) : (<a href="/api/auth/login" className="btn btn-primary mt-5 w-full">Sign in with Microsoft</a>)}

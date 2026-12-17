@@ -58,11 +58,8 @@ export const Table = ({ head, children, empty }: { head: string[]; children: Rea
   </div>
 );
 
-export const fmt = (d?: Date | string | null) => {
-  if (!d) return "—";
-  const x = typeof d === "string" ? new Date(d) : d;
-  return Number.isNaN(x.getTime()) ? "—" : `${x.toISOString().slice(0, 10)} ${x.toISOString().slice(11, 16)}`;
-};
+/** Date and time in the organisation's zone (Europe/London). Timestamps are stored in UTC; nothing is shown in UTC except where labelled. */
+export const fmt = (d?: Date | string | null) => fmtLocalTime(d);
 export const ago = (d?: Date | null, now = Date.now()) => {
   if (!d) return "never";
   const m = Math.round((now - d.getTime()) / 60000);
@@ -110,6 +107,7 @@ export const daysAgo = (days: number) => new Date(Date.now() - days * 86400_000)
 
 /** Local (organisation time zone) date and time for display. */
 export { fmtLocal } from "@/lib/time";
+import { fmtLocal as fmtLocalTime } from "@/lib/time";
 
 /** A small column chart of one or two series per day. Heights are proportional to the largest value shown. */
 export function DayColumns({ rows, hrefFor }: { rows: { day: string; total: number; exceptions: number }[]; hrefFor?: (day: string) => string }) {

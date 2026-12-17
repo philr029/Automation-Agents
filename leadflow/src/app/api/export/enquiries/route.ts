@@ -3,6 +3,7 @@ import { toCsv } from "@/connectors/loose";
 import { ENQUIRY_STATUSES, type EnquiryStatus } from "@/domain/types";
 import { listEnquiries, parseFilters } from "@/lib/queries";
 import { can, getUser } from "@/lib/session";
+import { scopeFor } from "@/lib/scope";
 import { audit } from "@/lib/store";
 
 export const dynamic = "force-dynamic";
@@ -12,7 +13,7 @@ export async function GET(req: Request) {
   if (!user) return Response.json({ error: "unauthorised" }, { status: 401 });
   if (!can(user, "export")) return Response.json({ error: "forbidden" }, { status: 403 });
   const db = await getDb(), f = parseFilters(Object.fromEntries(new URL(req.url).searchParams));
-  const { rows } = await listEnquiries(db, { ...f, page: 1 }, 5000);
+  const { rows } = await listEnquiries(db, { ...f, scope: await scopeFor(db, user), page: 1 }, 5000);
   await audit(db, user.email || user.id, "export.enquiries_csv", null, { rows: rows.length, filters: { days: f.days, source: f.source, department: f.department, status: f.status } });
   const csv = toCsv(rows.map((e) => ({
     reference: `ENQ-${e.ref}`, submitted_at: e.submittedAt, original_source: e.originalSource, ingestion_channel: e.ingestionChannel, website: e.website, form: e.formName,

@@ -8,16 +8,17 @@ import { Notice, PageHeader, Stat } from "@/components/ui";
 import { writeGate } from "@/automation/engine";
 import { listEnquiries } from "@/lib/queries";
 import { can, requireUser } from "@/lib/session";
+import { filterByEnquiryScope, scopeFor } from "@/lib/scope";
 import { getSettings } from "@/lib/store";
 
 export const metadata = { title: "Approval Centre" };
 const TABS = { pending: "Awaiting approval", approved: "Approved, not executed", failed: "Failed", executing: "Outcome unknown", expired: "Expired" } as const;
 
 export default async function Review({ searchParams }: { searchParams: Promise<Record<string, string>> }) {
-  const user = await requireUser("view"), sp = await searchParams, db = await getDb();
+  const user = await requireUser("view"), sp = await searchParams, db = await getDb(), scope = await scopeFor(db, user);
   const tab = (sp.tab in TABS ? sp.tab : "pending") as keyof typeof TABS;
-  const all = await db.select().from(schema.actions).where(inArray(schema.actions.status, Object.keys(TABS))).orderBy(desc(schema.actions.createdAt)).limit(500);
-  const manual = await listEnquiries(db, { status: ["requires_manual_review"], unresolved: true, page: 1 }, 100);
+  const all = await filterByEnquiryScope(db, scope, await db.select().from(schema.actions).where(inArray(schema.actions.status, Object.keys(TABS))).orderBy(desc(schema.actions.createdAt)).limit(500));
+  const manual = await listEnquiries(db, { scope, status: ["requires_manual_review"], unresolved: true, page: 1 }, 100);
   const st = await getSettings(db);
   const [crm] = (await db.select().from(schema.sources)).filter((s) => s.kind === "dataverse");
   const gate = writeGate(st, crm);

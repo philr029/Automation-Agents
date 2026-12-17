@@ -22,6 +22,11 @@ export const env = {
   get clientSecret() { return process.env.ENTRA_CLIENT_SECRET; },
   get clientCertThumbprint() { return process.env.ENTRA_CLIENT_CERT_THUMBPRINT_SHA256; },
   get clientCertPrivateKey() { return process.env.ENTRA_CLIENT_CERT_PRIVATE_KEY; },
+  /** Optional second app registration used only for unattended (client-credentials) access to Graph and Dataverse. When unset the sign-in registration is used for both. */
+  get serviceClientId() { return process.env.ENTRA_SERVICE_CLIENT_ID ?? ""; },
+  get serviceClientSecret() { return process.env.ENTRA_SERVICE_CLIENT_SECRET; },
+  get serviceCertThumbprint() { return process.env.ENTRA_SERVICE_CERT_THUMBPRINT_SHA256; },
+  get serviceCertPrivateKey() { return process.env.ENTRA_SERVICE_CERT_PRIVATE_KEY; },
   /** Hard environment gate for Dynamics writes. Off unless explicitly set; a UI setting alone cannot enable writes. */
   get dynamicsWriteEnabled() { return bool(process.env.DYNAMICS_WRITE_ENABLED); },
   get workerSecret() { return process.env.WORKER_SECRET ?? ""; },

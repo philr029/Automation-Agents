@@ -6,14 +6,16 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 import { getDb, schema } from "@/db/client";
 import { decideAction, executeAction } from "@/automation/engine";
-import { csvToEvents } from "@/connectors/simple";
+import { csvToEvents, rowsToEvents } from "@/connectors/simple";
+import { parseXlsx } from "@/connectors/xlsx";
 import { liveConnector } from "@/connectors/registry";
-import { CATEGORIES, ACTION_TYPES, ENQUIRY_STATUSES, ROLES, ROLE_LABELS, SOURCE_KINDS, type Role } from "@/domain/types";
+import { CATEGORIES, ACTION_TYPES, ENQUIRY_STATUSES, ROLES, ROLE_LABELS, SOURCE_KINDS, type Role, type SessionUser } from "@/domain/types";
 import { ingestEvents } from "@/engine/ingest";
 import { reconcile } from "@/engine/reconcile";
 import { syncSource } from "@/engine/sync";
 import { decryptJson, encryptJson } from "@/lib/crypto";
 import { env } from "@/lib/env";
+import { assertActionInScope, assertEnquiryInScope } from "@/lib/scope";
 import { requireUser, setSession, type Permission } from "@/lib/session";
 import { audit, getSettings, saveSettings } from "@/lib/store";
 import { drain, enqueue, reconcileAndPropose } from "@/jobs/runner";
@@ -23,13 +25,21 @@ import { runDailyReport } from "@/reports/daily";
 async function gate(p: Permission) { const user = await requireUser(p); return { user, actor: user.email || user.id, db: await getDb() }; }
 const back = (path: string, notice: string): never => { revalidatePath("/", "layout"); redirect(`${path}${path.includes("?") ? "&" : "?"}notice=${encodeURIComponent(notice.slice(0, 300))}`); };
 const str = (fd: FormData, k: string) => String(fd.get(k) ?? "").trim();
+/** Records named by the browser must belong to a department the person may see. */
+async function guardEnquiry(db: Awaited<ReturnType<typeof getDb>>, user: SessionUser, enquiryId: string | null | undefined, path = "/") {
+  try { await assertEnquiryInScope(db, user, enquiryId); } catch (e) { back(path, (e as Error).message); }
+}
+async function guardAction(db: Awaited<ReturnType<typeof getDb>>, user: SessionUser, actionId: string, path = "/review") {
+  try { await assertActionInScope(db, user, actionId); } catch (e) { back(path, (e as Error).message); }
+}
 const returnTo = (fd: FormData, fallback: string) => { const r = str(fd, "returnTo"); return /^\/[a-z0-9/_-]*$/i.test(r) ? r : fallback; };
 
 export async function devSignIn(fd: FormData) {
   if (env.authMode !== "dev") throw new Error("Development sign-in is disabled");
   const role = z.enum(ROLES).parse(str(fd, "role")) as Role;
-  await setSession({ id: `dev-${role}`, name: `Dev ${ROLE_LABELS[role].toLowerCase()}`, email: `${role}@dev.local`, roles: [role] });
-  await audit(await getDb(), `${role}@dev.local`, "auth.signed_in", null, { mode: "dev", roles: [role] });
+  const department = str(fd, "department").slice(0, 80);
+  await setSession({ id: `dev-${role}`, name: `Dev ${ROLE_LABELS[role].toLowerCase()}`, email: `${role}@dev.local`, roles: [role], departments: department ? [department] : [] });
+  await audit(await getDb(), `${role}@dev.local`, "auth.signed_in", null, { mode: "dev", roles: [role], departments: department ? [department] : [] });
   redirect("/");
 }
 
@@ -61,8 +71,9 @@ export async function reconcileHistorical(fd: FormData) {
 }
 
 export async function decide(fd: FormData) {
-  const { db, actor } = await gate("review");
+  const { db, actor, user } = await gate("review");
   const id = z.string().uuid().parse(str(fd, "actionId")), decision = z.enum(["approved", "rejected"]).parse(str(fd, "decision"));
+  await guardAction(db, user, id);
   const res = await decideAction(db, id, decision, actor, str(fd, "note"));
   if (!res) back(returnTo(fd, "/review"), "That item has already been decided.");
   if (res?.stale) back(returnTo(fd, "/review"), `Not approved. ${res.stale}`);
@@ -75,8 +86,9 @@ export async function decide(fd: FormData) {
 }
 
 export async function retryAction(fd: FormData) {
-  const { db, actor } = await gate("review");
+  const { db, actor, user } = await gate("review");
   const id = z.string().uuid().parse(str(fd, "actionId"));
+  await guardAction(db, user, id);
   const [a] = await db.select().from(schema.actions).where(eq(schema.actions.id, id));
   // "executing" means the outcome of a previous attempt is unknown; a person must confirm in Dynamics before re-sending.
   if (a?.status === "failed" || (a?.status === "executing" && str(fd, "confirm") === "verified")) {
@@ -88,7 +100,8 @@ export async function retryAction(fd: FormData) {
 }
 
 export async function resolveEnquiry(fd: FormData) {
-  const { db, actor } = await gate("review");
+  const { db, actor, user } = await gate("review");
+  await guardEnquiry(db, user, str(fd, "id"));
   const d = z.object({ id: z.string().uuid(), resolution: z.enum(["resolved_in_dynamics", "not_actionable", "duplicate", "accepted_as_is"]), note: z.string().max(1000) }).parse({ id: str(fd, "id"), resolution: str(fd, "resolution"), note: str(fd, "note") });
   await db.update(schema.enquiries).set({ resolvedAt: new Date(), resolvedBy: actor, resolution: d.resolution }).where(eq(schema.enquiries.id, d.id));
   await db.update(schema.actions).set({ status: "superseded" }).where(eq(schema.actions.enquiryId, d.id)).returning().then(() => undefined);
@@ -97,8 +110,9 @@ export async function resolveEnquiry(fd: FormData) {
 }
 
 export async function reopenEnquiry(fd: FormData) {
-  const { db, actor } = await gate("review");
+  const { db, actor, user } = await gate("review");
   const id = z.string().uuid().parse(str(fd, "id"));
+  await guardEnquiry(db, user, id);
   await db.update(schema.enquiries).set({ resolvedAt: null, resolvedBy: null, resolution: null }).where(eq(schema.enquiries.id, id));
   await audit(db, actor, "enquiry.reopened", { type: "enquiry", id }, {});
   await reconcile(db, { ids: [id], actor });
@@ -106,7 +120,8 @@ export async function reopenEnquiry(fd: FormData) {
 }
 
 export async function reclassify(fd: FormData) {
-  const { db, actor } = await gate("review");
+  const { db, actor, user } = await gate("review");
+  await guardEnquiry(db, user, str(fd, "id"));
   const id = z.string().uuid().parse(str(fd, "id")), category = z.enum(Object.keys(CATEGORIES) as [string, ...string[]]).parse(str(fd, "category"));
   const [prev] = await db.select({ c: schema.enquiries.category }).from(schema.enquiries).where(eq(schema.enquiries.id, id));
   await db.update(schema.enquiries).set({ category, categoryConfidence: 1 }).where(eq(schema.enquiries.id, id));
@@ -154,15 +169,18 @@ export async function toggleSource(fd: FormData) {
 export async function importCsv(fd: FormData) {
   const { db, actor } = await gate("review");
   const id = z.string().uuid().parse(str(fd, "sourceId")), file = fd.get("file");
-  if (!(file instanceof File) || !file.size) return back("/sources", "Choose a CSV file.");
+  if (!(file instanceof File) || !file.size) return back("/sources", "Choose a CSV or Excel (.xlsx) file.");
   if (file.size > 3 * 1024 * 1024) return back("/sources", "The file is larger than 3 MB.");
   const [source] = await db.select().from(schema.sources).where(eq(schema.sources.id, id));
   if (!source || source.kind !== "csv") return back("/sources", "That source does not accept CSV imports.");
   let events;
-  try { events = csvToEvents(await file.text(), { source, now: new Date() }); } catch (e) { return back("/sources", `Could not read the CSV: ${(e as Error).message}`); }
+  // The content decides, not the file name: every .xlsx is a ZIP archive and starts with "PK".
+  const bytes = Buffer.from(await file.arrayBuffer()), excel = bytes.length > 4 && bytes[0] === 0x50 && bytes[1] === 0x4b;
+  if (!excel && /\.xlsx?$/i.test(file.name)) return back("/sources", "That file is not an .xlsx workbook. Older .xls files must be saved as .xlsx or CSV first.");
+  try { events = excel ? rowsToEvents(parseXlsx(bytes), { source, now: new Date() }) : csvToEvents(bytes.toString("utf8"), { source, now: new Date() }); } catch (e) { return back("/sources", `Could not read the file: ${(e as Error).message}`); }
   const res = await ingestEvents(db, source, events, await getSettings(db));
   await db.update(schema.sources).set({ lastSuccessAt: new Date(), lastAttemptAt: new Date(), status: "healthy", recordsRetrieved: source.recordsRetrieved + res.retrieved, recordsProcessed: source.recordsProcessed + res.created }).where(eq(schema.sources.id, id));
-  await audit(db, actor, "csv.imported", { type: "source", id }, { fileName: file.name.slice(0, 120), rows: res.retrieved, created: res.created, duplicates: res.duplicates });
+  await audit(db, actor, "csv.imported", { type: "source", id }, { format: excel ? "xlsx" : "csv", fileName: file.name.slice(0, 120), rows: res.retrieved, created: res.created, duplicates: res.duplicates });
   await reconcileAndPropose(db, { ids: res.enquiryIds, actor });
   back("/sources", `Imported ${res.retrieved} rows: ${res.created} new events, ${res.duplicates} already held, ${res.newEnquiries} new enquiries.`);
 }
@@ -240,8 +258,9 @@ export async function generateReport(fd: FormData) {
 
 /** Reviewer-requested AI suggestion. Advisory only: it is shown and audited, and changes nothing by itself. */
 export async function aiSuggest(fd: FormData) {
-  const { db, actor } = await gate("review");
+  const { db, actor, user } = await gate("review");
   const id = z.string().uuid().parse(str(fd, "id"));
+  await guardEnquiry(db, user, id);
   const st = await getSettings(db);
   const { aiConfigured, suggest } = await import("@/ai/assist");
   if (!st.ai.enabled || !aiConfigured()) return back(`/enquiries/${id}`, "AI assistance is switched off for this deployment.");

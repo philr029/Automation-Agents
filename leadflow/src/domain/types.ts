@@ -139,4 +139,19 @@ export const ROLE_LABELS: Record<(typeof ROLES)[number], string> = {
   reviewer: "Lead processing user", auditor: "Auditor", viewer: "Read-only management user",
 };
 export type Role = (typeof ROLES)[number];
-export type SessionUser = { id: string; name: string; email: string; roles: Role[] };
+/** `departments`: when present and non-empty the user only sees enquiries of those departments. `sid` is the server-side session row. */
+export type SessionUser = { id: string; name: string; email: string; roles: Role[]; departments?: string[]; sid?: string };
+
+/** One validation result. Built-in checks have no ruleId; configurable rules carry the rest. */
+export type ValidationFinding = {
+  field: string; ok: boolean; message: string;
+  ruleId?: string; severity?: "info" | "warning" | "error"; fields?: string[]; evidence?: string; action?: string; detectedAt?: string; resolvedAt?: string;
+};
+
+export type Enrichment = {
+  at: string; domain?: string; domainType?: "free_mail" | "disposable" | "business" | "none";
+  mx?: { checked: boolean; found?: boolean; error?: string };
+  website?: { checked: boolean; reachable?: boolean; status?: number; title?: string; finalHost?: string; error?: string };
+  suggestions: { field: string; value: string; basis: string }[];
+  notes: string[];
+};

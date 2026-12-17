@@ -5,19 +5,22 @@ import { getDb, schema } from "@/db/client";
 import { Badge, BarList, Card, Notice, PageHeader, Stat, StatusBadge, Table, fmt, sourceLabel } from "@/components/ui";
 import { ENQUIRY_STATUSES, type EnquiryStatus } from "@/domain/types";
 import type { DailyReport } from "@/reports/daily";
+import { scopeFor } from "@/lib/scope";
+import { redirect } from "next/navigation";
 import { can, requireUser } from "@/lib/session";
 
 export const metadata = { title: "Daily Report" };
 
 export default async function Report({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ notice?: string }> }) {
   const user = await requireUser("view");
+  if ((await scopeFor(await getDb(), user)) !== null) redirect(`/?notice=${encodeURIComponent("Daily reports cover every department, so they are available only to people whose access is not limited to a department.")}`);
   const { id } = await params, { notice } = await searchParams;
   const [row] = /^[0-9a-f-]{36}$/.test(id) ? await (await getDb()).select().from(schema.reports).where(eq(schema.reports.id, id)) : [];
   if (!row) notFound();
   const r = row.data as unknown as DailyReport, s = r.byStatus;
   return (
     <>
-      <PageHeader title={`Daily report · ${r.date}`} description={`Generated ${fmt(r.generatedAt)} UTC · ${row.deliveryDetail ?? row.delivery}`}>
+      <PageHeader title={`Daily report · ${r.date}`} description={`Generated ${fmt(r.generatedAt)} UK time · ${row.deliveryDetail ?? row.delivery}`}>
         {can(user, "export") && <a className="btn" href={`/api/reports/${row.id}/csv`}>Export CSV</a>}<Link className="btn" href="/reports">All reports</Link>
       </PageHeader>
       <Notice text={notice} />
@@ -44,7 +47,7 @@ export default async function Report({ params, searchParams }: { params: Promise
       {r.sourceFailures.length > 0 && <Card title="Source failures" className="mb-4"><ul className="space-y-1 text-sm">{r.sourceFailures.map((f) => <li key={f.name}><Badge tone="bad">{f.status}</Badge> <b>{f.name}</b> — {f.error ?? "no detail"} (last success {fmt(f.lastSuccessAt)})</li>)}</ul></Card>}
       {r.automationFailures.length > 0 && <Card title="Automation failures" className="mb-4"><ul className="space-y-1 text-sm">{r.automationFailures.map((f, i) => <li key={i}>{f.summary} — <span className="text-red-800">{f.error}</span></li>)}</ul></Card>}
       <h2 className="mb-2 text-sm font-semibold">Outstanding actions ({r.outstanding.length})</h2>
-      <Table head={["Enquiry", "Status", "Contact", "Source", "Received (UTC)", "Why", "Recommended action"]} empty={!r.outstanding.length}>
+      <Table head={["Enquiry", "Status", "Contact", "Source", "Received (UK time)", "Why", "Recommended action"]} empty={!r.outstanding.length}>
         {r.outstanding.map((o) => (
           <tr key={o.id}><td className="td"><Link className="link" href={`/enquiries/${o.id}`}>ENQ-{o.ref}</Link></td><td className="td"><StatusBadge status={o.status} /></td><td className="td">{o.contact}</td><td className="td">{sourceLabel(o.source)}</td>
             <td className="td whitespace-nowrap">{fmt(o.submittedAt)}</td><td className="td">{o.explanation}</td><td className="td">{o.recommendation}</td></tr>

@@ -18,6 +18,7 @@ export default async function Monitoring({ searchParams }: { searchParams: Promi
   const jobs = await db.select().from(schema.jobs).orderBy(desc(schema.jobs.createdAt)).limit(40);
   const jobCounts = Object.fromEntries((await db.select({ s: schema.jobs.status, n: sql<number>`count(*)::int` }).from(schema.jobs).groupBy(schema.jobs.status)).map((r) => [r.s, r.n]));
   const notSyncing = stale.filter((s) => s.notSyncing);
+  const incidents = await db.select().from(schema.incidents).orderBy(desc(schema.incidents.startedAt)).limit(15);
   const lastJob = jobs.find((j) => j.finishedAt)?.finishedAt;
   return (
     <>
@@ -37,7 +38,8 @@ export default async function Monitoring({ searchParams }: { searchParams: Promi
           return (
             <tr key={s.id}>
               <td className="td"><div className="font-medium">{s.name}</div><div className="text-xs text-slate-500">{SOURCE_KINDS[s.kind as SourceKind]}{s.mode === "mock" ? " · mock" : ""}</div>{s.lastError && s.status !== "healthy" && <div className="mt-1 max-w-xs text-xs text-red-800">{s.lastError}</div>}</td>
-              <td className="td"><Badge tone={HEALTH_TONE[s.enabled ? s.status : "disabled"]}>{s.enabled ? s.status : "disabled"}</Badge>{s.consecutiveFailures > 0 && <div className="text-xs text-slate-500">{s.consecutiveFailures} consecutive failure{s.consecutiveFailures > 1 ? "s" : ""}</div>}</td>
+              <td className="td"><Badge tone={HEALTH_TONE[s.enabled ? s.status : "disabled"]}>{s.enabled ? s.status : "disabled"}</Badge>{s.consecutiveFailures > 0 && <div className="text-xs text-slate-500">{s.consecutiveFailures} consecutive failure{s.consecutiveFailures > 1 ? "s" : ""}</div>}
+                {s.circuitOpenUntil && s.circuitOpenUntil > now && <div className="mt-1 text-xs text-amber-800">Scheduled checks paused until {fmt(s.circuitOpenUntil)}. “Check now” still works.</div>}</td>
               <td className="td"><Badge tone={s.authStatus === "ok" ? "ok" : s.authStatus === "failed" ? "bad" : "muted"}>{s.authStatus}</Badge></td>
               <td className="td whitespace-nowrap">{ago(s.lastSuccessAt)}<div className="text-xs text-slate-500">{fmt(s.lastSuccessAt)}</div></td>
               <td className="td whitespace-nowrap">{ago(s.lastAttemptAt)}</td>
@@ -52,15 +54,25 @@ export default async function Monitoring({ searchParams }: { searchParams: Promi
           );
         })}
       </Table>
+      <h2 className="mt-6 mb-2 text-sm font-semibold">Incidents</h2>
+      <p className="mb-2 text-sm text-slate-600">One entry per outage, from the first failed check to the first success afterwards. After repeated failures scheduled checks back off, so a struggling service is not hammered; nothing is re-authorised or reconfigured automatically.</p>
+      <div className="space-y-2">{incidents.map((i) => (
+        <details key={i.id} className="card p-3" open={!i.endedAt}>
+          <summary className="flex cursor-pointer flex-wrap items-center gap-2 text-sm"><Badge tone={i.endedAt ? "ok" : "bad"}>{i.endedAt ? "Recovered" : "Ongoing"}</Badge><span className="font-medium">{i.sourceName}</span>
+            <span className="text-slate-500">from {fmt(i.startedAt)}{i.endedAt ? ` to ${fmt(i.endedAt)}` : ""} · {i.failures} failed check{i.failures === 1 ? "" : "s"}</span></summary>
+          <ol className="mt-2 space-y-1 text-xs">{i.timeline.map((t, n) => <li key={n} className="border-l-2 border-line pl-2"><span className="text-slate-500">{fmt(t.at)}</span> · <span className="font-medium">{t.event}</span>{t.detail ? ` — ${t.detail}` : ""}</li>)}</ol>
+        </details>))}
+        {!incidents.length && <p className="card p-4 text-sm text-slate-500">No incidents recorded.</p>}</div>
+
       <h2 className="mt-6 mb-2 text-sm font-semibold">Recent synchronisation runs</h2>
-      <Table head={["Started (UTC)", "Connection", "Result", "Trigger", "Retrieved", "New", "Already held", "Duration", "Error"]} empty={!runs.length}>
+      <Table head={["Started (UK time)", "Connection", "Result", "Trigger", "Retrieved", "New", "Already held", "Duration", "Error"]} empty={!runs.length}>
         {runs.map(({ r, name }) => (
           <tr key={r.id}><td className="td whitespace-nowrap">{fmt(r.startedAt)}</td><td className="td">{name ?? r.sourceId}</td><td className="td"><Badge tone={r.status === "success" ? "ok" : r.status === "throttled" ? "warn" : "bad"}>{r.status}</Badge></td>
             <td className="td">{r.trigger}</td><td className="td">{r.retrieved}</td><td className="td">{r.created}</td><td className="td">{r.duplicates}</td><td className="td">{r.finishedAt ? `${r.finishedAt.getTime() - r.startedAt.getTime()} ms` : "—"}</td><td className="td max-w-sm break-words text-xs text-red-800">{r.error}</td></tr>
         ))}
       </Table>
       <h2 className="mt-6 mb-2 text-sm font-semibold">Background jobs</h2>
-      <Table head={["Created (UTC)", "Job", "Status", "Attempts", "Next run", "Error"]} empty={!jobs.length}>
+      <Table head={["Created (UK time)", "Job", "Status", "Attempts", "Next run", "Error"]} empty={!jobs.length}>
         {jobs.map((j) => (
           <tr key={j.id}><td className="td whitespace-nowrap">{fmt(j.createdAt)}</td><td className="td">{j.type.replaceAll("_", " ")}</td><td className="td"><Badge tone={j.status === "done" ? "ok" : j.status === "dead" ? "bad" : j.status === "failed" ? "warn" : "info"}>{j.status === "dead" ? "failed permanently" : j.status === "failed" ? "will retry" : j.status}</Badge></td>
             <td className="td">{j.attempts} / {j.maxAttempts}</td><td className="td whitespace-nowrap">{j.status === "queued" || j.status === "failed" ? fmt(j.runAt) : "—"}</td><td className="td max-w-sm break-words text-xs text-red-800">{j.lastError}</td></tr>

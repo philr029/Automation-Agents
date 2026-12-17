@@ -4,7 +4,7 @@ import { executeAction, proposeActions } from "@/automation/engine";
 import { reconcile } from "@/engine/reconcile";
 import { syncSource } from "@/engine/sync";
 import { runDailyReport } from "@/reports/daily";
-import { audit, getSettings } from "@/lib/store";
+import { audit, getSettings, pruneAudit } from "@/lib/store";
 import { advanceRun, settleWaitingRuns } from "@/modules/workflows/engine";
 import { dispatchEnquiryTriggers, dispatchSchedules } from "@/modules/workflows/triggers";
 import { runSla } from "@/engine/slaRun";
@@ -97,8 +97,12 @@ const handlers: Record<string, (db: Db, job: Job) => Promise<Record<string, unkn
     await db.delete(schema.reports).where(lt(schema.reports.reportDate, new Date(now - st.retention.enquiryDays * day).toISOString().slice(0, 10)));
     await db.delete(schema.notifications).where(and(eq(schema.notifications.status, "acknowledged"), lt(schema.notifications.lastAt, new Date(now - 180 * day))));
     await db.delete(schema.usageEvents).where(lt(schema.usageEvents.at, new Date(now - 400 * day)));
-    await audit(db, "system:retention", "retention.applied", null, { enquiriesDeleted: ids.length, payloadsRedacted: stripped.length });
-    return { enquiriesDeleted: ids.length, payloadsRedacted: stripped.length };
+    await db.delete(schema.assistantMessages).where(lt(schema.assistantMessages.createdAt, new Date(now - 90 * day)));
+    await db.delete(schema.incidents).where(and(sql`${schema.incidents.endedAt} is not null`, lt(schema.incidents.startedAt, new Date(now - 400 * day))));
+    await db.delete(schema.sessions).where(lt(schema.sessions.expiresAt, new Date(now - 30 * day)));
+    const pruned = await pruneAudit(db, st.retention.auditDays);
+    await audit(db, "system:retention", "retention.applied", null, { enquiriesDeleted: ids.length, payloadsRedacted: stripped.length, auditEntriesRemoved: pruned.removed, ...(pruned.skipped ? { auditNote: pruned.skipped } : {}) });
+    return { enquiriesDeleted: ids.length, payloadsRedacted: stripped.length, auditEntriesRemoved: pruned.removed };
   },
 };
 
@@ -106,7 +110,7 @@ const handlers: Record<string, (db: Db, job: Job) => Promise<Record<string, unkn
 export async function tick(db: Db, now = new Date()) {
   const st = await getSettings(db);
   for (const s of await db.select().from(sources).where(eq(sources.enabled, true))) {
-    if (s.kind === "csv" || (s.throttledUntil && s.throttledUntil > now)) continue;
+    if (s.kind === "csv" || (s.throttledUntil && s.throttledUntil > now) || (s.circuitOpenUntil && s.circuitOpenUntil > now)) continue; // circuit open: wait, then one probe
     const every = Math.max(1, s.pollMinutes) * 60_000;
     if (s.lastAttemptAt && now.getTime() - s.lastAttemptAt.getTime() < every) continue;
     await enqueue(db, "sync_source", { sourceId: s.id }, { dedupeKey: `sync:${s.id}:${Math.floor(now.getTime() / every)}`, maxAttempts: 3 });

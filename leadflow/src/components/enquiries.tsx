@@ -12,7 +12,7 @@ export const flagLabel = (f: string) => f.startsWith("also:") ? `Also: ${ENQUIRY
 
 export function EnquiryTable({ rows, showAction = false }: { rows: Row[]; showAction?: boolean }) {
   return (
-    <Table head={["Ref", "Received (UTC)", "Customer", "Original source", "Events", "Status", showAction ? "Recommended action" : "Explanation", "Match"]} empty={!rows.length}>
+    <Table head={["Ref", "Received (UK time)", "Customer", "Original source", "Events", "Status", showAction ? "Recommended action" : "Explanation", "Match"]} empty={!rows.length}>
       {rows.map((e) => (
         <tr key={e.id} className="hover:bg-slate-50">
           <td className="td whitespace-nowrap"><Link className="link" href={`/enquiries/${e.id}`}>ENQ-{e.ref}</Link></td>

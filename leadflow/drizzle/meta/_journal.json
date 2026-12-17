@@ -22,6 +22,13 @@
       "when": 1797464813110,
       "tag": "0002_bitter_donald_blake",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797468560601,
+      "tag": "0003_heavy_vector",
+      "breakpoints": true
     }
   ]
 }

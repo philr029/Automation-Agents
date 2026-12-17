@@ -6,15 +6,16 @@ import { EXCEPTION_STATUSES } from "@/domain/types";
 import { crmAvailability } from "@/engine/reconcile";
 import { PAGE_SIZE, dashboard, listEnquiries, parseFilters } from "@/lib/queries";
 import { can, requireUser } from "@/lib/session";
+import { scopeFor } from "@/lib/scope";
 import { getSettings } from "@/lib/store";
 
 export const metadata = { title: "Lead Reconciliation" };
 
 export default async function Reconciliation({ searchParams }: { searchParams: Promise<Record<string, string>> }) {
-  const user = await requireUser("view"), sp = await searchParams, db = await getDb();
+  const user = await requireUser("view"), sp = await searchParams, db = await getDb(), scope = await scopeFor(db, user);
   const f = parseFilters(sp, { days: 30 });
-  const { rows, total } = await listEnquiries(db, { ...f, status: f.status ?? [...EXCEPTION_STATUSES, "awaiting_processing"], unresolved: true });
-  const { departments } = await dashboard(db, { from: new Date() });
+  const { rows, total } = await listEnquiries(db, { ...f, scope, status: f.status ?? [...EXCEPTION_STATUSES, "awaiting_processing"], unresolved: true });
+  const { departments } = await dashboard(db, { from: new Date(), scope });
   const crm = await crmAvailability(db, new Date()), m = (await getSettings(db)).matching;
   const today = isoDay(), weekAgo = isoDay(7);
   return (

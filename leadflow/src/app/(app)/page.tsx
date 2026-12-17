@@ -3,13 +3,15 @@ import { getDb } from "@/db/client";
 import { FilterBar } from "@/components/enquiries";
 import { Badge, BarList, Card, DayColumns, HEALTH_TONE, Notice, PageHeader, Stat, ago, duration, sourceLabel } from "@/components/ui";
 import { ENQUIRY_STATUSES, type EnquiryStatus } from "@/domain/types";
+import { scopeFor } from "@/lib/scope";
+import { requireUser } from "@/lib/session";
 import { dashboard, parseFilters } from "@/lib/queries";
 
 export const metadata = { title: "Command Centre" };
 
 export default async function Overview({ searchParams }: { searchParams: Promise<Record<string, string>> }) {
-  const sp = await searchParams, f = parseFilters(sp, { days: 30 });
-  const d = await dashboard(await getDb(), f);
+  const user = await requireUser("view"), sp = await searchParams, db = await getDb(), scope = await scopeFor(db, user), f = { ...parseFilters(sp, { days: 30 }), scope };
+  const d = await dashboard(db, f);
   const keep = new URLSearchParams(Object.entries({ days: String(f.days), source: f.source, department: f.department }).filter(([, v]) => v) as [string, string][]);
   const drill = (status: string) => `/enquiries?${new URLSearchParams({ ...Object.fromEntries(keep), status })}`;
   const s = (k: EnquiryStatus) => d.byStatus[k] ?? 0;

@@ -9,6 +9,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { getDb, schema } from "@/db/client";
+import { assertEnquiryInScope } from "@/lib/scope";
 import { requireUser, type Permission } from "@/lib/session";
 import { audit } from "@/lib/store";
 import { BUILTIN_AGENTS } from "@/modules/agents/builtin";
@@ -99,7 +100,7 @@ export async function setWebhookSecretAction(fd: FormData) {
 export async function runWorkflowAction(fd: FormData) {
   const environment = z.enum(ENVIRONMENTS).parse(str(fd, "environment")) as Environment;
   const mode = z.enum(Object.keys(RUN_MODES) as [RunMode, ...RunMode[]]).parse(str(fd, "mode") || (environment === "production" ? "live" : "dry_run"));
-  const { db, actor } = await gate(mode === "live" ? "admin" : "review");
+  const { db, actor, user } = await gate(mode === "live" ? "admin" : "review");
   const id = uuid(fd), path = `/workflows/${id}`;
   const ref = str(fd, "enquiry").replace(/^ENQ-/i, "");
   let enquiryId: string | undefined, payload: Record<string, unknown> = {};
@@ -107,6 +108,7 @@ export async function runWorkflowAction(fd: FormData) {
     const [e] = /^\d+$/.test(ref) ? await db.select({ id: schema.enquiries.id }).from(schema.enquiries).where(eq(schema.enquiries.ref, Number(ref))) : z.string().uuid().safeParse(ref).success ? await db.select({ id: schema.enquiries.id }).from(schema.enquiries).where(eq(schema.enquiries.id, ref)) : [];
     if (!e) back(path, `No enquiry matches “${str(fd, "enquiry").slice(0, 40)}”. Use a reference such as ENQ-12.`);
     enquiryId = e.id;
+    try { await assertEnquiryInScope(db, user, enquiryId); } catch (err) { back(path, (err as Error).message); }
   }
   const rawPayload = str(fd, "payload");
   if (rawPayload) { try { const p = JSON.parse(rawPayload); if (p && typeof p === "object" && !Array.isArray(p)) payload = p; else throw new Error(); } catch { back(path, "The test payload must be a JSON object."); } }
@@ -150,10 +152,11 @@ export async function saveAgentAction(fd: FormData) {
 
 /** Try an agent on pasted text or an enquiry. Always a dry run: tools may read, proposals are described but not created. */
 export async function tryAgentAction(agentKey: string, input: { text?: string; enquiry?: string; task?: string }) {
-  const { db, actor } = await gate("review");
+  const { db, actor, user } = await gate("review");
   const ref = (input.enquiry ?? "").trim().replace(/^ENQ-/i, "");
   const [e] = /^\d+$/.test(ref) ? await db.select({ id: schema.enquiries.id }).from(schema.enquiries).where(eq(schema.enquiries.ref, Number(ref))) : [];
   if (ref && !e) return { error: "No enquiry matches that reference." };
+  try { await assertEnquiryInScope(db, user, e?.id); } catch { return { error: "No enquiry matches that reference." }; }
   try {
     const r = await runAgent(db, { agentKey: z.string().max(60).parse(agentKey), text: input.text?.slice(0, 20_000) || undefined, task: input.task?.slice(0, 2000), enquiryId: e?.id, mode: "dry_run", actor });
     return { engine: r.engine, model: r.model, output: r.output, toolCalls: r.toolCalls, warnings: r.warnings, usage: r.usage };

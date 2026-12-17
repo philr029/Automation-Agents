@@ -11,6 +11,9 @@ import { assignRoles } from "@/engine/ingest";
 import { reconcile } from "@/engine/reconcile";
 import { buildContext, upsertCrm } from "@/engine/sync";
 import { recommendOwner } from "@/engine/allocation";
+import { addBusinessMinutes } from "@/engine/calendar";
+import { calendarOf } from "@/engine/sla";
+import { localDay } from "@/lib/time";
 import { notify } from "@/modules/notifications";
 import { sha256 } from "@/lib/crypto";
 import type { CrmOwner } from "@/domain/types";
@@ -24,6 +27,31 @@ const fill = (tpl: string, e: Enquiry) => tpl.replace(/\{\{(\w+)\}\}/g, (_, k: s
 /** What a reviewer saw when a proposal was made. If any of it changes, the proposal must be looked at again before it can be approved. */
 export const basisOf = (e: Pick<Enquiry, "status" | "dynamicsLeadId" | "contactName" | "email" | "phone" | "company" | "category">) =>
   sha256([e.status, e.dynamicsLeadId ?? "", e.contactName ?? "", e.email ?? "", e.phone ?? "", e.company ?? "", e.category].join("|")).slice(0, 32);
+
+export type TaskTemplate = Awaited<ReturnType<typeof getSettings>>["tasks"]["templates"][number];
+/** The named template, or (when allowed) the most specific enabled one whose department and category both fit. */
+export function pickTaskTemplate(templates: TaskTemplate[], e: { department?: string | null; category?: string | null }, id?: string, allowAuto = true): TaskTemplate | undefined {
+  const on = templates.filter((t) => t.enabled);
+  if (id) return on.find((t) => t.id === id);
+  if (!allowAuto) return undefined;
+  return on.filter((t) => (!t.department || t.department === e.department) && (!t.category || t.category === e.category))
+    .sort((a, b) => Number(!!b.department) + Number(!!b.category) - Number(!!a.department) - Number(!!a.category))[0];
+}
+
+type RuleLike = Pick<typeof automationRules.$inferSelect, "trigger" | "conditions">;
+type RuleSubject = Pick<Enquiry, "status" | "department" | "originalSource" | "category" | "submittedAt" | "sla">;
+/** Whether a rule's trigger and conditions fit an enquiry as it stands. The one definition used by proposals, replay and conflict checks. */
+export function ruleMatches(r: RuleLike, e: RuleSubject, now: Date): boolean {
+  const c = r.conditions;
+  if (r.trigger in SLA_TRIGGERS) { if (e.sla?.state !== r.trigger.slice(4)) return false; }
+  else if (r.trigger !== "any" && r.trigger !== e.status) return false;
+  if (r.trigger === "any" && !EXCEPTION_STATUSES.includes(e.status as EnquiryStatus)) return false;
+  if (c.department && c.department !== e.department) return false;
+  if (c.originalSource && c.originalSource !== e.originalSource) return false;
+  if (c.category && c.category !== e.category) return false;
+  if (c.minAgeMinutes && (now.getTime() - e.submittedAt.getTime()) / 60000 < c.minAgeMinutes) return false;
+  return true;
+}
 
 /** Rule triggers that are not enquiry statuses. */
 export const SLA_TRIGGERS = { sla_at_risk: "SLA at risk", sla_breached: "SLA breached" } as const;
@@ -51,26 +79,23 @@ export async function proposeActions(db: Db, enquiryIds: string[], now = new Dat
   for (const e of rows) {
     if (e.resolvedAt) continue;
     for (const r of rules) {
-      const c = r.conditions;
-      if (r.trigger in SLA_TRIGGERS) { if (e.sla?.state !== r.trigger.slice(4)) continue; }
-      else if (r.trigger !== "any" && r.trigger !== e.status) continue;
-      if (r.trigger === "any" && !EXCEPTION_STATUSES.includes(e.status as EnquiryStatus)) continue;
-      if (c.department && c.department !== e.department) continue;
-      if (c.originalSource && c.originalSource !== e.originalSource) continue;
-      if (c.category && c.category !== e.category) continue;
-      if (c.minAgeMinutes && (now.getTime() - e.submittedAt.getTime()) / 60000 < c.minAgeMinutes) continue;
+      if (!ruleMatches(r, e, now)) continue;
       const p = r.params as Record<string, unknown>, rec = (e.recommendation?.params ?? {}) as Record<string, unknown>;
       let payload: Record<string, unknown> = {};
       const type = r.action as ActionType;
       if (type === "create_task") {
         const regardingId = rec.regardingId ?? e.dynamicsLeadId ?? e.dynamicsContactId, regardingType = rec.regardingType ?? (e.dynamicsLeadId ? "lead" : "contact");
         if (!regardingId) continue; // a task needs a CRM record to hang from
-        payload = { subject: fill(String(p.subject ?? "Follow up enquiry {{ref}}"), e), description: fill(String(p.description ?? "{{description}}"), e), dueInHours: Number(p.dueInHours ?? 24), priority: Number(p.priority ?? 1), category: p.category, ownerId: p.ownerId, ownerType: p.ownerType, regardingId, regardingType };
+        // A task template (Dynamics Tasks page) supplies wording and a working-time due date when the rule names one
+        // with "templateId", or when the rule has no subject of its own and a template matches the enquiry.
+        const tpl = pickTaskTemplate(st.tasks.templates, e, typeof p.templateId === "string" ? p.templateId : undefined, p.subject == null);
+        if (tpl) payload = { subject: fill(tpl.subject, e), description: fill(tpl.description, e), dueAt: addBusinessMinutes(now, tpl.dueWorkingMinutes, calendarOf(st)).toISOString(), dueBasis: `${tpl.dueWorkingMinutes} working minutes (template “${tpl.name}”)`, templateId: tpl.id, priority: tpl.priority, category: p.category ?? tpl.category, ownerId: p.ownerId, ownerType: p.ownerType, regardingId, regardingType };
+        else payload = { subject: fill(String(p.subject ?? "Follow up enquiry {{ref}}"), e), description: fill(String(p.description ?? "{{description}}"), e), dueInHours: Number(p.dueInHours ?? 24), priority: Number(p.priority ?? 1), category: p.category, ownerId: p.ownerId, ownerType: p.ownerType, regardingId, regardingType };
       } else if (type === "create_lead") {
         const parts = (e.contactName ?? "").trim().split(/\s+/);
         payload = { firstName: parts.length > 1 ? parts.slice(0, -1).join(" ") : undefined, lastName: parts.at(-1) || e.email || "Unknown", email: e.email, phone: e.phone, company: e.company, subject: fill(String(p.subject ?? "{{form}} enquiry ({{ref}})"), e), description: (e.description ?? "").slice(0, 1900), sourceRef: `ENQ-${e.ref}` };
       } else if (type === "assign_owner") {
-        const { owners, open } = await allocation(), rec = recommendOwner(e, st, owners, open);
+        const { owners, open } = await allocation(), rec = recommendOwner(e, st, owners, open, localDay(now, st.scheduling.timezone));
         payload = { department: e.department, recommendedOwnerId: rec.ownerId, recommendedOwner: rec.ownerName ?? "no recommendation", reasoning: rec.reasons.join(" "), notSuggested: rec.skipped, suggestedOwnerIds: st.crm.departmentOwners[e.department ?? ""] ?? [], leadId: e.dynamicsLeadId };
       } else if (type === "notify" || type === "escalate") {
         payload = { to: (p.recipients as string[] | undefined) ?? st.reports.recipients, subject: fill(String(p.subject ?? "LeadFlow: {{ref}} needs attention"), e), status: e.status };
@@ -151,7 +176,8 @@ export async function executeAction(db: Db, actionId: string, actor: string, now
       if (existing.some((t) => { const d = t.data as unknown as CrmTask; return d.state === "open" && d.subject === subject; }))
         return finish("superseded", "An open task with the same subject already exists on that record; nothing was created.");
       const ctx = await buildContext(db, crm, now);
-      const dueAt = new Date(now.getTime() + Number(p.dueInHours ?? 24) * 3600_000);
+      const fixed = typeof p.dueAt === "string" ? new Date(p.dueAt) : undefined;
+      const dueAt = fixed && !Number.isNaN(fixed.getTime()) ? fixed : new Date(now.getTime() + Number(p.dueInHours ?? 24) * 3600_000);
       const { id } = await crmProviderFor(crm).createTask(ctx, { subject, description: p.description as string | undefined, dueAt, priority: p.priority as number | undefined, category: p.category as string | undefined, regarding: { type: p.regardingType as "lead", id: regardingId }, ownerId: p.ownerId as string | undefined, ownerType: p.ownerType as "team" | undefined });
       const task: CrmTask = { id, subject, regardingId, regardingType: String(p.regardingType), ownerId: p.ownerId as string | undefined, scheduledEnd: dueAt.toISOString(), state: "open", createdOn: now.toISOString(), category: p.category as string | undefined };
       await upsertCrm(db, { leads: [], contacts: [], accounts: [], tasks: [task], owners: [] }, now);

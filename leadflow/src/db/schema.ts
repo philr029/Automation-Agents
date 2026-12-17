@@ -2,6 +2,7 @@ import { pgTable, text, integer, boolean, timestamp, jsonb, real, serial, unique
 import type { Evidence, Recommendation, NormalisedEvent } from "@/domain/types";
 import type { WorkflowDefinition } from "@/modules/workflows/types";
 import type { SlaResult } from "@/engine/sla";
+import type { Enrichment, ValidationFinding } from "@/domain/types";
 
 const ts = (name: string) => timestamp(name, { withTimezone: true, mode: "date" });
 const id = () => text("id").primaryKey().$defaultFn(() => crypto.randomUUID());
@@ -28,6 +29,8 @@ export const sources = pgTable("sources", {
   checkpoint: jsonb("checkpoint").$type<Record<string, unknown>>(),
   throttledUntil: ts("throttled_until"),
   throttleCount: integer("throttle_count").notNull().default(0),
+  /** Circuit breaker: scheduled polling is paused until this time after repeated failures. */
+  circuitOpenUntil: ts("circuit_open_until"),
   lastLatencyMs: integer("last_latency_ms"),
   recordsRetrieved: integer("records_retrieved").notNull().default(0),
   recordsProcessed: integer("records_processed").notNull().default(0),
@@ -73,7 +76,9 @@ export const enquiries = pgTable("enquiries", {
   explanation: text("explanation").notNull().default("Received; not yet reconciled."),
   evidence: jsonb("evidence").$type<Evidence[]>().notNull().default([]),
   flags: jsonb("flags").$type<string[]>().notNull().default([]),
-  validation: jsonb("validation").$type<{ field: string; ok: boolean; message: string }[]>().notNull().default([]),
+  validation: jsonb("validation").$type<ValidationFinding[]>().notNull().default([]),
+  /** Unverified facts looked up about the enquiry (see src/engine/enrichment.ts). Never copied into the fields above. */
+  enrichment: jsonb("enrichment").$type<Enrichment>(),
   matchConfidence: real("match_confidence"),
   dynamicsLeadId: text("dynamics_lead_id"),
   dynamicsContactId: text("dynamics_contact_id"),
@@ -389,3 +394,59 @@ export const notifications = pgTable("notifications", {
   cooldownUntil: ts("cooldown_until"),
   delivery: jsonb("delivery").$type<{ channel: string; at: string; ok: boolean; detail: string }[]>().notNull().default([]),
 }, (t) => [index("notifications_status").on(t.status, t.lastAt), index("notifications_dedupe").on(t.dedupeKey)]);
+
+/** Server-side record of each sign-in. A session cookie is honoured only while its row exists, is unexpired and is not revoked. */
+export const sessions = pgTable("sessions", {
+  id: id(),
+  userId: text("user_id").notNull(),
+  name: text("name").notNull().default(""),
+  email: text("email").notNull().default(""),
+  roles: jsonb("roles").$type<string[]>().notNull().default([]),
+  departments: jsonb("departments").$type<string[]>().notNull().default([]),
+  createdAt: ts("created_at").notNull().defaultNow(),
+  expiresAt: ts("expires_at").notNull(),
+  revokedAt: ts("revoked_at"),
+  revokedBy: text("revoked_by"),
+}, (t) => [index("sessions_user").on(t.userId)]);
+
+/** One row per outage of a source connection, with what happened in order. Closed when the source next succeeds. */
+export const incidents = pgTable("incidents", {
+  id: id(),
+  sourceId: text("source_id").notNull(),
+  sourceName: text("source_name").notNull(),
+  startedAt: ts("started_at").notNull(),
+  endedAt: ts("ended_at"),
+  failures: integer("failures").notNull().default(0),
+  timeline: jsonb("timeline").$type<{ at: string; event: string; detail?: string }[]>().notNull().default([]),
+}, (t) => [index("incidents_source").on(t.sourceId, t.startedAt)]);
+
+/** Where the audit chain restarts after older rows were removed under the retention setting. */
+export const auditAnchors = pgTable("audit_anchors", {
+  id: id(),
+  uptoSeq: integer("upto_seq").notNull(),
+  hash: text("hash").notNull(),
+  rowsRemoved: integer("rows_removed").notNull(),
+  at: ts("at").notNull().defaultNow(),
+});
+
+/** A named set of enquiry-list filters, private to the person who saved it. */
+export const savedViews = pgTable("saved_views", {
+  id: id(),
+  userId: text("user_id").notNull(),
+  name: text("name").notNull(),
+  query: text("query").notNull(),
+  createdAt: ts("created_at").notNull().defaultNow(),
+}, (t) => [index("saved_views_user").on(t.userId)]);
+
+/** Questions put to the Lead Assistant and what it answered, so an answer can be re-read and audited. */
+export const assistantMessages = pgTable("assistant_messages", {
+  id: id(),
+  userId: text("user_id").notNull(),
+  question: text("question").notNull(),
+  answer: text("answer").notNull(),
+  engine: text("engine").notNull(), // built-in | model
+  records: jsonb("records").$type<{ label: string; href: string }[]>().notNull().default([]),
+  facts: jsonb("facts").$type<{ label: string; value: string; href?: string }[]>().notNull().default([]),
+  warnings: jsonb("warnings").$type<string[]>().notNull().default([]),
+  createdAt: ts("created_at").notNull().defaultNow(),
+}, (t) => [index("assistant_user").on(t.userId, t.createdAt)]);

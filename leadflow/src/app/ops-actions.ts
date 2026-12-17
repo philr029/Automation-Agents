@@ -13,6 +13,7 @@ import { getDb, schema } from "@/db/client";
 import { parseHolidays } from "@/engine/calendar";
 import { runSla } from "@/engine/slaRun";
 import { enqueue } from "@/jobs/runner";
+import { assertActionInScope, scopeFor } from "@/lib/scope";
 import { requireUser, type Permission } from "@/lib/session";
 import { audit, getSettings, saveSettings } from "@/lib/store";
 import { acknowledge } from "@/modules/notifications";
@@ -28,10 +29,12 @@ const fail = (e: unknown) => (e instanceof z.ZodError ? e.issues.map((i) => i.me
 /* ───────────── Notifications ───────────── */
 
 export async function acknowledgeNotification(fd: FormData) {
-  const { db, actor } = await gate("review");
+  const { db, actor, user } = await gate("review");
   const ids = fd.getAll("id").map(String).filter((x) => /^[0-9a-f-]{36}$/.test(x)).slice(0, 200);
+  const scope = await scopeFor(db, user);
+  const allowed = new Set((ids.length ? await db.select({ id: schema.notifications.id, d: schema.notifications.department }).from(schema.notifications).where(inArray(schema.notifications.id, ids)) : []).filter((x) => scope === null || !x.d || scope.includes(x.d)).map((x) => x.id));
   let n = 0;
-  for (const id of ids) if (await acknowledge(db, id, actor)) n++;
+  for (const id of ids) if (allowed.has(id) && (await acknowledge(db, id, actor))) n++;
   back("/notifications", n ? `${n} alert${n > 1 ? "s" : ""} acknowledged. The same condition stays quiet during the cooldown.` : "Nothing to acknowledge.");
 }
 
@@ -71,8 +74,8 @@ export async function saveSlaPolicy(fd: FormData) {
     const p = z.object({
       id: slug, name: z.string().min(1).max(80), department: z.string().max(80).optional(), originalSource: z.string().max(40).optional(), category: z.string().max(40).optional(),
       leadMinutes: z.coerce.number().int().min(1).max(100000), taskMinutes: z.coerce.number().int().min(1).max(100000), graceMinutes: z.coerce.number().int().min(0).max(10000),
-      atRiskPercent: z.coerce.number().int().min(1).max(99), businessHours: z.boolean(),
-    }).parse({ id: str(fd, "id"), name: str(fd, "name"), department: opt(fd, "department"), originalSource: opt(fd, "originalSource"), category: opt(fd, "category"), leadMinutes: str(fd, "leadMinutes"), taskMinutes: str(fd, "taskMinutes"), graceMinutes: str(fd, "graceMinutes") || "0", atRiskPercent: str(fd, "atRiskPercent") || "75", businessHours: fd.get("businessHours") === "on" });
+      atRiskPercent: z.coerce.number().int().min(1).max(99), businessHours: z.boolean(), escalateAfterMinutes: z.coerce.number().int().min(0).max(100000),
+    }).parse({ escalateAfterMinutes: str(fd, "escalateAfterMinutes") || "0", id: str(fd, "id"), name: str(fd, "name"), department: opt(fd, "department"), originalSource: opt(fd, "originalSource"), category: opt(fd, "category"), leadMinutes: str(fd, "leadMinutes"), taskMinutes: str(fd, "taskMinutes"), graceMinutes: str(fd, "graceMinutes") || "0", atRiskPercent: str(fd, "atRiskPercent") || "75", businessHours: fd.get("businessHours") === "on" });
     if (p.id === "default" && (p.department || p.originalSource || p.category)) throw new Error("The default policy applies to everything and cannot have conditions.");
     await saveSettings(db, { ...st, sla: { ...st.sla, policies: [...st.sla.policies.filter((x) => x.id !== p.id), p] } }, actor);
     await audit(db, actor, "sla.policy_saved", { type: "sla_policy", id: p.id }, p);
@@ -98,8 +101,8 @@ export async function saveAllocationRule(fd: FormData) {
   try {
     const r = z.object({
       id: slug, name: z.string().min(1).max(80), enabled: z.boolean(), department: z.string().max(80).optional(), originalSource: z.string().max(40).optional(),
-      keywords: z.array(z.string().max(60)).max(30), ownerIds: z.array(z.string().max(80)).min(1, "Choose at least one owner").max(50), strategy: z.enum(["round_robin", "least_open_leads"]),
-    }).parse({ id: str(fd, "id"), name: str(fd, "name"), enabled: fd.get("enabled") === "on", department: opt(fd, "department"), originalSource: opt(fd, "originalSource"),
+      keywords: z.array(z.string().max(60)).max(30), ownerIds: z.array(z.string().max(80)).min(1, "Choose at least one owner").max(50), strategy: z.enum(["round_robin", "least_open_leads"]), maxOpenLeads: z.coerce.number().int().min(0).max(100000),
+    }).parse({ maxOpenLeads: str(fd, "maxOpenLeads") || "0", id: str(fd, "id"), name: str(fd, "name"), enabled: fd.get("enabled") === "on", department: opt(fd, "department"), originalSource: opt(fd, "originalSource"),
       keywords: str(fd, "keywords").split(",").map((k) => k.trim()).filter(Boolean), ownerIds: fd.getAll("ownerIds").map(String).filter(Boolean), strategy: str(fd, "strategy") });
     const exists = st.allocation.rules.some((x) => x.id === r.id);
     await saveSettings(db, { ...st, allocation: { ...st.allocation, rules: exists ? st.allocation.rules.map((x) => (x.id === r.id ? r : x)) : [...st.allocation.rules, r] } }, actor);
@@ -124,16 +127,37 @@ export async function saveAllocationFallback(fd: FormData) {
   back("/allocation", fallbackOwnerId ? "Fallback owner saved." : "Fallback owner cleared.");
 }
 
+export async function setOwnerUnavailable(fd: FormData) {
+  const { db, actor } = await gate("automation");
+  const st = await getSettings(db);
+  try {
+    const u = z.object({ ownerId: z.string().min(1).max(80), until: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Give the last day away as a date").optional(), note: z.string().max(120).optional() })
+      .parse({ ownerId: str(fd, "ownerId"), until: opt(fd, "until"), note: opt(fd, "note") });
+    await saveSettings(db, { ...st, allocation: { ...st.allocation, unavailable: [...st.allocation.unavailable.filter((x) => x.ownerId !== u.ownerId), u] } }, actor);
+    await audit(db, actor, "allocation.owner_unavailable", { type: "owner", id: u.ownerId }, { until: u.until ?? null });
+  } catch (e) { return back("/allocation", `Not saved: ${fail(e)}`); }
+  back("/allocation", "Marked as away. They will not be suggested until the day after the date given. Nothing in Dynamics changes.");
+}
+
+export async function clearOwnerUnavailable(fd: FormData) {
+  const { db, actor } = await gate("automation");
+  const st = await getSettings(db), ownerId = str(fd, "ownerId").slice(0, 80);
+  await saveSettings(db, { ...st, allocation: { ...st.allocation, unavailable: st.allocation.unavailable.filter((x) => x.ownerId !== ownerId) } }, actor);
+  await audit(db, actor, "allocation.owner_available", { type: "owner", id: ownerId }, {});
+  back("/allocation", "Marked as available again.");
+}
+
 /* ───────────── Approvals ───────────── */
 
 /** Decide several proposals at once. Each one goes through exactly the same checks, gates and audit entries as a single decision. */
 export async function decideBulk(fd: FormData) {
-  const { db, actor } = await gate("review");
+  const { db, actor, user } = await gate("review");
   const st = await getSettings(db), decision = z.enum(["approved", "rejected"]).parse(str(fd, "decision"));
   const ids = [...new Set(fd.getAll("actionId").map(String).filter((x) => /^[0-9a-f-]{36}$/.test(x)))];
   if (!ids.length) return back("/review", "Tick the items to decide first.");
   if (ids.length > st.approvals.bulkLimit) return back("/review", `At most ${st.approvals.bulkLimit} items can be decided together. Nothing was changed.`);
   if (fd.get("confirm") !== "on") return back("/review", "Confirm that you have reviewed each selected item. Nothing was changed.");
+  try { for (const id of ids) await assertActionInScope(db, user, id); } catch (e) { return back("/review", `${(e as Error).message} Nothing was changed.`); }
   const note = str(fd, "note") || `bulk decision of ${ids.length}`;
   const tally = { done: 0, stale: 0, skipped: 0, blocked: 0, failed: 0 };
   for (const id of ids) {
@@ -152,8 +176,9 @@ export async function decideBulk(fd: FormData) {
 
 /** Put an expired proposal back in the queue, fingerprinted against the enquiry as it is now. */
 export async function reopenAction(fd: FormData) {
-  const { db, actor } = await gate("review");
+  const { db, actor, user } = await gate("review");
   const id = z.string().uuid().parse(str(fd, "actionId"));
+  try { await assertActionInScope(db, user, id); } catch (e) { return back("/review?tab=expired", (e as Error).message); }
   const [a] = await db.select().from(schema.actions).where(and(eq(schema.actions.id, id), inArray(schema.actions.status, ["expired"])));
   if (!a) return back("/review?tab=expired", "That item is no longer expired.");
   const [e] = a.enquiryId ? await db.select().from(schema.enquiries).where(eq(schema.enquiries.id, a.enquiryId)) : [];

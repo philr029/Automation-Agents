@@ -1,4 +1,7 @@
+import { and, desc, gt, isNull } from "drizzle-orm";
 import { saveSettingsJson } from "@/app/actions";
+import { revokeSessionAction } from "@/app/platform-actions";
+import { fmt } from "@/components/ui";
 import { getDb, schema } from "@/db/client";
 import { Badge, Card, Notice, PageHeader } from "@/components/ui";
 import { crmProviderFor } from "@/connectors/registry";
@@ -17,6 +20,7 @@ export default async function Admin({ searchParams }: { searchParams: Promise<Re
   let meta: Record<string, string[]> | null = null, metaError = "";
   if (sp.inspect && crm) { try { meta = await crmProviderFor(crm).describeMetadata(await buildContext(db, crm, new Date())); } catch (e) { metaError = (e as Error).message.slice(0, 300); } }
   const sid = st.crm.sourceIdField;
+  const live = await db.select().from(schema.sessions).where(and(isNull(schema.sessions.revokedAt), gt(schema.sessions.expiresAt, new Date()))).orderBy(desc(schema.sessions.createdAt)).limit(100);
   return (
     <>
       <PageHeader title="Administration" description="Matching thresholds, departments, task rules, report recipients, retention and email templates." />
@@ -50,9 +54,22 @@ export default async function Admin({ searchParams }: { searchParams: Promise<Re
             <p className="text-sm text-slate-600">Signed in as <b>{user.name}</b> ({user.roles.join(", ")}). Sign-in mode: <b>{env.authMode === "entra" ? "Microsoft Entra ID (single tenant)" : "development sign-in"}</b>. Roles are assigned in Entra ID as app roles; LeadFlow has no user registration.</p>
             <ul className="mt-2 space-y-1 text-xs">{Object.entries(APP_ROLE_MAP).map(([app, role]) => <li key={app}><span className="font-mono">{app}</span> → {role}: {Object.entries(PERMISSIONS).filter(([, roles]) => (roles as readonly string[]).includes(role)).map(([p]) => p).join(", ")}</li>)}</ul>
           </Card>
+          <Card title={`Signed-in sessions (${live.length})`}>
+            <ul className="space-y-2 text-sm">{live.map((s) => (
+              <li key={s.id} className="flex flex-wrap items-center justify-between gap-2"><div className="min-w-0"><div className="truncate font-medium">{s.name || s.email || s.userId}{s.id === user.sid && " (this session)"}</div>
+                <div className="text-xs text-slate-500">{s.roles.join(", ")}{s.departments.length ? ` · ${s.departments.join(", ")}` : ""} · since {fmt(s.createdAt)}</div></div>
+                {s.id !== user.sid && <form action={revokeSessionAction}><input type="hidden" name="sid" value={s.id} /><button className="btn btn-sm btn-danger">End session</button></form>}</li>))}</ul>
+            <p className="mt-2 text-xs text-slate-500">Sessions last 8 hours. Ending one signs that browser out at its next request; it does not change the person’s roles in Entra ID.</p>
+          </Card>
+          <Card title="Department access">
+            <p className="text-sm text-slate-600">Managers, reviewers and read-only users can be limited to their department’s enquiries. Map an Entra app role value to a department under <span className="font-mono text-xs">access.departmentRoles</span> in the settings (for example <span className="font-mono text-xs">{'{"Dept.Commercial":"Commercial"}'}</span>) and assign that app role to the people concerned. Administrators, automation administrators and auditors always see everything.</p>
+            <ul className="mt-2 space-y-1 text-xs">{Object.entries(st.access.departmentRoles).map(([r, d]) => <li key={r}><span className="font-mono">{r}</span> → {d}</li>)}{!Object.keys(st.access.departmentRoles).length && <li className="text-slate-500">No department roles are mapped, so nobody is restricted{st.access.requireDepartment ? " — but “require a department” is on, so people without one see no enquiries" : ""}.</li>}</ul>
+            <p className="mt-2 text-xs text-slate-500">People without a department role: {st.access.requireDepartment ? "see no enquiries" : "see every department"} (access.requireDepartment).</p>
+          </Card>
           <Card title="Data retention">
             <ul className="space-y-1 text-sm text-slate-700"><li>Enquiries: {st.retention.enquiryDays} days</li><li>Raw source event content: {st.retention.eventPayloadDays} days</li><li>Dynamics snapshot rows not seen for: {st.retention.crmSnapshotDays} days</li></ul>
-            <p className="mt-2 text-xs text-slate-500">Applied nightly by the retention job. Audit entries are kept.</p>
+            <ul className="mt-1 space-y-1 text-sm text-slate-700"><li>Audit entries: {st.retention.auditDays ? `${st.retention.auditDays} days` : "kept indefinitely"}</li><li>Assistant questions and answers: 90 days</li></ul>
+            <p className="mt-2 text-xs text-slate-500">Applied nightly by the retention job. When audit entries are removed, a hash anchor is kept so the remaining chain can still be verified. A single enquiry can be erased from its own page.</p>
           </Card>
           <Card title="Environment">
             <ul className="space-y-1 text-sm text-slate-700"><li>Environment: <b>{env.leadflowEnv}</b></li><li>Dynamics write gate: <b>{env.dynamicsWriteEnabled ? "on" : "off"}</b></li><li>AI assistance: <b>{st.ai.enabled && env.aiEndpoint ? "on" : "off"}</b>{st.ai.enabled && !env.aiEndpoint && " (enabled in settings but no endpoint configured)"}</li></ul>

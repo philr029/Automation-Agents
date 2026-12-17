@@ -1,10 +1,11 @@
 import { and, eq, gte, inArray, isNull, lte, notInArray, or, sql } from "drizzle-orm";
 import type { AnyPgColumn } from "drizzle-orm/pg-core";
 import { type Db, schema } from "@/db/client";
-import type { Category, CrmAccount, CrmContact, CrmLead, CrmOwner, CrmTask, EnquiryStatus } from "@/domain/types";
+import type { Category, CrmAccount, CrmContact, CrmLead, CrmOwner, CrmTask, EnquiryStatus, ValidationFinding } from "@/domain/types";
 import { getSettings, audit } from "@/lib/store";
 import { normName, validateContact } from "@/lib/normalise";
 import { decide } from "./decide";
+import { evaluateValidationRules } from "./validationRules";
 import { scoreLead, type Scored } from "./scoring";
 
 const { enquiries, sourceEvents, eventRefs, crmRecords, sources } = schema;
@@ -100,8 +101,10 @@ export async function reconcile(db: Db, opts: { ids?: string[]; from?: Date; to?
     const prior = match || reviewCandidate ? undefined : mine.find((p) => p.scored.identity && !p.scored.inWindow && free(p) && new Date(p.lead.createdOn) < e.submittedAt);
     const contact = contacts.find((c) => e.emailNorm && c.email?.toLowerCase() === e.emailNorm);
     const account = contact ? undefined : accounts.find((a) => e.emailNorm && a.email?.toLowerCase() === e.emailNorm);
-    const validation = validateContact({ name: e.contactName, email: e.email, phone: e.phone, description: e.description });
-    const contactable = validation.find((v) => v.field === "contactable")!.ok;
+    const builtIn = validateContact({ name: e.contactName, email: e.email, phone: e.phone, description: e.description });
+    const custom = evaluateValidationRules(st.validation.rules, e, now, e.validation);
+    const validation: ValidationFinding[] = [...builtIn, ...custom];
+    const contactable = builtIn.find((v) => v.field === "contactable")!.ok;
     let category = e.category as Category;
     if (category === "new_sales_enquiry" && (contact || account) && !match) category = "existing_customer_enquiry";
 
@@ -122,8 +125,10 @@ export async function reconcile(db: Db, opts: { ids?: string[]; from?: Date; to?
     if (expectsMail && mailHealthy && ageMin > m.processingGraceMinutes && !mineEvs.some((x) => x.ingestionChannel === "graph_mail")) flags.add("no_email_notification");
     if (mineEvs.some((x) => (x.data.meta as Record<string, unknown> | undefined)?.mailFailed)) flags.add("mail_failed");
     if (mineEvs.some((x) => x.role === "primary" && (x.data.extraction?.confidence ?? 1) < 0.6)) flags.add("low_extraction_confidence");
-    if (e.email && !validation.find((v) => v.field === "email")!.ok) flags.add("invalid_email");
-    if (e.phone && !validation.find((v) => v.field === "phone")!.ok) flags.add("invalid_phone");
+    if (e.email && !builtIn.find((v) => v.field === "email")!.ok) flags.add("invalid_email");
+    if (e.phone && !builtIn.find((v) => v.field === "phone")!.ok) flags.add("invalid_phone");
+    // Custom rules flag the enquiry for the Validation Centre; they never change its reconciliation status.
+    if (custom.some((v) => !v.ok && v.severity !== "info")) flags.add("validation_rule_failed");
     for (const s of d.issues) if (s !== d.status) flags.add(`also:${s}`);
     if (flags.has("no_email_notification")) d.evidence.push({ label: "Email notification", detail: "The form submission is stored on the website but no notification email reached the monitored mailbox." });
     if (flags.has("mail_failed")) d.evidence.push({ label: "Website mail status", detail: "Contact Form 7 reported that sending the notification email failed." });

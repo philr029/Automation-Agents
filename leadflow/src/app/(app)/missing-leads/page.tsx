@@ -2,12 +2,14 @@ import { getDb } from "@/db/client";
 import { EnquiryTable, FilterBar } from "@/components/enquiries";
 import { Notice, PageHeader, Pager, Stat } from "@/components/ui";
 import { crmAvailability } from "@/engine/reconcile";
+import { scopeFor } from "@/lib/scope";
+import { requireUser } from "@/lib/session";
 import { PAGE_SIZE, dashboard, listEnquiries, parseFilters } from "@/lib/queries";
 
 export const metadata = { title: "Missing Leads" };
 
 export default async function MissingLeads({ searchParams }: { searchParams: Promise<Record<string, string>> }) {
-  const sp = await searchParams, db = await getDb(), f = parseFilters(sp, { days: 30 });
+  const user = await requireUser("view"), sp = await searchParams, db = await getDb(), f = { ...parseFilters(sp, { days: 30 }), scope: await scopeFor(db, user) };
   const { rows, total } = await listEnquiries(db, { ...f, status: ["missing_dynamics_record"], unresolved: true });
   // Oldest first: the longer an enquiry has gone unrecorded, the more urgent it is.
   rows.sort((a, b) => a.submittedAt.getTime() - b.submittedAt.getTime());

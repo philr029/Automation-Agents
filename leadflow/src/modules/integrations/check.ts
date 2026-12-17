@@ -35,6 +35,11 @@ const checks: Record<string, (db: Db, i: Resolved, d: Deps) => Promise<string>> 
     if (!i.secrets.signingSecret) throw new ConnectorError("config", "A signing secret is required");
     return "The destination URL is acceptable and a signing secret is stored. Nothing was sent: a delivery is only made by a workflow step.";
   },
+  async teams_workflow(_db, i) {
+    if (!i.secrets.url) throw new ConnectorError("config", "The workflow's HTTP POST URL is required");
+    assertSafeUrl(i.secrets.url);
+    return "A workflow URL is stored and is an acceptable https address. Nothing was posted: use “Send a test alert” on the Notifications page to confirm delivery in Teams.";
+  },
   async anthropic(_db, i, d) { return anthropicCheck(i, d.fetchImpl); },
   async openai(_db, i, d) {
     if (!i.secrets.apiKey || !i.config.model) throw new ConnectorError("config", "An API key and a model id are required");

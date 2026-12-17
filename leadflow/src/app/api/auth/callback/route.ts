@@ -5,7 +5,7 @@ import { safeEqual } from "@/lib/crypto";
 import { env } from "@/lib/env";
 import { completeLogin } from "@/lib/entra";
 import { setSession } from "@/lib/session";
-import { audit } from "@/lib/store";
+import { audit, getSettings } from "@/lib/store";
 
 export const dynamic = "force-dynamic";
 
@@ -18,10 +18,10 @@ export async function GET(req: Request) {
   const code = url.searchParams.get("code"), state = url.searchParams.get("state") ?? "";
   if (!code || !saved.state || !saved.verifier || !safeEqual(state, saved.state)) redirect("/login?error=state");
   let outcome: Awaited<ReturnType<typeof completeLogin>>;
-  try { outcome = await completeLogin(code, saved.verifier); } catch { outcome = { error: "signin_failed" }; }
   const db = await getDb();
+  try { outcome = await completeLogin(code, saved.verifier, await getSettings(db)); } catch { outcome = { error: "signin_failed" }; }
   if (!outcome.user) { await audit(db, "anonymous", "auth.denied", null, { reason: outcome.error }); redirect(`/login?error=${outcome.error}`); }
   await setSession(outcome.user);
-  await audit(db, outcome.user.email || outcome.user.id, "auth.signed_in", null, { roles: outcome.user.roles });
+  await audit(db, outcome.user.email || outcome.user.id, "auth.signed_in", null, { roles: outcome.user.roles, departments: outcome.user.departments ?? [] });
   redirect("/");
 }

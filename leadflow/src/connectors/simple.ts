@@ -77,7 +77,9 @@ export const csvConnector: Connector = {
   describe: () => ({ live: true, config: [{ key: "originalSource", label: "Original source of the rows", help: Object.keys(ORIGINAL_SOURCES).join(" | ") }], secrets: [], notes: "Upload a controlled export (for example the Leadpages leads CSV) from Source Connections." }),
 };
 
-export function csvToEvents(text: string, ctx: Pick<SyncContext, "source" | "now">): NormalisedEvent[] {
+/** Rows from a controlled export (CSV text or an Excel workbook) go through the same mapping, de-duplication and reconciliation. */
+export function rowsToEvents(rows: Record<string, string>[], ctx: Pick<SyncContext, "source" | "now">): NormalisedEvent[] {
   const o = String(ctx.source.config.originalSource ?? "csv");
-  return parseCsv(text).map((row) => looseToEvent(row, { originalSource: (o in ORIGINAL_SOURCES ? o : "csv") as OriginalSource, channel: "csv", now: ctx.now, idPrefix: "csv:" }));
+  return rows.map((row) => looseToEvent(row, { originalSource: (o in ORIGINAL_SOURCES ? o : "csv") as OriginalSource, channel: "csv", now: ctx.now, idPrefix: "csv:" }));
 }
+export const csvToEvents = (text: string, ctx: Pick<SyncContext, "source" | "now">) => rowsToEvents(parseCsv(text), ctx);
