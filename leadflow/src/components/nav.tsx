@@ -3,12 +3,12 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { Activity, BarChart3, Blocks, Database, Globe, TriangleAlert, MessageCircleQuestion, Search, Bot, Cable, ClipboardCheck, Copy, FileText, FlaskConical, Bell, CalendarClock, Timer, Users, Gauge, GitCompare, HeartPulse, Inbox, ListChecks, Menu, Plug, ScrollText, Settings, ShieldCheck, SearchX, SlidersHorizontal, Workflow, X, UploadCloud, CalendarCheck } from "lucide-react";
+import { Activity, BarChart3, Blocks, Database, Globe, TriangleAlert, MessageCircleQuestion, Search, Bot, Cable, ClipboardCheck, Copy, FileText, FlaskConical, Bell, CalendarClock, Timer, Users, Gauge, GitCompare, HeartPulse, Inbox, ListChecks, Menu, Plug, ScrollText, Settings, ShieldCheck, SearchX, SlidersHorizontal, Workflow, X, UploadCloud, CalendarCheck, Sun } from "lucide-react";
 
 /** Navigation is grouped by what people come to do. A new page adds one item here and its folder under src/app/(app). */
 const GROUPS = [
   { label: "Operations", items: [
-    { href: "/", label: "Command Centre", icon: Gauge }, { href: "/enquiries", label: "All Enquiries", icon: Inbox }, { href: "/search", label: "Search", icon: Search }, { href: "/missing-leads", label: "Missed Lead Recovery", icon: SearchX },
+    { href: "/today", label: "Today", icon: Sun }, { href: "/", label: "Command Centre", icon: Gauge }, { href: "/enquiries", label: "All Enquiries", icon: Inbox }, { href: "/search", label: "Search", icon: Search }, { href: "/missing-leads", label: "Missed Lead Recovery", icon: SearchX },
     { href: "/review", label: "Approval Centre", icon: ClipboardCheck, badge: "pending" }, { href: "/tasks", label: "Dynamics Tasks", icon: ListChecks }, { href: "/sla", label: "SLA Monitoring", icon: Timer },
     { href: "/notifications", label: "Notifications", icon: Bell, badge: "alerts" },
   ] },
@@ -80,7 +80,7 @@ export function MobileNav({ pending, alerts = 0, children, footer }: { pending: 
   );
 }
 
-const TABS = [{ href: "/", label: "Home", icon: Gauge }, { href: "/enquiries", label: "Enquiries", icon: Inbox }, { href: "/review", label: "Approvals", icon: ClipboardCheck, badge: "pending" }, { href: "/notifications", label: "Alerts", icon: Bell, badge: "alerts" }, { href: "/search", label: "Search", icon: Search }] as const;
+const TABS = [{ href: "/today", label: "Today", icon: Sun }, { href: "/enquiries", label: "Enquiries", icon: Inbox }, { href: "/review", label: "Approvals", icon: ClipboardCheck, badge: "pending" }, { href: "/notifications", label: "Alerts", icon: Bell, badge: "alerts" }, { href: "/search", label: "Search", icon: Search }] as const;
 
 /** Small screens: the five everyday destinations in a bar at the foot of the screen, as in a phone app. */
 function TabBar({ pending, alerts, onNavigate }: { pending: number; alerts: number; onNavigate: () => void }) {
@@ -89,7 +89,7 @@ function TabBar({ pending, alerts, onNavigate }: { pending: number; alerts: numb
     <nav aria-label="Quick links" className="tab-bar fixed inset-x-0 bottom-0 z-30 border-t border-line bg-glass backdrop-blur">
       <ul className="mx-auto grid max-w-md grid-cols-5">
         {TABS.map(({ href, label, icon: Icon, ...rest }) => {
-          const active = href === "/" ? path === "/" : path === href || path.startsWith(`${href}/`);
+          const active = path === href || path.startsWith(`${href}/`);
           const badge = "badge" in rest ? rest.badge : undefined;
           const n = badge === "alerts" ? alerts : badge === "pending" ? pending : 0;
           return (

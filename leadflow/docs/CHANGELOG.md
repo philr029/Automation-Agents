@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased — phone home screen (17 December 2026)
+
+- **Today** (`/today`): a one-column home screen for phones. Shows what is waiting for the signed-in
+  person — approvals, website publications, booking requests and alerts — plus four counts that
+  need attention. It is the first tab of the phone tab bar and an installed-app shortcut.
+- Each section follows the permission and department scope of the page it opens. Booking rows show
+  the reference, course and places only. It never says "all clear" while a connection is failing.
+- Decisions are still made on the existing pages; Today links to them. No push notifications.
+- Viewed in a phone-sized browser locally (administrator and viewer, light and dark). 2 new tests.
+
 ## Unreleased — product website (17 December 2026)
 
 - **`/welcome`**: a product website for Connect, built from the Figma file "PR AI — Connect website".

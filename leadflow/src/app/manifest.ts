@@ -26,6 +26,7 @@ export default function manifest(): MetadataRoute.Manifest {
       { src: "/brand/app/icon-maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
     ],
     shortcuts: [
+      { name: "Today", url: "/today" },
       { name: "Approval Centre", url: "/review" },
       { name: "All Enquiries", url: "/enquiries" },
       { name: "Notifications", url: "/notifications" },

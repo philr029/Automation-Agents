@@ -5,9 +5,48 @@ import { NextRequest } from "next/server";
 import manifest from "@/app/manifest";
 import { PLUGINS } from "@/modules/connect/plugins";
 import { proxy } from "@/proxy";
+import { eq } from "drizzle-orm";
+import { schema } from "@/db/client";
+import type { Role, SessionUser } from "@/domain/types";
+import { todayQueue } from "@/modules/today";
+import { freshDb } from "./helpers";
 
 const root = join(__dirname, "..");
 const req = (path: string) => new NextRequest(new URL(path, "https://leadflow.example"));
+
+describe("phone home screen (Today)", () => {
+  const user = (roles: Role[], departments?: string[]): SessionUser => ({ id: "u", name: "Sam Example", email: "sam@example.org", roles, departments });
+  async function seeded() {
+    const db = await freshDb();
+    await db.insert(schema.actions).values({ type: "create_task", summary: "Create a follow-up task", idempotencyKey: "today-1", status: "pending" });
+    await db.insert(schema.publications).values({ kind: "price", status: "pending", changes: [{ type: "add", externalId: "x", before: null, after: { amount: 80 } }] as never });
+    await db.insert(schema.bookingRequests).values({ reference: "BR-TEST01", siteId: "s", idempotencyKey: "k", sessionId: "se", courseTitle: "Fire Marshal Training", places: 2, contact: { name: "Alex Example", email: "alex@example.org" }, status: "pending_review", availability: { authoritative: true, placesLeft: 4, checkedAt: "2026-12-17T12:00:00Z" } });
+    await db.insert(schema.notifications).values([{ kind: "sla_at_risk", severity: "warning", title: "Warning alert", dedupeKey: "a" }, { kind: "source_failed", severity: "critical", title: "Critical alert", dedupeKey: "b" }]);
+    return db;
+  }
+  it("shows each role only the queues it can open, and never booking contact details", async () => {
+    const db = await seeded();
+    const keys = async (roles: Role[]) => (await todayQueue(db, user(roles))).sections.map((s) => s.key);
+    expect(await keys(["viewer"])).toEqual(["approvals", "alerts"]);
+    expect(await keys(["reviewer"])).toEqual(["approvals", "bookings", "alerts"]);
+    expect(await keys(["admin"])).toEqual(["approvals", "publications", "bookings", "alerts"]);
+    const q = await todayQueue(db, user(["admin"]));
+    expect(q.waiting).toBe(5);
+    expect(q.clear).toBe(false);
+    expect(q.sections.find((s) => s.key === "alerts")!.items[0].title).toBe("Critical alert");
+    expect(JSON.stringify(q)).not.toMatch(/alex@example\.org|Alex Example/);
+  });
+  it("never says all clear while a source connection is failing", async () => {
+    const db = await freshDb();
+    await db.update(schema.actions).set({ status: "rejected" }).where(eq(schema.actions.status, "pending"));
+    await db.update(schema.notifications).set({ status: "acknowledged" });
+    const [src] = await db.select().from(schema.sources).limit(1);
+    await db.update(schema.sources).set({ enabled: true, status: "failed" }).where(eq(schema.sources.id, src.id));
+    const q = await todayQueue(db, user(["admin"]));
+    expect(q.failing).toContain(src.name);
+    expect(q.clear).toBe(false);
+  });
+});
 
 describe("installable app", () => {
   it("manifest describes a standalone app whose icons exist on disk", () => {

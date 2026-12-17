@@ -94,6 +94,9 @@ npm run db:generate # after editing src/db/schema.ts — commit the generated dr
     staged data, no stored questions. Do not add an AI mode without a rule-based fallback and review.
 38. **Portal access is record-level**: own email, or an organisation staff assigned (never one the
     customer typed), and only for sites with `portalEnabled`.
+39. **Today shows nothing a person could not open themselves.** `todayQueue` follows each linked
+    page's permission and department scope, never carries booking contact details, and must not
+    report "all clear" while a source is failing. Decisions stay on the pages that hold the safeguards.
 
 Permissions (`src/lib/session.ts`): `view`, `review`, `export`, `audit`, `automation`, `admin` across
 six roles. Pick the narrowest one for a new page or action. Operations code: `src/engine/{sla,slaRun,

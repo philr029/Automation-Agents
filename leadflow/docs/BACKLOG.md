@@ -185,6 +185,16 @@ Full table in `docs/CONNECT.md`. Open items:
 | The "Status" section wording | Fixed text; update it by hand when the test record in `docs/CONNECT.md` changes |
 | Additional pages (per-plugin pages, documentation) | Not built |
 
+## Phone home screen (added 17 December 2026)
+
+| Item | Status |
+|---|---|
+| Today screen with role-aware queues, in the phone tab bar | Built, tested, viewed locally |
+| Approving or declining directly from Today | Not built: it opens the existing page, which holds the safeguards (typed counts, re-checks) |
+| Push notifications | Not built: the service worker stores nothing and has no push, by rule 29 |
+| App-store (native) app | Not built; needs Apple and Google developer accounts |
+| Tried on a real iPhone or Android device | Not yet |
+
 ## Not yet verified
 
 - No connector has called a live service. No Dynamics record has been read or written.
