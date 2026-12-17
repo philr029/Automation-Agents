@@ -36,7 +36,7 @@ async function attempt<T>(path: string, fn: () => Promise<T>): Promise<T> {
 /* ───────────── Workflows ───────────── */
 
 export async function createWorkflowAction(fd: FormData) {
-  const { db, actor } = await gate("admin");
+  const { db, actor } = await gate("automation");
   const template = templateByKey(str(fd, "template")), description = str(fd, "description").slice(0, 2000);
   let name = str(fd, "name"), definition = template?.definition, notes: string[] = [];
   if (!template && description) {
@@ -50,7 +50,7 @@ export async function createWorkflowAction(fd: FormData) {
 
 /** Called from the canvas. Returns the validation result so the editor can show issues beside the steps. */
 export async function saveDraftAction(id: string, raw: unknown, meta: { name?: string; description?: string }) {
-  const { db, actor } = await gate("admin");
+  const { db, actor } = await gate("automation");
   const r = await saveDraft(db, z.string().uuid().parse(id), raw, actor, { name: meta.name?.slice(0, 80), description: meta.description?.slice(0, 500) });
   revalidatePath(`/workflows/${id}`);
   return r;
@@ -58,32 +58,32 @@ export async function saveDraftAction(id: string, raw: unknown, meta: { name?: s
 
 /** Called from the canvas: a fresh draft from a description. Returned, not saved; the editor shows it for review first. */
 export async function generateDraftAction(description: string, integrationKey?: string) {
-  const { db, actor } = await gate("admin");
+  const { db, actor } = await gate("automation");
   const g = await generateWorkflow(db, z.string().min(5).max(2000).parse(description), { integrationKey: integrationKey || undefined });
   await audit(db, actor, "workflow.generated", null, { method: g.method, steps: g.definition.nodes.length });
   return g;
 }
 
 export async function promoteAction(fd: FormData) {
-  const { db, actor } = await gate("admin");
+  const { db, actor } = await gate("automation");
   const id = uuid(fd), to = z.enum(["testing", "production"]).parse(str(fd, "to"));
   const v = await attempt(`/workflows/${id}`, () => promote(db, id, to, actor, str(fd, "note")));
   back(`/workflows/${id}`, to === "testing" ? `Published as version ${v} to testing. Production is unchanged.` : `Version ${v} is now in production.`);
 }
 export async function rollbackAction(fd: FormData) {
-  const { db, actor } = await gate("admin");
+  const { db, actor } = await gate("automation");
   const id = uuid(fd), version = z.coerce.number().int().positive().parse(str(fd, "version"));
   await attempt(`/workflows/${id}`, () => rollback(db, id, version, actor));
   back(`/workflows/${id}`, `Production rolled back to version ${version}.`);
 }
 export async function restoreDraftAction(fd: FormData) {
-  const { db, actor } = await gate("admin");
+  const { db, actor } = await gate("automation");
   const id = uuid(fd), version = z.coerce.number().int().positive().parse(str(fd, "version"));
   await attempt(`/workflows/${id}`, () => restoreDraft(db, id, version, actor));
   back(`/workflows/${id}`, `Version ${version} copied into the draft.`);
 }
 export async function toggleWorkflowAction(fd: FormData) {
-  const { db, actor } = await gate("admin");
+  const { db, actor } = await gate("automation");
   const id = uuid(fd), enabled = str(fd, "enabled") === "true";
   await setEnabled(db, id, enabled, actor);
   back(str(fd, "returnTo") === "list" ? "/workflows" : `/workflows/${id}`, enabled ? "Workflow resumed." : "Workflow paused: its triggers will not start new live runs.");
@@ -120,12 +120,12 @@ export async function runWorkflowAction(fd: FormData) {
   redirect(`/workflows/runs/${run.id}`);
 }
 export async function cancelRunAction(fd: FormData) {
-  const { db, actor } = await gate("admin");
+  const { db, actor } = await gate("automation");
   const id = uuid(fd);
   back(`/workflows/runs/${id}`, (await cancelRun(db, id, actor)) ? "Run cancelled. Any pending review item it raised was withdrawn." : "That run has already finished.");
 }
 export async function retryRunAction(fd: FormData) {
-  const { db, actor } = await gate("admin");
+  const { db, actor } = await gate("automation");
   const id = uuid(fd);
   back(`/workflows/runs/${id}`, (await retryRun(db, id, actor)) ? "Run put back on the queue from the step that stopped it." : "Only failed or dead-lettered runs can be retried.");
 }
@@ -133,7 +133,7 @@ export async function retryRunAction(fd: FormData) {
 /* ───────────── Agents ───────────── */
 
 export async function saveAgentAction(fd: FormData) {
-  const { db, actor } = await gate("admin");
+  const { db, actor } = await gate("automation");
   const id = uuid(fd);
   const [agent] = await db.select().from(schema.agents).where(eq(schema.agents.id, id));
   const spec = BUILTIN_AGENTS.find((a) => a.role === agent?.role);
@@ -201,7 +201,7 @@ export async function runAllCasesAction(fd: FormData) {
 }
 const json = (s: string, label: string) => { try { const v = JSON.parse(s || "{}"); if (!v || typeof v !== "object" || Array.isArray(v)) throw new Error(); return v as Record<string, unknown>; } catch { throw new Error(`${label} must be a JSON object`); } };
 export async function saveCaseAction(fd: FormData) {
-  const { db, actor } = await gate("admin");
+  const { db, actor } = await gate("automation");
   const row = await attempt("/testing", async () => {
     const d = z.object({ name: z.string().min(3).max(120), kind: z.enum(["workflow", "agent", "duplicate"]), target: z.string().min(1).max(60) }).parse({ name: str(fd, "name"), kind: str(fd, "kind"), target: str(fd, "target") });
     const key = `custom-${d.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 50)}`;
@@ -214,7 +214,7 @@ export async function saveCaseAction(fd: FormData) {
   back(`/testing?case=${row.key}`, "Test case saved.");
 }
 export async function deleteCaseAction(fd: FormData) {
-  const { db, actor } = await gate("admin");
+  const { db, actor } = await gate("automation");
   const [c] = await db.select().from(schema.testCases).where(eq(schema.testCases.id, uuid(fd)));
   if (!c || c.builtin) return back("/testing", "Built-in cases cannot be deleted.");
   await db.delete(schema.testCases).where(eq(schema.testCases.id, c.id));

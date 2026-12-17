@@ -7,6 +7,9 @@ import { runDailyReport } from "@/reports/daily";
 import { audit, getSettings } from "@/lib/store";
 import { advanceRun, settleWaitingRuns } from "@/modules/workflows/engine";
 import { dispatchEnquiryTriggers, dispatchSchedules } from "@/modules/workflows/triggers";
+import { runSla } from "@/engine/slaRun";
+import { addDays, zonedParts } from "@/lib/time";
+import { clearCondition, notify } from "@/modules/notifications";
 
 const { jobs, sources, enquiries, sourceEvents, eventRefs, crmRecords, webhookDeliveries, syncRuns, actions } = schema;
 type Job = typeof jobs.$inferSelect;
@@ -23,8 +26,10 @@ export async function reconcileAndPropose(db: Db, opts: { ids?: string[]; from?:
   const now = opts.now ?? new Date();
   const summary = await reconcile(db, { ...opts, now });
   const targets = await db.select({ id: enquiries.id }).from(enquiries).where(and(sql`${enquiries.resolvedAt} is null`, opts.ids ? inArray(enquiries.id, opts.ids.length ? opts.ids : [""]) : sql`true`));
+  // SLA clocks are brought up to date first so that rules triggered by an SLA state see the current one.
+  const sla = await runSla(db, { ids: targets.map((t) => t.id), now });
   const proposed = await proposeActions(db, targets.map((t) => t.id), now);
-  return { ...summary, proposed };
+  return { ...summary, proposed, slaAlerts: sla.alerts };
 }
 
 const handlers: Record<string, (db: Db, job: Job) => Promise<Record<string, unknown>>> = {
@@ -49,6 +54,12 @@ const handlers: Record<string, (db: Db, job: Job) => Promise<Record<string, unkn
     for (const s of all.sort((a) => (a.kind === "dataverse" ? 1 : -1))) { const r = await syncSource(db, s.id, { trigger: "historical", range: { from, to } }); if (!r.ok && r.error !== "source is disabled") failed.push(`${s.name}: ${r.error}`); }
     const summary = await reconcileAndPropose(db, { from, to, actor: String(job.payload.actor ?? "system") });
     return { ...summary, sourcesFailed: failed };
+  },
+  /** Move every running SLA clock forward, then let rules react to enquiries that are at risk or in breach. */
+  async sla_check(db) {
+    const r = await runSla(db);
+    const hot = await db.select({ id: enquiries.id }).from(enquiries).where(and(sql`${enquiries.resolvedAt} is null`, inArray(sql`${enquiries.sla}->>'state'`, ["at_risk", "breached"])));
+    return { ...r, proposed: await proposeActions(db, hot.map((h) => h.id)) };
   },
   async daily_report(db, job) { const row = await runDailyReport(db, String(job.payload.date)); return { reportId: row.id, delivery: row.delivery }; },
   async execute_action(db, job) {
@@ -82,6 +93,9 @@ const handlers: Record<string, (db: Db, job: Job) => Promise<Record<string, unkn
     // Workflow run history (which can quote enquiry text) and usage metering follow the same clock as enquiries / sync history.
     const oldRuns = (await db.select({ id: schema.workflowRuns.id }).from(schema.workflowRuns).where(lt(schema.workflowRuns.createdAt, new Date(now - Math.min(st.retention.enquiryDays, 180) * day)))).map((r) => r.id);
     if (oldRuns.length) { await db.delete(schema.workflowRunSteps).where(inArray(schema.workflowRunSteps.runId, oldRuns)); await db.delete(schema.workflowRuns).where(inArray(schema.workflowRuns.id, oldRuns)); }
+    // Daily reports list outstanding enquiries by contact name, so they follow the enquiry retention period.
+    await db.delete(schema.reports).where(lt(schema.reports.reportDate, new Date(now - st.retention.enquiryDays * day).toISOString().slice(0, 10)));
+    await db.delete(schema.notifications).where(and(eq(schema.notifications.status, "acknowledged"), lt(schema.notifications.lastAt, new Date(now - 180 * day))));
     await db.delete(schema.usageEvents).where(lt(schema.usageEvents.at, new Date(now - 400 * day)));
     await audit(db, "system:retention", "retention.applied", null, { enquiriesDeleted: ids.length, payloadsRedacted: stripped.length });
     return { enquiriesDeleted: ids.length, payloadsRedacted: stripped.length };
@@ -97,14 +111,27 @@ export async function tick(db: Db, now = new Date()) {
     if (s.lastAttemptAt && now.getTime() - s.lastAttemptAt.getTime() < every) continue;
     await enqueue(db, "sync_source", { sourceId: s.id }, { dedupeKey: `sync:${s.id}:${Math.floor(now.getTime() / every)}`, maxAttempts: 3 });
   }
-  const today = now.toISOString().slice(0, 10), yesterday = new Date(now.getTime() - 86400_000).toISOString().slice(0, 10);
-  if (now.getUTCHours() >= st.reports.sendHourUtc) await enqueue(db, "daily_report", { date: yesterday }, { dedupeKey: `report:${yesterday}`, maxAttempts: 3 });
+  // Daily work follows the organisation's calendar day (Europe/London by default), so it does not drift when the clocks change.
+  const local = zonedParts(now, st.scheduling.timezone), today = local.dayKey, yesterday = addDays(today, -1);
+  if (local.hour >= st.reports.sendHourLocal) await enqueue(db, "daily_report", { date: yesterday }, { dedupeKey: `report:${yesterday}`, maxAttempts: 3 });
   await enqueue(db, "reconcile_open", {}, { dedupeKey: `reconcile-daily:${today}` });
+  await enqueue(db, "sla_check", {}, { dedupeKey: `sla:${Math.floor(now.getTime() / (15 * 60_000))}`, maxAttempts: 2 });
   await enqueue(db, "retention", {}, { dedupeKey: `retention:${today}`, maxAttempts: 2 });
   // Workflows: timetables, new-enquiry triggers, and runs whose approval has been decided.
   await dispatchSchedules(db, now);
   await dispatchEnquiryTriggers(db, now);
   await settleWaitingRuns(db);
+  // Alerts: one per failing connection while it is failing; cleared when it recovers.
+  for (const s of await db.select().from(sources)) {
+    const key = `source:${s.id}`;
+    if (s.enabled && s.status === "failed") await notify(db, { kind: "source_failed", severity: "critical", title: `${s.name} is failing`, body: "Enquiries from this connection cannot be counted until it recovers. Figures that depend on it are incomplete, not zero.", link: "/monitoring", entity: { type: "source", id: s.id }, department: s.department, dedupeKey: key }, now);
+    else await clearCondition(db, key, now);
+  }
+  // Proposals nobody decided are set aside rather than left to be approved against out-of-date information.
+  const expired = await db.update(actions).set({ status: "expired", error: `Not decided within ${st.approvals.expireAfterDays} days. Reopen it to review against the current record.` })
+    .where(and(eq(actions.status, "pending"), lt(actions.createdAt, new Date(now.getTime() - st.approvals.expireAfterDays * 86400_000)))).returning({ id: actions.id, type: actions.type });
+  for (const a of expired) await audit(db, "system:approvals", "action.expired", { type: "action", id: a.id }, { type: a.type, afterDays: st.approvals.expireAfterDays });
+  if (expired.length) await notify(db, { kind: "approval_expired", severity: "warning", title: `${expired.length} approval request${expired.length > 1 ? "s" : ""} expired without a decision`, link: "/review?tab=expired", dedupeKey: `approvals-expired:${today}` }, now);
   // Jobs whose worker died are returned to the queue.
   await db.update(jobs).set({ status: "queued", lockedAt: null, lockedBy: null, lastError: "worker stopped responding; requeued" }).where(and(eq(jobs.status, "running"), lt(jobs.lockedAt, new Date(now.getTime() - 15 * 60_000))));
 }
@@ -125,7 +152,10 @@ export async function runOne(db: Db, now = new Date()): Promise<Job | null> {
     const dead = job.attempts >= job.maxAttempts, msg = (e as Error).message.slice(0, 500);
     // Exponential backoff: 1, 2, 4, 8… minutes.
     await db.update(jobs).set({ status: dead ? "dead" : "queued", lastError: msg, runAt: new Date(now.getTime() + 2 ** (job.attempts - 1) * 60_000), lockedAt: null, finishedAt: dead ? new Date() : null }).where(eq(jobs.id, id));
-    if (dead) await audit(db, "system:worker", "job.dead", { type: "job", id }, { type: job.type, error: msg });
+    if (dead) {
+      await audit(db, "system:worker", "job.dead", { type: "job", id }, { type: job.type, error: msg });
+      await notify(db, { kind: "job_dead", severity: "critical", title: `Background job “${job.type.replaceAll("_", " ")}” failed after ${job.attempts} attempts`, body: msg, link: "/schedules", entity: { type: "job", id }, dedupeKey: `job:${job.type}` }, now);
+    }
   }
   return job;
 }

@@ -25,7 +25,7 @@ deployed yet — these are the intended steps, to be executed first in a **test*
 ## Entra ID
 
 1. Register **LeadFlow** (single tenant). Redirect URI (Web): `https://<host>/api/auth/callback`.
-2. Add app roles `LeadFlow.Admin`, `LeadFlow.Reviewer`, `LeadFlow.Viewer`; assign users or groups in Enterprise applications; set *Assignment required*.
+2. Add app roles `LeadFlow.Admin`, `LeadFlow.AutomationAdmin`, `LeadFlow.Manager`, `LeadFlow.Reviewer`, `LeadFlow.Auditor`, `LeadFlow.Viewer` (see ENTRA-APP-REGISTRATION.md); assign users or groups in Enterprise applications; set *Assignment required*.
 3. Upload a certificate (preferred) for the client credential.
 4. Grant access as described in INTEGRATIONS.md (Dataverse application user; Exchange RBAC for Applications). Do not grant tenant-wide mail permissions.
 
@@ -95,7 +95,7 @@ give the runtime login DML rights only.
   automatically outside the mock sandbox.
 - **Background work.** Workflow runs use the existing job queue, so the same rule applies: run the
   in-process scheduler on an always-on instance, or `scripts/worker.ts`, or call
-  `POST /api/internal/tick` on a timer. Schedules are evaluated on each tick, in UTC.
+  `POST /api/internal/tick` on a timer. Schedules are evaluated on each tick in UK time (Europe/London, DST-aware). Call it at least every five minutes so the 15-minute SLA check runs on time; the scheduler must be a platform timer, never a staff computer.
 - **Network.** Allow outbound HTTPS to each Integration Centre host you configure (model provider,
   REST APIs, MCP servers, webhook receivers). `/api/workflows/hooks/*` must be reachable by the
   systems that call workflow webhooks and by nothing else where you can restrict it.

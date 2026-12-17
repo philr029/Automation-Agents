@@ -4,6 +4,7 @@ import { Logo } from "@/components/logo";
 import { brand } from "@/lib/brand";
 import { env } from "@/lib/env";
 import { getUser } from "@/lib/session";
+import { ROLES, ROLE_LABELS } from "@/domain/types";
 
 export const dynamic = "force-dynamic";
 const ERRORS: Record<string, string> = {
@@ -26,7 +27,7 @@ export default async function Login({ searchParams }: { searchParams: Promise<{ 
           <form action={devSignIn} className="mt-5 space-y-3">
             <p className="rounded-md border border-amber-300 bg-amber-50 px-3 py-2 text-xs text-amber-900"><b>Development sign-in.</b> Microsoft Entra ID is not configured in this environment. This page is refused when LEADFLOW_ENV=production.</p>
             <label className="block"><span className="label">Sign in as</span>
-              <select name="role" className="input" defaultValue="admin"><option value="admin">Administrator</option><option value="reviewer">Reviewer</option><option value="viewer">Viewer (read-only)</option></select>
+              <select name="role" className="input" defaultValue="admin">{ROLES.map((r) => <option key={r} value={r}>{ROLE_LABELS[r]}</option>)}</select>
             </label>
             <button className="btn btn-primary w-full">Continue</button>
           </form>

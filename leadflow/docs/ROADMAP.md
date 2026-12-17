@@ -30,6 +30,13 @@ gated and idempotent Dynamics writes, daily report, source monitoring, audit log
 | Testing Centre: synthetic leads, regression pack, mock responses, failure simulation, agent evaluation, duplicate tests, connectivity checks | Built | 17 built-in cases |
 | PR AI design tokens, light and dark themes, responsive shell | Built | Logo files are placeholders until the official PR AI assets are supplied |
 
+## Stage 1b — Operations increment (December 2026; Built on mock data)
+
+SLA and escalation, Notification Centre, lead journey, allocation recommendations, approval
+safeguards, six roles, UK-time scheduling, Command Centre measures. The live status of every
+specification area, and the prioritised backlog, are in [BACKLOG](BACKLOG.md); that file is the
+tracker of record from now on.
+
 ## Stage 2 — Prove it against a sandbox (next; needs access)
 
 Nothing in this stage is software to write first; it is access and verification.

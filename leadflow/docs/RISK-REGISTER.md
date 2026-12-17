@@ -31,3 +31,8 @@ Likelihood / impact: L low, M medium, H high. Owner roles are suggestions for th
 | 25 | A REST step is repeated after a mid-step process failure | L | M | Proposals, approvals and notifications are keyed; step history shows attempts | Call only idempotent endpoints from workflows, or add an idempotency header the API honours | Integration lead |
 | 26 | AI token spend grows unnoticed | M | L | Per-call metering by provider, model, agent and day; AI off by default; turn limit per agent | Set a provider-side spending limit and review the dashboard monthly | Automation owner |
 | 27 | Runs accumulate in the dead-letter queue unnoticed | M | M | Health dashboard; failure notification for live production runs | Platform alert on dead-letter count | Operations |
+| 28 | SLA targets shipped as placeholders are taken as agreed targets | M | M | Labelled as placeholders in the page and docs | Agree and enter real targets before reporting compliance | Business owner |
+| 29 | Bank holidays not entered, so SLA clocks run on holidays | M | L | Page warns when no future holiday is configured | Enter each year's dates in December | Automation administrator |
+| 30 | Alert fatigue or missed alerts (in-app only until email/Teams are proven) | M | M | Grouping, cooldown, severity threshold for email | Test email delivery; build Teams via Workflows webhook | Operations |
+| 31 | No department-level access restriction | M | M | Role permissions enforced on the server; exports limited and audited | Decide group mapping and build (BACKLOG 6) | Security |
+| 32 | One app registration for sign-in and background access | M | M | Least-privilege permissions; mailbox scoping documented | Split registrations (BACKLOG 3) | Entra administrator |

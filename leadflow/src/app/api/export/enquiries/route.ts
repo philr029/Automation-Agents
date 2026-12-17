@@ -10,7 +10,7 @@ export const dynamic = "force-dynamic";
 export async function GET(req: Request) {
   const user = await getUser();
   if (!user) return Response.json({ error: "unauthorised" }, { status: 401 });
-  if (!can(user, "view")) return Response.json({ error: "forbidden" }, { status: 403 });
+  if (!can(user, "export")) return Response.json({ error: "forbidden" }, { status: 403 });
   const db = await getDb(), f = parseFilters(Object.fromEntries(new URL(req.url).searchParams));
   const { rows } = await listEnquiries(db, { ...f, page: 1 }, 5000);
   await audit(db, user.email || user.id, "export.enquiries_csv", null, { rows: rows.length, filters: { days: f.days, source: f.source, department: f.department, status: f.status } });

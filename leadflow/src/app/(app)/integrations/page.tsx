@@ -48,7 +48,7 @@ export default async function Integrations({ searchParams }: { searchParams: Pro
             <p className="text-sm text-slate-700">{spec.description}</p>
             <p className="text-xs text-slate-600"><span className="font-medium">You will need:</span> {spec.requires}</p>
             <Field label="Name"><input name="name" className="input" required minLength={2} maxLength={80} defaultValue={editing?.name} /></Field>
-            {!editing && <Field label="Key (optional)" hint="Short identifier used in workflow steps. Generated from the name if left blank; cannot be changed later."><input name="key" className="input" maxLength={48} pattern="[a-z0-9-]*" /></Field>}
+            {!editing && <Field label="Key (optional)" hint="Short identifier used in workflow steps. Generated from the name if left blank; cannot be changed later."><input name="key" className="input" maxLength={48} pattern="[a-z0-9\-]*" /></Field>}
             {spec.config.map((f) => <Field key={f.key} label={f.label} hint={f.help}><input name={`config.${f.key}`} className="input" maxLength={500} placeholder={f.placeholder} defaultValue={editing?.config[f.key] ?? ""} /></Field>)}
             {spec.secrets.map((f) => { const set = editing?.secretsSet.find((s) => s.key === f.key)?.set; return (
               <Field key={f.key} label={f.label} hint={set ? "A value is stored. Leave blank to keep it; enter a new value to replace it." : "Encrypted when saved. It cannot be displayed again."}><input name={`secret.${f.key}`} type="password" autoComplete="off" className="input" maxLength={4000} placeholder={set ? "•••••••• (stored)" : ""} /></Field>); })}

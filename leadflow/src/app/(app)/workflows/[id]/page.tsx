@@ -22,7 +22,7 @@ export default async function Workflow({ params, searchParams }: { params: Promi
   if (!/^[0-9a-f-]{36}$/i.test(id)) notFound();
   const [wf] = await db.select().from(schema.workflows).where(eq(schema.workflows.id, id));
   if (!wf) notFound();
-  const admin = can(user, "admin"), reviewer = can(user, "review");
+  const admin = can(user, "automation"), reviewer = can(user, "review");
   const [versions, runs, agents, ints, st] = await Promise.all([
     versionsOf(db, id), db.select().from(schema.workflowRuns).where(eq(schema.workflowRuns.workflowId, id)).orderBy(desc(schema.workflowRuns.createdAt)).limit(15),
     db.select().from(schema.agents).orderBy(schema.agents.name), db.select().from(schema.integrations).orderBy(schema.integrations.name), getSettings(db),

@@ -1,3 +1,4 @@
+import { basisOf } from "@/automation/engine";
 /**
  * Step handlers. A handler returns its output and, for branching steps, the branch taken; a step that
  * needs a person returns `wait` with the Review Queue item it is waiting on.
@@ -53,7 +54,7 @@ async function proposeCrm(c: NodeContext, type: "create_lead" | "create_task", p
   if (c.mode !== "live") return { output: { dryRun: true, wouldPropose: { type, ...payload }, note: "No Review Queue item was created and Dynamics was not contacted." }, branch: "created" };
   const [e] = await c.db.select().from(enquiries).where(eq(enquiries.id, c.run.enquiryId!));
   const key = `wf:${c.run.workflowId}:${e.id}:${c.node.id}`;
-  const [row] = await c.db.insert(actions).values({ enquiryId: e.id, type, summary: `${ACTION_TYPES[type]} — ${e.contactName ?? e.email ?? "unknown contact"} (ENQ-${e.ref}) · workflow step “${label}”`, payload: { ...payload, runId: c.run.id, nodeId: c.node.id }, idempotencyKey: key, status: "pending", dryRun: false }).onConflictDoNothing().returning({ id: actions.id });
+  const [row] = await c.db.insert(actions).values({ enquiryId: e.id, type, basis: basisOf(e), summary: `${ACTION_TYPES[type]} — ${e.contactName ?? e.email ?? "unknown contact"} (ENQ-${e.ref}) · workflow step “${label}”`, payload: { ...payload, runId: c.run.id, nodeId: c.node.id }, idempotencyKey: key, status: "pending", dryRun: false }).onConflictDoNothing().returning({ id: actions.id });
   const id = row?.id ?? (await c.db.select({ id: actions.id }).from(actions).where(eq(actions.idempotencyKey, key)))[0].id;
   return { output: { actionId: id, note: "Waiting in the Review Queue. Dynamics is written to only after a person approves and every write gate is open." }, wait: { actionId: id } };
 }

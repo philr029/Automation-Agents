@@ -48,6 +48,19 @@ npm run db:generate # after editing src/db/schema.ts — commit the generated dr
     `sideEffect` (or be stubbed in `executeNode`) so simulations and the Testing Centre stay offline.
 17. **Synthetic test leads are never stored as enquiries.**
 
+18. **Rules never approve Dynamics writes.** `proposeActions` forces approval for `CRM_WRITE_ACTIONS`
+    whatever the rule says. Every CRM proposal stores `basis: basisOf(enquiry)`; `decideAction` refuses
+    a stale one.
+19. **SLA "unknown" is not a pass or a breach.** When Dynamics is unavailable the state is `unknown`.
+20. **Alerts carry no customer details.** `notify()` titles and bodies use ENQ references and a link.
+21. **Allocation recommends.** `recommendOwner` is pure; it never writes an owner anywhere.
+22. **Bank holidays are entered by an administrator**, never hard-coded.
+
+Permissions (`src/lib/session.ts`): `view`, `review`, `export`, `audit`, `automation`, `admin` across
+six roles. Pick the narrowest one for a new page or action. Operations code: `src/engine/{sla,slaRun,
+calendar,allocation,journey}.ts`, `src/modules/notifications`, actions in `src/app/ops-actions.ts`.
+Keep `docs/BACKLOG.md` and `docs/CHANGELOG.md` current in the same change.
+
 ## Suite modules
 
 `src/modules/{workflows,agents,integrations,leads,testing}`; actions in `src/app/suite-actions.ts`;
@@ -65,5 +78,7 @@ remapped for dark mode. Brand assets in `public/brand/` are placeholders: do not
 - Server components and server actions; no client-side data fetching. Forms post to actions in
   `src/app/actions.ts`, which redirect back with `?notice=`.
 - All customer-supplied text is rendered as text (never `dangerouslySetInnerHTML`); emails escape it.
-- Times are stored and displayed in UTC.
+- Times are stored in UTC. Scheduling, day boundaries, SLA clocks and new pages use Europe/London
+  through `src/lib/time.ts` (`fmtLocal`, `dayBounds`, `zonedToUtc`); never do date arithmetic by hand.
+  Older tables still label and show UTC (`fmt`); convert them rather than adding new UTC displays.
 - Add a scenario to `src/mock/scenarios.ts` and a test in `tests/` for every new reconciliation rule.

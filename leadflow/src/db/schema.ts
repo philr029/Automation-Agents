@@ -1,6 +1,7 @@
 import { pgTable, text, integer, boolean, timestamp, jsonb, real, serial, uniqueIndex, index, primaryKey } from "drizzle-orm/pg-core";
 import type { Evidence, Recommendation, NormalisedEvent } from "@/domain/types";
 import type { WorkflowDefinition } from "@/modules/workflows/types";
+import type { SlaResult } from "@/engine/sla";
 
 const ts = (name: string) => timestamp(name, { withTimezone: true, mode: "date" });
 const id = () => text("id").primaryKey().$defaultFn(() => crypto.randomUUID());
@@ -88,6 +89,10 @@ export const enquiries = pgTable("enquiries", {
   inferred: jsonb("inferred").$type<string[]>().notNull().default([]),
   lastReconciledAt: ts("last_reconciled_at"),
   firstReconciledOkAt: ts("first_reconciled_ok_at"),
+  /** First time reconciliation reported this enquiry as missing from Dynamics; with firstReconciledOkAt it identifies recovered enquiries. */
+  everMissingAt: ts("ever_missing_at"),
+  /** Latest SLA evaluation (see src/engine/sla.ts). */
+  sla: jsonb("sla").$type<SlaResult>(),
   resolvedAt: ts("resolved_at"),
   resolvedBy: text("resolved_by"),
   resolution: text("resolution"),
@@ -161,6 +166,8 @@ export const actions = pgTable("actions", {
   decidedAt: ts("decided_at"),
   decisionNote: text("decision_note"),
   executedAt: ts("executed_at"),
+  /** Fingerprint of the enquiry when this was proposed or last reviewed; approval is refused if it no longer matches. */
+  basis: text("basis"),
 }, (t) => [index("actions_status").on(t.status), index("actions_enquiry").on(t.enquiryId)]);
 
 export const automationRules = pgTable("automation_rules", {
@@ -359,3 +366,26 @@ export const testCases = pgTable("test_cases", {
   lastRunAt: ts("last_run_at"),
   lastResult: jsonb("last_result").$type<Record<string, unknown>>(),
 });
+
+/** In-application alerts. One open row per condition (dedupeKey): repeats are counted, not repeated. */
+export const notifications = pgTable("notifications", {
+  id: id(),
+  kind: text("kind").notNull(), // sla_breached | sla_at_risk | source_failed | job_dead | action_failed | approval_expired
+  severity: text("severity").notNull().default("warning"), // info | warning | critical
+  title: text("title").notNull(),
+  body: text("body").notNull().default(""),
+  link: text("link"),
+  entityType: text("entity_type"),
+  entityId: text("entity_id"),
+  department: text("department"),
+  dedupeKey: text("dedupe_key").notNull(),
+  count: integer("count").notNull().default(1),
+  suppressed: integer("suppressed").notNull().default(0),
+  status: text("status").notNull().default("open"), // open | acknowledged
+  firstAt: ts("first_at").notNull().defaultNow(),
+  lastAt: ts("last_at").notNull().defaultNow(),
+  acknowledgedBy: text("acknowledged_by"),
+  acknowledgedAt: ts("acknowledged_at"),
+  cooldownUntil: ts("cooldown_until"),
+  delivery: jsonb("delivery").$type<{ channel: string; at: string; ok: boolean; detail: string }[]>().notNull().default([]),
+}, (t) => [index("notifications_status").on(t.status, t.lastAt), index("notifications_dedupe").on(t.dedupeKey)]);

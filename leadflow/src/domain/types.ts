@@ -132,6 +132,11 @@ export type ActionType = keyof typeof ACTION_TYPES;
 /** Actions that write to Dynamics and therefore sit behind every write gate. */
 export const CRM_WRITE_ACTIONS: ActionType[] = ["create_lead", "create_task"];
 
-export const ROLES = ["admin", "reviewer", "viewer"] as const;
+/** Application roles. Each maps to an Entra app role (see APP_ROLE_MAP in src/lib/session.ts). */
+export const ROLES = ["admin", "automation_admin", "manager", "reviewer", "auditor", "viewer"] as const;
+export const ROLE_LABELS: Record<(typeof ROLES)[number], string> = {
+  admin: "System administrator", automation_admin: "Automation administrator", manager: "Department manager",
+  reviewer: "Lead processing user", auditor: "Auditor", viewer: "Read-only management user",
+};
 export type Role = (typeof ROLES)[number];
 export type SessionUser = { id: string; name: string; email: string; roles: Role[] };

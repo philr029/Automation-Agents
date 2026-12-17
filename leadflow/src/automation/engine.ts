@@ -10,12 +10,23 @@ import { getAppToken } from "@/lib/tokens";
 import { assignRoles } from "@/engine/ingest";
 import { reconcile } from "@/engine/reconcile";
 import { buildContext, upsertCrm } from "@/engine/sync";
+import { recommendOwner } from "@/engine/allocation";
+import { notify } from "@/modules/notifications";
+import { sha256 } from "@/lib/crypto";
+import type { CrmOwner } from "@/domain/types";
 
 const { actions, automationRules, enquiries, sourceEvents, eventRefs, sources, crmRecords } = schema;
 type Enquiry = typeof enquiries.$inferSelect;
 type Action = typeof actions.$inferSelect;
 
 const fill = (tpl: string, e: Enquiry) => tpl.replace(/\{\{(\w+)\}\}/g, (_, k: string) => String(({ ref: `ENQ-${e.ref}`, contactName: e.contactName ?? "unknown contact", company: e.company ?? "", email: e.email ?? "", phone: e.phone ?? "", source: e.originalSource, department: e.department ?? "", form: e.formName ?? "", description: (e.description ?? "").slice(0, 1500) } as Record<string, string>)[k] ?? "")).trim();
+
+/** What a reviewer saw when a proposal was made. If any of it changes, the proposal must be looked at again before it can be approved. */
+export const basisOf = (e: Pick<Enquiry, "status" | "dynamicsLeadId" | "contactName" | "email" | "phone" | "company" | "category">) =>
+  sha256([e.status, e.dynamicsLeadId ?? "", e.contactName ?? "", e.email ?? "", e.phone ?? "", e.company ?? "", e.category].join("|")).slice(0, 32);
+
+/** Rule triggers that are not enquiry statuses. */
+export const SLA_TRIGGERS = { sla_at_risk: "SLA at risk", sla_breached: "SLA breached" } as const;
 
 /**
  * Evaluate rules for enquiries and record what each rule proposes. Nothing here writes to any
@@ -27,12 +38,22 @@ export async function proposeActions(db: Db, enquiryIds: string[], now = new Dat
   if (st.automation.killSwitch || !enquiryIds.length) return 0;
   const rules = (await db.select().from(automationRules).where(eq(automationRules.enabled, true))).sort((a, b) => a.sortOrder - b.sortOrder);
   const rows = await db.select().from(enquiries).where(inArray(enquiries.id, enquiryIds));
+  // Loaded once, and only if an owner recommendation is needed.
+  let alloc: { owners: Map<string, CrmOwner>; open: Map<string, number> } | undefined;
+  const allocation = async () => {
+    if (alloc) return alloc;
+    const recs = await db.select({ entity: crmRecords.entity, id: crmRecords.id, data: crmRecords.data }).from(crmRecords).where(inArray(crmRecords.entity, ["owner", "lead"]));
+    const open = new Map<string, number>();
+    for (const r of recs) { const l = r.data as unknown as CrmLead; if (r.entity === "lead" && l.state === "open" && l.ownerId) open.set(l.ownerId, (open.get(l.ownerId) ?? 0) + 1); }
+    return (alloc = { owners: new Map(recs.filter((r) => r.entity === "owner").map((r) => [r.id, r.data as unknown as CrmOwner])), open });
+  };
   let n = 0;
   for (const e of rows) {
     if (e.resolvedAt) continue;
     for (const r of rules) {
       const c = r.conditions;
-      if (r.trigger !== "any" && r.trigger !== e.status) continue;
+      if (r.trigger in SLA_TRIGGERS) { if (e.sla?.state !== r.trigger.slice(4)) continue; }
+      else if (r.trigger !== "any" && r.trigger !== e.status) continue;
       if (r.trigger === "any" && !EXCEPTION_STATUSES.includes(e.status as EnquiryStatus)) continue;
       if (c.department && c.department !== e.department) continue;
       if (c.originalSource && c.originalSource !== e.originalSource) continue;
@@ -49,14 +70,16 @@ export async function proposeActions(db: Db, enquiryIds: string[], now = new Dat
         const parts = (e.contactName ?? "").trim().split(/\s+/);
         payload = { firstName: parts.length > 1 ? parts.slice(0, -1).join(" ") : undefined, lastName: parts.at(-1) || e.email || "Unknown", email: e.email, phone: e.phone, company: e.company, subject: fill(String(p.subject ?? "{{form}} enquiry ({{ref}})"), e), description: (e.description ?? "").slice(0, 1900), sourceRef: `ENQ-${e.ref}` };
       } else if (type === "assign_owner") {
-        payload = { department: e.department, suggestedOwnerIds: st.crm.departmentOwners[e.department ?? ""] ?? [], leadId: e.dynamicsLeadId };
+        const { owners, open } = await allocation(), rec = recommendOwner(e, st, owners, open);
+        payload = { department: e.department, recommendedOwnerId: rec.ownerId, recommendedOwner: rec.ownerName ?? "no recommendation", reasoning: rec.reasons.join(" "), notSuggested: rec.skipped, suggestedOwnerIds: st.crm.departmentOwners[e.department ?? ""] ?? [], leadId: e.dynamicsLeadId };
       } else if (type === "notify" || type === "escalate") {
         payload = { to: (p.recipients as string[] | undefined) ?? st.reports.recipients, subject: fill(String(p.subject ?? "LeadFlow: {{ref}} needs attention"), e), status: e.status };
       } else continue;
-      const auto = !r.requiresApproval && !r.dryRun;
+      // A rule can never approve its own Dynamics write, whatever its row says: those always wait for a person.
+      const auto = !r.requiresApproval && !r.dryRun && !CRM_WRITE_ACTIONS.includes(type);
       const [ins] = await db.insert(actions).values({
         enquiryId: e.id, type, ruleId: r.id, summary: `${ACTION_TYPES[type]} — ${e.contactName ?? e.email ?? "unknown contact"} (ENQ-${e.ref}) · rule “${r.name}”`, payload,
-        idempotencyKey: `rule:${r.id}:${e.id}`, dryRun: r.dryRun, status: r.dryRun ? "dry_run" : auto ? "approved" : "pending",
+        idempotencyKey: `rule:${r.id}:${e.id}`, basis: basisOf(e), createdAt: now, dryRun: r.dryRun, status: r.dryRun ? "dry_run" : auto ? "approved" : "pending",
         ...(auto ? { decidedBy: `rule:${r.name}`, decidedAt: now } : {}),
       }).onConflictDoNothing().returning({ id: actions.id });
       if (ins) n++;
@@ -99,6 +122,7 @@ export async function executeAction(db: Db, actionId: string, actor: string, now
   const finish = async (status: Action["status"], message: string, result?: Record<string, unknown>, retryable = false): Promise<ExecOutcome> => {
     await db.update(actions).set({ status, error: status === "executed" || status === "superseded" ? null : message, result: result ?? null, executedAt: status === "executed" ? now : null }).where(eq(actions.id, a.id));
     await audit(db, actor, `action.${status}`, { type: "action", id: a.id }, { type: a.type, enquiryId: a.enquiryId, message, ...(result ?? {}) });
+    if (status === "failed" && !retryable) await notify(db, { kind: "action_failed", severity: "critical", title: `An approved ${a.type.replaceAll("_", " ")} could not be completed`, body: message, link: "/review?tab=failed", entity: { type: "action", id: a.id }, dedupeKey: `action:${a.id}` }, now);
     if (a.enquiryId && status === "failed" && !retryable)
       await db.update(enquiries).set({ status: "synchronisation_failure", explanation: `An approved ${a.type.replace("_", " ")} could not be completed: ${message}` }).where(eq(enquiries.id, a.enquiryId));
     return { status, message, retryable };
@@ -164,10 +188,26 @@ export async function executeAction(db: Db, actionId: string, actor: string, now
   }
 }
 
-export async function decideAction(db: Db, actionId: string, decision: "approved" | "rejected", actor: string, note?: string) {
-  const [row] = await db.update(actions).set({ status: decision, decidedBy: actor, decidedAt: new Date(), decisionNote: note?.slice(0, 500) })
+export type DecideResult = { row: Action; stale?: undefined } | { row?: undefined; stale: string } | null;
+
+/**
+ * Record a reviewer's decision. An approval is refused when the enquiry has changed since the proposal was made
+ * or last reviewed: the fingerprint is refreshed, the item stays in the queue, and the reviewer must look again.
+ */
+export async function decideAction(db: Db, actionId: string, decision: "approved" | "rejected", actor: string, note?: string): Promise<DecideResult> {
+  if (decision === "approved") {
+    const [a] = await db.select().from(actions).where(eq(actions.id, actionId));
+    const [e] = a?.enquiryId ? await db.select().from(enquiries).where(eq(enquiries.id, a.enquiryId)) : [];
+    if (a?.status === "pending" && a.basis && e && basisOf(e) !== a.basis) {
+      const msg = `ENQ-${e.ref} has changed since this was proposed (it is now “${e.status.replaceAll("_", " ")}”). Check the values again, then approve or reject.`;
+      await db.update(actions).set({ basis: basisOf(e), error: msg }).where(eq(actions.id, a.id));
+      await audit(db, actor, "action.stale_refused", { type: "action", id: a.id }, { type: a.type, enquiryId: a.enquiryId, status: e.status });
+      return { stale: msg };
+    }
+  }
+  const [row] = await db.update(actions).set({ status: decision, decidedBy: actor, decidedAt: new Date(), decisionNote: note?.slice(0, 500), error: null })
     .where(and(eq(actions.id, actionId), eq(actions.status, "pending"))).returning();
   if (!row) return null;
   await audit(db, actor, `action.${decision}`, { type: "action", id: actionId }, { type: row.type, enquiryId: row.enquiryId, note });
-  return row;
+  return { row };
 }

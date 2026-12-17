@@ -2,9 +2,10 @@ import { and, desc, eq, gte, ilike, inArray, isNull, lte, or, sql, type SQL } fr
 import { type Db, schema } from "@/db/client";
 import { EXCEPTION_STATUSES, type CrmLead } from "@/domain/types";
 import { getSettings } from "./store";
+import { localDay } from "./time";
 
 const { enquiries, sourceEvents, sources, actions, crmRecords } = schema;
-export type Filters = { from?: Date; to?: Date; source?: string; department?: string; status?: string[]; q?: string; flag?: string; page?: number; unresolved?: boolean };
+export type Filters = { from?: Date; to?: Date; source?: string; department?: string; status?: string[]; q?: string; flag?: string; page?: number; unresolved?: boolean; sla?: string[]; recovered?: boolean };
 type SP = Record<string, string | string[] | undefined>;
 const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) || undefined;
 
@@ -18,6 +19,7 @@ export function parseFilters(sp: SP, defaults: { days?: number } = {}): Filters 
     days, from: from ?? (one(sp.all) ? undefined : new Date(Date.now() - days * 86400_000)), to: toDay ? new Date(toDay.getTime() + 86400_000) : undefined,
     source: one(sp.source)?.slice(0, 40), department: one(sp.department)?.slice(0, 80), status: status.length ? status : undefined,
     q: one(sp.q)?.slice(0, 100), flag: one(sp.flag)?.slice(0, 40), page: Math.max(1, Number(one(sp.page)) || 1),
+    sla: one(sp.sla)?.split(",").filter((x) => /^[a-z_]+$/.test(x)).slice(0, 7) || undefined, recovered: one(sp.recovered) === "1" || undefined,
   };
 }
 
@@ -29,6 +31,8 @@ function where(f: Filters): SQL | undefined {
   if (f.department) c.push(eq(enquiries.department, f.department));
   if (f.status) c.push(inArray(enquiries.status, f.status));
   if (f.unresolved) c.push(isNull(enquiries.resolvedAt));
+  if (f.sla?.length) c.push(inArray(sql`${enquiries.sla}->>'state'`, f.sla));
+  if (f.recovered) c.push(sql`${enquiries.everMissingAt} is not null and ${enquiries.firstReconciledOkAt} is not null and ${enquiries.status} in ('successfully_reconciled','existing_customer_enquiry')`);
   if (f.flag) c.push(sql`${enquiries.flags} @> ${JSON.stringify([f.flag])}::jsonb`);
   if (f.q) {
     const like = `%${f.q.replace(/[%_\\]/g, (m) => `\\${m}`)}%`, ref = f.q.match(/^(?:ENQ-)?(\d+)$/i)?.[1];
@@ -49,7 +53,7 @@ export async function listEnquiries(db: Db, f: Filters, limit = PAGE_SIZE) {
 
 export async function dashboard(db: Db, f: Filters) {
   const w = where(f), st = await getSettings(db);
-  const rows = await db.select({ id: enquiries.id, status: enquiries.status, source: enquiries.originalSource, department: enquiries.department, submittedAt: enquiries.submittedAt, flags: enquiries.flags, validation: enquiries.validation, leadId: enquiries.dynamicsLeadId, resolvedAt: enquiries.resolvedAt }).from(enquiries).where(w);
+  const rows = await db.select({ id: enquiries.id, status: enquiries.status, source: enquiries.originalSource, department: enquiries.department, submittedAt: enquiries.submittedAt, flags: enquiries.flags, validation: enquiries.validation, leadId: enquiries.dynamicsLeadId, resolvedAt: enquiries.resolvedAt, sla: enquiries.sla, everMissingAt: enquiries.everMissingAt, okAt: enquiries.firstReconciledOkAt }).from(enquiries).where(w);
   const ids = rows.map((r) => r.id);
   const evs = ids.length ? await db.select({ sourceId: sourceEvents.sourceId, n: sql<number>`count(*)::int`, dup: sql<number>`count(*) filter (where ${sourceEvents.role} = 'duplicate_notification')::int` }).from(sourceEvents).where(inArray(sourceEvents.enquiryId, ids)).groupBy(sourceEvents.sourceId) : [];
   const srcs = await db.select().from(sources).orderBy(sources.name);
@@ -64,7 +68,26 @@ export async function dashboard(db: Db, f: Filters) {
   const lags = rows.filter((r) => r.leadId && created.has(r.leadId)).map((r) => (created.get(r.leadId!)! - r.submittedAt.getTime()) / 60000).filter((x) => x >= 0);
   const departments = [...new Set((await db.selectDistinct({ d: enquiries.department }).from(enquiries)).map((r) => r.d).filter(Boolean))] as string[];
   const failing = srcs.filter((s) => s.enabled && s.status === "failed");
+  // ---- SLA: counted from the stored evaluation of each enquiry, so every figure opens the enquiries behind it ----
+  const slaCount: Record<string, number> = {};
+  for (const r of rows) if (r.sla) slaCount[r.sla.state] = (slaCount[r.sla.state] ?? 0) + 1;
+  const decidedSla = (slaCount.met ?? 0) + (slaCount.met_late ?? 0) + (slaCount.breached ?? 0);
+  const leadMins = rows.map((r) => r.sla?.milestones.find((m) => m.key === "lead" && m.achievedAt)?.elapsedMinutes).filter((x): x is number => x != null);
+  const recovered = rows.filter((r) => r.everMissingAt && r.okAt && (r.status === "successfully_reconciled" || r.status === "existing_customer_enquiry")).length;
+  const tz = st.scheduling.timezone, perDay = new Map<string, { total: number; exceptions: number }>();
+  for (const r of rows) {
+    const k = localDay(r.submittedAt, tz), d = perDay.get(k) ?? { total: 0, exceptions: 0 };
+    d.total++; if ((EXCEPTION_STATUSES as string[]).includes(r.status) && !r.resolvedAt) d.exceptions++;
+    perDay.set(k, d);
+  }
+  const reviewWhere = and(sql`${actions.decidedAt} is not null`, sql`${actions.decidedBy} not like 'rule:%'`, f.from ? gte(actions.decidedAt, f.from) : undefined, f.to ? lte(actions.decidedAt, f.to) : undefined);
+  const [{ n: reviews }] = await db.select({ n: sql<number>`count(*)::int` }).from(actions).where(reviewWhere);
+  const [{ n: openAlerts }] = await db.select({ n: sql<number>`count(*)::int` }).from(schema.notifications).where(eq(schema.notifications.status, "open"));
+  const gross = rows.length * st.metrics.minutesSavedPerEnquiry, reviewCost = reviews * st.metrics.minutesPerReview;
   return {
+    sla: { counts: slaCount, decided: decidedSla, compliance: decidedSla ? (slaCount.met ?? 0) / decidedSla : null, avgLeadMinutes: leadMins.length ? leadMins.reduce((a, b) => a + b, 0) / leadMins.length : null, leadSample: leadMins.length },
+    recovered, openAlerts, reviews, trend: [...perDay.entries()].sort((a, b) => a[0].localeCompare(b[0])).map(([day, v]) => ({ day, ...v })),
+    saving: { grossMinutes: gross, reviewMinutes: reviewCost, netMinutes: Math.max(0, gross - reviewCost), minutesPerReview: st.metrics.minutesPerReview },
     unique: rows.length, events: evs.reduce((s, e) => s + e.n, 0), duplicates: evs.reduce((s, e) => s + e.dup, 0),
     byStatus, bySource: Object.entries(bySource).sort((a, b) => b[1] - a[1]),
     byConnection: srcs.filter((s) => s.kind !== "dataverse").map((s) => ({ source: s, events: evs.find((e) => e.sourceId === s.id)?.n ?? 0 })),

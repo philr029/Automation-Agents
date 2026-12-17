@@ -11,6 +11,9 @@ import { CATEGORIES, type Category, type CrmLead, type CrmTask } from "@/domain/
 import { normEmail, normPhone, nameSimilarity } from "@/lib/normalise";
 import { enquiryDetail } from "@/lib/queries";
 import { can, requireUser } from "@/lib/session";
+import { buildJourney, type JourneyKind } from "@/engine/journey";
+import { SLA_STATES } from "@/engine/sla";
+import { fmtLocal } from "@/lib/time";
 
 export const metadata = { title: "Enquiry" };
 
@@ -24,6 +27,9 @@ export default async function EnquiryPage({ params, searchParams }: { params: Pr
   const lead = d.crm.find((r) => r.entity === "lead" && r.id === e.dynamicsLeadId)?.data as unknown as CrmLead | undefined;
   const others = d.crm.filter((r) => r.entity !== "task" && r.id !== e.dynamicsLeadId);
   const tasks = d.crm.filter((r) => r.entity === "task").map((r) => r.data as unknown as CrmTask);
+  const tz = (await getSettings(await getDb())).scheduling.timezone;
+  const journey = buildJourney({ enquiry: e, events: d.events.map(({ ev, sourceName }) => ({ id: ev.id, occurredAt: ev.occurredAt, role: ev.role, ingestionChannel: ev.ingestionChannel, sourceName: sourceName ?? "Unknown source" })), lead, tasks, ownerName: lead?.ownerId ? d.owners.get(lead.ownerId) : undefined, actions: d.actions, sla: e.sla });
+  const KIND: Record<JourneyKind, [string, string]> = { observed: ["Observed", "ok"], inferred: ["Inferred", "warn"], expected: ["Expected", "info"], missing: ["Overdue", "bad"] };
   const eq = (a?: string | null, b?: string | null, kind?: "email" | "phone" | "name") =>
     !a || !b ? null : kind === "email" ? normEmail(a) === normEmail(b) : kind === "phone" ? normPhone(a) === normPhone(b) : nameSimilarity(a, b) >= 0.8;
   const compare: [string, string | null | undefined, string | null | undefined, boolean | null][] = [
@@ -69,6 +75,15 @@ export default async function EnquiryPage({ params, searchParams }: { params: Pr
             {e.inferred.length > 0 && <p className="mt-3 text-xs text-amber-800">Inferred rather than supplied by the source: {e.inferred.join(", ")}.</p>}
           </Card>
 
+          <Card title="Journey">
+            <p className="mb-3 text-xs text-slate-500">Observed steps carry a time recorded by a system. Inferred steps are deduced by LeadFlow and say how. Expected steps are targets from the SLA policy or a task due date. Times are UK time.</p>
+            <ol className="space-y-2">{journey.map((j) => (
+              <li key={j.key} className={`border-l-2 pl-3 text-sm ${j.kind === "missing" ? "border-red-400" : j.kind === "observed" ? "border-emerald-400" : "border-slate-300 border-dashed"}`}>
+                <div className="flex flex-wrap items-center gap-2"><span className="font-medium">{j.label}</span><Badge tone={KIND[j.kind][1]}>{KIND[j.kind][0]}</Badge><span className="text-xs text-slate-500">{j.at ? fmtLocal(j.at, tz) : "no time recorded"} · {j.source}</span></div>
+                <div className="text-xs text-slate-600">{j.detail}</div>
+              </li>))}</ol>
+          </Card>
+
           <Card title="Evidence">
             {e.evidence.length ? <ul className="space-y-2 text-sm">{e.evidence.map((x, i) => (<li key={i}><span className="font-medium">{x.label}:</span> {x.detail}{x.ref && <span className="ml-1 font-mono text-xs text-slate-400">{x.ref}</span>}</li>))}</ul> : <p className="text-sm text-slate-500">No supporting records were found.</p>}
           </Card>
@@ -105,6 +120,14 @@ export default async function EnquiryPage({ params, searchParams }: { params: Pr
           <Card title="Recommended actions">
             <div className="space-y-3">{d.actions.map((a) => <ActionCard key={a.id} a={a} canReview={review} returnTo={`/enquiries/${e.id}`} />)}</div>
             {!d.actions.length && <p className="text-sm text-slate-500">No automation rule has proposed anything for this enquiry.</p>}
+          </Card>
+          <Card title="Service level">
+            {e.sla ? <>
+              <div className="flex flex-wrap items-center gap-2 text-sm"><Badge tone={SLA_STATES[e.sla.state].tone}>{SLA_STATES[e.sla.state].label}</Badge><span className="text-slate-600">Policy “{e.sla.policyName}” · {e.sla.businessHours ? "working hours" : "elapsed time"}</span></div>
+              {e.sla.note && <p className="mt-2 text-sm text-slate-700">{e.sla.note}</p>}
+              <ul className="mt-2 space-y-1.5 text-sm">{e.sla.milestones.map((m) => <li key={m.key}><span className="font-medium">{m.label}</span> <Badge tone={SLA_STATES[m.state].tone}>{SLA_STATES[m.state].label}</Badge><div className="text-xs text-slate-600">Due {fmtLocal(m.dueAt, tz)}{m.achievedAt ? ` · done ${fmtLocal(m.achievedAt, tz)}` : ""} · {m.note}</div></li>)}</ul>
+              <p className="mt-2 text-xs text-slate-500">Evaluated {fmtLocal(e.sla.evaluatedAt, tz)} UK time.</p>
+            </> : <p className="text-sm text-slate-500">Not evaluated yet. SLA clocks are evaluated every 15 minutes.</p>}
           </Card>
           <Card title="Validation results">
             <ul className="space-y-1 text-sm">{e.validation.map((v) => <li key={v.field} className="flex items-start gap-2"><Badge tone={v.ok ? "ok" : "warn"}>{v.ok ? "OK" : "Check"}</Badge><span><span className="font-medium">{v.field}</span>: {v.message}</span></li>)}</ul>

@@ -17,7 +17,7 @@ export default async function Reports({ searchParams }: { searchParams: Promise<
   const yesterday = isoDay(1);
   return (
     <>
-      <PageHeader title="Daily Reports" description={`A summary of each day is generated at ${String(st.sendHourUtc).padStart(2, "0")}:00 UTC and emailed through Microsoft 365 to ${st.recipients.length ? st.recipients.join(", ") : "nobody yet — add recipients in Administration"}.`} />
+      <PageHeader title="Daily Reports" description={`A summary of each day is generated at ${String(st.sendHourLocal).padStart(2, "0")}:00 UK time and emailed through Microsoft 365 to ${st.recipients.length ? st.recipients.join(", ") : "nobody yet — add recipients in Administration"}.`} />
       <Notice text={sp.notice} />
       {can(user, "review") && (
         <Card title="Generate a report" className="mb-4">
@@ -33,7 +33,7 @@ export default async function Reports({ searchParams }: { searchParams: Promise<
         {rows.map((r) => { const d = r.data as unknown as DailyReport, [label, tone] = DELIVERY[r.delivery] ?? [r.delivery, "muted"]; return (
           <tr key={r.id}><td className="td"><Link className="link" href={`/reports/${r.id}`}>{r.reportDate}</Link></td><td className="td whitespace-nowrap">{fmt(r.generatedAt)}</td><td className="td">{d.totals.uniqueEnquiries}</td><td className="td">{d.outstanding.length}</td>
             <td className="td">{d.complete ? <Badge tone="ok">Complete</Badge> : <Badge tone="bad">Incomplete — source failure</Badge>}</td><td className="td"><Badge tone={tone}>{label}</Badge><div className="text-xs text-slate-500">{r.deliveryDetail}</div></td>
-            <td className="td"><a className="link" href={`/api/reports/${r.id}/csv`}>CSV</a></td></tr>
+            <td className="td">{can(user, "export") ? <a className="link" href={`/api/reports/${r.id}/csv`}>CSV</a> : "—"}</td></tr>
         ); })}
       </Table>
     </>

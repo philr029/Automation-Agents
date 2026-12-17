@@ -7,6 +7,7 @@ import { ThemeSwitch } from "@/components/theme-switch";
 import { brand, type ThemeChoice } from "@/lib/brand";
 import { env } from "@/lib/env";
 import { requireUser } from "@/lib/session";
+import { ROLE_LABELS } from "@/domain/types";
 import { getSettings } from "@/lib/store";
 
 export const dynamic = "force-dynamic";
@@ -15,6 +16,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   const user = await requireUser("view");
   const db = await getDb();
   const [{ n: pending }] = await db.select({ n: sql<number>`count(*)::int` }).from(schema.actions).where(eq(schema.actions.status, "pending"));
+  const [{ n: alerts }] = await db.select({ n: sql<number>`count(*)::int` }).from(schema.notifications).where(eq(schema.notifications.status, "open"));
   const srcs = await db.select({ mode: schema.sources.mode, status: schema.sources.status, enabled: schema.sources.enabled, name: schema.sources.name }).from(schema.sources);
   const mock = srcs.filter((s) => s.mode === "mock").length, failing = srcs.filter((s) => s.enabled && s.status === "failed");
   const st = await getSettings(db);
@@ -23,7 +25,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   const footer = (
     <div className="border-t border-line px-4 py-3 text-xs text-ink-2">
       <div className="flex items-center justify-between gap-2">
-        <div className="min-w-0"><div className="truncate font-medium text-ink">{user.name || user.email}</div><div className="truncate">{user.roles.join(", ")} · {env.leadflowEnv}</div></div>
+        <div className="min-w-0"><div className="truncate font-medium text-ink">{user.name || user.email}</div><div className="truncate">{user.roles.map((r) => ROLE_LABELS[r]).join(", ")} · {env.leadflowEnv}</div></div>
         <ThemeSwitch current={theme} />
       </div>
       <form action="/api/auth/logout" method="post" className="mt-2"><button className="underline hover:text-ink">Sign out</button></form>
@@ -34,10 +36,10 @@ export default async function AppLayout({ children }: { children: React.ReactNod
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-lg focus:bg-surface focus:px-3 focus:py-2 focus:text-sm">Skip to content</a>
       <aside className="sticky top-0 hidden h-screen w-60 shrink-0 flex-col border-r border-line bg-surface lg:flex">
         <div className="border-b border-line px-4 py-3.5"><Logo /></div>
-        <Nav pending={pending} />
+        <Nav pending={pending} alerts={alerts} />
         {footer}
       </aside>
-      <MobileNav pending={pending} footer={footer}><Logo compact /></MobileNav>
+      <MobileNav pending={pending} alerts={alerts} footer={footer}><Logo compact /></MobileNav>
       <div className="min-w-0 flex-1">
         {mock > 0 && <div className="border-b border-amber-300 bg-amber-100 px-4 py-1.5 text-xs font-medium text-amber-900 lg:px-6">MOCK DATA — {mock} of {srcs.length} source connections use synthetic records. Nothing shown from them comes from a real system.</div>}
         {st.automation.killSwitch && <div className="border-b border-red-300 bg-red-100 px-4 py-1.5 text-xs font-medium text-red-900 lg:px-6">EMERGENCY STOP ENGAGED — automation rules and live workflow runs are not proposing or executing anything.</div>}

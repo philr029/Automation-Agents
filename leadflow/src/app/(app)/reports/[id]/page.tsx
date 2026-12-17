@@ -5,12 +5,12 @@ import { getDb, schema } from "@/db/client";
 import { Badge, BarList, Card, Notice, PageHeader, Stat, StatusBadge, Table, fmt, sourceLabel } from "@/components/ui";
 import { ENQUIRY_STATUSES, type EnquiryStatus } from "@/domain/types";
 import type { DailyReport } from "@/reports/daily";
-import { requireUser } from "@/lib/session";
+import { can, requireUser } from "@/lib/session";
 
 export const metadata = { title: "Daily Report" };
 
 export default async function Report({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ notice?: string }> }) {
-  await requireUser("view");
+  const user = await requireUser("view");
   const { id } = await params, { notice } = await searchParams;
   const [row] = /^[0-9a-f-]{36}$/.test(id) ? await (await getDb()).select().from(schema.reports).where(eq(schema.reports.id, id)) : [];
   if (!row) notFound();
@@ -18,7 +18,7 @@ export default async function Report({ params, searchParams }: { params: Promise
   return (
     <>
       <PageHeader title={`Daily report · ${r.date}`} description={`Generated ${fmt(r.generatedAt)} UTC · ${row.deliveryDetail ?? row.delivery}`}>
-        <a className="btn" href={`/api/reports/${row.id}/csv`}>Export CSV</a><Link className="btn" href="/reports">All reports</Link>
+        {can(user, "export") && <a className="btn" href={`/api/reports/${row.id}/csv`}>Export CSV</a>}<Link className="btn" href="/reports">All reports</Link>
       </PageHeader>
       <Notice text={notice} />
       {!r.complete && <Notice tone="bad" text={`This report is incomplete. These sources could not be checked: ${r.sourceFailures.map((f) => f.name).join(", ")}. Figures below exclude anything they would have supplied; zero does not mean none.`} />}

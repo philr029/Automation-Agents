@@ -46,6 +46,18 @@ Optional, any time after Phase 1 and separate approval: AI suggestions.
 
 ## Go-live checklist
 
+Added December 2026 (details and owners in [BACKLOG](BACKLOG.md)):
+
+- [ ] SLA targets, working hours and next year's bank holidays agreed and entered
+- [ ] Users assigned to the six app roles; export and audit roles limited to those who need them
+- [ ] Separate Entra app registration for background access
+- [ ] Alert recipients set; email alert delivery tested from a non-mock deployment
+- [ ] Audit-log retention period decided
+- [ ] Emergency stop tested by an automation administrator and released by a system administrator
+- [ ] Platform timer calls the scheduler at least every five minutes
+- [ ] DAST scan run and findings resolved
+
+
 **Security and compliance**
 - [ ] DPIA completed; processing recorded; retention periods agreed with the DPO
 - [ ] Application permissions verified: mailbox scope via Exchange RBAC (`Test-ServicePrincipalAuthorization`), no tenant-wide mail grant, Dataverse custom role, no admin roles

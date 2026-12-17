@@ -12,7 +12,7 @@ export const metadata = { title: "Workflows" };
 export const dynamic = "force-dynamic";
 
 export default async function Workflows({ searchParams }: { searchParams: Promise<Record<string, string>> }) {
-  const user = await requireUser("view"), sp = await searchParams, db = await getDb(), admin = can(user, "admin");
+  const user = await requireUser("view"), sp = await searchParams, db = await getDb(), admin = can(user, "automation");
   const rows = await db.select().from(schema.workflows).orderBy(schema.workflows.name);
   const since = daysAgo(7);
   const counts = await db.select({ workflowId: schema.workflowRuns.workflowId, status: schema.workflowRuns.status, n: sql<number>`count(*)::int`, last: sql<Date>`max(${schema.workflowRuns.createdAt})` })

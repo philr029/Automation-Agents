@@ -53,10 +53,10 @@ npm run dev          # http://localhost:3000
 
 No configuration is needed: an embedded PostgreSQL-compatible database is created in `.data/`,
 mock sources are seeded, and the scheduler runs in-process. Sign in through the development page
-as Administrator, Reviewer or Viewer. Delete `.data/` to start again.
+in any of the six roles. Delete `.data/` to start again.
 
 ```bash
-npm test             # 42 tests, in-memory database, no network
+npm test             # 106 tests, in-memory database, no network
 npm run typecheck
 npm run lint
 npm run build
@@ -92,6 +92,18 @@ docs/              architecture, security, integrations, deployment, runbook and
 
 | Document | For |
 | --- | --- |
+| [BACKLOG](docs/BACKLOG.md) | **Readiness tracker**: built, partial, mock-only, awaiting credentials; prioritised backlog |
+| [CHANGELOG](docs/CHANGELOG.md) | What changed in each increment |
+| [AUTOMATION-RULES](docs/AUTOMATION-RULES.md) | Rules, SLA policies, calendar, allocation, approvals, alerts, schedules |
+| [USER-GUIDE](docs/USER-GUIDE.md) | Day-to-day use for lead processing staff |
+| [API](docs/API.md) | The HTTP endpoints and how each is authenticated |
+| [DATA-RETENTION](docs/DATA-RETENTION.md) | What is stored, for how long, and what deletes it |
+| [DATA-FLOWS](docs/DATA-FLOWS.md) | Data flow diagrams |
+| [THREAT-MODEL](docs/THREAT-MODEL.md) | Threats and controls |
+| [BACKUP-RECOVERY](docs/BACKUP-RECOVERY.md) | Backup, restore and rollback procedures |
+| [ENTRA-APP-REGISTRATION](docs/ENTRA-APP-REGISTRATION.md) · [GRAPH-PERMISSIONS](docs/GRAPH-PERMISSIONS.md) · [DATAVERSE-PERMISSIONS](docs/DATAVERSE-PERMISSIONS.md) | Microsoft setup guides |
+| [DYNAMICS-TRIAL-SETUP](docs/DYNAMICS-TRIAL-SETUP.md) | Setting up a development Dynamics environment |
+| [SOURCE-CONNECTORS](docs/SOURCE-CONNECTORS.md) | Setting up each lead source |
 | [ROADMAP](docs/ROADMAP.md) | What is built, what comes next, and what needs credentials, licences or infrastructure |
 | [WORKFLOWS](docs/WORKFLOWS.md) | Building, publishing, running and rolling back workflows |
 | [AI-AGENTS](docs/AI-AGENTS.md) | What agents may do, when a model is used, injection defences |

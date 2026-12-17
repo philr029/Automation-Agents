@@ -136,6 +136,7 @@ export async function reconcile(db: Db, opts: { ids?: string[]; from?: Date; to?
       dynamicsLeadId: match?.lead.id ?? null, dynamicsContactId: contact?.id ?? null, dynamicsAccountId: account?.id ?? contact?.accountId ?? null,
       dynamicsTaskIds: d.taskIds, assignedOwner: d.ownerName ?? null, lastReconciledAt: now,
       firstReconciledOkAt: e.firstReconciledOkAt ?? (d.status === "successfully_reconciled" || d.status === "existing_customer_enquiry" ? now : null),
+      everMissingAt: e.everMissingAt ?? (d.status === "missing_dynamics_record" || d.status === "missing_dynamics_task" ? now : null),
     }).where(eq(enquiries.id, e.id));
     if (changed) {
       summary.changed++;

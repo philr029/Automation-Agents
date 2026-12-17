@@ -17,7 +17,7 @@ function SourceForm({ s, kind }: { s?: SourceRow; kind: string }) {
     <form action={saveSource} className="grid gap-3 md:grid-cols-2">
       {s && <input type="hidden" name="id" value={s.id} />}<input type="hidden" name="kind" value={kind} />
       <Field label="Name"><input name="name" className="input" required minLength={2} maxLength={120} defaultValue={s?.name} /></Field>
-      <Field label="Key" hint="Used in the webhook address. Lowercase letters, digits, hyphens."><input name="key" className="input font-mono" required pattern="[a-z0-9-]{2,64}" defaultValue={s?.key} /></Field>
+      <Field label="Key" hint="Used in the webhook address. Lowercase letters, digits, hyphens."><input name="key" className="input font-mono" required pattern="[a-z0-9\-]{2,64}" defaultValue={s?.key} /></Field>
       <Field label="Mode"><select name="mode" className="input" defaultValue={s?.mode ?? (env.isProd ? "live" : "mock")}><option value="live">Live</option>{!env.isProd && <option value="mock">Mock (synthetic data)</option>}</select></Field>
       <Field label="Check every (minutes)"><input name="pollMinutes" type="number" min={1} max={1440} className="input" defaultValue={s?.pollMinutes ?? 15} /></Field>
       <Field label="Department (optional)"><input name="department" className="input" maxLength={80} defaultValue={s?.department ?? ""} /></Field>

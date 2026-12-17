@@ -47,14 +47,67 @@ export const settingsSchema = z.object({
   reports: z.object({
     recipients: z.array(z.string().email()).default([]),
     senderMailbox: z.string().default(""),
-    sendHourUtc: z.number().min(0).max(23).default(7),
+    /** Deprecated: read once to carry an existing value over to sendHourLocal. */
+    sendHourUtc: z.number().min(0).max(23).optional(),
+    /** Hour of the day, in the scheduling time zone, after which the previous day's report is generated. */
+    sendHourLocal: z.number().min(0).max(23).default(7),
+  }).prefault({}),
+  /** All timetables (reports, daily jobs, working hours) are worked out in this IANA zone. */
+  scheduling: z.object({ timezone: z.string().default("Europe/London") }).prefault({}),
+  sla: z.object({
+    enabled: z.boolean().default(true),
+    calendar: z.object({
+      workDays: z.array(z.number().int().min(0).max(6)).default([1, 2, 3, 4, 5]),
+      start: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/).default("09:00"),
+      end: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/).default("17:30"),
+      /** Bank holidays and closures, YYYY-MM-DD. Entered by an administrator; nothing is assumed. */
+      holidays: z.array(z.string().regex(/^\d{4}-\d{2}-\d{2}$/)).default([]),
+    }).prefault({}),
+    /** The most specific matching policy applies; "default" is the fallback. Targets are placeholders until the business agrees them. */
+    policies: z.array(z.object({
+      id: z.string().min(1).max(40), name: z.string().min(1).max(80),
+      department: z.string().optional(), originalSource: z.string().optional(), category: z.string().optional(),
+      /** Working (or elapsed) minutes allowed for a Dynamics lead to exist. */
+      leadMinutes: z.number().min(1).max(100000),
+      /** Minutes allowed for a follow-up task to exist. */
+      taskMinutes: z.number().min(1).max(100000),
+      graceMinutes: z.number().min(0).max(10000).default(0),
+      /** Share of the allowance after which an outstanding milestone is "at risk". */
+      atRiskPercent: z.number().min(1).max(99).default(75),
+      businessHours: z.boolean().default(true),
+    })).default([]),
+  }).prefault({}),
+  notifications: z.object({
+    /** After someone acknowledges an alert, the same condition stays quiet for this long. */
+    cooldownMinutes: z.number().min(0).max(43200).default(240),
+    email: z.object({ enabled: z.boolean().default(false), minSeverity: z.enum(["warning", "critical"]).default("critical"), recipients: z.array(z.string().email()).default([]) }).prefault({}),
+  }).prefault({}),
+  /** Owner recommendations only. LeadFlow never changes ownership in Dynamics. */
+  allocation: z.object({
+    rules: z.array(z.object({
+      id: z.string().min(1).max(40), name: z.string().min(1).max(80), enabled: z.boolean().default(true),
+      department: z.string().optional(), originalSource: z.string().optional(), keywords: z.array(z.string()).default([]),
+      ownerIds: z.array(z.string()).min(1), strategy: z.enum(["round_robin", "least_open_leads"]).default("round_robin"),
+    })).default([]),
+    fallbackOwnerId: z.string().default(""),
+  }).prefault({}),
+  approvals: z.object({
+    /** Proposals nobody has decided are set aside after this many days. */
+    expireAfterDays: z.number().min(1).max(365).default(14),
+    /** Most items one bulk decision may cover. */
+    bulkLimit: z.number().min(1).max(100).default(20),
   }).prefault({}),
   retention: z.object({
     enquiryDays: z.number().min(30).default(730),
     eventPayloadDays: z.number().min(7).default(180),
     crmSnapshotDays: z.number().min(1).default(30),
   }).prefault({}),
-  metrics: z.object({ minutesSavedPerEnquiry: z.number().min(0).default(6) }).prefault({}),
+  metrics: z.object({
+    /** Baseline: minutes a person would spend checking one enquiry against Dynamics by hand. An assumption, shown wherever it is used. */
+    minutesSavedPerEnquiry: z.number().min(0).default(6),
+    /** Minutes a reviewer spends per approval decision in LeadFlow; subtracted to give net time saved. */
+    minutesPerReview: z.number().min(0).default(1),
+  }).prefault({}),
   ai: z.object({ enabled: z.boolean().default(false), useForEmailExtraction: z.boolean().default(true), useForClassification: z.boolean().default(true) }).prefault({}),
   emailTemplates: z.array(emailTemplateSchema).default([]),
 });
@@ -78,8 +131,14 @@ export const DEFAULT_EMAIL_TEMPLATES: EmailTemplate[] = [
   },
 ];
 
+export const DEFAULT_SLA_POLICY = { id: "default", name: "Default", leadMinutes: 120, taskMinutes: 240, graceMinutes: 0, atRiskPercent: 75, businessHours: true } as const;
+
 export function parseSettings(raw: unknown): Settings {
+  const legacy = (raw as { reports?: { sendHourUtc?: number; sendHourLocal?: number } } | null)?.reports;
   const s = settingsSchema.parse(raw ?? {});
+  if (legacy?.sendHourUtc != null && legacy.sendHourLocal == null) s.reports.sendHourLocal = legacy.sendHourUtc;
+  delete s.reports.sendHourUtc;
+  if (!s.sla.policies.some((p) => p.id === "default")) s.sla.policies.push({ ...DEFAULT_SLA_POLICY });
   if (!s.emailTemplates.length) s.emailTemplates = DEFAULT_EMAIL_TEMPLATES;
   return s;
 }

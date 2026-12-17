@@ -1,6 +1,8 @@
 # Runbook
 
-For whoever operates LeadFlow day to day. All times are UTC.
+For whoever operates LeadFlow day to day. New pages (SLA, notifications, schedules, journey) show UK time; tables headed "UTC" show UTC.
+
+Start each day at the **Notification Centre**: acknowledge what you are dealing with (this silences repeats for the cooldown period), then the **SLA Monitoring** list of breached and at-risk enquiries.
 
 ## Daily checks (5 minutes)
 
@@ -81,3 +83,19 @@ import the leads CSV export for the period (Source Connections → CSV import).
 Rely on Azure Database for PostgreSQL automated backups (point-in-time restore). After a restore,
 run a historical reconciliation from the restore point to now. Test a restore before go-live and
 yearly thereafter.
+
+## Alerts and what to do
+
+| Alert | First check |
+| --- | --- |
+| SLA breached / at risk | Open the enquiry: the Service level card says which step is outstanding. If Dynamics was unavailable the state is "Cannot be measured", not a breach |
+| Source connection failing | Lead Sources → the error. Figures for that source are incomplete until it recovers; the Command Centre says so. Do not widen permissions or disable checks to recover it |
+| Background job failed | Monitoring → job queue → error. Retry after fixing the cause |
+| Approved action failed | Approval Centre → Failed. If "Outcome unknown", check Dynamics before sending again |
+| Approval expired | Approval Centre → Expired → Reopen for review if still needed |
+
+## Emergency stop
+
+Automation → Emergency stop. Blocks every Dynamics write immediately; synchronisation, reconciliation,
+SLA checks and alerts keep running. Any automation administrator can engage it. Releasing it needs a
+system administrator and is audited.

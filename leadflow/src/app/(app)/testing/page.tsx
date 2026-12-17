@@ -14,7 +14,7 @@ const int = (v: string | undefined, d: number, min: number, max: number) => { co
 
 export default async function Testing({ searchParams }: { searchParams: Promise<Record<string, string>> }) {
   const user = await requireUser("view"), sp = await searchParams, db = await getDb();
-  const reviewer = can(user, "review"), admin = can(user, "admin");
+  const reviewer = can(user, "review"), admin = can(user, "automation");
   const [cases, wfs, agents, ints, sources] = await Promise.all([
     db.select().from(schema.testCases).orderBy(schema.testCases.kind, schema.testCases.name), db.select().from(schema.workflows).orderBy(schema.workflows.name),
     db.select({ key: schema.agents.key, name: schema.agents.name }).from(schema.agents).orderBy(schema.agents.name), db.select().from(schema.integrations).orderBy(schema.integrations.name), db.select().from(schema.sources).orderBy(schema.sources.name),

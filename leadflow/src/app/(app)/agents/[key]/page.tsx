@@ -19,7 +19,7 @@ export default async function Agent({ params, searchParams }: { params: Promise<
   const [agent] = await db.select().from(schema.agents).where(eq(schema.agents.key, key.slice(0, 60)));
   const spec = BUILTIN_AGENTS.find((a) => a.role === agent?.role);
   if (!agent || !spec) notFound();
-  const admin = can(user, "admin");
+  const admin = can(user, "automation");
   const models = (await db.select().from(schema.integrations).orderBy(schema.integrations.name)).filter((i) => LLM_KINDS.includes(i.kind));
   const usage = await db.select().from(schema.usageEvents).where(eq(schema.usageEvents.agentKey, agent.key)).orderBy(desc(schema.usageEvents.at)).limit(10);
   return (

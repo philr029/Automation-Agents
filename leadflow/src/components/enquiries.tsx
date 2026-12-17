@@ -30,12 +30,14 @@ export function EnquiryTable({ rows, showAction = false }: { rows: Row[]; showAc
   );
 }
 
-export function FilterBar({ f, departments, statuses = true, extra }: { f: { days: number; source?: string; department?: string; status?: string[]; q?: string }; departments: string[]; statuses?: boolean; extra?: React.ReactNode }) {
+export function FilterBar({ f, departments, statuses = true, extra, range }: { f: { days: number; source?: string; department?: string; status?: string[]; q?: string }; departments: string[]; statuses?: boolean; extra?: React.ReactNode; range?: { from?: string; to?: string } }) {
   return (
     <form className="card mb-4 flex flex-wrap items-end gap-3 p-3" method="get">
       <label><span className="label">Search</span><input className="input w-56" name="q" defaultValue={f.q} placeholder="Name, email, company, ENQ-123" /></label>
       <label><span className="label">Date range</span>
         <select className="input" name="days" defaultValue={String(f.days)}>{[1, 7, 14, 30, 90, 365].map((d) => <option key={d} value={d}>{d === 1 ? "Last 24 hours" : `Last ${d} days`}</option>)}</select></label>
+      {range && <><label><span className="label">From (optional)</span><input className="input" type="date" name="from" defaultValue={range.from} /></label>
+        <label><span className="label">To</span><input className="input" type="date" name="to" defaultValue={range.to} /></label></>}
       <label><span className="label">Original source</span>
         <select className="input" name="source" defaultValue={f.source ?? ""}><option value="">All sources</option>{Object.entries(ORIGINAL_SOURCES).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></label>
       <label><span className="label">Department</span>

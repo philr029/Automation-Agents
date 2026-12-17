@@ -10,15 +10,21 @@ const secure = () => env.baseUrl.startsWith("https://");
 
 /** What each role may do. Checked on the server for every page, action and API route. */
 export const PERMISSIONS = {
-  view: ["viewer", "reviewer", "admin"],
-  review: ["reviewer", "admin"], // approve / reject / resolve, run reconciliation, import CSV
-  admin: ["admin"], // sources, credentials, rules, settings, write enablement
+  view: ["viewer", "auditor", "reviewer", "manager", "automation_admin", "admin"],
+  review: ["reviewer", "manager", "automation_admin", "admin"], // approve / reject / resolve, run reconciliation, import CSV, acknowledge alerts
+  export: ["manager", "auditor", "admin"], // download customer data as CSV
+  audit: ["auditor", "admin"], // read the audit log
+  automation: ["automation_admin", "admin"], // rules, workflows, agents, test cases, SLA and allocation policy; engage the emergency stop
+  admin: ["admin"], // sources, credentials, integrations, settings, Dynamics write enablement, releasing the emergency stop
 } as const satisfies Record<string, readonly Role[]>;
 export type Permission = keyof typeof PERMISSIONS;
 export const can = (u: SessionUser | null, p: Permission) => !!u && u.roles.some((r) => (PERMISSIONS[p] as readonly Role[]).includes(r));
 
 /** Entra app role values -> application roles. Anything else is ignored. */
-export const APP_ROLE_MAP: Record<string, Role> = { "LeadFlow.Admin": "admin", "LeadFlow.Reviewer": "reviewer", "LeadFlow.Viewer": "viewer" };
+export const APP_ROLE_MAP: Record<string, Role> = {
+  "LeadFlow.Admin": "admin", "LeadFlow.AutomationAdmin": "automation_admin", "LeadFlow.Manager": "manager",
+  "LeadFlow.Reviewer": "reviewer", "LeadFlow.Auditor": "auditor", "LeadFlow.Viewer": "viewer",
+};
 
 export async function createSessionToken(user: SessionUser): Promise<string> {
   return new SignJWT({ name: user.name, email: user.email, roles: user.roles }).setProtectedHeader({ alg: "HS256" }).setSubject(user.id)

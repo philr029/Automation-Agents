@@ -8,7 +8,7 @@ export const metadata = { title: "Audit Logs" };
 const SIZE = 100;
 
 export default async function Audit({ searchParams }: { searchParams: Promise<Record<string, string>> }) {
-  await requireUser("admin");
+  await requireUser("audit");
   const sp = await searchParams, db = await getDb(), a = schema.auditLog;
   const page = Math.max(1, Number(sp.page) || 1), q = (sp.q ?? "").slice(0, 80), actor = (sp.actor ?? "").slice(0, 120);
   const esc = (s: string) => s.replace(/[\\%_]/g, "\\$&");

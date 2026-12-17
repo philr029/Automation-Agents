@@ -1,3 +1,4 @@
+import { basisOf } from "@/automation/engine";
 /**
  * The only things an agent can do. Each tool validates its input, returns data (never credentials),
  * and is either read-only or "propose": a propose tool adds a pending item to the human Review Queue.
@@ -30,7 +31,7 @@ async function load(ctx: ToolContext, id: string) {
 async function propose(ctx: ToolContext, e: typeof enquiries.$inferSelect, type: keyof typeof ACTION_TYPES, payload: Record<string, unknown>, reason: string) {
   const summary = `${ACTION_TYPES[type]} — ${e.contactName ?? e.email ?? "unknown contact"} (ENQ-${e.ref}) · proposed by agent “${ctx.agentKey}”: ${sanitiseModelText(reason, 240)}`;
   if (ctx.mode !== "live") return { proposed: false, dryRun: true, wouldPropose: { type, summary } };
-  const [row] = await ctx.db.insert(actions).values({ enquiryId: e.id, type, summary, payload: { ...payload, proposedBy: `agent:${ctx.agentKey}`, runId: ctx.runId }, idempotencyKey: `agent:${ctx.agentKey}:${type}:${e.id}`, status: "pending", dryRun: false }).onConflictDoNothing().returning({ id: actions.id });
+  const [row] = await ctx.db.insert(actions).values({ enquiryId: e.id, type, basis: basisOf(e), summary, payload: { ...payload, proposedBy: `agent:${ctx.agentKey}`, runId: ctx.runId }, idempotencyKey: `agent:${ctx.agentKey}:${type}:${e.id}`, status: "pending", dryRun: false }).onConflictDoNothing().returning({ id: actions.id });
   return row ? { proposed: true, actionId: row.id, note: "Waiting in the Review Queue for a person to approve or reject." } : { proposed: false, note: "The same proposal already exists for this enquiry." };
 }
 

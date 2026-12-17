@@ -26,7 +26,7 @@ function RuleForm({ rule, departments }: { rule?: Rule; departments: string[] })
       {rule && <input type="hidden" name="id" value={rule.id} />}
       <Field label="Name"><input name="name" className="input" required minLength={3} maxLength={120} defaultValue={rule?.name} /></Field>
       <Field label="Order"><input name="sortOrder" type="number" className="input" defaultValue={rule?.sortOrder ?? 100} /></Field>
-      <Field label="When an enquiry is"><select name="trigger" className="input" defaultValue={rule?.trigger ?? "missing_dynamics_task"}><option value="any">Any exception</option>{EXCEPTION_STATUSES.map((s) => <option key={s} value={s}>{ENQUIRY_STATUSES[s].label}</option>)}</select></Field>
+      <Field label="When an enquiry is"><select name="trigger" className="input" defaultValue={rule?.trigger ?? "missing_dynamics_task"}><option value="any">Any exception</option><option value="sla_at_risk">SLA at risk</option><option value="sla_breached">SLA breached</option>{EXCEPTION_STATUSES.map((s) => <option key={s} value={s}>{ENQUIRY_STATUSES[s].label}</option>)}</select></Field>
       <Field label="Then"><select name="action" className="input" defaultValue={rule?.action ?? "create_task"}>{Object.entries(ACTION_TYPES).filter(([k]) => k !== "merge_enquiries").map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></Field>
       <Field label="Only for department"><select name="department" className="input" defaultValue={rule?.conditions.department ?? ""}><option value="">Any</option>{departments.map((d) => <option key={d}>{d}</option>)}</select></Field>
       <Field label="Only after (minutes since received)"><input name="minAgeMinutes" type="number" min={0} className="input" defaultValue={rule?.conditions.minAgeMinutes ?? 0} /></Field>
@@ -50,7 +50,7 @@ function Switch({ which, on, onText, offText, admin }: { which: string; on: bool
 }
 
 export default async function Automation({ searchParams }: { searchParams: Promise<Record<string, string>> }) {
-  const user = await requireUser("view"), sp = await searchParams, db = await getDb(), admin = can(user, "admin");
+  const user = await requireUser("view"), sp = await searchParams, db = await getDb(), admin = can(user, "automation");
   const st = await getSettings(db), a = st.automation;
   const rules = await db.select().from(schema.automationRules).orderBy(schema.automationRules.sortOrder, schema.automationRules.name);
   const log = await db.select().from(schema.actions).where(inArray(schema.actions.status, ["executed", "dry_run", "failed", "rejected", "superseded"])).orderBy(desc(schema.actions.createdAt)).limit(100);
@@ -60,8 +60,8 @@ export default async function Automation({ searchParams }: { searchParams: Promi
       <PageHeader title="Automation Rules" description="Rules propose actions; people approve them. Every new rule starts disabled, in dry-run and requiring approval." />
       <Notice text={sp.notice} />
       <div className="mb-4 grid gap-4 lg:grid-cols-3">
-        <Card title="Emergency stop"><Switch which="killSwitch" on={a.killSwitch} onText="ENGAGED — all automation halted" offText="Not engaged" admin={admin} /><p className="mt-2 text-xs text-slate-600">Stops every rule proposing and every action executing, immediately.</p></Card>
-        <Card title="Dynamics writes (application setting)"><Switch which="writesEnabled" on={a.writesEnabled} onText="On" offText="Off (default)" admin={admin} /><p className="mt-2 text-xs text-slate-600">Applies to approved actions only. Both this and the environment gate must be on.</p></Card>
+        <Card title="Emergency stop"><Switch which="killSwitch" on={a.killSwitch} onText="ENGAGED — all automation halted" offText="Not engaged" admin={a.killSwitch ? can(user, "admin") : admin} /><p className="mt-2 text-xs text-slate-600">Stops every rule proposing and every action executing, immediately.</p></Card>
+        <Card title="Dynamics writes (application setting)"><Switch which="writesEnabled" on={a.writesEnabled} onText="On" offText="Off (default)" admin={can(user, "admin")} /><p className="mt-2 text-xs text-slate-600">Applies to approved actions only. Both this and the environment gate must be on.</p></Card>
         <Card title="Dynamics writes (environment gate)"><Badge tone={env.dynamicsWriteEnabled ? "bad" : "ok"}>{env.dynamicsWriteEnabled ? "DYNAMICS_WRITE_ENABLED = true" : "Off (default)"}</Badge><p className="mt-2 text-xs text-slate-600">Set by infrastructure, not from this screen. Environment: <b>{env.leadflowEnv}</b>. Mock Dynamics sources ignore this gate because nothing real is written.</p></Card>
       </div>
 
@@ -71,7 +71,7 @@ export default async function Automation({ searchParams }: { searchParams: Promi
           <div key={r.id} className="card p-4">
             <div className="flex flex-wrap items-start justify-between gap-2">
               <div><div className="font-medium">{r.name}</div><div className="text-sm text-slate-600">{r.description}</div>
-                <div className="mt-1 text-xs text-slate-500">When <b>{r.trigger === "any" ? "any exception" : ENQUIRY_STATUSES[r.trigger as EnquiryStatus]?.label ?? r.trigger}</b>
+                <div className="mt-1 text-xs text-slate-500">When <b>{r.trigger === "any" ? "any exception" : ENQUIRY_STATUSES[r.trigger as EnquiryStatus]?.label ?? r.trigger.replaceAll("_", " ")}</b>
                   {r.conditions.department && <> in <b>{r.conditions.department}</b></>}{r.conditions.minAgeMinutes ? <> after <b>{r.conditions.minAgeMinutes} min</b></> : null} → <b>{ACTION_TYPES[r.action as ActionType] ?? r.action}</b>
                   {CRM_WRITE_ACTIONS.includes(r.action as ActionType) && <span className="ml-1.5"><Badge tone="info">Writes to Dynamics</Badge></span>}</div></div>
               <div className="flex flex-wrap items-center gap-3">

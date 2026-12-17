@@ -2,7 +2,7 @@
 
 ## Automated tests
 
-`npm test` — 79 tests in five files, run against an in-memory PostgreSQL-compatible database with
+`npm test` — 106 tests in six files, run against an in-memory PostgreSQL-compatible database with
 mock connectors. No network, no credentials.
 
 ### `tests/scenarios.test.ts` — reconciliation (14 tests)
@@ -44,6 +44,15 @@ stop halts proposals; Dynamics outage yields `source_unavailable` (never "missin
 throttling backs off without failing authentication; daily report content, incomplete marking,
 escaping, storage and audit; job de-duplication, retry with backoff and parking; retention deletion
 and payload redaction.
+
+### `tests/operations.test.ts` — SLA, calendar, alerts, allocation, approvals, roles (27 tests)
+
+UK time across both clock changes; working-minute arithmetic over evenings, weekends and holidays;
+holiday parsing with unreadable lines counted; SLA states including *unknown* when Dynamics is
+unavailable; policy selection; allocation strategies and skipped owners; journey step labelling;
+alert grouping and cooldown; stale approval refused; rules unable to approve Dynamics writes;
+approval expiry; failing-source alerts; report scheduling by UK hour; old settings migrated; role
+permissions.
 
 ### `tests/workflows.test.ts` — workflow engine (20 tests)
 
@@ -130,3 +139,14 @@ Use authorised **test** environments only. Keep `DYNAMICS_WRITE_ENABLED=false` t
 6. **Parallel run.** Run read-only for at least two weeks. Each day compare the daily report with the team's manual check. Tune thresholds; record false positives and negatives.
 7. **Approved writes (sandbox only).** Enable the write gates in test; approve a create-lead and a create-task; verify the records, owner, regarding link and duplicate-detection behaviour in Dynamics; kill the process mid-execution and confirm "Outcome unknown" handling.
 8. **Failure rehearsal.** Revoke a credential, block a host, exhaust a rate limit; confirm the alerts and that nothing is reported as zero.
+
+## Browser checks (17 December 2026, mock data, headless Chromium)
+
+Run by hand, not in CI. Command Centre, SLA Monitoring (save holidays, add a policy), Notification
+Centre (acknowledge), Scheduled Jobs, Allocation, Approval Centre (comparison table, bulk reject of
+two items), enquiry journey and service level; at 1440px as administrator and 390px as viewer with no
+sideways scrolling and no console errors. Viewer and automation administrator are redirected from
+Audit and Administration; auditor can open Audit but not Administration; a reviewer's CSV export
+request returns 403. Two defects were found and fixed (invalid field pattern; table overflow on phones).
+
+Not run: DAST scan (no StackHawk API key in the build environment); any check against a live system.

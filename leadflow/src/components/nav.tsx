@@ -3,24 +3,30 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { Activity, Bot, Cable, ClipboardCheck, Copy, FileText, FlaskConical, Gauge, GitCompare, HeartPulse, Inbox, ListChecks, Menu, Plug, ScrollText, Settings, ShieldCheck, SearchX, SlidersHorizontal, Workflow, X } from "lucide-react";
+import { Activity, Bot, Cable, ClipboardCheck, Copy, FileText, FlaskConical, Bell, CalendarClock, Timer, Users, Gauge, GitCompare, HeartPulse, Inbox, ListChecks, Menu, Plug, ScrollText, Settings, ShieldCheck, SearchX, SlidersHorizontal, Workflow, X } from "lucide-react";
 
-/** Navigation is grouped by module. A new automation module adds one group here and its pages under src/app/(app). */
+/** Navigation is grouped by what people come to do. A new page adds one item here and its folder under src/app/(app). */
 const GROUPS = [
-  { label: "Overview", items: [{ href: "/", label: "Overview", icon: Gauge }, { href: "/health", label: "Automation Health", icon: HeartPulse }] },
-  { label: "Lead automation", items: [
-    { href: "/enquiries", label: "All Enquiries", icon: Inbox }, { href: "/reconciliation", label: "Lead Reconciliation", icon: GitCompare }, { href: "/missing-leads", label: "Missing Leads", icon: SearchX },
-    { href: "/tasks", label: "Dynamics Tasks", icon: ListChecks }, { href: "/duplicates", label: "Duplicate Detection", icon: Copy }, { href: "/validation", label: "Validation Centre", icon: ShieldCheck },
+  { label: "Operations", items: [
+    { href: "/", label: "Command Centre", icon: Gauge }, { href: "/enquiries", label: "All Enquiries", icon: Inbox }, { href: "/missing-leads", label: "Missed Lead Recovery", icon: SearchX },
+    { href: "/review", label: "Approval Centre", icon: ClipboardCheck, badge: "pending" }, { href: "/tasks", label: "Dynamics Tasks", icon: ListChecks }, { href: "/sla", label: "SLA Monitoring", icon: Timer },
+    { href: "/notifications", label: "Notifications", icon: Bell, badge: "alerts" },
+  ] },
+  { label: "Intelligence", items: [
+    { href: "/reconciliation", label: "Lead Reconciliation", icon: GitCompare }, { href: "/duplicates", label: "Duplicate Detection", icon: Copy }, { href: "/validation", label: "Validation Centre", icon: ShieldCheck },
+    { href: "/allocation", label: "Lead Allocation", icon: Users }, { href: "/agents", label: "AI Agents", icon: Bot },
   ] },
   { label: "Automation", items: [
-    { href: "/workflows", label: "Workflows", icon: Workflow }, { href: "/agents", label: "AI Agents", icon: Bot }, { href: "/review", label: "Review Queue", icon: ClipboardCheck, badge: true },
-    { href: "/automation", label: "Automation Rules", icon: SlidersHorizontal }, { href: "/testing", label: "Testing Centre", icon: FlaskConical },
+    { href: "/automation", label: "Automation Rules", icon: SlidersHorizontal }, { href: "/workflows", label: "Workflows", icon: Workflow }, { href: "/schedules", label: "Scheduled Jobs", icon: CalendarClock },
+    { href: "/testing", label: "Testing Lab", icon: FlaskConical },
   ] },
-  { label: "Connections", items: [{ href: "/integrations", label: "Integration Centre", icon: Cable }, { href: "/sources", label: "Lead Sources", icon: Plug }, { href: "/monitoring", label: "Monitoring", icon: Activity }] },
-  { label: "Governance", items: [{ href: "/reports", label: "Daily Reports", icon: FileText }, { href: "/audit", label: "Audit Logs", icon: ScrollText }, { href: "/admin", label: "Administration", icon: Settings }] },
+  { label: "Reporting", items: [{ href: "/reports", label: "Daily Reports", icon: FileText }, { href: "/health", label: "Automation Health", icon: HeartPulse }, { href: "/monitoring", label: "Integration Health", icon: Activity }] },
+  { label: "Administration", items: [
+    { href: "/sources", label: "Lead Sources", icon: Plug }, { href: "/integrations", label: "Integration Centre", icon: Cable }, { href: "/audit", label: "Audit Logs", icon: ScrollText }, { href: "/admin", label: "Settings", icon: Settings },
+  ] },
 ];
 
-export function Nav({ pending, onNavigate }: { pending: number; onNavigate?: () => void }) {
+export function Nav({ pending, alerts = 0, onNavigate }: { pending: number; alerts?: number; onNavigate?: () => void }) {
   const path = usePathname();
   return (
     <nav aria-label="Main" className="flex-1 overflow-y-auto px-2 pb-3">
@@ -36,7 +42,7 @@ export function Nav({ pending, onNavigate }: { pending: number; onNavigate?: () 
                     className={`flex items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-sm ${active ? "bg-accent-soft font-medium text-accent" : "text-ink-2 hover:bg-surface-2 hover:text-ink"}`}>
                     <Icon className="size-4 shrink-0" aria-hidden />
                     <span className="flex-1">{label}</span>
-                    {"badge" in rest && pending > 0 && <span className="rounded-full bg-warning-soft px-1.5 text-xs font-semibold text-warning">{pending}<span className="sr-only"> awaiting review</span></span>}
+                    {"badge" in rest && (rest.badge === "alerts" ? alerts : pending) > 0 && <span className="rounded-full bg-warning-soft px-1.5 text-xs font-semibold text-warning">{rest.badge === "alerts" ? alerts : pending}<span className="sr-only">{rest.badge === "alerts" ? " open alerts" : " awaiting review"}</span></span>}
                   </Link>
                 </li>
               );
@@ -49,7 +55,7 @@ export function Nav({ pending, onNavigate }: { pending: number; onNavigate?: () 
 }
 
 /** Small screens: the same navigation in a drawer opened from the top bar. */
-export function MobileNav({ pending, children, footer }: { pending: number; children: React.ReactNode; footer: React.ReactNode }) {
+export function MobileNav({ pending, alerts = 0, children, footer }: { pending: number; alerts?: number; children: React.ReactNode; footer: React.ReactNode }) {
   const [open, setOpen] = useState(false);
   return (
     <div className="lg:hidden">
@@ -61,7 +67,7 @@ export function MobileNav({ pending, children, footer }: { pending: number; chil
       </div>
       {open && (
         <div id="mobile-nav" className="fixed inset-x-0 top-[49px] bottom-0 z-20 flex flex-col overflow-y-auto border-b border-line bg-surface">
-          <Nav pending={pending} onNavigate={() => setOpen(false)} />
+          <Nav pending={pending} alerts={alerts} onNavigate={() => setOpen(false)} />
           {footer}
         </div>
       )}

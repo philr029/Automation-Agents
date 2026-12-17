@@ -29,10 +29,11 @@ export const Notice = ({ text, tone = "info" }: { text?: string; tone?: "info" |
   <div role="status" className={`mb-4 rounded-md border px-3 py-2 text-sm ${tone === "bad" ? "border-red-200 bg-red-50 text-red-900" : tone === "warn" ? "border-amber-200 bg-amber-50 text-amber-900" : "border-sky-200 bg-sky-50 text-sky-900"}`}>{text}</div>
 ) : null;
 
-export function Stat({ label, value, href, tone, hint }: { label: string; value: ReactNode; href?: string; tone?: "bad" | "warn" | "ok"; hint?: string }) {
+/** `basis` says how far a figure can be trusted: counted from records, or calculated from a stated assumption. */
+export function Stat({ label, value, href, tone, hint, basis }: { label: string; value: ReactNode; href?: string; tone?: "bad" | "warn" | "ok"; hint?: string; basis?: "observed" | "estimate" }) {
   const body = (
     <div className={`card h-full p-3 ${href ? "transition hover:border-brand-600" : ""}`}>
-      <div className="text-xs font-medium text-slate-600">{label}</div>
+      <div className="flex items-start justify-between gap-1 text-xs font-medium text-slate-600"><span>{label}</span>{basis && <span className={`shrink-0 rounded px-1 text-[10px] font-semibold uppercase tracking-wide ${basis === "estimate" ? "bg-amber-100 text-amber-900" : "bg-slate-100 text-slate-600"}`}>{basis === "estimate" ? "Estimate" : "Observed"}</span>}</div>
       <div className={`mt-1 text-2xl font-semibold tabular-nums ${tone === "bad" ? "text-red-700" : tone === "warn" ? "text-amber-700" : tone === "ok" ? "text-emerald-700" : "text-slate-900"}`}>{value}</div>
       {hint && <div className="mt-0.5 text-xs text-slate-500">{hint}</div>}
     </div>
@@ -106,3 +107,28 @@ export const isoDay = (daysAgo = 0) => new Date(Date.now() - daysAgo * 86400_000
 
 /** A date `days` ago. Kept here so server components stay free of direct clock calls. */
 export const daysAgo = (days: number) => new Date(Date.now() - days * 86400_000);
+
+/** Local (organisation time zone) date and time for display. */
+export { fmtLocal } from "@/lib/time";
+
+/** A small column chart of one or two series per day. Heights are proportional to the largest value shown. */
+export function DayColumns({ rows, hrefFor }: { rows: { day: string; total: number; exceptions: number }[]; hrefFor?: (day: string) => string }) {
+  const max = Math.max(1, ...rows.map((r) => r.total));
+  if (!rows.length) return <p className="text-sm text-slate-500">No enquiries in this period.</p>;
+  return (
+    <div>
+      <ol className="flex h-36 items-end gap-px overflow-x-auto" aria-label="Enquiries received per day">
+        {rows.map((r) => {
+          const bar = (
+            <span className="flex h-full w-full min-w-[6px] flex-col justify-end" title={`${r.day}: ${r.total} received, ${r.exceptions} open exception${r.exceptions === 1 ? "" : "s"}`}>
+              <span className="block w-full rounded-t-sm bg-brand-600" style={{ height: `${((r.total - r.exceptions) / max) * 100}%` }} />
+              <span className="block w-full bg-red-500" style={{ height: `${(r.exceptions / max) * 100}%` }} />
+            </span>
+          );
+          return <li key={r.day} className="h-full flex-1">{hrefFor ? <Link href={hrefFor(r.day)} className="block h-full" aria-label={`${r.day}: ${r.total} received, ${r.exceptions} open exceptions`}>{bar}</Link> : bar}</li>;
+        })}
+      </ol>
+      <div className="mt-1 flex justify-between text-xs text-slate-500"><span>{rows[0].day}</span><span className="flex gap-3"><span><span className="mr-1 inline-block size-2 rounded-sm bg-brand-600" />accounted for or in progress</span><span><span className="mr-1 inline-block size-2 rounded-sm bg-red-500" />open exception</span></span><span>{rows.at(-1)!.day}</span></div>
+    </div>
+  );
+}

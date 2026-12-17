@@ -245,6 +245,28 @@ the JSON path of the list, optional "since" query parameter, field mapping and a
 that is not a list, or any HTTP error, marks the source failed — it is never treated as "no
 enquiries". Records without an id are skipped and counted.
 
+## Microsoft Teams alerts (not implemented)
+
+Checked on Microsoft Learn, 16 December 2026:
+
+| Fact | Source |
+| --- | --- |
+| `POST /teams/{id}/channels/{id}/messages` accepts application permission only as `Teamwork.Migrate.All`, which is for migration, not for sending new messages unattended | learn.microsoft.com — Graph API reference, "Send chatMessage in a channel or a chat" |
+| Office 365 connectors (incoming webhooks) in Teams are retired | learn.microsoft.com — Teams platform, "Create incoming webhooks" / connectors retirement notice |
+| A Workflows (Power Automate) flow with the trigger "When a Teams webhook request is received" accepts an HTTPS POST and can post to a channel | learn.microsoft.com — Teams platform, "Create incoming webhooks with Workflows for Microsoft Teams" |
+
+Consequence: the only supported unattended route is a Workflows webhook created in the tenant. The
+payload that flow accepts has not been confirmed against a real flow, so no Teams delivery code
+exists. Alerts are in-app, with optional Outlook email through the existing `sendMail` call.
+
+## UK bank holidays (administrator-entered)
+
+LeadFlow makes no outbound call for bank holidays. An administrator pastes dates, or the content of
+`https://www.gov.uk/bank-holidays.json`. ⚠ The JSON layout the parser expects (top-level division keys
+`england-and-wales`, `scotland`, `northern-ireland`, each with an `events` list of `{ title, date }`)
+was written from memory: gov.uk was not reachable from the build environment. If the paste is not
+understood, the page says how many lines could not be read; plain dates always work.
+
 ## Adding a new source
 
 1. Implement `Connector` in `src/connectors/<name>.ts` (throw `ConnectorError` on failure; never return an empty list for a failed call).

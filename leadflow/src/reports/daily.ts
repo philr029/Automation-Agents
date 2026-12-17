@@ -6,6 +6,7 @@ import { env } from "@/lib/env";
 import { audit, getSettings } from "@/lib/store";
 import { getAppToken } from "@/lib/tokens";
 import { toCsv } from "@/connectors/loose";
+import { dayBounds } from "@/lib/time";
 
 const { enquiries, sourceEvents, sources, actions, reports, syncRuns } = schema;
 
@@ -25,7 +26,8 @@ export type DailyReport = {
 const esc = (s: unknown) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
 export async function buildDailyReport(db: Db, date: string, now = new Date()): Promise<DailyReport> {
-  const from = new Date(`${date}T00:00:00Z`), to = new Date(from.getTime() + 86400_000);
+  // "The day" is the organisation's calendar day, so it is 23 or 25 hours long when the clocks change.
+  const { from, to } = dayBounds(date, (await getSettings(db)).scheduling.timezone);
   const inDay = and(gte(enquiries.submittedAt, from), lt(enquiries.submittedAt, to));
   const rows = await db.select().from(enquiries).where(inDay);
   const live = rows.filter((r) => r.resolution !== "merged");

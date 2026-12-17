@@ -10,7 +10,7 @@ design description, not a certification: an independent review and penetration t
 | --- | --- |
 | Single-tenant sign-in | Microsoft Entra ID, authorization-code flow with PKCE (`src/lib/entra.ts`). The token's tenant id must equal `ENTRA_TENANT_ID`. |
 | No self-registration | Access is granted only by assigning an Entra app role. A user with no LeadFlow role is refused. |
-| Roles | `LeadFlow.Viewer` (read), `LeadFlow.Reviewer` (approve, resolve, sync, import, report), `LeadFlow.Admin` (sources, rules, settings, write switches, audit log). |
+| Roles | Six app roles mapped to permissions *view, review, export, audit, automation, admin*: `LeadFlow.Viewer` (view), `LeadFlow.Reviewer` (+review), `LeadFlow.Manager` (+review, export), `LeadFlow.Auditor` (view, export, audit), `LeadFlow.AutomationAdmin` (+review, automation), `LeadFlow.Admin` (all). Source connections, integration secrets, settings and the Dynamics write switch need *admin*. Department-level restriction is not built. See ADMIN-GUIDE. |
 | Server-side authorisation | Every page calls `requireUser`, every server action calls `gate`, every API route checks the session or its own secret. Hiding a button is never the control. |
 | Session | Signed (HS256) cookie, `HttpOnly`, `SameSite=Lax`, `Secure` in production, 8 hours. No tokens from Microsoft are stored in the browser. |
 | Development sign-in | A role picker, available only when `AUTH_MODE=dev`; start-up fails if that is combined with `LEADFLOW_ENV=production`. |
@@ -173,3 +173,19 @@ details, for the retention period above.
 - The SSRF guard does not resolve DNS; rely on network egress rules as the second layer.
 - No automated DAST scan has been run against this build (the scanner configured for the build environment had no API key).
 - Not yet independently penetration tested.
+
+## Added in the operations increment
+
+- **Stale approvals are refused.** A proposal carries a fingerprint of the enquiry it was based on;
+  approval fails if the enquiry has changed, and the refusal is audited.
+- **Rules cannot approve Dynamics writes.** A rule's "no approval needed" setting applies only to
+  actions that stay inside LeadFlow.
+- **Emergency stop** can be engaged by automation administrators; only a system administrator can
+  release it. While engaged, read-only monitoring, SLA checks and alerts continue.
+- **Alerts carry references, not personal data.** Notification titles, bodies and emails name
+  records as ENQ-n and link to the page, which applies the reader's permissions.
+- **Export is a separate permission** and every export is audited with its filters and row count.
+- **Known gaps**: one Entra app registration serves both interactive sign-in and background access;
+  sessions cannot be revoked individually; the audit log is not pruned; the scheduler endpoint is not
+  rate limited. All are in BACKLOG.md with owners to be assigned. See also THREAT-MODEL.md.
+- No DAST scan has been run. No compliance or certification is claimed.

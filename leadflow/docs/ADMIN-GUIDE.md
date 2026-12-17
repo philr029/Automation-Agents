@@ -2,11 +2,17 @@
 
 ## Roles
 
-| Role | Can |
-| --- | --- |
-| Viewer | See every page except Audit Logs and Administration; export CSV |
-| Reviewer | Also: approve / reject actions, resolve / reopen / reclassify enquiries, run a reconciliation, check a source now, import CSV, generate a report |
-| Administrator | Also: sources, automation rules, write switches, settings, audit log |
+| Role | Entra app role | Can |
+| --- | --- | --- |
+| Read-only management user | `LeadFlow.Viewer` | See every operational page. No export, no audit log, no changes |
+| Lead processing user | `LeadFlow.Reviewer` | Also: approve / reject actions (singly or in bulk), resolve / reopen / reclassify enquiries, acknowledge alerts, run a reconciliation, check a source now, import CSV, generate a report |
+| Department manager | `LeadFlow.Manager` | Everything a lead processing user can do, plus CSV export |
+| Auditor | `LeadFlow.Auditor` | Read-only, plus the audit log and CSV export. Cannot approve or change anything |
+| Automation administrator | `LeadFlow.AutomationAdmin` | Reviewer rights plus: automation rules, SLA policies and calendar, allocation rules, workflows, agents, test cases; can engage the emergency stop |
+| System administrator | `LeadFlow.Admin` | Everything, including source connections, integrations, settings, the audit log, releasing the emergency stop and the Dynamics write switch |
+
+Permissions are checked on the server for every page, action and download. Department-level
+restriction is not built yet: every role sees all departments (BACKLOG item 6).
 
 ## Pages
 
@@ -88,7 +94,7 @@ Settings are one validated document. Sections:
 | `crm` | `sourceIdField`; `unassignedOwnerIds`; `departmentOwners`; `staleAfterMinutes`; `lookbackDays` |
 | `tasks` | `allowedCategories`; `completedNoFollowUpDays`; `inappropriateOwnerIds` |
 | `departments` | Name and keywords used to assign a department from the form, page or text |
-| `reports` | `recipients`, `senderMailbox`, `sendHourUtc` |
+| `reports` | `recipients`, `senderMailbox`, `sendHourLocal` (UK time) |
 | `retention` | `enquiryDays`, `eventPayloadDays`, `crmSnapshotDays` |
 | `metrics` | `minutesSavedPerEnquiry` — the estimate behind "admin time saved" |
 | `ai` | `enabled` and what it may assist with |
@@ -98,7 +104,7 @@ The emergency stop and write switch are not part of this document; they have the
 
 ## Daily report
 
-Generated after `sendHourUtc` for the previous UTC day and emailed from `senderMailbox` to
+Generated after `sendHourLocal` (UK time) for the previous UK calendar day and emailed from `senderMailbox` to
 `recipients`. Contents: total unique enquiries; by original source and by connection; reconciled;
 missing records; missing tasks; potential duplicates; unassigned; overdue; source failures;
 automation failures; approvals waiting; each outstanding exception with its reason and recommended
@@ -124,3 +130,19 @@ Testing Centre pack → publish to testing → dry run against a real enquiry �
 misbehaves, roll back from the Versions table; if in doubt, use the emergency stop in Automation Rules.
 
 More detail: [WORKFLOWS](WORKFLOWS.md), [AI-AGENTS](AI-AGENTS.md).
+
+## Operations pages added in December 2026
+
+| Page | What it is for | Who can change things |
+| --- | --- | --- |
+| Command Centre | The former Overview. Figures tagged *Observed* are counted from records and open the enquiries behind them; figures tagged *Estimate* show their formula | — |
+| SLA Monitoring | Compliance, enquiries at risk or breached, working hours, bank holidays, policies | Automation administrator |
+| Notification Centre | Open alerts; acknowledge to start the cooldown | Reviewer and above |
+| Allocation | Owner recommendation rules, fallback owner, preview | Automation administrator |
+| Scheduled Jobs | Timetable in UK time and job history | View only |
+| Approval Centre | The former Review Queue, with comparison, bulk decisions, expiry and reopen | Reviewer and above |
+
+Details: [AUTOMATION-RULES](AUTOMATION-RULES.md). Settings added: `scheduling.timezone`, `sla`,
+`notifications`, `allocation`, `approvals`, `metrics.minutesPerReview`.
+
+New pages show UK time. Older tables whose headings say "UTC" still show UTC (BACKLOG item 13).

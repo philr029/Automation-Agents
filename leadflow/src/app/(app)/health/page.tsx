@@ -12,7 +12,7 @@ export const dynamic = "force-dynamic";
 const n = (v: number) => v.toLocaleString("en-GB");
 
 export default async function Health({ searchParams }: { searchParams: Promise<Record<string, string>> }) {
-  const user = await requireUser("view"), sp = await searchParams, db = await getDb(), admin = can(user, "admin");
+  const user = await requireUser("view"), sp = await searchParams, db = await getDb(), admin = can(user, "automation");
   const days = sp.days === "30" ? 30 : sp.days === "1" ? 1 : 7, since = daysAgo(days);
   const R = schema.workflowRuns, U = schema.usageEvents;
   const [st, wfs, byStatus, byWorkflow, stuck, waiting, usage, byAgent, byDay, ints, sources, jobs, pending] = await Promise.all([

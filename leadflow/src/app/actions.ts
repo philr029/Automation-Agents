@@ -8,7 +8,7 @@ import { getDb, schema } from "@/db/client";
 import { decideAction, executeAction } from "@/automation/engine";
 import { csvToEvents } from "@/connectors/simple";
 import { liveConnector } from "@/connectors/registry";
-import { CATEGORIES, ACTION_TYPES, ENQUIRY_STATUSES, ROLES, SOURCE_KINDS, type Role } from "@/domain/types";
+import { CATEGORIES, ACTION_TYPES, ENQUIRY_STATUSES, ROLES, ROLE_LABELS, SOURCE_KINDS, type Role } from "@/domain/types";
 import { ingestEvents } from "@/engine/ingest";
 import { reconcile } from "@/engine/reconcile";
 import { syncSource } from "@/engine/sync";
@@ -28,7 +28,7 @@ const returnTo = (fd: FormData, fallback: string) => { const r = str(fd, "return
 export async function devSignIn(fd: FormData) {
   if (env.authMode !== "dev") throw new Error("Development sign-in is disabled");
   const role = z.enum(ROLES).parse(str(fd, "role")) as Role;
-  await setSession({ id: `dev-${role}`, name: `Dev ${role[0].toUpperCase()}${role.slice(1)}`, email: `${role}@dev.local`, roles: [role] });
+  await setSession({ id: `dev-${role}`, name: `Dev ${ROLE_LABELS[role].toLowerCase()}`, email: `${role}@dev.local`, roles: [role] });
   await audit(await getDb(), `${role}@dev.local`, "auth.signed_in", null, { mode: "dev", roles: [role] });
   redirect("/");
 }
@@ -63,8 +63,9 @@ export async function reconcileHistorical(fd: FormData) {
 export async function decide(fd: FormData) {
   const { db, actor } = await gate("review");
   const id = z.string().uuid().parse(str(fd, "actionId")), decision = z.enum(["approved", "rejected"]).parse(str(fd, "decision"));
-  const row = await decideAction(db, id, decision, actor, str(fd, "note"));
-  if (!row) back(returnTo(fd, "/review"), "That item has already been decided.");
+  const res = await decideAction(db, id, decision, actor, str(fd, "note"));
+  if (!res) back(returnTo(fd, "/review"), "That item has already been decided.");
+  if (res?.stale) back(returnTo(fd, "/review"), `Not approved. ${res.stale}`);
   const { settleWaitingRuns } = await import("@/modules/workflows/engine");
   if (decision === "rejected") { await settleWaitingRuns(db); back(returnTo(fd, "/review"), "Rejected. Nothing was changed."); }
   const out = await executeAction(db, id, actor);
@@ -168,11 +169,11 @@ export async function importCsv(fd: FormData) {
 
 const ruleSchema = z.object({
   id: z.string().uuid().optional(), name: z.string().min(3).max(120), description: z.string().max(500),
-  trigger: z.enum(["any", ...Object.keys(ENQUIRY_STATUSES)] as [string, ...string[]]), action: z.enum(Object.keys(ACTION_TYPES).filter((a) => a !== "merge_enquiries") as [string, ...string[]]),
+  trigger: z.enum(["any", "sla_at_risk", "sla_breached", ...Object.keys(ENQUIRY_STATUSES)] as [string, ...string[]]), action: z.enum(Object.keys(ACTION_TYPES).filter((a) => a !== "merge_enquiries") as [string, ...string[]]),
   department: z.string().max(80), minAgeMinutes: z.coerce.number().int().min(0).max(100000), params: z.string().max(4000), sortOrder: z.coerce.number().int().min(0).max(10000),
 });
 export async function saveRule(fd: FormData) {
-  const { db, actor } = await gate("admin");
+  const { db, actor } = await gate("automation");
   const p = ruleSchema.safeParse({ id: str(fd, "id") || undefined, name: str(fd, "name"), description: str(fd, "description"), trigger: str(fd, "trigger"), action: str(fd, "action"), department: str(fd, "department"), minAgeMinutes: str(fd, "minAgeMinutes") || 0, params: str(fd, "params") || "{}", sortOrder: str(fd, "sortOrder") || 100 });
   if (!p.success) return back("/automation", p.error.issues[0].message);
   let params: Record<string, unknown>;
@@ -187,7 +188,7 @@ export async function saveRule(fd: FormData) {
 }
 
 export async function setRuleFlag(fd: FormData) {
-  const { db, actor } = await gate("admin");
+  const { db, actor } = await gate("automation");
   const id = z.string().uuid().parse(str(fd, "id")), flag = z.enum(["enabled", "dryRun", "requiresApproval"]).parse(str(fd, "flag")), value = str(fd, "value") === "true";
   const [rule] = await db.select().from(schema.automationRules).where(eq(schema.automationRules.id, id));
   if (!rule) return back("/automation", "Unknown rule.");
@@ -199,7 +200,7 @@ export async function setRuleFlag(fd: FormData) {
 }
 
 export async function deleteRule(fd: FormData) {
-  const { db, actor } = await gate("admin");
+  const { db, actor } = await gate("automation");
   const id = z.string().uuid().parse(str(fd, "id"));
   const [r] = await db.delete(schema.automationRules).where(eq(schema.automationRules.id, id)).returning();
   if (r) await audit(db, actor, "rule.deleted", { type: "rule", id }, { name: r.name });
@@ -207,8 +208,9 @@ export async function deleteRule(fd: FormData) {
 }
 
 export async function setAutomationSwitch(fd: FormData) {
-  const { db, actor } = await gate("admin");
   const which = z.enum(["killSwitch", "writesEnabled"]).parse(str(fd, "which")), value = str(fd, "value") === "true";
+  // Stopping automation is always safe, so automation administrators may do it; restarting it or enabling Dynamics writes needs a system administrator.
+  const { db, actor } = await gate(which === "killSwitch" && value ? "automation" : "admin");
   const st = await getSettings(db);
   await saveSettings(db, { ...st, automation: { ...st.automation, [which]: value } }, actor);
   await audit(db, actor, which === "killSwitch" ? (value ? "automation.emergency_stop_engaged" : "automation.emergency_stop_released") : value ? "automation.writes_enabled" : "automation.writes_disabled", null, {});
