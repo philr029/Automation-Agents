@@ -200,6 +200,7 @@ Full table in `docs/CONNECT.md`. Open items:
 | Item | State |
 |---|---|
 | Schedule file and `GET` scheduler entry point | Implemented, tested locally |
+| Five-minute timer from GitHub Actions (free Vercel plan allows daily only) | Implemented; not yet run against a live address; timing is best-effort |
 | Step-by-step guide | Written; Vercel specifics unverified against Vercel's documentation |
 | A deployment on Vercel with hosted PostgreSQL and Entra sign-in | Not done: needs the owner's accounts and approval of costs |
 | Shared (not per-instance) rate limiting for serverless hosts | Planned |

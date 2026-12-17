@@ -53,6 +53,11 @@ describe("scheduler endpoint", () => {
 
   it("is the path the Vercel schedule points at", () => {
     const config = JSON.parse(readFileSync(join(__dirname, "..", "vercel.json"), "utf8")) as { crons: { path: string; schedule: string }[] };
-    expect(config.crons).toEqual([{ path: "/api/internal/tick", schedule: "*/5 * * * *" }]);
+    // Once a day: the most Vercel's free plan accepts. The five-minute timer is .github/workflows/connect-scheduler.yml.
+    expect(config.crons).toEqual([{ path: "/api/internal/tick", schedule: "0 5 * * *" }]);
+    const workflow = readFileSync(join(__dirname, "..", "..", ".github", "workflows", "connect-scheduler.yml"), "utf8");
+    expect(workflow).toContain("*/5 * * * *");
+    expect(workflow).toContain("/api/internal/tick");
+    expect(workflow).not.toMatch(/Bearer [A-Za-z0-9+/=_-]{16,}/); // the secret comes from repository secrets, never the file
   });
 });

@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased — Vercel free plan (17 December 2026)
+
+- Vercel's free plan refused the five-minute schedule at deploy time. `vercel.json` now asks for one
+  call a day, which that plan accepts.
+- A GitHub Actions workflow (`.github/workflows/connect-scheduler.yml`) makes the five-minute call
+  instead. It does nothing until the repository secrets `CONNECT_BASE_URL` and
+  `CONNECT_WORKER_SECRET` are set. Not yet run against a live address.
+
 ## Unreleased — prepared for Vercel (17 December 2026)
 
 - `vercel.json` asks Vercel to call the scheduler endpoint every five minutes. The endpoint now also
