@@ -82,6 +82,21 @@ give the runtime login DML rights only.
 5. Lead Reconciliation → Historical reconciliation for the last 7 days; review results with the sales team.
 6. Leave every automation rule in dry-run until the results are trusted.
 
+## Installable app
+
+Staff can install the application from the browser. Give them `APP_BASE_URL` followed by `/install`.
+
+- Installing needs **HTTPS** on the real host name. `APP_BASE_URL` must be that address, because the
+  install page prints it.
+- `/install`, `/manifest.webmanifest`, `/sw.js` and `/brand/` are served without a session. They hold
+  the application name, icons and instructions only. If a gateway or WAF sits in front, let those
+  paths through unauthenticated; everything else still requires sign-in.
+- `/sw.js` is sent with `Cache-Control: no-cache, no-store`. Do not let a CDN cache it.
+- Nothing is stored on devices, so a release needs no client-side clean-up and rollback is unchanged.
+- On managed devices, installing web apps can be allowed, blocked or pushed by policy (for example
+  Intune or Edge policies). That is the organisation's decision and is not configured here.
+- Not yet tried: installation on real devices, and Microsoft sign-in inside the installed app.
+
 ## Rollback
 
 | Situation | Action |

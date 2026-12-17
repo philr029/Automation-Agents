@@ -109,3 +109,10 @@ body { background: var(--page); color: var(--ink); font-family: var(--font-sans)
 /* Workflow canvas (@xyflow/react) follows the theme tokens. */
 .react-flow { --xy-background-color: var(--surface-2); --xy-node-border-radius: 12px; --xy-edge-stroke: var(--line-strong); --xy-edge-stroke-selected: var(--accent); --xy-handle-background-color: var(--accent); --xy-handle-border-color: var(--surface); --xy-minimap-background-color: var(--surface); --xy-background-pattern-color: var(--line-strong); --xy-controls-button-background-color: var(--surface); --xy-controls-button-color: var(--ink); --xy-controls-button-border-color: var(--line); --xy-controls-button-background-color-hover: var(--surface-2); --xy-attribution-background-color: transparent; --xy-edge-label-background-color: var(--surface); --xy-edge-label-color: var(--ink-2); }
 .react-flow__node { cursor: grab; }
+
+/* Installed-app shell (small screens): keep clear of the notch and home indicator, and of the tab bar. */
+.tab-bar { padding-bottom: env(safe-area-inset-bottom); padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
+.app-topbar { padding-top: max(0.5rem, env(safe-area-inset-top)); }
+.mobile-drawer { top: calc(49px + max(0px, env(safe-area-inset-top) - 0.5rem)); padding-bottom: calc(3.5rem + env(safe-area-inset-bottom)); }
+@media (max-width: 1023.98px) { .app-main { padding-bottom: calc(4.75rem + env(safe-area-inset-bottom)); } }
+@media print { .tab-bar { display: none; } }

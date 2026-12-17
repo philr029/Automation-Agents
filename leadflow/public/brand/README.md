@@ -14,3 +14,10 @@ Replace each file with the official asset, keeping the file name:
 
 If the logo's proportions differ, update `logo.width` / `logo.height` in `src/lib/brand.ts`. Brand
 colours are the tokens at the top of `src/app/globals.css`; they match the PR AI — WealthOS tokens.
+
+## Installed-app icons (`app/`)
+
+`app/icon-192.png`, `app/icon-512.png`, `app/icon-maskable-512.png` and `app/apple-touch-icon.png`
+(180 px) are PNG renderings of the placeholder `mark.svg`, used when the application is installed
+on a device. When the official icon arrives, export it at the same sizes and keep the file names.
+The maskable icon must keep its content within the centre 80%, on a full-bleed background.

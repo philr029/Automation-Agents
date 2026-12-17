@@ -247,6 +247,21 @@ not described here.
 - All times are UK time.
 - You can import an Excel workbook (`.xlsx`) as well as CSV on Lead Sources.
 
+## Installing the app
+
+You can add the application to your phone, tablet or computer so that it opens in its own window
+with its own icon. Open the **install address** your administrator gave you (it ends in `/install`),
+or choose **Install app** at the foot of the menu.
+
+- **iPhone or iPad:** open the address in Safari, tap Share, then "Add to Home Screen".
+- **Android:** open it in Chrome and tap "Install the app", or use the ⋮ menu and "Install app".
+- **Windows or Mac:** open it in Edge or Chrome and select "Install the app", or the install icon
+  at the right of the address bar. In Safari on a Mac, use File, then "Add to Dock".
+
+On a phone the app has a bar at the foot of the screen for Home, Enquiries, Approvals, Alerts and
+Search; everything else is under **Menu**. The app needs a connection and keeps nothing on your
+device. It updates itself. Removing it deletes nothing from the system.
+
 ## Good to know
 
 - Nothing here has yet been run against the organisation's live systems; see

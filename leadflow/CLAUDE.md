@@ -68,6 +68,8 @@ npm run db:generate # after editing src/db/schema.ts — commit the generated dr
     permissions or disables a control.
 28. **Erasure goes through `eraseEnquiry`**, which leaves identifier-only tombstones. Audit pruning
     goes through `pruneAudit`, which anchors the chain. Do not delete from either table elsewhere.
+29. **The service worker stores nothing.** `public/sw.js` may show the offline notice and nothing else:
+    no Cache API, IndexedDB, push or background sync. `/install` and the manifest carry no data.
 
 Permissions (`src/lib/session.ts`): `view`, `review`, `export`, `audit`, `automation`, `admin` across
 six roles. Pick the narrowest one for a new page or action. Operations code: `src/engine/{sla,slaRun,

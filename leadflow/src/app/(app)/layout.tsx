@@ -28,7 +28,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
         <div className="min-w-0"><div className="truncate font-medium text-ink">{user.name || user.email}</div><div className="truncate">{user.roles.map((r) => ROLE_LABELS[r]).join(", ")} · {env.leadflowEnv}</div></div>
         <ThemeSwitch current={theme} />
       </div>
-      <form action="/api/auth/logout" method="post" className="mt-2"><button className="underline hover:text-ink">Sign out</button></form>
+      <div className="mt-2 flex items-center justify-between gap-3"><form action="/api/auth/logout" method="post"><button className="underline hover:text-ink">Sign out</button></form><a href="/install" className="underline hover:text-ink">Install app</a></div>
     </div>
   );
   return (
@@ -44,7 +44,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
         {mock > 0 && <div className="border-b border-amber-300 bg-amber-100 px-4 py-1.5 text-xs font-medium text-amber-900 lg:px-6">MOCK DATA — {mock} of {srcs.length} source connections use synthetic records. Nothing shown from them comes from a real system.</div>}
         {st.automation.killSwitch && <div className="border-b border-red-300 bg-red-100 px-4 py-1.5 text-xs font-medium text-red-900 lg:px-6">EMERGENCY STOP ENGAGED — automation rules and live workflow runs are not proposing or executing anything.</div>}
         {failing.length > 0 && <div className="border-b border-red-200 bg-red-50 px-4 py-1.5 text-xs text-red-900 lg:px-6"><b>{failing.length} source connection{failing.length > 1 ? "s are" : " is"} failing</b> ({failing.map((f) => f.name).join(", ")}). Figures exclude any enquiries those sources could not deliver — see <a className="underline" href="/monitoring">Monitoring</a>.</div>}
-        <main id="main" className="mx-auto max-w-[1400px] px-4 py-5 lg:px-6">{children}</main>
+        <main id="main" className="app-main mx-auto max-w-[1400px] px-4 py-5 lg:px-6">{children}</main>
       </div>
     </div>
   );

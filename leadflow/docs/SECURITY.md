@@ -217,3 +217,17 @@ details, for the retention period above.
   switches a control off to recover.
 - **Erasure** is administrator-only, needs a typed confirmation and is audited by reference.
 - **Still true**: no DAST scan and no penetration test have been run on this build.
+
+## Installable app
+
+- The application can be installed from the browser. Installing changes how it is opened, not what
+  it can do: the same sign-in, session, permissions and department scope apply.
+- **Nothing is stored on the device.** The service worker (`public/sw.js`) never uses the Cache API,
+  IndexedDB, push or background sync; it only shows an offline notice when a page load fails. A test
+  fails the build if storage is added.
+- `/install`, `/manifest.webmanifest` and `/sw.js` are served without a session and contain the
+  application name, icons and instructions only.
+- The worker is sent with `no-store` and its own script policy, so an update takes effect on the
+  next visit.
+- A lost or shared device is protected by the session (8 hours, revocable by an administrator) and
+  by the organisation's device and conditional-access policies, which are outside this application.

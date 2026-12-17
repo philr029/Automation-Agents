@@ -5,7 +5,7 @@ import { NextResponse, type NextRequest } from "next/server";
  * The real checks (signature-verified session, role permissions) run on the server in every
  * page, server action and route handler via requireUser()/getUser().
  */
-const PUBLIC = [/^\/login$/, /^\/api\/auth\//, /^\/api\/webhooks\//, /^\/api\/workflows\/hooks\//, /^\/brand\//, /^\/api\/internal\//, /^\/api\/health$/];
+const PUBLIC = [/^\/login$/, /^\/api\/auth\//, /^\/api\/webhooks\//, /^\/api\/workflows\/hooks\//, /^\/brand\//, /^\/api\/internal\//, /^\/api\/health$/, /^\/install$/, /^\/manifest\.webmanifest$/, /^\/sw\.js$/];
 
 export function proxy(req: NextRequest) {
   const { pathname } = req.nextUrl;

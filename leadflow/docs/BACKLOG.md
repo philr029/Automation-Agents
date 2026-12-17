@@ -143,6 +143,19 @@ flow has to be created by someone in the organisation; its URL is stored encrypt
 "Microsoft Teams (Workflows webhook)" connection. Use "Send a test alert" on the Notification Centre
 to confirm it. Cards carry the alert title, text and a link — never customer details.
 
+## Installable app (added 17 December 2026)
+
+| Item | Status |
+|---|---|
+| Web app manifest, icons, shortcuts | Built (icons are renderings of the placeholder mark) |
+| `/install` page with one-tap install and per-device steps | Built |
+| Bottom navigation bar on small screens | Built |
+| Offline notice (storage-free service worker) | Built |
+| Tried on real iPhone, Android, Windows and Mac | Not done — needs the application hosted on HTTPS |
+| Microsoft sign-in inside the installed app | Not verified — needs the Entra registration |
+| Push notifications to devices | Not built — needs a decision; alerts already go by email and Teams |
+| App-store or managed-device distribution (Intune) | Not built — organisation's decision |
+
 ## Not yet verified
 
 - No connector has called a live service. No Dynamics record has been read or written.

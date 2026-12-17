@@ -59,18 +59,46 @@ export function MobileNav({ pending, alerts = 0, children, footer }: { pending: 
   const [open, setOpen] = useState(false);
   return (
     <div className="lg:hidden">
-      <div className="sticky top-0 z-30 flex items-center justify-between border-b border-line bg-glass px-4 py-2 backdrop-blur">
+      <div className="app-topbar sticky top-0 z-30 flex items-center justify-between border-b border-line bg-glass px-4 py-2 backdrop-blur">
         {children}
         <button type="button" className="btn btn-sm" aria-expanded={open} aria-controls="mobile-nav" onClick={() => setOpen(!open)}>
           {open ? <X className="size-4" aria-hidden /> : <Menu className="size-4" aria-hidden />}<span>{open ? "Close" : "Menu"}</span>
         </button>
       </div>
       {open && (
-        <div id="mobile-nav" className="fixed inset-x-0 top-[49px] bottom-0 z-20 flex flex-col overflow-y-auto border-b border-line bg-surface">
+        <div id="mobile-nav" className="mobile-drawer fixed inset-x-0 top-[49px] bottom-0 z-20 flex flex-col overflow-y-auto border-b border-line bg-surface">
           <Nav pending={pending} alerts={alerts} onNavigate={() => setOpen(false)} />
           {footer}
         </div>
       )}
+      <TabBar pending={pending} alerts={alerts} onNavigate={() => setOpen(false)} />
     </div>
+  );
+}
+
+const TABS = [{ href: "/", label: "Home", icon: Gauge }, { href: "/enquiries", label: "Enquiries", icon: Inbox }, { href: "/review", label: "Approvals", icon: ClipboardCheck, badge: "pending" }, { href: "/notifications", label: "Alerts", icon: Bell, badge: "alerts" }, { href: "/search", label: "Search", icon: Search }] as const;
+
+/** Small screens: the five everyday destinations in a bar at the foot of the screen, as in a phone app. */
+function TabBar({ pending, alerts, onNavigate }: { pending: number; alerts: number; onNavigate: () => void }) {
+  const path = usePathname();
+  return (
+    <nav aria-label="Quick links" className="tab-bar fixed inset-x-0 bottom-0 z-30 border-t border-line bg-glass backdrop-blur">
+      <ul className="mx-auto grid max-w-md grid-cols-5">
+        {TABS.map(({ href, label, icon: Icon, ...rest }) => {
+          const active = href === "/" ? path === "/" : path === href || path.startsWith(`${href}/`);
+          const badge = "badge" in rest ? rest.badge : undefined;
+          const n = badge === "alerts" ? alerts : badge === "pending" ? pending : 0;
+          return (
+            <li key={href}>
+              <Link href={href} onClick={onNavigate} aria-current={active ? "page" : undefined} className={`relative flex min-h-12 flex-col items-center justify-center gap-0.5 px-1 py-1.5 text-[11px] ${active ? "font-semibold text-accent" : "text-ink-2"}`}>
+                <Icon className="size-5" aria-hidden />
+                <span>{label}</span>
+                {n > 0 && <span className="absolute top-1 left-1/2 ml-2 rounded-full bg-warning-soft px-1 text-[10px] font-semibold text-warning">{n > 99 ? "99+" : n}<span className="sr-only">{badge === "alerts" ? " open alerts" : " awaiting review"}</span></span>}
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
   );
 }

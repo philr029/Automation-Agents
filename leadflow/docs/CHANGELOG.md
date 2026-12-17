@@ -1,5 +1,26 @@
 # Changelog
 
+## Unreleased — installable app (17 December 2026)
+
+### Added
+
+- **Install as an app** on phones, tablets and computers. `/install` is the address to give staff: it
+  has a one-tap install button where the browser offers one and written steps for iPhone and iPad,
+  Android, Windows and Mac. Web app manifest with icons and shortcuts to the Approval Centre,
+  All Enquiries, Notifications and Search.
+- **App-style navigation on small screens**: a five-item bar at the foot of the screen (Home,
+  Enquiries, Approvals, Alerts, Search) with pending and alert counts, clear of the notch and home
+  indicator. The full menu is unchanged.
+- **Offline notice**: a service worker that shows "You are offline" when a page cannot load. It
+  stores nothing on the device (new rule 29 in `leadflow/CLAUDE.md`).
+
+### Not verified
+
+- Installation was checked in headless Chromium only. It has not been tried on a real iPhone,
+  Android device, Windows or Mac, and Microsoft sign-in inside an installed app has not been tried
+  at all. Installing needs HTTPS, so it can only be tried for real once the application is hosted.
+- Icons are renderings of the placeholder mark.
+
 ## Unreleased — completion increment (17 December 2026)
 
 Builds every backlog item that did not need the organisation's credentials, tenant or decisions.

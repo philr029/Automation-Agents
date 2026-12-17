@@ -2,7 +2,7 @@
 
 ## Automated tests
 
-`npm test` — 145 tests in seven files, run against an in-memory PostgreSQL-compatible database with
+`npm test` — 149 tests in eight files, run against an in-memory PostgreSQL-compatible database with
 mock connectors. No network, no credentials.
 
 ### `tests/scenarios.test.ts` — reconciliation (14 tests)
@@ -185,3 +185,18 @@ Headless Chromium against the production build (`next build`, `next start`) on m
   It did not appear in the production build and was not traced to application code.
 
 Not checked in a browser: Entra sign-in, real Teams or email delivery, model mode, live connectors.
+
+## Installable app (17 December 2026)
+
+`tests/app-install.test.ts` (4 tests): the manifest is a standalone app whose icons exist at the
+stated sizes; it holds no external addresses; the service worker source contains no storage, push
+or sync calls; `/install`, the manifest and the worker are reachable without a session while every
+other path still redirects to sign-in.
+
+Headless Chromium against the production build on mock data: Chrome reported no installability
+errors and no manifest errors; the worker registered; the Cache API was empty after browsing; with
+the network off a page load showed the offline notice and recovered when back online; at 390 px the
+bottom bar showed on `/`, `/enquiries` and `/review` with no sideways scroll and navigated correctly.
+
+Not tried: a real iPhone, Android device, Windows or Mac; Microsoft sign-in inside the installed app.
+

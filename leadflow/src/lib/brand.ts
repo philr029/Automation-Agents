@@ -11,6 +11,8 @@ export const brand = {
   full: "PR AI — Dynamics Automation Suite",
   /** The lead reconciliation module keeps the name it was built under. */
   leadModule: "LeadFlow",
+  /** Name under the icon once installed (kept short: home screens truncate at about 12 characters). */
+  appShortName: "PR AI Suite",
   description: "Lead automation, reconciliation and AI workflow platform for Dynamics 365 (internal).",
   logo: { light: "/brand/logo-light.svg", dark: "/brand/logo-dark.svg", mark: "/brand/mark.svg", width: 56, height: 28 },
   themeColor: { light: "#f5f5f7", dark: "#000000" },
