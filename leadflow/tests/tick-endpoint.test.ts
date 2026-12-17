@@ -61,3 +61,42 @@ describe("scheduler endpoint", () => {
     expect(workflow).not.toMatch(/Bearer [A-Za-z0-9+/=_-]{16,}/); // the secret comes from repository secrets, never the file
   });
 });
+
+describe("a hosted deployment with no settings", () => {
+  const keys = ["LEADFLOW_ENV", "VERCEL", "DATABASE_URL", "APP_BASE_URL", "SESSION_SECRET", "LEADFLOW_ENCRYPTION_KEY", "ENTRA_TENANT_ID", "ENTRA_CLIENT_ID", "ENTRA_CLIENT_SECRET"];
+  const saved: Record<string, string | undefined> = {};
+  beforeEach(() => { for (const k of keys) saved[k] = process.env[k]; });
+  afterEach(() => { for (const k of keys) { if (saved[k] === undefined) delete process.env[k]; else process.env[k] = saved[k]; } vi.resetModules(); });
+
+  it("is treated as production on a public host, so the development sign-in is never served there", async () => {
+    for (const k of keys) delete process.env[k];
+    process.env.VERCEL = "1";
+    vi.resetModules();
+    const { missingSettings } = await import("@/lib/setup");
+    expect(process.env.LEADFLOW_ENV).toBe("production");
+    expect(missingSettings()).toEqual(["DATABASE_URL", "APP_BASE_URL", "SESSION_SECRET", "LEADFLOW_ENCRYPTION_KEY", "ENTRA_TENANT_ID", "ENTRA_CLIENT_ID", "ENTRA_CLIENT_SECRET"]);
+    const { env } = await import("@/lib/env");
+    expect(env.authMode).toBe("entra");
+  });
+
+  it("serves only the set-up page, the product page and brand files until the settings exist", async () => {
+    for (const k of keys) delete process.env[k];
+    process.env.LEADFLOW_ENV = "production";
+    vi.resetModules();
+    const { proxy } = await import("@/proxy");
+    const { NextRequest } = await import("next/server");
+    const go = (path: string, cookie = false) => proxy(new NextRequest(new URL(path, "https://connect.example"), cookie ? { headers: { cookie: "lf_session=x" } } : undefined));
+    for (const path of ["/", "/login", "/today", "/install"]) expect(go(path).headers.get("x-middleware-rewrite")).toBe("https://connect.example/setup");
+    expect(go("/", true).headers.get("x-middleware-rewrite")).toBe("https://connect.example/setup");
+    for (const path of ["/api/health", "/api/internal/tick", "/api/connect/v1/forms"]) expect(go(path).status).toBe(503);
+    for (const path of ["/welcome", "/setup", "/brand/pr-ai-mark.svg"]) expect(go(path).headers.get("x-middleware-rewrite")).toBeNull();
+  });
+
+  it("is out of the way once every setting is present, and outside production", async () => {
+    for (const k of keys) delete process.env[k];
+    vi.resetModules();
+    expect((await import("@/lib/setup")).missingSettings()).toEqual([]);
+    Object.assign(process.env, { LEADFLOW_ENV: "production", DATABASE_URL: "postgres://x", APP_BASE_URL: "https://connect.example", SESSION_SECRET: "s".repeat(32), LEADFLOW_ENCRYPTION_KEY: "k", ENTRA_TENANT_ID: "t", ENTRA_CLIENT_ID: "c", ENTRA_CLIENT_SECRET: "s" });
+    expect((await import("@/lib/setup")).missingSettings()).toEqual([]);
+  });
+});

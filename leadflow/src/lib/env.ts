@@ -1,4 +1,6 @@
 /** Process configuration. Secrets arrive as environment variables (Key Vault references in Azure). */
+import "@/lib/setup";
+
 const bool = (v: string | undefined) => v === "true" || v === "1";
 
 export const env = {

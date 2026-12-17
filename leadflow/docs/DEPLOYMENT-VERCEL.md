@@ -25,6 +25,7 @@ Everything here costs or creates something in your own accounts. Nothing is crea
 2. Set **Root Directory** to `leadflow`. Leave the framework as Next.js and the build settings as
    detected.
 3. Add the environment variables below for the **Production** environment, then deploy.
+   If a setting is missing, every page shows a set-up page naming what is missing; add it and redeploy.
 4. Open `https://<your address>/welcome` (no sign-in) to confirm the site is up, then sign in.
 5. After about twenty minutes open **Schedules** in Connect: "Evaluate SLA clocks" should show a
    recent last run. If it says "never", the scheduled call is not arriving; see *Scheduler* below.

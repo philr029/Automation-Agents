@@ -97,6 +97,10 @@ npm run db:generate # after editing src/db/schema.ts — commit the generated dr
 39. **Today shows nothing a person could not open themselves.** `todayQueue` follows each linked
     page's permission and department scope, never carries booking contact details, and must not
     report "all clear" while a source is failing. Decisions stay on the pages that hold the safeguards.
+40. **A public host is production.** `src/lib/setup.ts` turns an unset `LEADFLOW_ENV` into `production`
+    when `VERCEL` is set, and every module that reads `LEADFLOW_ENV` directly imports it. While required
+    settings are missing, `proxy.ts` serves only `/welcome`, `/setup` and brand files. `/setup` may show
+    setting names, never values.
 
 Permissions (`src/lib/session.ts`): `view`, `review`, `export`, `audit`, `automation`, `admin` across
 six roles. Pick the narrowest one for a new page or action. Operations code: `src/engine/{sla,slaRun,

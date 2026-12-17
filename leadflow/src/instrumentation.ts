@@ -5,6 +5,9 @@
  */
 export async function register() {
   if (process.env.NEXT_RUNTIME !== "nodejs") return;
+  // A deployment that has not been given its settings yet serves the set-up page (see proxy.ts) instead of crashing.
+  const missing = (await import("@/lib/setup")).missingSettings();
+  if (missing.length) { console.error(`[leadflow] not started: missing settings ${missing.join(", ")}`); return; }
   const { env } = await import("@/lib/env");
   void env.authMode; void env.sessionSecret; // fail fast on unsafe production configuration
   const { getDb } = await import("@/db/client");

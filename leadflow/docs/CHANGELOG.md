@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased — set-up page for an unconfigured deployment (17 December 2026)
+
+- A deployment on a public host with no settings used to crash on start, so nothing was visible.
+  It now serves a **set-up page** (`/setup`) listing the names of the missing settings. The product
+  page `/welcome` stays open; every other page shows the set-up page and every API answers 503.
+- **Safety fix:** on a host that sets `VERCEL`, an unset `LEADFLOW_ENV` now means production. Before,
+  such a deployment would have been in development mode (role-picker sign-in, known session secret).
+- Checked locally with a production build started as an unconfigured hosted deployment. 3 new tests.
+
 ## Unreleased — Vercel free plan (17 December 2026)
 
 - Vercel's free plan refused the five-minute schedule at deploy time. `vercel.json` now asks for one

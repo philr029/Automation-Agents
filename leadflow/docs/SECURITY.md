@@ -192,6 +192,10 @@ details, for the retention period above.
 - **Scheduler endpoint** (`/api/internal/tick`): `POST` needs `WORKER_SECRET`; `GET` (for schedulers
   that cannot post, such as Vercel's) needs `CRON_SECRET` or `WORKER_SECRET`. Secrets under 24
   characters are refused. It returns only a count of jobs run.
+- **Unconfigured hosted deployment**: on a host that sets `VERCEL`, an unset `LEADFLOW_ENV` is
+  treated as production, so the development sign-in is never served on a public address. Until the
+  required settings exist, only `/welcome`, `/setup` and brand files are served; `/setup` lists
+  setting names, never values (`src/lib/setup.ts`, `src/proxy.ts`).
 - No DAST scan has been run. No compliance or certification is claimed.
 
 ## Added in the completion increment
