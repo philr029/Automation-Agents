@@ -1,0 +1,47 @@
+# Progress
+
+Live checklist against the 14 phases in the brief. ✅ done and verified here · 🟡 written but unverified, or partly done · ⬜ not started.
+
+| # | Phase | State | Notes |
+| --- | --- | --- | --- |
+| 1 | Discovery: skills, integrations, brand assets | ✅ | SKILLS_INVENTORY.md. ChatGPT skills and logo files were not reachable |
+| 2 | Brand | 🟡 | Temporary wordmark and icon; real logo pending |
+| 3 | Figma design system | ✅ | Variables, styles, components, icons |
+| 4 | Figma screens and prototype | ✅ | 10 iPhone screens, 26 interactions; iPad/Mac are concepts; artwork is vector |
+| 5 | Content: 50+ wallpapers | ✅ | 62 rendered and reviewed |
+| 6 | Architecture and core modules | ✅ | 13 modules, 56 tests passing on Linux |
+| 7 | iPhone app: browse, search, viewer | 🟡 | Written, syntax-checked, not compiled |
+| 8 | Library, collections, offline | 🟡 | Logic tested; UI not compiled |
+| 9 | Preview Studio and editor | 🟡 | Maths tested; Core Image and UI not compiled |
+| 10 | AI Studio | 🟡 | Demo mode and proxy contract tested with stubs; no live backend |
+| 11 | Personalisation, settings, widget, intents | 🟡 | Themes tested; widget and intents not compiled |
+| 12 | Accessibility | 🟡 | Implemented in code; no device audit |
+| 13 | Testing | 🟡 | Unit tests only; no UI tests |
+| 14 | Documentation and App Store preparation | 🟡 | All 16 documents written; store assets are drafts |
+
+## Definition of done — where it stands
+
+| Criterion | State |
+| --- | --- |
+| Figma file with tokens, components, screens, prototype | ✅ (raster artwork and logo outstanding) |
+| Working iPhone app | ⬜ **Not yet demonstrated.** Needs a Mac to build and run |
+| 50+ original wallpapers with licence record | ✅ |
+| No hardcoded secrets | ✅ |
+| No misleading functionality or fake data | ✅ in code and copy (demo mode, simulated previews, disabled sync, no trending) |
+| Tests honest about what ran | ✅ TESTING.md |
+| Documentation set | ✅ |
+
+## Assumptions made
+
+- Horizon lives in `PRAIHorizon/` inside this repository because that is the repository the session was given; the rest of the repo is unrelated and untouched.
+- Bundle identifier `ai.pr.horizon`, version 0.1.0, minimum iOS 17.
+- British English copy.
+- JSON persistence now, SwiftData later (ARCHITECTURE.md).
+- No paid services were used and no costs incurred.
+
+## Waiting on the owner
+
+1. PR AI logo files (export from ChatGPT).
+2. A Mac build, or access to one.
+3. Decision on whether to fund and host an AI backend.
+4. Permission to allow `mcp.figma.com` in the environment if real renders are wanted in Figma.
