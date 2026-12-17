@@ -6,6 +6,11 @@ public struct StorageUsage: Equatable, Sendable {
     public var cacheBytes: Int
     public var totalBytes: Int { libraryBytes + cacheBytes }
 
+    public init(libraryBytes: Int, cacheBytes: Int) {
+        self.libraryBytes = libraryBytes
+        self.cacheBytes = cacheBytes
+    }
+
     public static func format(_ bytes: Int) -> String {
         let units = ["bytes", "KB", "MB", "GB"]
         var value = Double(bytes), i = 0
