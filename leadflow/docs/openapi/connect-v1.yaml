@@ -62,7 +62,7 @@ paths:
                   api_version: { type: string }
                   server_time: { type: integer }
                   site: { $ref: "#/components/schemas/Site" }
-                  capabilities: { type: array, items: { type: string }, example: [handshake, status, reports] }
+                  capabilities: { type: array, items: { type: string }, example: [handshake, status, reports, catalog, leads, availability, bookings, assistant] }
                   min_plugin_versions: { type: object, additionalProperties: { type: string } }
         "401": { $ref: "#/components/responses/Unauthorised" }
         "403": { $ref: "#/components/responses/Forbidden" }
@@ -111,3 +111,60 @@ paths:
         "403": { $ref: "#/components/responses/Forbidden" }
         "413": { description: Body larger than 64 KiB }
         "422": { description: Body failed validation }
+  /catalog/courses:
+    get:
+      summary: Approved, published courses
+      description: Only courses a person approved under Sync & Publishing. Staged and withheld records are never returned.
+      responses:
+        "200": { description: "items[] (id, code, title, summary, outcomes, qualification, accreditation, duration, entry_requirements, delivery, category), version, published_at" }
+        "401": { $ref: "#/components/responses/Unauthorised" }
+  /catalog/prices:
+    get:
+      summary: Approved public prices
+      description: Only prices whose mapped audience is Public and that a person approved. Customer-specific and corporate prices are never returned.
+      responses:
+        "200": { description: "items[] (id, course_id, amount, currency, includes_vat, label), version, published_at" }
+        "401": { $ref: "#/components/responses/Unauthorised" }
+  /catalog/sessions:
+    get:
+      summary: Upcoming dates for published courses
+      responses:
+        "200": { description: "items[] (id, course_id, starts_at, ends_at, location, delivery, status, places_left), synced_at, stale" }
+        "401": { $ref: "#/components/responses/Unauthorised" }
+  /leads:
+    post:
+      summary: Deliver one website enquiry
+      description: "Body: form, idempotency_key, consent, optional submitted_at and page_url, fields (name, email, phone, company, message, course_code). An email address or a phone number is required. The same idempotency_key is accepted once."
+      responses:
+        "202": { description: "Stored: { accepted: true, id }" }
+        "200": { description: "Already stored: { accepted: true, duplicate: true }" }
+        "422": { description: Body failed validation; do not retry unchanged }
+        "401": { $ref: "#/components/responses/Unauthorised" }
+  /availability/check:
+    post:
+      summary: Check places on one course date
+      description: "Body: session_id, places. Answers { available, places_left, authoritative, checked_at, reason }. authoritative is false when the booking system could not be read; a caller must then not take a request."
+      responses:
+        "200": { description: Result }
+        "429": { $ref: "#/components/responses/RateLimited" }
+  /bookings:
+    post:
+      summary: Place a booking request
+      description: "Body: session_id, places, idempotency_key, contact (name, email, phone, company). Never confirms a booking. status is pending_review, unavailable or unverified."
+      responses:
+        "202": { description: "{ status, reference, message }" }
+        "422": { description: Body failed validation }
+  /assistant/ask:
+    post:
+      summary: Ask a question about published courses
+      description: "Body: question (2–500 characters). Rule-based; no language model. Answers { answer, sources, escalate, grounded }. The question is not stored."
+      responses:
+        "200": { description: Answer or handover }
+        "429": { $ref: "#/components/responses/RateLimited" }
+  /portal/bookings:
+    post:
+      summary: Booking requests one signed-in customer may see
+      description: "Body: email (the address on the visitor's site account). 404 unless the portal is switched on for the calling site. Answers { authorised, items[] (reference, course_title, starts_at, places, status) }."
+      responses:
+        "200": { description: Result }
+        "404": { description: Portal not enabled for this site }

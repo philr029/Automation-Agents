@@ -82,6 +82,17 @@ npm run db:generate # after editing src/db/schema.ts — commit the generated dr
     connectors cite the official documentation they were built from.
 33. **Dead-lettered jobs are replayed or set aside by a person**, with an audit entry. Nothing
     replays them automatically.
+34. **Nothing reaches a website without a person's approval.** Site routes serve `published_items`
+    only, written solely by `decidePublication` / `rollbackPublication`. Never serve `catalog_records`.
+35. **Eligibility fails closed.** A course needs the mapped approval column to be true; a price needs
+    the mapped audience to equal Public. An unmapped column means nothing is published, never everything.
+36. **The API never confirms a booking.** `requestBooking` answers `pending_review`, `unavailable` or
+    `unverified`; a request is taken only after an authoritative availability read, and `decideBooking`
+    re-checks. Connect does not write bookings to Dynamics.
+37. **The course assistant is deterministic and reads published data only.** No model call, no
+    staged data, no stored questions. Do not add an AI mode without a rule-based fallback and review.
+38. **Portal access is record-level**: own email, or an organisation staff assigned (never one the
+    customer typed), and only for sites with `portalEnabled`.
 
 Permissions (`src/lib/session.ts`): `view`, `review`, `export`, `audit`, `automation`, `admin` across
 six roles. Pick the narrowest one for a new page or action. Operations code: `src/engine/{sla,slaRun,
@@ -92,9 +103,9 @@ Keep `docs/BACKLOG.md` and `docs/CHANGELOG.md` current in the same change.
 
 ## Connect
 
-`src/sdk` (manifest, catalogue, test helpers), `src/modules/connect/{discovery,sites,deadLetters,plugins,types}.ts`,
-`src/connectors/dataverseDiscovery.ts`, actions in `src/app/connect-actions.ts`, pages under
-`src/app/(app)/{marketplace,dynamics,wordpress,errors}`, site API in `src/app/api/connect/v1`, plugins in
+`src/sdk` (manifest, catalogue, test helpers), `src/modules/connect/{discovery,sites,deadLetters,plugins,types,catalog,intake,quality}.ts`,
+`src/connectors/{dataverseDiscovery,dataverseRecords}.ts`, actions in `src/app/{connect,catalog}-actions.ts`, pages under
+`src/app/(app)/{marketplace,dynamics,wordpress,errors,publishing,bookings,quality}`, site API in `src/app/api/connect/v1`, plugins in
 `wordpress-plugin/` (`npm run build:plugins`). In an action, call `back()` outside `try`: it throws to
 redirect. Read `docs/CONNECT.md` for the phase plan and what is and is not verified.
 

@@ -165,9 +165,12 @@ Full table in `docs/CONNECT.md`. Open items:
 | Run schema discovery against the dev Dynamics environment | Needs credentials | Entra app registration with read access to table definitions |
 | Map Course, Price, Course date and Booking for the real environment | Needs the above | An administrator who knows the tables |
 | Install Core on a staging WordPress site (MySQL, real cron, https) | Needs access | A staging site and the hosted platform |
-| Course Sync and Dynamic Pricing plugins, with preview, approval and rollback | Planned (phase 2) | Course and Price mappings; can start against the mock schema |
-| Intelligent Lead Capture plugin with local queue and retry | Planned (phase 3) | — |
-| Availability and Booking, Content Sync, Course Assistant, Customer Portal | Planned (phase 4) | Authoritative booking table; decision on customer sign-in |
+| Course Sync and Dynamic Pricing plugins, with preview, approval and rollback | Built on mock data; tested on a local WordPress | Real mappings and a staging site to verify |
+| Intelligent Lead Capture plugin with local queue and retry | Built; tested locally | Capture from Contact Form 7, Gravity Forms and others is not built |
+| Availability and Booking, Content Sync, Course Assistant, Customer Portal | Built on mock data; tested locally | Confirm which table is the authoritative booking system; decide how customer accounts are verified |
+| Write accepted bookings to Dynamics and email the customer | Not built | Booking mapping in write mode and explicit authorisation |
+| AI-written mode for the Course Assistant | Not built | An approved AI provider; the rule-based mode stays as the default |
+| Apply data-quality corrections from Connect | Not built | Would be a Dynamics write; needs authorisation |
 | SharePoint, Power Automate, Microsoft Forms, Google Sheets, GA4 connectors | Planned | Power Automate HTTP action needs a premium licence; Google needs a service account |
 | Leadpages REST polling | Not built | API details not confirmed from official documentation |
 | Shared store for rate limits and nonces if more than one instance runs | Open | Hosting decision |

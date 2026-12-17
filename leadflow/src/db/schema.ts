@@ -494,6 +494,8 @@ export const wpSites = pgTable("wp_sites", {
   lastSeenAt: ts("last_seen_at"),
   lastError: text("last_error"),
   info: jsonb("info").$type<{ wordpress?: string; php?: string; plugins?: Record<string, string>; siteUrl?: string }>().notNull().default({}),
+  portalEnabled: boolean("portal_enabled").notNull().default(false), // customer portal is opt-in per site
+  leadSourceId: text("lead_source_id"), // the Lead Sources row enquiries from this site are filed under
   createdAt: ts("created_at").notNull().defaultNow(),
   createdBy: text("created_by"),
 });
@@ -522,4 +524,79 @@ export const connectorStates = pgTable("connector_states", {
   enabled: boolean("enabled").notNull(),
   updatedAt: ts("updated_at").notNull().defaultNow(),
   updatedBy: text("updated_by"),
+});
+
+/* ───────────── PR AI Connect phases 2–5: catalogue, publication, bookings, portal ───────────── */
+
+/** Records read from Dynamics through an entity mapping, held here so websites never depend on Dynamics being up. */
+export const catalogRecords = pgTable("catalog_records", {
+  sourceId: text("source_id").notNull(),
+  entity: text("entity").notNull(), // course | price | session
+  externalId: text("external_id").notNull(),
+  data: jsonb("data").$type<Record<string, string | number | boolean | null>>().notNull(),
+  hash: text("hash").notNull(),
+  gone: boolean("gone").notNull().default(false), // no longer returned by Dynamics
+  syncedAt: ts("synced_at").notNull().defaultNow(),
+}, (t) => [primaryKey({ columns: [t.sourceId, t.entity, t.externalId] })]);
+
+/** One row per entity per sync run. A failed read is recorded as a failure, never as zero records. */
+export const catalogSyncs = pgTable("catalog_syncs", {
+  id: serial("id").primaryKey(),
+  sourceId: text("source_id").notNull(),
+  entity: text("entity").notNull(),
+  at: ts("at").notNull().defaultNow(),
+  ok: boolean("ok").notNull(),
+  read: integer("read").notNull().default(0),
+  changed: integer("changed").notNull().default(0),
+  error: text("error"),
+}, (t) => [index("catalog_syncs_at").on(t.sourceId, t.entity, t.at)]);
+
+/** What websites are given. Changes only when a person approves a publication. */
+export const publishedItems = pgTable("published_items", {
+  kind: text("kind").notNull(), // course | price
+  externalId: text("external_id").notNull(),
+  data: jsonb("data").$type<Record<string, string | number | boolean | null>>().notNull(),
+  publishedAt: ts("published_at").notNull().defaultNow(),
+}, (t) => [primaryKey({ columns: [t.kind, t.externalId] })]);
+
+export type PublicationChange = { externalId: string; type: "add" | "update" | "remove"; before: Record<string, string | number | boolean | null> | null; after: Record<string, string | number | boolean | null> | null };
+/** A proposed set of changes to the published catalogue, with the before-values needed to roll it back. */
+export const publications = pgTable("publications", {
+  id: id(),
+  version: serial("version"),
+  kind: text("kind").notNull(), // course | price
+  status: text("status").notNull().default("pending"), // pending | approved | rejected | superseded | rolled_back
+  changes: jsonb("changes").$type<PublicationChange[]>().notNull(),
+  createdAt: ts("created_at").notNull().defaultNow(),
+  decidedAt: ts("decided_at"),
+  decidedBy: text("decided_by"),
+  note: text("note"),
+}, (t) => [index("publications_kind").on(t.kind, t.status)]);
+
+/** A request for places made on a website. Never a confirmed booking: a person decides. */
+export const bookingRequests = pgTable("booking_requests", {
+  id: id(),
+  reference: text("reference").notNull().unique(),
+  siteId: text("site_id").notNull(),
+  idempotencyKey: text("idempotency_key").notNull(),
+  sessionId: text("session_id").notNull(),
+  courseTitle: text("course_title"),
+  startsAt: text("starts_at"),
+  places: integer("places").notNull(),
+  contact: jsonb("contact").$type<{ name: string; email: string; phone?: string; company?: string }>().notNull(),
+  organisation: text("organisation"), // set by staff when accepting; used for portal access
+  status: text("status").notNull(), // pending_review | accepted | declined | unavailable | unverified
+  availability: jsonb("availability").$type<{ authoritative: boolean; placesLeft: number | null; checkedAt: string; reason?: string }>().notNull(),
+  createdAt: ts("created_at").notNull().defaultNow(),
+  decidedAt: ts("decided_at"),
+  decidedBy: text("decided_by"),
+}, (t) => [uniqueIndex("booking_requests_idem").on(t.siteId, t.idempotencyKey), index("booking_requests_status").on(t.status, t.createdAt)]);
+
+/** Who may see booking requests through the customer portal. Managed by administrators only. */
+export const portalAccess = pgTable("portal_access", {
+  email: text("email").primaryKey(), // lower case
+  organisation: text("organisation"), // also see requests staff assigned to this organisation
+  enabled: boolean("enabled").notNull().default(true),
+  createdAt: ts("created_at").notNull().defaultNow(),
+  createdBy: text("created_by"),
 });

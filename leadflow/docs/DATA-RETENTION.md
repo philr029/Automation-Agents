@@ -23,6 +23,11 @@ The retention job runs once a day and writes an audit entry with the counts (nev
 | Sessions | User name, email, roles, departments | 8 hours of validity; row kept 30 days | Cookie expires; an administrator can end a session early; the row is deleted 30 days after expiry |
 | WordPress site request nonces | No | 24 hours | Deleted |
 | WordPress site reports (plugin errors) | Should not: plugins are told not to send visitor data | 90 days | Deleted |
+| Catalogue records read from Dynamics (courses, prices, course dates) | No | While the mapping exists; replaced at each sync | Overwritten |
+| Catalogue sync results | No | 90 days | Deleted |
+| Booking requests (name, email, telephone, organisation) | Yes | 1 year; an administrator can remove the contact details earlier | Deleted, or contact details replaced |
+| Customer portal access list (email, organisation) | Yes | Until an administrator removes it | Deleted |
+| Website enquiries held in the Lead Capture plugin's queue (on the WordPress site) | Yes | Until delivered, then the number of days set in the plugin | Deleted |
 | Discovered Dataverse table and column definitions | No (structure only, no records) | Until the next discovery replaces them | Replaced |
 | Set-aside background jobs | Payload references only | 30 days | Deleted |
 | Connector secrets | No | Until replaced or the source is deleted | Stored encrypted |

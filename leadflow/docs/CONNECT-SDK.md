@@ -44,8 +44,8 @@ registerConnector({
 ## Writing the functions
 
 - Use `httpJson` from `src/lib/http.ts`: it applies timeouts, blocks private networks and
-  unsafe redirects, and turns failures into a `ConnectorError` with a kind (`auth`, `rate_limit`,
-  `unavailable`, `config`, `bad_response`).
+  unsafe redirects, and turns failures into a `ConnectorError` with a kind (`auth`, `throttled`,
+  `unavailable`, `config`, `protocol`).
 - **A failure must throw.** Returning an empty list for a failed call would be counted as "no
   records", which is the one thing the platform must never do.
 - Send credentials in headers, never in the address.

@@ -2,8 +2,16 @@
 
 ## Automated tests
 
-`npm test` — 176 tests in nine files, run against an in-memory PostgreSQL-compatible database with
+`npm test` — 196 tests in ten files, run against an in-memory PostgreSQL-compatible database with
 mock connectors. No network, no credentials.
+
+### `tests/catalog.test.ts` — Connect publishing, website intake, bookings, assistant, portal (20 tests)
+
+Row reads against documented Dataverse response shapes; sync, eligibility, preview, approval,
+stale-preview refusal, outage, rollback and rejection; fail-closed behaviour with unmapped columns;
+enquiry idempotency; availability and booking requests including an outage; portal record-level
+access; the rule-based assistant including an instruction-style question; the signed catalogue
+routes; data-quality findings and the time estimate. All on synthetic records.
 
 ### `tests/connect.test.ts` — PR AI Connect (27 tests)
 

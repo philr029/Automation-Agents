@@ -254,3 +254,22 @@ details, for the retention period above.
 - **Limitations**: a site secret saved in the WordPress database is readable by anyone with that
   database (use the `wp-config.php` constants); nonces are a database row per request; not
   penetration tested; no DAST scan has been run.
+
+## PR AI Connect (phases 2 to 5)
+
+- **Publication is approved by a person.** Websites receive only `published_items`. Approval needs the
+  `admin` permission and the number of changes typed in; it is refused if the data changed after the
+  preview. Rollback needs a reason and applies to the latest approval only. All are audited.
+- **Confidential prices.** A price is eligible only when its mapped audience equals Public, it is
+  approved, in date, and its course is published. With the audience column unmapped no price is
+  published. Customer-specific and corporate prices are visible to staff on the Sync & Publishing page only.
+- **Bookings.** The API never answers "confirmed". A request is stored only after a fresh read of the
+  mapped course-date table; if that read fails the answer is `unverified` and nothing is stored.
+- **Enquiries.** Validated, size-limited, stored as text, idempotent per site and key. They pass
+  through the same ingestion as every other source, so email content rules and duplicate detection apply.
+- **Assistant.** No language model and no data sent to an AI provider. Per-site rate limit. Questions are not stored.
+- **Portal.** Off per site by default. The site asserts the signed-in user's email address; Connect
+  returns that address's own requests, plus an organisation's only where staff granted it. Each view
+  is audited. Residual risk: a WordPress site that lets people register with an unverified address
+  could expose that address's requests. Verify addresses before granting portal access.
+- **Not assessed:** no penetration test or DAST scan has been run on these routes.

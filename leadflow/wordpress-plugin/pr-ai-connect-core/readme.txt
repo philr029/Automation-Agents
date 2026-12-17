@@ -3,7 +3,7 @@ Contributors: prai
 Requires at least: 6.0
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.1.0
 License: GPL-2.0-or-later
 
 Shared foundation for the PR AI Connect plugins. Internal use: not distributed through wordpress.org.
@@ -45,6 +45,10 @@ plugin removes all of it. No visitor data is stored or sent by this plugin.
 Add-on plugins keep serving the last approved data they fetched, marked as stale to administrators.
 
 == Changelog ==
+
+= 1.1.0 =
+* Added PRAI_Connect_Addon, a base class for add-on plugins: registration, a settings page of their own under Settings, a Site Health test, fetch and post helpers, a per-address rate limiter and notices.
+* Errors returned by the client for an HTTP response now carry the HTTP status, so add-ons can tell a permanent rejection from a temporary failure.
 
 = 1.0.0 =
 * First release: signed connection, settings, diagnostics, Site Health test, cache, error reporting, add-on API.

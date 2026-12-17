@@ -1,4 +1,5 @@
 import { execFileSync } from "node:child_process";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { eq } from "drizzle-orm";
 import { beforeAll, describe, expect, it } from "vitest";
@@ -63,9 +64,13 @@ describe("connector SDK", () => {
     await expect(listMessages({ baseUrl: "https://echo.example.com", apiKey: "k", fetchImpl: down.fetch })).rejects.toMatchObject({ kind: "unavailable" });
     await expect(listMessages({ baseUrl: "https://echo.example.com", apiKey: "", fetchImpl: f.fetch })).rejects.toMatchObject({ kind: "config" });
   });
-  it("plugin list marks only built plugins as available", () => {
-    expect(PLUGINS.filter((p) => p.state === "available").map((p) => p.slug).sort()).toEqual(["leadflow-connector", "pr-ai-connect-core"]);
-    for (const p of PLUGINS.filter((x) => x.state === "planned")) expect(p.version, p.slug).toBeUndefined();
+  it("every plugin listed as available exists in the repository at the listed version", () => {
+    for (const p of PLUGINS.filter((x) => x.state === "available")) {
+      const main = readFileSync(join(process.cwd(), "wordpress-plugin", p.slug, `${p.slug}.php`), "utf8");
+      expect(main.match(/^\s*\*\s*Version:\s*(\S+)/m)?.[1], p.slug).toBe(p.version);
+      for (const f of p.slug.startsWith("pr-ai-") ? ["readme.txt", "uninstall.php"] : []) expect(existsSync(join(process.cwd(), "wordpress-plugin", p.slug, f)), `${p.slug}/${f}`).toBe(true);
+    }
+    expect(PLUGINS.filter((p) => p.state === "available")).toHaveLength(9);
   });
 });
 
@@ -222,7 +227,7 @@ describe("WordPress site API: signed requests", () => {
     const [site] = await db.select().from(schema.wpSites).where(eq(schema.wpSites.id, siteId));
     const ok = await handshake(db, site, { site_url: "https://www.example.org/", wordpress: "6.8.1", php: "8.3.6", plugins: { "pr-ai-connect-core": "1.0.0" } }, now);
     expect(ok).toMatchObject({ ok: true, api_version: "1", site: { name: "Main website", environment: "sandbox" } });
-    expect(ok.capabilities).toEqual(["handshake", "status", "reports"]);
+    expect(ok.capabilities).toEqual(["handshake", "status", "reports", "catalog", "leads", "availability", "bookings", "assistant"]); // "portal" only once switched on for the site
     expect(JSON.stringify(ok)).not.toMatch(/secret|sk_/);
     let [row] = await db.select().from(schema.wpSites).where(eq(schema.wpSites.id, siteId));
     expect(row).toMatchObject({ status: "healthy", info: { wordpress: "6.8.1", plugins: { "pr-ai-connect-core": "1.0.0" } } });

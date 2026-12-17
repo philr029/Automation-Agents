@@ -44,6 +44,7 @@ final class PRAI_Connect_Client {
 	 * @param string     $route  Route below /api/connect/v1/, for example "handshake".
 	 * @param array|null $body   JSON body for POST.
 	 * @return array|WP_Error Decoded JSON object, or an error with a message safe to show an administrator.
+	 *                        Since 1.1.0 an error for an HTTP response carries array( 'status' => int ) as its data.
 	 */
 	public function request( $method, $route, $body = null ) {
 		$method = strtoupper( (string) $method );
@@ -86,19 +87,19 @@ final class PRAI_Connect_Client {
 		$code = (int) wp_remote_retrieve_response_code( $response );
 		$data = json_decode( (string) wp_remote_retrieve_body( $response ), true );
 		if ( 401 === $code ) {
-			return new WP_Error( 'prai_connect_unauthorised', 'The platform rejected the key or secret. Check both, and that this server\'s clock is correct.' );
+			return new WP_Error( 'prai_connect_unauthorised', 'The platform rejected the key or secret. Check both, and that this server\'s clock is correct.', array( 'status' => $code ) );
 		}
 		if ( 403 === $code ) {
-			return new WP_Error( 'prai_connect_disabled', 'This site has been disabled on the platform.' );
+			return new WP_Error( 'prai_connect_disabled', 'This site has been disabled on the platform.', array( 'status' => $code ) );
 		}
 		if ( 429 === $code ) {
-			return new WP_Error( 'prai_connect_throttled', 'The platform asked this site to slow down. It will try again later.' );
+			return new WP_Error( 'prai_connect_throttled', 'The platform asked this site to slow down. It will try again later.', array( 'status' => $code ) );
 		}
 		if ( $code >= 500 ) {
-			return new WP_Error( 'prai_connect_unavailable', 'The platform is temporarily unavailable (HTTP ' . $code . ').' );
+			return new WP_Error( 'prai_connect_unavailable', 'The platform is temporarily unavailable (HTTP ' . $code . ').', array( 'status' => $code ) );
 		}
 		if ( $code < 200 || $code >= 300 || ! is_array( $data ) ) {
-			return new WP_Error( 'prai_connect_unexpected', 'The platform returned an unexpected response (HTTP ' . $code . ').' );
+			return new WP_Error( 'prai_connect_unexpected', 'The platform returned an unexpected response (HTTP ' . $code . ').', array( 'status' => $code ) );
 		}
 		return $data;
 	}

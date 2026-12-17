@@ -84,10 +84,10 @@ WordPress site ──signed HTTPS──▶ Connect API v1 ──▶ platform dat
 | Phase | Scope | State |
 | --- | --- | --- |
 | 1 | Audit; integration engine (SDK, marketplace, dead-letter queue); Dynamics authentication; Dataverse schema discovery and mapping; WordPress Core plugin; test environment | **Built.** See section 4. |
-| 2 | Course Sync and Dynamic Pricing plugins; sync monitoring; approval, preview and rollback | Planned. Prerequisites: Course and Price mappings (can be developed against the mock schema, labelled as such). |
-| 3 | Intelligent Lead Capture plugin (queue-and-retry forms); Freshdesk, Leadpages and Outlook through the SDK; duplicate detection reuse | Planned. Lead automation itself already exists. |
-| 4 | Availability and Booking; Content Sync; AI Course Assistant; Customer Portal | Planned. Booking and Portal need an authoritative booking table and a decision on customer sign-in. |
-| 5 | Wider marketplace, more connectors, analytics, hardening | Planned. |
+| 2 | Course Sync and Dynamic Pricing plugins; sync monitoring; approval, preview and rollback | **Built against the mock schema.** See section 6. |
+| 3 | Intelligent Lead Capture plugin (queue-and-retry forms); Freshdesk, Leadpages and Outlook through the SDK; duplicate detection reuse | **Built** (own form only). Enquiries enter the existing ingestion, duplicate detection and reconciliation unchanged. |
+| 4 | Availability and Booking; Content Sync; Course Assistant; Customer Portal | **Built against the mock schema**, with the limits in section 6. |
+| 5 | Wider marketplace, more connectors, analytics, hardening | **Partly built**: Data Quality page and a labelled time-saved estimate. The five extra connectors remain not built. |
 
 ## 4. Phase 1 status in detail
 
@@ -106,9 +106,40 @@ WordPress site ──signed HTTPS──▶ Connect API v1 ──▶ platform dat
 | SharePoint, Power Automate, Microsoft Forms, Google Sheets, GA4 connectors | Planned | Listed as not built. Power Automate's HTTP action **needs a licence** (premium connector) |
 | Leadpages REST polling | Not built | API details could not be confirmed from official documentation; signed webhooks are the supported route |
 
-## 5. What this phase deliberately does not do
+## 5. What phase 1 deliberately did not do
 
 - No write to Dynamics, no write to WordPress content, no booking, no pricing publication.
 - No customer data crosses the site API yet: it carries versions, health and error reports only.
 - No billing, subscriptions or public registration.
 - No change to brand artwork: only the product name and tagline text changed.
+
+## 6. Phases 2 to 5: status in detail (17 December 2026)
+
+Everything here was developed and tested with **synthetic records** (`src/mock/dataverseRecords.ts`)
+and a **local WordPress**. Nothing has read a real Dynamics row or run on a hosted site.
+
+How data moves: Dynamics → `catalog_records` (held in Connect) → eligibility rules → a proposed
+publication with a preview → a person approves → `published_items` → websites. Websites only ever
+receive `published_items`.
+
+| Item | State | Evidence or what is missing |
+| --- | --- | --- |
+| Row reads from Dataverse (live) | Built; **needs credentials** | GET only, mapped columns only, paging followed; tested against documented response shapes, never against Dataverse |
+| Row reads (mock) | Mock, tested | Synthetic programmes, tariffs and events, including unapproved, retired, corporate, customer-specific and expired records |
+| Hourly catalogue sync, with per-data-type result | Built, tested | A failed read keeps the last good copy and is shown as failed, never as "nothing there" |
+| Eligibility (fail closed) | Built, tested | A course needs the mapped "approved for web" column to be true; a price needs the mapped audience to be Public. With either column unmapped nothing is published |
+| Preview, approval, rejection, rollback | Built, tested in tests and browser | Approval requires typing the number of changes; it is refused if the data changed after the preview; only the latest approval can be rolled back, with a reason |
+| Sync & Publishing page | Built, tested locally | Desktop and 390 px; roles checked |
+| Course Sync plugin 1.0.0 | Built, tested locally | Created three course posts from the approved catalogue |
+| Dynamic Pricing Sync plugin 1.0.0 | Built, tested locally | Showed "Price on request" before approval and the public prices after; corporate and customer prices never left the platform |
+| Lead Capture plugin 1.0.0 | Built, tested locally | Platform stopped: enquiry kept in the queue; platform restarted: delivered once. Other form plugins are **not** captured |
+| Availability and Booking plugin 1.0.0 | Built, tested locally | Request placed only after an authoritative check; shown as "not yet a confirmed booking"; accepted by a person on the Booking Requests page |
+| Authoritative availability | **Mock** | "Authoritative" means a fresh read of the mapped course-date table. Whether that table is your true booking system is a decision for you |
+| Booking written to Dynamics, customer emailed | **Not built** | Staff do both; Connect records the decision only |
+| Content Sync plugin 1.0.0 | Built, tested locally | Linked page updated and undone; unlinked page untouched. The edit-screen box was not exercised in a browser |
+| Course Assistant plugin 1.0.0 | Built, tested locally | Rule-based, published data only. **No AI mode is built** |
+| Customer Portal plugin 1.0.0 | Built, tested locally | Own requests by email; organisation-wide only when staff grant it. Trusts the WordPress account's email address. Documents are not shown |
+| Data Quality page | Built, tested | Findings only. **Corrective actions are not applied**: Connect does not write to Dynamics |
+| Time-saved figure | Built | An estimate: observed counts × assumed minutes, both shown on the page |
+| SharePoint, Power Automate, Microsoft Forms, Google Sheets, GA4 connectors | **Planned** | Not built; cannot be verified without accounts. Power Automate's HTTP action needs a premium licence |
+| Hosted WordPress, MySQL, multisite, PHP 7.4–8.2, real WP-Cron | **Not tested** | Needs a staging site |

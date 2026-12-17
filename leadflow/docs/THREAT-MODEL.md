@@ -74,6 +74,11 @@ service, **E**levation of privilege.
 | 21 | **Workflow definition used to run code or reach unintended hosts** | E, T | Definitions are validated data: no code, no evaluated expressions, no cycles, at most 60 steps; only production runs live (`src/modules/workflows/`) | A REST step interrupted mid-call may be repeated; target APIs should be idempotent |
 | 22 | **WordPress plugin exposes submissions** | I | Dedicated capability, 401/403, read-only routes, allow-listed fields, no IP addresses or uploads (`wordpress-plugin/leadflow-connector/leadflow-connector.php`) | **Never run on a WordPress site**; behaviour with security plugins and hosts is unverified. With no `LEADFLOW_ALLOWED_FIELDS` set, every non-internal form field is returned |
 | 23 | **Dependency vulnerability** | T, E | Small dependency set; `npm audit` in CI | Automated dependency updates not enabled |
+| 24 | **Confidential price published to a website** | I | Audience must equal Public and be mapped; approval by a person with a preview; site routes read `published_items` only (`src/modules/connect/catalog.ts`) | Depends on the audience column being filled in correctly in Dynamics |
+| 25 | **Booking shown as confirmed when no place exists** | T | API never confirms; fresh availability read before a request is stored and again before acceptance | Two requests in the same moment are both held for review, where a person sees the place count |
+| 26 | **Customer sees another organisation's bookings** | I | Portal off by default; own email only; organisation set by staff; no caching on the site | Trusts the WordPress account's email address |
+| 27 | **Assistant invents or leaks information, or is steered by a visitor** | I, T | Rule-based over published data; no model; rate limited | Answers are limited to what the rules cover |
+| 28 | **Website enquiry lost during an outage, or duplicated by a retry** | D | Plugin stores before acknowledging and retries; platform accepts each key once | Queue lives on the WordPress site; losing that database loses undelivered enquiries |
 
 ## Gaps, stated plainly
 

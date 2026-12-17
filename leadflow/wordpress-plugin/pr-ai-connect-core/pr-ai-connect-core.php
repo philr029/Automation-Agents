@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       PR AI Connect Core
  * Description:       Shared foundation for the PR AI Connect plugins: a signed connection to your PR AI Connect platform, settings, diagnostics, caching and central error reporting. Holds no Dynamics 365 credentials and shows nothing publicly.
- * Version:           1.0.0
+ * Version:           1.1.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            PR AI
@@ -29,7 +29,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'PRAI_CONNECT_CORE_VERSION', '1.0.0' );
+define( 'PRAI_CONNECT_CORE_VERSION', '1.1.0' );
 define( 'PRAI_CONNECT_CORE_FILE', __FILE__ );
 define( 'PRAI_CONNECT_CORE_DIR', plugin_dir_path( __FILE__ ) );
 define( 'PRAI_CONNECT_API_PREFIX', '/api/connect/v1/' );
@@ -39,6 +39,7 @@ require_once PRAI_CONNECT_CORE_DIR . 'includes/class-prai-connect-client.php';
 require_once PRAI_CONNECT_CORE_DIR . 'includes/class-prai-connect-reports.php';
 require_once PRAI_CONNECT_CORE_DIR . 'includes/class-prai-connect-settings.php';
 require_once PRAI_CONNECT_CORE_DIR . 'includes/class-prai-connect-diagnostics.php';
+require_once PRAI_CONNECT_CORE_DIR . 'includes/class-prai-connect-addon.php';
 
 /**
  * The plugin's service container, and the API that the other PR AI Connect plugins build on.
@@ -48,6 +49,9 @@ require_once PRAI_CONNECT_CORE_DIR . 'includes/class-prai-connect-diagnostics.ph
  *     $core->register_plugin( 'pr-ai-course-sync', '1.0.0', '1.0.0' );   // slug, own version, minimum Core version
  *     if ( $core->has_capability( 'courses' ) ) { $result = $core->client()->get_cached( 'courses', 900 ); }
  *     $core->report( 'pr-ai-course-sync', 'error', 'sync_failed', 'Short description without visitor data.' );
+ *
+ * Since 1.1.0 an add-on can instead extend PRAI_Connect_Addon (includes/class-prai-connect-addon.php),
+ * which does the registration and gives it a settings page, a Site Health test and safe fetch helpers.
  */
 final class PRAI_Connect_Core {
 	/** @var PRAI_Connect_Core|null */

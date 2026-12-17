@@ -67,6 +67,8 @@ export async function setSiteEnabled(db: Db, id: string, enabled: boolean, actor
 }
 
 const version = z.string().regex(/^[0-9A-Za-z.+-]{1,32}$/);
+/** What every enabled site may call. The customer portal is added only for sites it is switched on for. */
+export const CAPABILITIES = ["handshake", "status", "reports", "catalog", "leads", "availability", "bookings", "assistant"];
 export const handshakeBody = z.object({
   site_url: z.string().max(300).optional(), wordpress: version.optional(), php: version.optional(),
   plugins: z.record(z.string().regex(/^[a-z0-9-]{1,60}$/), version).refine((p) => Object.keys(p).length <= 40, "too many plugins").optional(),
@@ -81,7 +83,7 @@ export async function handshake(db: Db, site: SiteRow, raw: unknown, now = new D
     ok: !mismatch, warning: mismatch, api_version: CONNECT_API_VERSION, server_time: Math.floor(now.getTime() / 1000),
     site: { id: site.id, name: site.name, environment: site.environment },
     // Later phases add capabilities here; a plugin must check for the one it needs before calling it.
-    capabilities: ["handshake", "status", "reports"],
+    capabilities: [...CAPABILITIES, ...(site.portalEnabled ? ["portal"] : [])],
     min_plugin_versions: { "pr-ai-connect-core": "1.0.0" },
   };
 }
@@ -103,6 +105,16 @@ export const recentReports = (db: Db, siteId: string, limit = 50) => db.select()
 export async function pruneSiteData(db: Db, now = new Date()) {
   await db.delete(wpNonces).where(lt(wpNonces.at, new Date(now.getTime() - 24 * 3600_000)));
   await db.delete(wpReports).where(lt(wpReports.at, new Date(now.getTime() - 90 * 86400_000)));
+  await db.delete(schema.catalogSyncs).where(lt(schema.catalogSyncs.at, new Date(now.getTime() - 90 * 86400_000)));
+  // Booking requests hold a name and contact details: keep them a year, then remove them.
+  await db.delete(schema.bookingRequests).where(lt(schema.bookingRequests.createdAt, new Date(now.getTime() - 365 * 86400_000)));
+}
+
+export async function setSitePortal(db: Db, id: string, enabled: boolean, actor: string) {
+  const [s] = await db.update(wpSites).set({ portalEnabled: enabled }).where(eq(wpSites.id, id)).returning();
+  if (!s) throw new Error("Unknown site");
+  await audit(db, actor, enabled ? "site.portal_enabled" : "site.portal_disabled", { type: "site", id });
+  return s;
 }
 
 /** Never send the encrypted secret to a page. */

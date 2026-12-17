@@ -1,6 +1,29 @@
 # Changelog
 
-## Unreleased — PR AI Connect, phase 1 (17 December 2026)
+## Unreleased — PR AI Connect, phases 2 to 5 (17 December 2026)
+
+Built and tested on synthetic records and a local WordPress only. Status table: `docs/CONNECT.md` section 6.
+
+### Added
+
+- **Sync & Publishing**: hourly read of mapped courses, prices and course dates into Connect;
+  eligibility rules that fail closed; preview, approval, rejection and rollback of what websites receive.
+- **Booking Requests** page (requests re-checked before acceptance; never confirmed by the API),
+  customer-portal access per email address, and **Data Quality** page with a labelled time-saved estimate.
+- Connect API routes: `catalog/courses`, `catalog/prices`, `catalog/sessions`, `leads`,
+  `availability/check`, `bookings`, `assistant/ask`, `portal/bookings`.
+- Seven WordPress plugins at 1.0.0 (Course Sync, Pricing Sync, Lead Capture, Availability, Content
+  Sync, Course Assistant, Customer Portal) and Core 1.1.0 with the add-on base class.
+- Migration `0005`. Retention: catalogue sync records 90 days, booking requests one year.
+- 20 new automated tests (196 in total).
+
+### Not built
+
+- Writing bookings to Dynamics, emailing customers, an AI mode for the assistant, capture from
+  third-party form plugins, applying data-quality corrections, and the SharePoint, Power Automate,
+  Microsoft Forms, Google Sheets and GA4 connectors.
+
+## PR AI Connect, phase 1 (17 December 2026)
 
 The product is now **PR AI — Connect** ("Connect. Automate. Synchronise."). Existing lead automation
 is unchanged. Tested on synthetic data and a local WordPress only; nothing was run against a live

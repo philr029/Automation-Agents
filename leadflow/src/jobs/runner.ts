@@ -10,6 +10,7 @@ import { dispatchEnquiryTriggers, dispatchSchedules } from "@/modules/workflows/
 import { runSla } from "@/engine/slaRun";
 import { addDays, zonedParts } from "@/lib/time";
 import { clearCondition, notify } from "@/modules/notifications";
+import { syncCatalog } from "@/modules/connect/catalog";
 import { pruneSiteData } from "@/modules/connect/sites";
 
 const { jobs, sources, enquiries, sourceEvents, eventRefs, crmRecords, webhookDeliveries, syncRuns, actions } = schema;
@@ -74,6 +75,13 @@ const handlers: Record<string, (db: Db, job: Job) => Promise<Record<string, unkn
     const run = await advanceRun(db, String(job.payload.runId), { recover: job.attempts > 1 });
     return { runId: run?.id, status: run?.status };
   },
+  /** Read the mapped catalogue tables for one environment. A failure is retried, then dead-lettered. */
+  async catalog_sync(db, job) {
+    const r = await syncCatalog(db, String(job.payload.sourceId), "schedule");
+    const failed = r.results.filter((x) => !x.ok);
+    if (failed.length && job.attempts < job.maxAttempts) throw new Error(`Catalogue sync failed for ${failed.map((f) => f.entity).join(", ")}: ${failed[0].error}`);
+    return r;
+  },
   async retention(db) {
     const st = await getSettings(db), now = Date.now(), day = 86400_000;
     const old = await db.select({ id: enquiries.id }).from(enquiries).where(lt(enquiries.submittedAt, new Date(now - st.retention.enquiryDays * day)));
@@ -123,6 +131,9 @@ export async function tick(db: Db, now = new Date()) {
   await enqueue(db, "reconcile_open", {}, { dedupeKey: `reconcile-daily:${today}` });
   await enqueue(db, "sla_check", {}, { dedupeKey: `sla:${Math.floor(now.getTime() / (15 * 60_000))}`, maxAttempts: 2 });
   await enqueue(db, "retention", {}, { dedupeKey: `retention:${today}`, maxAttempts: 2 });
+  // Catalogue: hourly for each environment that has a catalogue mapping.
+  for (const sid of new Set((await db.select().from(schema.entityMappings)).filter((m) => ["course", "price", "session"].includes(m.entity)).map((m) => m.sourceId)))
+    await enqueue(db, "catalog_sync", { sourceId: sid }, { dedupeKey: `catalog:${sid}:${Math.floor(now.getTime() / 3600_000)}`, maxAttempts: 3 });
   // Workflows: timetables, new-enquiry triggers, and runs whose approval has been decided.
   await dispatchSchedules(db, now);
   await dispatchEnquiryTriggers(db, now);

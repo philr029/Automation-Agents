@@ -1,7 +1,10 @@
 import { getDb } from "@/db/client";
 import { clientIp, rateLimit } from "@/lib/ratelimit";
 import { audit } from "@/lib/store";
+import { publicSessions, published, publishedVersion } from "@/modules/connect/catalog";
+import { acceptSiteLead, answerQuestion, checkAvailability, portalBookings, requestBooking } from "@/modules/connect/intake";
 import { CONNECT_API_VERSION, handshake, storeReports, verifySiteRequest } from "@/modules/connect/sites";
+import { z } from "zod";
 
 export const dynamic = "force-dynamic";
 const MAX_BODY = 64 * 1024;
@@ -35,6 +38,24 @@ async function handle(req: Request, ctx: { params: Promise<{ path: string[] }> }
       case "POST handshake": return json(await handshake(db, v.site, payload));
       case "GET status": return json({ ok: true, api_version: CONNECT_API_VERSION, server_time: Math.floor(Date.now() / 1000), site: { id: v.site.id, name: v.site.name, environment: v.site.environment } });
       case "POST reports": return json(await storeReports(db, v.site, payload), 202);
+      case "GET catalog/courses": case "GET catalog/prices": {
+        // Only what a person approved for publication. Never the staged records.
+        const kind = route.endsWith("courses") ? "course" as const : "price" as const, v = await publishedVersion(db, kind);
+        return json({ items: (await published(db, kind)).map((p) => p.data), version: v.version, published_at: v.publishedAt ? Math.floor(v.publishedAt.getTime() / 1000) : null });
+      }
+      case "GET catalog/sessions": return json(await publicSessions(db));
+      case "POST leads": { const r = await acceptSiteLead(db, v.site, payload); return json(r.body, r.status); }
+      case "POST availability/check": {
+        if (!rateLimit(`connect-avail:${v.site.id}`, 60, 60_000).ok) return json({ error: "rate limited" }, 429, { "Retry-After": "60" });
+        const b = z.object({ session_id: z.string().regex(/^[0-9a-fA-F-]{8,80}$/), places: z.number().int().min(1).max(50) }).parse(payload);
+        return json(await checkAvailability(db, b.session_id, b.places));
+      }
+      case "POST bookings": return json(await requestBooking(db, v.site, payload), 202);
+      case "POST assistant/ask": {
+        if (!rateLimit(`connect-ask:${v.site.id}`, 60, 60_000).ok) return json({ error: "rate limited" }, 429, { "Retry-After": "60" });
+        return json(await answerQuestion(db, payload));
+      }
+      case "POST portal/bookings": return v.site.portalEnabled ? json(await portalBookings(db, v.site, payload)) : json({ error: "not found" }, 404);
       default: return json({ error: "not found" }, 404);
     }
   } catch (e) {

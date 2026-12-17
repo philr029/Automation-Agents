@@ -76,3 +76,37 @@ platform was stopped to confirm stale cache and queued reports, then restarted t
 
 Not done: a hosted site, MySQL or MariaDB, multisite, PHP 7.4–8.2, other WordPress versions,
 caching or security plugins that alter outgoing requests, and real WP-Cron timing.
+
+## The add-on plugins (Core 1.1.0 and later)
+
+Each is its own ZIP with its own version, settings page (under Settings), Site Health test,
+activation and deactivation routines, `uninstall.php` and `readme.txt`. All need Core active and
+connected. None holds Dynamics credentials.
+
+| Plugin | Shortcodes | Needs from Connect | Notes |
+| --- | --- | --- | --- |
+| PR AI Course Sync | `[prai_courses]`, `[prai_course_details]` | An approved course publication | Creates "Course" posts. Only touches posts it created; hand-edited text is kept; withdrawn courses become drafts |
+| PR AI Pricing Sync | `[prai_price course="CODE"]` | An approved price publication | Public prices only. No approved price, or prices too old, shows your contact text |
+| PR AI Lead Capture | `[prai_enquiry_form]` | — | Saves to a queue table first, then delivers with a retry-safe key. Appears in Connect as a lead source "Website forms — site name" |
+| PR AI Availability | `[prai_course_dates course="CODE"]`, `[prai_booking_form session="…"]` | Course date mapping | Requests, never bookings. Staff decide under Booking Requests |
+| PR AI Content Sync | none (box on the edit screen) | An approved course publication | Nothing is linked by default; one-step undo |
+| PR AI Course Assistant | `[prai_course_assistant]` | Published courses and prices | Fixed rules, no language model; sends only the question |
+| PR AI Customer Portal | `[prai_my_bookings]` | Portal switched on for the site, and access granted per email (Booking Requests page) | Signed-in users only; never cached |
+
+Typical order: map Course, Price and Course date under Dynamics 365 → Sync & Publishing → approve
+courses, then prices → install the plugins → place the shortcodes.
+
+Deleting Lead Capture keeps its queue table if any enquiry is still undelivered. Deleting Course Sync
+keeps the course posts.
+
+### Tested on 17 December 2026 (local WordPress 6.8.13, SQLite, PHP 8.3.6, platform on the same machine)
+
+All eight ZIPs installed and activated; handshake reported every feature; courses created from the
+approved catalogue; prices absent before approval and present after; enquiry delivered, then held
+during a platform stop and delivered once after restart; booking request placed, accepted in
+Connect and shown as accepted in the portal; assistant answered a price question and handed over
+on accreditation, an unknown course and an instruction-style question; content sync applied and
+undone; three plugins deactivated and deleted cleanly. Forms checked at 390 px.
+
+Not tested: everything listed under "Not done" above, the Content Sync edit-screen box, plugin
+settings other than one save, real visitors, page-cache plugins, and translation.
