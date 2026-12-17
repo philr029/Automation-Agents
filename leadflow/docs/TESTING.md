@@ -2,8 +2,18 @@
 
 ## Automated tests
 
-`npm test` — 149 tests in eight files, run against an in-memory PostgreSQL-compatible database with
+`npm test` — 176 tests in nine files, run against an in-memory PostgreSQL-compatible database with
 mock connectors. No network, no credentials.
+
+### `tests/connect.test.ts` — PR AI Connect (27 tests)
+
+Connector manifests (every catalogue entry valid, none claiming to be verified live, no write effect,
+planned entries empty); Dataverse discovery against documented response shapes (GET only, hostile
+table names and non-Dynamics hosts refused); mapping validation and drift detection; signed site
+requests (tampering, stale and future timestamps, replay, unknown and malformed keys, disabled site,
+cross-site secret, rotation); handshake address mismatch; report validation; the PHP signer producing
+the same signature as the platform (skipped with a warning if `php` is absent); the session-free path
+limited to `/api/connect/v1/`; dead-letter backoff, replay and set-aside with an intact audit chain.
 
 ### `tests/scenarios.test.ts` — reconciliation (14 tests)
 
@@ -200,3 +210,24 @@ bottom bar showed on `/`, `/enquiries` and `/review` with no sideways scroll and
 
 Not tried: a real iPhone, Android device, Windows or Mac; Microsoft sign-in inside the installed app.
 
+
+## PR AI Connect, phase 1 (17 December 2026)
+
+Local only, synthetic data. See `docs/WORDPRESS-PLUGINS.md` for the WordPress procedure.
+
+- **Real WordPress**: 6.8.13 on PHP 8.3.6 with the SQLite integration. Core plugin installed from
+  its ZIP, activated, deactivated, reactivated; settings saved in the admin screen; the secret is
+  absent from the page afterwards; Site Health lists the plugin's test. Handshake accepted with a
+  matching address, flagged with a mismatched one, refused with a wrong secret. With the platform
+  stopped: cached status returned marked stale, direct request reported unreachable, report stayed
+  queued; after restart the report was delivered and status was fresh.
+- **Browser (headless Chromium, 1366 px and 390 px)**: Marketplace, Dynamics 365 (discover → read
+  columns → map Course to `nfx_programme` → Valid), WordPress Plugins (one-time secret card appears,
+  survives a reload, disappears on dismissal and is absent from later responses), Error Management.
+  No console errors; no sideways scroll at 390 px. Viewer and reviewer cannot open Dynamics 365 or
+  Error Management and see no action buttons elsewhere; auditors can read Error Management.
+- **Defects found this way and fixed**: success notices shown as "failed: NEXT_REDIRECT"; one-time
+  secret cookie not set on a plain-http development address; automation administrators unable to
+  open Error Management.
+- **Not tested**: live Dataverse discovery; a hosted WordPress site; MySQL; multisite; PHP below
+  8.3; Error Management with a real failed job in the browser (covered by automated tests only).

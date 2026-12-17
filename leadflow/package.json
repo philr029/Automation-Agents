@@ -10,7 +10,8 @@
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "db:generate": "drizzle-kit generate",
-    "worker": "tsx scripts/worker.ts"
+    "worker": "tsx scripts/worker.ts",
+    "build:plugins": "bash scripts/build-plugins.sh"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.21.0",

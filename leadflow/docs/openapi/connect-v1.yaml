@@ -1,0 +1,113 @@
+openapi: 3.0.3
+info:
+  title: PR AI Connect — site API
+  version: "1"
+  description: >
+    Called by PR AI WordPress plugins. Every request is signed with the site's secret. There is no
+    anonymous route and no session. Version 1 carries versions, health and error reports only; it
+    carries no customer or CRM data. Error responses deliberately do not say why a request failed.
+servers:
+  - url: https://{platform}/api/connect/v1
+    variables: { platform: { default: connect.example.org } }
+security:
+  - siteSignature: []
+components:
+  securitySchemes:
+    siteSignature:
+      type: apiKey
+      in: header
+      name: X-PRAI-Signature
+      description: >
+        Four headers are required. X-PRAI-Key: the key id (pk_…). X-PRAI-Timestamp: Unix seconds,
+        within 300 seconds of the platform clock. X-PRAI-Nonce: 16–64 characters [A-Za-z0-9_-],
+        accepted once. X-PRAI-Signature: lowercase hex HMAC-SHA256 of the secret over
+        METHOD + "\n" + PATH + "\n" + TIMESTAMP + "\n" + NONCE + "\n" + sha256hex(body),
+        where METHOD is upper case, PATH is the full request path (for example
+        /api/connect/v1/handshake) and body is the exact bytes sent (empty for GET).
+  schemas:
+    Site:
+      type: object
+      properties: { id: { type: string, format: uuid }, name: { type: string }, environment: { type: string, enum: [sandbox, production] } }
+    Error:
+      type: object
+      properties: { error: { type: string } }
+  responses:
+    Unauthorised: { description: Missing, malformed, expired, replayed or wrongly signed request, content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } } }
+    Forbidden: { description: The site is disabled, content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } } }
+    RateLimited: { description: More than 120 requests a minute, headers: { Retry-After: { schema: { type: integer } } } }
+paths:
+  /handshake:
+    post:
+      summary: Check the connection and report versions
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                site_url: { type: string, maxLength: 300 }
+                wordpress: { type: string }
+                php: { type: string }
+                plugins: { type: object, additionalProperties: { type: string }, description: Slug to version; at most 40 }
+      responses:
+        "200":
+          description: ok is false, with a warning, when site_url is not the address the key was issued for
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ok: { type: boolean }
+                  warning: { type: string, nullable: true }
+                  api_version: { type: string }
+                  server_time: { type: integer }
+                  site: { $ref: "#/components/schemas/Site" }
+                  capabilities: { type: array, items: { type: string }, example: [handshake, status, reports] }
+                  min_plugin_versions: { type: object, additionalProperties: { type: string } }
+        "401": { $ref: "#/components/responses/Unauthorised" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "422": { description: Body failed validation }
+        "429": { $ref: "#/components/responses/RateLimited" }
+  /status:
+    get:
+      summary: Lightweight check
+      responses:
+        "200":
+          description: The platform is reachable and the key is valid
+          content:
+            application/json:
+              schema:
+                type: object
+                properties: { ok: { type: boolean }, api_version: { type: string }, server_time: { type: integer }, site: { $ref: "#/components/schemas/Site" } }
+        "401": { $ref: "#/components/responses/Unauthorised" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+  /reports:
+    post:
+      summary: Send plugin error reports
+      description: Messages are stored as plain text and must not contain visitor data.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [reports]
+              properties:
+                reports:
+                  type: array
+                  minItems: 1
+                  maxItems: 50
+                  items:
+                    type: object
+                    required: [plugin, level, code, message]
+                    properties:
+                      plugin: { type: string, pattern: "^[a-z0-9-]{1,60}$" }
+                      level: { type: string, enum: [info, warning, error] }
+                      code: { type: string, pattern: "^[a-z0-9_.-]{1,60}$" }
+                      message: { type: string, maxLength: 500 }
+      responses:
+        "202": { description: Stored, content: { application/json: { schema: { type: object, properties: { stored: { type: integer } } } } } }
+        "401": { $ref: "#/components/responses/Unauthorised" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "413": { description: Body larger than 64 KiB }
+        "422": { description: Body failed validation }

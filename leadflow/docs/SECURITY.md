@@ -231,3 +231,26 @@ details, for the retention period above.
   next visit.
 - A lost or shared device is protected by the session (8 hours, revocable by an administrator) and
   by the organisation's device and conditional-access policies, which are outside this application.
+
+## PR AI Connect (phase 1)
+
+- **Websites are kept away from Dynamics.** A WordPress plugin holds one site key. It cannot reach
+  Dataverse and never receives Entra credentials or tokens. The site API in this phase returns no
+  customer or CRM data at all.
+- **Site requests** are signed with HMAC-SHA256 over method, path, timestamp, nonce and body hash;
+  accepted within 300 seconds; each nonce once. Checks run in an order that reveals nothing: format,
+  key, time, signature, enabled, replay. Failures return only "unauthorised" or "forbidden" and are
+  audited with the reason. Failed attempts are rate limited separately so guessing is slowed without
+  locking the real site out.
+- **Site secrets** are generated server-side, shown once (carried to the page in an encrypted,
+  http-only, five-minute cookie), stored with AES-256-GCM, and replaceable. Disabling a site takes
+  effect on the next request. A key used from another address is flagged.
+- **Schema discovery** uses GET requests to metadata endpoints only, on `*.dynamics.com` hosts, with
+  table names validated before they are placed in a request. It reads definitions, not records.
+- **Mappings** can only point at discovered columns of a suitable type; "read / propose writes"
+  still means a person approves each change.
+- **Plugin**: capability and nonce checks on every admin action, output escaped, secret never
+  printed, https required, options not autoloaded, everything removed on uninstall.
+- **Limitations**: a site secret saved in the WordPress database is readable by anyone with that
+  database (use the `wp-config.php` constants); nonces are a database row per request; not
+  penetration tested; no DAST scan has been run.

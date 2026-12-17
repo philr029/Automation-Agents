@@ -63,6 +63,13 @@ regression pack passes with production-like configuration.
    failing connections, scheduler inactivity).
 4. Independent security review and DAST scan of the deployed test environment.
 
+## PR AI — Connect (started December 2026)
+
+Runs alongside the stages here. Phase 1 (integration engine, schema discovery and mapping, WordPress
+Core plugin) is built; phases 2–5 (course and pricing sync, lead capture plugin, booking, content
+sync, course assistant, customer portal, wider marketplace) are planned. Plan, prerequisites and
+verification status: `docs/CONNECT.md`.
+
 ## Stage 4 — Further modules (not started)
 
 The module boundary (`src/modules/<name>` + workflow steps registered in the node catalogue) lets

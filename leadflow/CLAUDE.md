@@ -1,4 +1,4 @@
-# PR AI — Dynamics Automation Suite (folder `leadflow/`) — notes for AI coding agents
+# PR AI — Connect (folder `leadflow/`; formerly Dynamics Automation Suite) — notes for AI coding agents
 
 Read `AGENTS.md` first: this is Next.js 16, which differs from older versions (middleware is
 `src/proxy.ts`; `cookies()`, `params` and `searchParams` are async). Check `node_modules/next/dist/docs`
@@ -70,6 +70,18 @@ npm run db:generate # after editing src/db/schema.ts — commit the generated dr
     goes through `pruneAudit`, which anchors the chain. Do not delete from either table elsewhere.
 29. **The service worker stores nothing.** `public/sw.js` may show the offline notice and nothing else:
     no Cache API, IndexedDB, push or background sync. `/install` and the manifest carry no data.
+30. **Websites never get Dynamics access.** WordPress plugins hold one site key and call
+    `/api/connect/v1/*`; they never receive Entra or Dataverse credentials, and that API never
+    returns data the calling site is not entitled to. Every route there goes through
+    `verifySiteRequest` (signature, timestamp, nonce, enabled). Do not add an unsigned route.
+31. **No Dataverse table or column name is assumed** for courses, prices, dates or bookings. Code
+    reads them through `entityMappings`, which `saveMapping` only accepts for columns discovery
+    found with a suitable type. Discovery reads definitions, never records.
+32. **Connector manifests tell the truth.** No `write` effect; `planned` means no actions;
+    `verifiedLive` is set only after a recorded test against the real service; third-party
+    connectors cite the official documentation they were built from.
+33. **Dead-lettered jobs are replayed or set aside by a person**, with an audit entry. Nothing
+    replays them automatically.
 
 Permissions (`src/lib/session.ts`): `view`, `review`, `export`, `audit`, `automation`, `admin` across
 six roles. Pick the narrowest one for a new page or action. Operations code: `src/engine/{sla,slaRun,
@@ -77,6 +89,14 @@ calendar,allocation,journey,validationRules,enrichment}.ts`, `src/modules/{notif
 `src/automation/analysis.ts`, `src/reports/executive.ts`, `src/lib/{scope,safeFetch,erase}.ts`; actions in
 `src/app/ops-actions.ts` and `src/app/platform-actions.ts`.
 Keep `docs/BACKLOG.md` and `docs/CHANGELOG.md` current in the same change.
+
+## Connect
+
+`src/sdk` (manifest, catalogue, test helpers), `src/modules/connect/{discovery,sites,deadLetters,plugins,types}.ts`,
+`src/connectors/dataverseDiscovery.ts`, actions in `src/app/connect-actions.ts`, pages under
+`src/app/(app)/{marketplace,dynamics,wordpress,errors}`, site API in `src/app/api/connect/v1`, plugins in
+`wordpress-plugin/` (`npm run build:plugins`). In an action, call `back()` outside `try`: it throws to
+redirect. Read `docs/CONNECT.md` for the phase plan and what is and is not verified.
 
 ## Suite modules
 

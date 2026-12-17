@@ -4,7 +4,7 @@ This repository holds three unrelated projects:
 
 - **`/` (root): Automation Agents** — a Python project. Its tests run from
   `.github/workflows/tests.yml`. Leave it alone unless the task is about it.
-- **`leadflow/`: PR AI — Dynamics Automation Suite** — an internal lead automation and workflow
+- **`leadflow/`: PR AI — Connect** (formerly Dynamics Automation Suite) — an internal lead automation, integration and workflow
   platform for Dynamics 365 (Next.js). It has its own `leadflow/CLAUDE.md`; read that and
   `leadflow/README.md` before working on it. Leave it alone unless the task is about it.
 - **`wealthos/`: PR AI — WealthOS** — a private personal wealth management app

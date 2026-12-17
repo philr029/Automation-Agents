@@ -45,3 +45,6 @@ next-env.d.ts
 .env
 .env.local
 !.env.example
+
+# built WordPress plugin ZIPs (npm run build:plugins)
+/wordpress-plugin/dist/

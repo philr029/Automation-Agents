@@ -21,7 +21,8 @@ export default async function Login({ searchParams }: { searchParams: Promise<{ 
       <div className="card w-full max-w-sm p-6">
         <Logo compact />
         <h1 className="mt-3 text-lg font-semibold">{brand.product}</h1>
-        <p className="mt-1 text-sm text-slate-600">Lead automation, reconciliation and AI workflows for Dynamics 365. Internal use only.</p>
+        <p className="mt-1 text-sm font-medium text-ink-2">{brand.tagline}</p>
+        <p className="mt-1 text-sm text-slate-600">CRM integration, WordPress plugins and lead automation for Dynamics 365. Internal use only.</p>
         {error && <p role="alert" className="mt-4 rounded-md border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-900">{ERRORS[error] ?? ERRORS.signin_failed}</p>}
         {dev ? (
           <form action={devSignIn} className="mt-5 space-y-3">

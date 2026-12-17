@@ -41,8 +41,8 @@ jobs:
       - name: Production build
         run: npm run build
 
-      - name: Lint the WordPress plugin
-        run: php -l wordpress-plugin/leadflow-connector/leadflow-connector.php
+      - name: Lint and package the WordPress plugins
+        run: npm run build:plugins
 
       - name: Dependency audit (production dependencies, high and above)
         run: npm audit --omit=dev --audit-level=high

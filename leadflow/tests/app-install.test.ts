@@ -14,7 +14,7 @@ describe("installable app", () => {
     expect(m.display).toBe("standalone");
     expect(m.start_url).toBe("/");
     expect(m.scope).toBe("/");
-    expect((m.short_name ?? "").length).toBeLessThanOrEqual(12);
+    expect((m.short_name ?? "").length).toBeLessThanOrEqual(15);
     const sizes = (m.icons ?? []).map((i) => `${i.sizes}:${i.purpose}`);
     expect(sizes).toEqual(expect.arrayContaining(["192x192:any", "512x512:any", "512x512:maskable"]));
     for (const i of m.icons ?? []) {

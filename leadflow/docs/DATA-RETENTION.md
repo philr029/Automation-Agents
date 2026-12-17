@@ -21,6 +21,10 @@ The retention job runs once a day and writes an audit entry with the counts (nev
 | Enrichment hints | Email domain, guessed company | With the enquiry | Deleted with the enquiry |
 | Saved views | Search text the person typed | Until the person removes them | Not pruned |
 | Sessions | User name, email, roles, departments | 8 hours of validity; row kept 30 days | Cookie expires; an administrator can end a session early; the row is deleted 30 days after expiry |
+| WordPress site request nonces | No | 24 hours | Deleted |
+| WordPress site reports (plugin errors) | Should not: plugins are told not to send visitor data | 90 days | Deleted |
+| Discovered Dataverse table and column definitions | No (structure only, no records) | Until the next discovery replaces them | Replaced |
+| Set-aside background jobs | Payload references only | 30 days | Deleted |
 | Connector secrets | No | Until replaced or the source is deleted | Stored encrypted |
 
 ## Not stored

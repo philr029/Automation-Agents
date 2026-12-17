@@ -156,6 +156,23 @@ to confirm it. Cards carry the alert title, text and a link — never customer d
 | Push notifications to devices | Not built — needs a decision; alerts already go by email and Teams |
 | App-store or managed-device distribution (Intune) | Not built — organisation's decision |
 
+## PR AI — Connect (added 17 December 2026)
+
+Full table in `docs/CONNECT.md`. Open items:
+
+| Item | Status | Blocked by |
+| --- | --- | --- |
+| Run schema discovery against the dev Dynamics environment | Needs credentials | Entra app registration with read access to table definitions |
+| Map Course, Price, Course date and Booking for the real environment | Needs the above | An administrator who knows the tables |
+| Install Core on a staging WordPress site (MySQL, real cron, https) | Needs access | A staging site and the hosted platform |
+| Course Sync and Dynamic Pricing plugins, with preview, approval and rollback | Planned (phase 2) | Course and Price mappings; can start against the mock schema |
+| Intelligent Lead Capture plugin with local queue and retry | Planned (phase 3) | — |
+| Availability and Booking, Content Sync, Course Assistant, Customer Portal | Planned (phase 4) | Authoritative booking table; decision on customer sign-in |
+| SharePoint, Power Automate, Microsoft Forms, Google Sheets, GA4 connectors | Planned | Power Automate HTTP action needs a premium licence; Google needs a service account |
+| Leadpages REST polling | Not built | API details not confirmed from official documentation |
+| Shared store for rate limits and nonces if more than one instance runs | Open | Hosting decision |
+| Translation files for the plugin | Open | Strings are English and escaped but not yet wrapped for translation |
+
 ## Not yet verified
 
 - No connector has called a live service. No Dynamics record has been read or written.
@@ -164,7 +181,8 @@ to confirm it. Cards carry the alert title, text and a link — never customer d
 - The gov.uk bank-holiday JSON layout accepted by the SLA page was written from memory; gov.uk was
   not reachable from the build environment. Pasting plain dates always works.
 - Entra sign-in, report email, notification email and the Docker image have not been exercised.
-- The WordPress plugin has never been installed on a site.
+- The LeadFlow Connector plugin has never been installed on a site. The Connect Core plugin has been
+  installed on a local WordPress only (see below).
 - The Mermaid diagrams in DATA-FLOWS.md have not been rendered.
 - No DAST scan has been run.
 - Teams delivery, the Lead Assistant's model mode, MX look-ups and the website check have run only

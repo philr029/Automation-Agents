@@ -1,5 +1,45 @@
 # Changelog
 
+## Unreleased — PR AI Connect, phase 1 (17 December 2026)
+
+The product is now **PR AI — Connect** ("Connect. Automate. Synchronise."). Existing lead automation
+is unchanged. Tested on synthetic data and a local WordPress only; nothing was run against a live
+Dynamics environment or hosted site. Audit, plan and status: `docs/CONNECT.md`.
+
+### Added
+
+- **Connector SDK** (`src/sdk`): a validated manifest per connector, a catalogue of 14 (9 built, 5
+  listed as not built), test helpers and an example. **Connector Marketplace** page.
+- **Dataverse schema discovery and field mapping** (Dynamics 365 page): lists the environment's
+  tables, reads columns, choices and relationships on request, and lets an administrator map
+  Course, Price, Course date, Booking, Product, Price list, Campaign and Opportunity to whichever
+  tables and columns actually hold them. Mappings are validated and flagged if the schema changes.
+- **Connect site API v1** (`/api/connect/v1`): signed per-site requests with replay protection.
+  OpenAPI description in `docs/openapi/connect-v1.yaml`.
+- **PR AI Connect Core** WordPress plugin 1.0.0: settings, signed client, hourly check, Site Health
+  test, diagnostics, stale-tolerant cache, queued error reporting, API for later plugins.
+  `npm run build:plugins` produces installable ZIPs.
+- **WordPress Plugins** page: register sites, issue and rotate keys, disable a site, see versions
+  and reported errors.
+- **Error Management** page: dead-letter queue with replay and set-aside by a person.
+- Migration `0004`; retention for nonces (24 hours), site reports (90 days), set-aside jobs (30 days).
+- 27 new automated tests (176 in total), including a PHP-to-TypeScript signature contract test.
+
+### Changed
+
+- Product name and tagline text. No artwork was changed.
+- CI lints and packages both plugins.
+
+### Fixed (found while testing this change)
+
+- Success notices on the new pages read "failed: NEXT_REDIRECT".
+- The one-time secret was not shown on a plain-http development address.
+- Automation administrators could not open Error Management.
+
+### Not built, by design
+
+Billing, subscriptions, public registration, any write to Dynamics or to website content.
+
 ## Unreleased — installable app (17 December 2026)
 
 ### Added

@@ -450,3 +450,76 @@ export const assistantMessages = pgTable("assistant_messages", {
   warnings: jsonb("warnings").$type<string[]>().notNull().default([]),
   createdAt: ts("created_at").notNull().defaultNow(),
 }, (t) => [index("assistant_user").on(t.userId, t.createdAt)]);
+
+/* ───────────── PR AI — Connect: schema discovery, mappings, WordPress sites, connector switches ───────────── */
+
+/** What discovery found in one Dataverse environment. Names and types only: never record data. */
+export const dataverseTables = pgTable("dataverse_tables", {
+  sourceId: text("source_id").notNull(),
+  logicalName: text("logical_name").notNull(),
+  displayName: text("display_name"),
+  entitySetName: text("entity_set_name"),
+  custom: boolean("custom").notNull().default(false),
+  primaryId: text("primary_id"),
+  primaryName: text("primary_name"),
+  /** Columns, choices and relationships; filled when an administrator inspects the table. */
+  detail: jsonb("detail").$type<import("@/modules/connect/types").TableDetail>(),
+  discoveredAt: ts("discovered_at").notNull().defaultNow(),
+  detailAt: ts("detail_at"),
+}, (t) => [primaryKey({ columns: [t.sourceId, t.logicalName] })]);
+
+/** Administrator's mapping from a business entity (course, price…) to a discovered table and its columns. */
+export const entityMappings = pgTable("entity_mappings", {
+  id: id(),
+  sourceId: text("source_id").notNull(),
+  entity: text("entity").notNull(),
+  tableName: text("table_name").notNull(),
+  columns: jsonb("columns").$type<Record<string, string>>().notNull().default({}),
+  choiceMaps: jsonb("choice_maps").$type<Record<string, Record<string, string>>>().notNull().default({}),
+  mode: text("mode").notNull().default("read"), // read | read_write (writes still need approval, CLAUDE.md rule 3)
+  updatedAt: ts("updated_at").notNull().defaultNow(),
+  updatedBy: text("updated_by"),
+}, (t) => [uniqueIndex("entity_mapping_unique").on(t.sourceId, t.entity)]);
+
+/** A WordPress site allowed to call the Connect API. The signing secret is stored encrypted and shown once. */
+export const wpSites = pgTable("wp_sites", {
+  id: id(),
+  name: text("name").notNull(),
+  url: text("url").notNull(),
+  environment: text("environment").notNull().default("sandbox"), // sandbox | production
+  keyId: text("key_id").notNull().unique(),
+  secretEnc: text("secret_enc").notNull(),
+  enabled: boolean("enabled").notNull().default(true),
+  status: text("status").notNull().default("unknown"), // healthy | failed | unknown
+  lastSeenAt: ts("last_seen_at"),
+  lastError: text("last_error"),
+  info: jsonb("info").$type<{ wordpress?: string; php?: string; plugins?: Record<string, string>; siteUrl?: string }>().notNull().default({}),
+  createdAt: ts("created_at").notNull().defaultNow(),
+  createdBy: text("created_by"),
+});
+
+/** Replay protection for signed site requests: one row per accepted nonce. */
+export const wpNonces = pgTable("wp_nonces", {
+  siteId: text("site_id").notNull(),
+  nonce: text("nonce").notNull(),
+  at: ts("at").notNull().defaultNow(),
+}, (t) => [primaryKey({ columns: [t.siteId, t.nonce] }), index("wp_nonces_at").on(t.at)]);
+
+/** Problems reported by the WordPress plugins (centralised error reporting). No visitor data. */
+export const wpReports = pgTable("wp_reports", {
+  id: serial("id").primaryKey(),
+  siteId: text("site_id").notNull(),
+  at: ts("at").notNull().defaultNow(),
+  plugin: text("plugin").notNull(),
+  level: text("level").notNull(), // info | warning | error
+  code: text("code").notNull(),
+  message: text("message").notNull(),
+}, (t) => [index("wp_reports_site").on(t.siteId, t.at)]);
+
+/** Marketplace switch per connector. Absent row = the manifest's default. */
+export const connectorStates = pgTable("connector_states", {
+  key: text("key").primaryKey(),
+  enabled: boolean("enabled").notNull(),
+  updatedAt: ts("updated_at").notNull().defaultNow(),
+  updatedBy: text("updated_by"),
+});

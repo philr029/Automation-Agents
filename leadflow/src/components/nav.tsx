@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { Activity, BarChart3, MessageCircleQuestion, Search, Bot, Cable, ClipboardCheck, Copy, FileText, FlaskConical, Bell, CalendarClock, Timer, Users, Gauge, GitCompare, HeartPulse, Inbox, ListChecks, Menu, Plug, ScrollText, Settings, ShieldCheck, SearchX, SlidersHorizontal, Workflow, X } from "lucide-react";
+import { Activity, BarChart3, Blocks, Database, Globe, TriangleAlert, MessageCircleQuestion, Search, Bot, Cable, ClipboardCheck, Copy, FileText, FlaskConical, Bell, CalendarClock, Timer, Users, Gauge, GitCompare, HeartPulse, Inbox, ListChecks, Menu, Plug, ScrollText, Settings, ShieldCheck, SearchX, SlidersHorizontal, Workflow, X } from "lucide-react";
 
 /** Navigation is grouped by what people come to do. A new page adds one item here and its folder under src/app/(app). */
 const GROUPS = [
@@ -19,6 +19,9 @@ const GROUPS = [
   { label: "Automation", items: [
     { href: "/automation", label: "Automation Rules", icon: SlidersHorizontal }, { href: "/workflows", label: "Workflows", icon: Workflow }, { href: "/schedules", label: "Scheduled Jobs", icon: CalendarClock },
     { href: "/testing", label: "Testing Lab", icon: FlaskConical },
+  ] },
+  { label: "Connect", items: [
+    { href: "/marketplace", label: "Connector Marketplace", icon: Blocks }, { href: "/dynamics", label: "Dynamics 365", icon: Database }, { href: "/wordpress", label: "WordPress Plugins", icon: Globe }, { href: "/errors", label: "Error Management", icon: TriangleAlert },
   ] },
   { label: "Reporting", items: [{ href: "/executive", label: "Executive Report", icon: BarChart3 }, { href: "/reports", label: "Daily Reports", icon: FileText }, { href: "/health", label: "Automation Health", icon: HeartPulse }, { href: "/monitoring", label: "Integration Health", icon: Activity }] },
   { label: "Administration", items: [

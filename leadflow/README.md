@@ -1,4 +1,7 @@
-# PR AI — Dynamics Automation Suite
+# PR AI — Connect
+
+*Connect. Automate. Synchronise.* Formerly "PR AI — Dynamics Automation Suite"; the lead automation
+suite is unchanged and Connect adds the integration platform around it (see `docs/CONNECT.md`).
 
 An internal automation platform for Microsoft Dynamics 365. It began as **LeadFlow**, the
 Omnichannel Lead Automation & Reconciliation Centre, which is now the suite's lead automation
@@ -56,7 +59,7 @@ mock sources are seeded, and the scheduler runs in-process. Sign in through the 
 in any of the six roles. Delete `.data/` to start again.
 
 ```bash
-npm test             # 149 tests, in-memory database, no network
+npm test             # 176 tests, in-memory database, no network
 npm run typecheck
 npm run lint
 npm run build

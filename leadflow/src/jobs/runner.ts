@@ -10,6 +10,7 @@ import { dispatchEnquiryTriggers, dispatchSchedules } from "@/modules/workflows/
 import { runSla } from "@/engine/slaRun";
 import { addDays, zonedParts } from "@/lib/time";
 import { clearCondition, notify } from "@/modules/notifications";
+import { pruneSiteData } from "@/modules/connect/sites";
 
 const { jobs, sources, enquiries, sourceEvents, eventRefs, crmRecords, webhookDeliveries, syncRuns, actions } = schema;
 type Job = typeof jobs.$inferSelect;
@@ -89,7 +90,7 @@ const handlers: Record<string, (db: Db, job: Job) => Promise<Record<string, unkn
     await db.delete(crmRecords).where(lt(crmRecords.seenAt, new Date(now - st.retention.crmSnapshotDays * day)));
     await db.delete(webhookDeliveries).where(lt(webhookDeliveries.receivedAt, new Date(now - 7 * day)));
     await db.delete(syncRuns).where(lt(syncRuns.startedAt, new Date(now - 90 * day)));
-    await db.delete(jobs).where(and(inArray(jobs.status, ["done", "dead"]), lt(jobs.createdAt, new Date(now - 30 * day))));
+    await db.delete(jobs).where(and(inArray(jobs.status, ["done", "dead", "discarded"]), lt(jobs.createdAt, new Date(now - 30 * day))));
     // Workflow run history (which can quote enquiry text) and usage metering follow the same clock as enquiries / sync history.
     const oldRuns = (await db.select({ id: schema.workflowRuns.id }).from(schema.workflowRuns).where(lt(schema.workflowRuns.createdAt, new Date(now - Math.min(st.retention.enquiryDays, 180) * day)))).map((r) => r.id);
     if (oldRuns.length) { await db.delete(schema.workflowRunSteps).where(inArray(schema.workflowRunSteps.runId, oldRuns)); await db.delete(schema.workflowRuns).where(inArray(schema.workflowRuns.id, oldRuns)); }
@@ -100,6 +101,7 @@ const handlers: Record<string, (db: Db, job: Job) => Promise<Record<string, unkn
     await db.delete(schema.assistantMessages).where(lt(schema.assistantMessages.createdAt, new Date(now - 90 * day)));
     await db.delete(schema.incidents).where(and(sql`${schema.incidents.endedAt} is not null`, lt(schema.incidents.startedAt, new Date(now - 400 * day))));
     await db.delete(schema.sessions).where(lt(schema.sessions.expiresAt, new Date(now - 30 * day)));
+    await pruneSiteData(db);
     const pruned = await pruneAudit(db, st.retention.auditDays);
     await audit(db, "system:retention", "retention.applied", null, { enquiriesDeleted: ids.length, payloadsRedacted: stripped.length, auditEntriesRemoved: pruned.removed, ...(pruned.skipped ? { auditNote: pruned.skipped } : {}) });
     return { enquiriesDeleted: ids.length, payloadsRedacted: stripped.length, auditEntriesRemoved: pruned.removed };
@@ -158,7 +160,7 @@ export async function runOne(db: Db, now = new Date()): Promise<Job | null> {
     await db.update(jobs).set({ status: dead ? "dead" : "queued", lastError: msg, runAt: new Date(now.getTime() + 2 ** (job.attempts - 1) * 60_000), lockedAt: null, finishedAt: dead ? new Date() : null }).where(eq(jobs.id, id));
     if (dead) {
       await audit(db, "system:worker", "job.dead", { type: "job", id }, { type: job.type, error: msg });
-      await notify(db, { kind: "job_dead", severity: "critical", title: `Background job “${job.type.replaceAll("_", " ")}” failed after ${job.attempts} attempts`, body: msg, link: "/schedules", entity: { type: "job", id }, dedupeKey: `job:${job.type}` }, now);
+      await notify(db, { kind: "job_dead", severity: "critical", title: `Background job “${job.type.replaceAll("_", " ")}” failed after ${job.attempts} attempts`, body: msg, link: "/errors", entity: { type: "job", id }, dedupeKey: `job:${job.type}` }, now);
     }
   }
   return job;

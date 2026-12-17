@@ -44,6 +44,12 @@ sending it again does not create a second event.
 
 Same signature scheme as above with the workflow's own secret. 60 requests a minute, 256 KB.
 
+## `/api/connect/v1/{handshake,status,reports}`
+
+For PR AI WordPress plugins. Signed per site (key id, timestamp, nonce, HMAC-SHA256); no session.
+120 requests a minute per key and address; 64 KiB body limit; errors do not say why. Full contract:
+`docs/openapi/connect-v1.yaml`.
+
 ## Exports (signed-in users)
 
 | Route | Permission | Notes |

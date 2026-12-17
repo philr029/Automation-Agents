@@ -7,13 +7,14 @@
  */
 export const brand = {
   parent: "PR AI",
-  product: "Dynamics Automation Suite",
-  full: "PR AI — Dynamics Automation Suite",
+  product: "Connect",
+  tagline: "Connect. Automate. Synchronise.",
+  full: "PR AI — Connect",
   /** The lead reconciliation module keeps the name it was built under. */
   leadModule: "LeadFlow",
   /** Name under the icon once installed (kept short: home screens truncate at about 12 characters). */
-  appShortName: "PR AI Suite",
-  description: "Lead automation, reconciliation and AI workflow platform for Dynamics 365 (internal).",
+  appShortName: "PR AI Connect",
+  description: "CRM integration, WordPress plugins and lead automation for Dynamics 365 (internal).",
   logo: { light: "/brand/logo-light.svg", dark: "/brand/logo-dark.svg", mark: "/brand/mark.svg", width: 56, height: 28 },
   themeColor: { light: "#f5f5f7", dark: "#000000" },
   themeCookie: "prai-theme",
