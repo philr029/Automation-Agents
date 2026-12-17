@@ -69,7 +69,7 @@ npm run db:generate # after editing src/db/schema.ts — commit the generated dr
 28. **Erasure goes through `eraseEnquiry`**, which leaves identifier-only tombstones. Audit pruning
     goes through `pruneAudit`, which anchors the chain. Do not delete from either table elsewhere.
 29. **The service worker stores nothing.** `public/sw.js` may show the offline notice and nothing else:
-    no Cache API, IndexedDB, push or background sync. `/install`, `/welcome` (the product website) and the manifest carry no data:
+    no Cache API, IndexedDB, push or background sync. `/install`, `/welcome` and `/welcome/plugins` (the product website) and the manifest carry no data:
     `/welcome` is wording only, with no database, session, form or server action.
 30. **Websites never get Dynamics access.** WordPress plugins hold one site key and call
     `/api/connect/v1/*`; they never receive Entra or Dataverse credentials, and that API never
@@ -99,7 +99,7 @@ npm run db:generate # after editing src/db/schema.ts — commit the generated dr
     report "all clear" while a source is failing. Decisions stay on the pages that hold the safeguards.
 40. **A public host is production.** `src/lib/setup.ts` turns an unset `LEADFLOW_ENV` into `production`
     when `VERCEL` is set, and every module that reads `LEADFLOW_ENV` directly imports it. While required
-    settings are missing, `proxy.ts` serves only `/welcome`, `/setup` and brand files. `/setup` may show
+    settings are missing, `proxy.ts` serves only `/welcome`, `/welcome/plugins`, `/setup` and brand files. `/setup` may show
     setting names, never values.
 
 Permissions (`src/lib/session.ts`): `view`, `review`, `export`, `audit`, `automation`, `admin` across

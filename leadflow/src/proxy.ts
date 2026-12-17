@@ -6,9 +6,9 @@ import { missingSettings } from "@/lib/setup";
  * The real checks (signature-verified session, role permissions) run on the server in every
  * page, server action and route handler via requireUser()/getUser().
  */
-const PUBLIC = [/^\/login$/, /^\/api\/auth\//, /^\/api\/webhooks\//, /^\/api\/workflows\/hooks\//, /^\/brand\//, /^\/api\/internal\//, /^\/api\/health$/, /^\/install$/, /^\/welcome$/, /^\/setup$/, /^\/manifest\.webmanifest$/, /^\/sw\.js$/, /^\/api\/connect\/v1\//];
+const PUBLIC = [/^\/login$/, /^\/api\/auth\//, /^\/api\/webhooks\//, /^\/api\/workflows\/hooks\//, /^\/brand\//, /^\/api\/internal\//, /^\/api\/health$/, /^\/install$/, /^\/welcome$/, /^\/welcome\/plugins$/, /^\/setup$/, /^\/manifest\.webmanifest$/, /^\/sw\.js$/, /^\/api\/connect\/v1\//];
 
-const SETUP_OPEN = [/^\/welcome$/, /^\/setup$/, /^\/brand\//, /^\/manifest\.webmanifest$/, /^\/sw\.js$/];
+const SETUP_OPEN = [/^\/welcome$/, /^\/welcome\/plugins$/, /^\/setup$/, /^\/brand\//, /^\/manifest\.webmanifest$/, /^\/sw\.js$/];
 
 export function proxy(req: NextRequest) {
   const { pathname } = req.nextUrl;

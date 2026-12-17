@@ -2,7 +2,7 @@
 
 ## Automated tests
 
-`npm test` — 206 tests in eleven files, run against an in-memory PostgreSQL-compatible database with
+`npm test` — 207 tests in eleven files, run against an in-memory PostgreSQL-compatible database with
 mock connectors. No network, no credentials.
 
 ### `tests/catalog.test.ts` — Connect publishing, website intake, bookings, assistant, portal (20 tests)

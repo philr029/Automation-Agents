@@ -59,7 +59,7 @@ mock sources are seeded, and the scheduler runs in-process. Sign in through the 
 in any of the six roles. Delete `.data/` to start again.
 
 ```bash
-npm test             # 206 tests, in-memory database, no network
+npm test             # 207 tests, in-memory database, no network
 npm run typecheck
 npm run lint
 npm run build

@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased — plugins page on the product website (17 December 2026)
+
+- **`/welcome/plugins`**: a public page for the WordPress plugins, designed in the Figma file
+  "PR AI — Connect website" (frame "PR AI — Connect / Plugins (1440)") and built from it. Connect Core
+  first, then what each add-on does and needs, then the four install steps. Wording only: no records,
+  no forms and no downloads; the ZIP files stay with the administrator.
+- The website header and footer are now shared (`src/app/welcome/site.tsx`). The overview links to
+  the new page, and it is also open while a deployment is waiting for its settings.
+- Viewed in a browser locally at desktop and phone width, light and dark. 1 new test.
+
 ## Unreleased — set-up page for an unconfigured deployment (17 December 2026)
 
 - A deployment on a public host with no settings used to crash on start, so nothing was visible.

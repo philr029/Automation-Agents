@@ -183,7 +183,8 @@ Full table in `docs/CONNECT.md`. Open items:
 | `/welcome` page from the Figma design, phone to desktop, light and dark | Built, viewed locally |
 | Official PR AI logo on the page | Uses the placeholder wordmark until logo files are supplied |
 | The "Status" section wording | Fixed text; update it by hand when the test record in `docs/CONNECT.md` changes |
-| Additional pages (per-plugin pages, documentation) | Not built |
+| Additional pages (documentation) | Not built |
+| Plugins page (`/welcome/plugins`) | Implemented, viewed locally; not yet seen on the live address |
 
 ## Phone home screen (added 17 December 2026)
 

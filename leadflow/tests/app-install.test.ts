@@ -83,8 +83,8 @@ describe("installable app", () => {
   });
 
   it("install page, manifest and worker need no session; everything else still does", () => {
-    for (const p of ["/install", "/welcome", "/manifest.webmanifest", "/sw.js", "/brand/app/icon-192.png"]) expect(proxy(req(p)).headers.get("location"), p).toBeNull();
-    for (const p of ["/", "/enquiries", "/install/anything", "/installer", "/welcome/anything", "/welcomes", "/sw.js.map"]) expect(proxy(req(p)).headers.get("location"), p).toContain("/login");
+    for (const p of ["/install", "/welcome", "/welcome/plugins", "/manifest.webmanifest", "/sw.js", "/brand/app/icon-192.png"]) expect(proxy(req(p)).headers.get("location"), p).toBeNull();
+    for (const p of ["/", "/enquiries", "/install/anything", "/installer", "/welcome/anything", "/welcome/plugins/x", "/welcomes", "/sw.js.map"]) expect(proxy(req(p)).headers.get("location"), p).toContain("/login");
     expect(proxy(req("/api/export/audit")).status).toBe(401);
   });
 
@@ -94,6 +94,14 @@ describe("installable app", () => {
     for (const banned of ["@/db", "@/lib/session", "actions", "<form", "fetch("]) expect(page, banned).not.toContain(banned);
     for (const p of PLUGINS.filter((x) => x.slug.startsWith("pr-ai-"))) expect(page, p.slug).toContain(`"${p.slug}"`);
     expect(page).toMatch(/synthetic figures/);
+    expect(page).not.toMatch(/pricing plan|subscribe|sign up|free trial/i);
+  });
+
+  it("plugins page reads no data, offers no download and covers every plugin", () => {
+    const page = readFileSync(join(root, "src/app/welcome/plugins/page.tsx"), "utf8");
+    const frame = readFileSync(join(root, "src/app/welcome/site.tsx"), "utf8");
+    for (const src of [page, frame]) for (const banned of ["@/db", "@/lib/session", "actions", "<form", "fetch(", ".zip\"", "download="]) expect(src, banned).not.toContain(banned);
+    for (const p of PLUGINS.filter((x) => x.slug.startsWith("pr-ai-"))) expect(page, p.slug).toContain(`"${p.slug}"`);
     expect(page).not.toMatch(/pricing plan|subscribe|sign up|free trial/i);
   });
 });

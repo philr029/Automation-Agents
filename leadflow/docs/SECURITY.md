@@ -194,7 +194,7 @@ details, for the retention period above.
   characters are refused. It returns only a count of jobs run.
 - **Unconfigured hosted deployment**: on a host that sets `VERCEL`, an unset `LEADFLOW_ENV` is
   treated as production, so the development sign-in is never served on a public address. Until the
-  required settings exist, only `/welcome`, `/setup` and brand files are served; `/setup` lists
+  required settings exist, only `/welcome`, `/welcome/plugins`, `/setup` and brand files are served; `/setup` lists
   setting names, never values (`src/lib/setup.ts`, `src/proxy.ts`).
 - No DAST scan has been run. No compliance or certification is claimed.
 
@@ -235,7 +235,7 @@ details, for the retention period above.
   fails the build if storage is added.
 - `/install`, `/manifest.webmanifest` and `/sw.js` are served without a session and contain the
   application name, icons and instructions only.
-- `/welcome`, the product website, is also served without a session. It is fixed wording and one
+- `/welcome` and `/welcome/plugins`, the product website, are also served without a session. It is fixed wording and one
   illustration labelled as an example; it reads no records and has no forms. A test fails the build
   if it gains database, session or server-action access. It is not indexed (`robots: noindex`).
 - The worker is sent with `no-store` and its own script policy, so an update takes effect on the
