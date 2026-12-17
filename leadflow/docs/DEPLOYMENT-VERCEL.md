@@ -56,18 +56,30 @@ The full list with explanations is in `.env.example`.
 ## Scheduler
 
 Connect's background work (checking sources, reconciliation, SLA checks, retries) runs when
-something calls `/api/internal/tick` with a secret. `vercel.json` asks Vercel to call it every five
-minutes; Vercel calls with `GET` and `Authorization: Bearer <CRON_SECRET>` (*confirm*). A call
-without a valid secret of at least 24 characters is refused and does nothing.
+something calls `/api/internal/tick` with a secret. A call without a valid secret of at least 24
+characters is refused and does nothing. Two timers are set up:
 
-Points to confirm for your plan:
+1. **Vercel, once a day** (`vercel.json`, 05:00 UTC). Vercel's free (Hobby) plan refuses any schedule
+   that runs more than once a day — confirmed by Vercel's own error when a five-minute schedule was
+   tried on 17 December 2026. Vercel calls with `GET` and `Authorization: Bearer <CRON_SECRET>`
+   (*confirm*). Once a day is a safety net only: it is not enough for the 15-minute SLA check.
+2. **GitHub Actions, every five minutes** (`.github/workflows/connect-scheduler.yml` at the
+   repository root). It sends `POST <address>/api/internal/tick` with the worker secret. It does
+   nothing until you add two repository secrets in GitHub (Settings → Secrets and variables →
+   Actions → New repository secret):
 
-- **Frequency.** As far as we know the free (Hobby) plan allows scheduled jobs only once a day and
-  may reject the five-minute schedule at deploy time. Once a day is not enough: the 15-minute SLA
-  check needs a call at least every five minutes. On such a plan either upgrade, or delete the
-  `crons` entry from `vercel.json` and have another timer you control send
-  `POST https://<your address>/api/internal/tick` with `Authorization: Bearer <WORKER_SECRET>`
-  every one to five minutes. The timer must be a hosted service, never a staff computer.
+   | Secret | Value |
+   |---|---|
+   | `CONNECT_BASE_URL` | `https://<your address>` (no trailing slash) |
+   | `CONNECT_WORKER_SECRET` | the same value as `WORKER_SECRET` in Vercel |
+
+   GitHub does not promise punctual schedules: runs can start several minutes late at busy times,
+   and GitHub pauses scheduled workflows in a repository with no activity for 60 days (*confirm*).
+   Check **Schedules** in Connect now and then. For dependable timing use a paid Vercel plan and
+   change the schedule in `vercel.json` to `*/5 * * * *`, or host on Azure.
+
+Other points:
+
 - **Run time.** The endpoint asks for up to 300 seconds. If your plan's limit is lower, a long run
   is cut off; unfinished jobs stay queued and are picked up by the next call.
 - **Production only.** Vercel runs scheduled jobs on the production deployment, not previews.
