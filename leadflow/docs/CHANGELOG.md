@@ -4,7 +4,8 @@
 
 - **`/welcome`**: a product website for Connect, built from the Figma file "PR AI — Connect website".
   Open without sign-in; wording only, no records. Works from 390 px to desktop, light and dark.
-  Linked from the sign-in page. Plugin versions on it come from the plugin list.
+  Linked from the sign-in page. Plugin versions on it come from the plugin list. Icons are the
+  app's own icon set; the same icons are components in the Figma file.
 - Viewed in a browser locally only. No pricing, sign-up or contact form, by design.
 
 ## Unreleased — PR AI Connect, phases 2 to 5 (17 December 2026)
