@@ -1,0 +1,53 @@
+name: horizon-ios
+
+# Builds and tests PR AI — Horizon (PRAIHorizon/) on a macOS runner.
+# Only runs when Horizon or this workflow changes.
+on:
+  pull_request:
+    paths: ["PRAIHorizon/**", ".github/workflows/horizon-ios.yml"]
+  push:
+    branches: [main]
+    paths: ["PRAIHorizon/**", ".github/workflows/horizon-ios.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: horizon-ios-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: PRAIHorizon
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Toolchain
+        run: |
+          xcodebuild -version
+          swift --version
+          xcrun simctl list devices available | grep -E "iPhone" | head -20
+
+      - name: Generate the Xcode project
+        run: |
+          brew install xcodegen
+          xcodegen generate
+
+      - name: HorizonKit unit tests (macOS)
+        working-directory: PRAIHorizon/Packages/HorizonKit
+        run: swift test 2>&1 | tail -40
+
+      - name: Build the app for the iOS Simulator
+        run: |
+          set -o pipefail
+          xcodebuild build \
+            -project Horizon.xcodeproj -scheme Horizon \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            2>&1 | tee build.log | grep -E "error:|warning: var|BUILD (SUCCEEDED|FAILED)" | sort -u | head -300
