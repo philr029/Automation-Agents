@@ -1,0 +1,27 @@
+# Local Supabase CLI configuration. The hosted project must mirror the [auth]
+# settings below (Dashboard > Authentication): see docs/DEPLOYMENT.md.
+project_id = "wealthos"
+
+[db]
+major_version = 17
+
+[auth]
+site_url = "http://localhost:3000"
+# Public registration is OFF. The owner's account is created in the dashboard.
+enable_signup = false
+enable_anonymous_sign_ins = false
+minimum_password_length = 12
+jwt_expiry = 3600
+enable_refresh_token_rotation = true
+
+[auth.email]
+enable_signup = false
+enable_confirmations = true
+secure_password_change = true
+
+[auth.mfa]
+max_enrolled_factors = 3
+
+[auth.mfa.totp]
+enroll_enabled = true
+verify_enabled = true

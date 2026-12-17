@@ -1,0 +1,29 @@
+/**
+ * Server start-up. In development this seeds the labelled mock deployment and runs the scheduler
+ * in-process. In production the scheduler runs in-process on a single always-on instance
+ * (LEADFLOW_INPROCESS_WORKER=true) or is driven externally through POST /api/internal/tick.
+ */
+export async function register() {
+  if (process.env.NEXT_RUNTIME !== "nodejs") return;
+  const { env } = await import("@/lib/env");
+  void env.authMode; void env.sessionSecret; // fail fast on unsafe production configuration
+  const { getDb } = await import("@/db/client");
+  const { tick, drain } = await import("@/jobs/runner");
+  const db = await getDb();
+  if (!env.isProd && process.env.LEADFLOW_SEED_MOCK !== "false") {
+    const { seedMock } = await import("@/mock/seed");
+    if (await seedMock(db)) console.log("[leadflow] seeded MOCK sources and synthetic data");
+  }
+  // Built-in agents, workflow templates and the regression pack (idempotent; no customer data).
+  await (await import("@/modules/seed")).ensureSuite(db);
+  const inProcess = process.env.LEADFLOW_INPROCESS_WORKER ?? (env.isProd ? "false" : "true");
+  if (inProcess !== "true") return;
+  let busy = false;
+  const loop = async () => {
+    if (busy) return;
+    busy = true;
+    try { await tick(db); await drain(db, 25); } catch (e) { console.error("[leadflow] worker loop error:", (e as Error).message); } finally { busy = false; }
+  };
+  setTimeout(loop, 1500);
+  setInterval(loop, 30_000).unref();
+}
