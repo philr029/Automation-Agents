@@ -11,7 +11,7 @@ Only what actually ran is listed as run.
 | Bundled catalogue against the brief | Unit test: ≥ 50 wallpapers, every category populated, unique titles, 5-colour palettes | Pass |
 | A bundled JPEG through `ImageValidator` | Unit test | Pass |
 | App, widget and intent sources | `swiftc -parse` (syntax only) | No syntax errors |
-| Figma | Scripts returned success; screens checked by screenshot; prototype interactions read back on creation | 26 interactions created |
+| Figma | Scripts returned success; screens checked by screenshot; prototype interactions read back on creation | 26 interactions created; 14 image uploads returned success and were checked by screenshot |
 
 ### Unit test coverage by area
 

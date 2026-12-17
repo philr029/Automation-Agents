@@ -7,7 +7,7 @@ Live checklist against the 14 phases in the brief. ✅ done and verified here ·
 | 1 | Discovery: skills, integrations, brand assets | ✅ | SKILLS_INVENTORY.md. ChatGPT skills and logo files were not reachable |
 | 2 | Brand | 🟡 | Temporary wordmark and icon; real logo pending |
 | 3 | Figma design system | ✅ | Variables, styles, components, icons |
-| 4 | Figma screens and prototype | ✅ | 10 iPhone screens, 26 interactions; iPad/Mac are concepts; artwork is vector |
+| 4 | Figma screens and prototype | ✅ | 10 iPhone screens, 26 interactions; iPad/Mac are concepts; 14 real renders placed |
 | 5 | Content: 50+ wallpapers | ✅ | 62 rendered and reviewed |
 | 6 | Architecture and core modules | ✅ | 13 modules, 56 tests passing on Linux |
 | 7 | iPhone app: browse, search, viewer | 🟡 | Written, syntax-checked, not compiled |
@@ -23,7 +23,7 @@ Live checklist against the 14 phases in the brief. ✅ done and verified here ·
 
 | Criterion | State |
 | --- | --- |
-| Figma file with tokens, components, screens, prototype | ✅ (raster artwork and logo outstanding) |
+| Figma file with tokens, components, screens, prototype | ✅ (logo outstanding) |
 | Working iPhone app | ⬜ **Not yet demonstrated.** Needs a Mac to build and run |
 | 50+ original wallpapers with licence record | ✅ |
 | No hardcoded secrets | ✅ |
@@ -44,4 +44,3 @@ Live checklist against the 14 phases in the brief. ✅ done and verified here ·
 1. PR AI logo files (export from ChatGPT).
 2. A Mac build, or access to one.
 3. Decision on whether to fund and host an AI backend.
-4. Permission to allow `mcp.figma.com` in the environment if real renders are wanted in Figma.

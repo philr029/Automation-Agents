@@ -7,7 +7,7 @@ File: [PR AI — Horizon](https://www.figma.com/design/1i5A3coxxDbzHIH7jEnYzm) (
 | Page | Contents | State |
 | --- | --- | --- |
 | 00 Project overview | Purpose, page index, principles | Done |
-| 01 Brand guidelines | Temporary wordmark, voice, 14 vector artwork components | Logo pending |
+| 01 Brand guidelines | Temporary wordmark, voice, 14 artwork components (real renders) | Logo pending |
 | 02 Design foundations | Spacing, radius, elevation, layout | Done |
 | 03 Colour system | Primitives, semantic Light/Dark, nine themes | Done |
 | 04 Typography | 14 text styles | Done |
@@ -31,7 +31,7 @@ File: [PR AI — Horizon](https://www.figma.com/design/1i5A3coxxDbzHIH7jEnYzm) (
 
 ## Known gaps
 
-1. **Artwork is vector, not the real renders.** Uploading the JPEGs to Figma was blocked by this environment's network policy. The 14 `Artwork/*` components are gradient studies of real wallpapers with the same names. To replace them, select an Artwork component and set its fill to the matching file in `Resources/Wallpapers/thumb/`.
+1. **Artwork is thumbnail resolution.** The 14 `Artwork/*` components carry real renders from `Resources/Wallpapers/thumb/` (516 × 1118) as image fills. The earlier vector studies are kept inside each component as hidden `study/*` layers. For large marketing exports, swap in the files from `full/`.
 2. **Serif stand-in.** New York is not available to the Figma API here; Newsreader Medium stands in.
 3. **Logo.** Temporary wordmark only.
 4. **Sample values.** Figures such as "212 MB" on the Settings frame are illustrative.

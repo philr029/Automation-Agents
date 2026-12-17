@@ -21,6 +21,7 @@ To bring the logos in: export them from ChatGPT (SVG or PNG at 1024 px or larger
 | `figma-generate-library` | Structure for variables, modes, styles and component sets |
 | `figma-generate-design` | Assembling screens from the components |
 | `figma-add-prototyping` | Wiring the 26 prototype interactions |
+| Figma `upload_assets` | Placed 14 real wallpaper renders into the artwork components. First attempt was blocked by the network policy; it worked after the owner approved an environment allowing `mcp.figma.com` |
 | Docker (`swift:6.1-noble`) | Building and testing the Swift package on Linux |
 | Python + numpy + Pillow | Rendering the wallpapers |
 | Google Drive search, Notion context | Looking for brand assets (none found) |
@@ -34,7 +35,6 @@ To bring the logos in: export them from ChatGPT (SVG or PNG at 1024 px or larger
 | `superpowers:brainstorming` | It gathers requirements by asking questions; the brief said to proceed without them. The brief's instruction took precedence. |
 | `figma-swiftui`, `figma-design-to-code` | The SwiftUI was written directly from the same tokens; no round trip from Figma was needed. |
 | Figma `generate_image`, Higgsfield, Canva, Adobe | Would create artwork or cost credits. All artwork was made procedurally at no cost. |
-| `upload_assets` (Figma) | Attempted; blocked by the environment's network policy (`mcp.figma.com`). See FIGMA_HANDOFF.md. |
 
 ## Repository instructions found
 

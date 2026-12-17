@@ -8,7 +8,6 @@
 5. Install the real PR AI logo and app icon.
 
 ## Then
-- Upload real renders into the Figma Artwork components.
 - Landscape and desktop renders from the generator (it is resolution-independent), so format filters become meaningful.
 - Free-form crop in the editor.
 - SwiftData store behind `LibraryPersistence`; CloudKit `SyncEngine` with user-controlled sync.
