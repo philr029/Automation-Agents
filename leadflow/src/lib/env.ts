@@ -30,6 +30,8 @@ export const env = {
   /** Hard environment gate for Dynamics writes. Off unless explicitly set; a UI setting alone cannot enable writes. */
   get dynamicsWriteEnabled() { return bool(process.env.DYNAMICS_WRITE_ENABLED); },
   get workerSecret() { return process.env.WORKER_SECRET ?? ""; },
+  /** Bearer token a GET-only scheduler (Vercel scheduled jobs) sends to /api/internal/tick. */
+  get cronSecret() { return process.env.CRON_SECRET ?? ""; },
   get aiEndpoint() { return process.env.AZURE_OPENAI_ENDPOINT ?? ""; },
   get aiDeployment() { return process.env.AZURE_OPENAI_DEPLOYMENT ?? ""; },
   get aiApiKey() { return process.env.AZURE_OPENAI_API_KEY ?? ""; },

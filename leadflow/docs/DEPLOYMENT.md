@@ -71,7 +71,8 @@ give the runtime login DML rights only.
 - single always-on instance: `LEADFLOW_INPROCESS_WORKER=true`;
 - separate worker container: same image/config, command `npm run worker` (needs the source tree) — or
 - a timer (Azure Functions timer trigger or Logic App) calling `POST https://<host>/api/internal/tick`
-  with `Authorization: Bearer <WORKER_SECRET>` every minute.
+  with `Authorization: Bearer <WORKER_SECRET>` every minute. The same endpoint answers `GET` with
+  `CRON_SECRET` for schedulers that cannot send `POST` ([DEPLOYMENT-VERCEL](DEPLOYMENT-VERCEL.md)).
 
 ## First start
 

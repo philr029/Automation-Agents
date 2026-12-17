@@ -19,6 +19,8 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   output: "standalone",
+  // Migrations are read from disk at start-up; this keeps them in the traced output (serverless hosts ship only traced files).
+  outputFileTracingIncludes: { "/**": ["./drizzle/**/*"] },
   poweredByHeader: false,
   // Internal, per-user, always-fresh operational data: no static caching.
   serverExternalPackages: ["@electric-sql/pglite", "pg", "@azure/msal-node"],

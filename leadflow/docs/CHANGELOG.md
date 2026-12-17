@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased — prepared for Vercel (17 December 2026)
+
+- `vercel.json` asks Vercel to call the scheduler endpoint every five minutes. The endpoint now also
+  answers `GET` with `CRON_SECRET` (at least 24 characters), because Vercel's scheduled jobs send
+  `GET`. `POST` with `WORKER_SECRET` is unchanged. No valid secret, no work.
+- Migration files are kept in the traced build output, so a serverless host ships them.
+- [DEPLOYMENT-VERCEL](DEPLOYMENT-VERCEL.md): step-by-step settings, plan limits to confirm and what
+  behaves differently from an always-on host.
+- **Not deployed and not tested on Vercel.** Vercel's behaviour was not checked against its
+  documentation. 4 new tests cover the endpoint's authorisation and the schedule file.
+
 ## Unreleased — phone home screen (17 December 2026)
 
 - **Today** (`/today`): a one-column home screen for phones. Shows what is waiting for the signed-in
