@@ -1,0 +1,78 @@
+# Generate the Xcode project with XcodeGen:  brew install xcodegen && xcodegen generate
+name: Horizon
+options:
+  bundleIdPrefix: ai.pr
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    DEVELOPMENT_TEAM: ""          # set your team; never commit signing secrets
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+packages:
+  HorizonKit:
+    path: Packages/HorizonKit
+targets:
+  Horizon:
+    type: application
+    platform: iOS
+    sources:
+      - path: App/Horizon
+      - path: Resources/Wallpapers
+        type: folder            # folder reference: keeps full/ and thumb/ paths
+    dependencies:
+      - package: HorizonKit
+      - target: HorizonWidget
+    info:
+      path: App/Horizon/Info.plist
+      properties:
+        CFBundleDisplayName: Horizon
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen:
+          UIColorName: LaunchBackground
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        NSPhotoLibraryAddUsageDescription: Horizon adds the wallpapers you choose to save to your photo library. It cannot see your photos.
+        ITSAppUsesNonExemptEncryption: false
+        CFBundleURLTypes:
+          - CFBundleURLName: ai.pr.horizon
+            CFBundleURLSchemes: [horizon]
+        # Optional HTTPS URL of your own image-generation backend. Leave empty for demo mode.
+        HorizonAIProxyURL: $(HORIZON_AI_PROXY_URL)
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: ai.pr.horizon
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        HORIZON_AI_PROXY_URL: ""
+  HorizonWidget:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: App/HorizonWidget
+      - path: Resources/Wallpapers
+        type: folder
+        excludes: ["full/**"]   # the widget only needs thumbnails and the catalogue
+    dependencies:
+      - package: HorizonKit
+    info:
+      path: App/HorizonWidget/Info.plist
+      properties:
+        CFBundleDisplayName: Horizon
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: ai.pr.horizon.widget
+        TARGETED_DEVICE_FAMILY: "1,2"
