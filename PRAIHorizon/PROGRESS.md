@@ -10,11 +10,11 @@ Live checklist against the 14 phases in the brief. ✅ done and verified here ·
 | 4 | Figma screens and prototype | ✅ | 10 iPhone screens, 26 interactions; iPad/Mac are concepts; 14 real renders placed |
 | 5 | Content: 50+ wallpapers | ✅ | 62 rendered and reviewed |
 | 6 | Architecture and core modules | ✅ | 13 modules, 56 tests passing on Linux |
-| 7 | iPhone app: browse, search, viewer | 🟡 | Written, syntax-checked, not compiled |
-| 8 | Library, collections, offline | 🟡 | Logic tested; UI not compiled |
-| 9 | Preview Studio and editor | 🟡 | Maths tested; Core Image and UI not compiled |
+| 7 | iPhone app: browse, search, viewer | 🟡 | Compiles; covered by simulator UI tests |
+| 8 | Library, collections, offline | 🟡 | Logic tested; favourites UI tested in simulator, collections UI untested |
+| 9 | Preview Studio and editor | 🟡 | Maths tested; both screens open in simulator tests, export untested |
 | 10 | AI Studio | 🟡 | Demo mode and proxy contract tested with stubs; no live backend |
-| 11 | Personalisation, settings, widget, intents | 🟡 | Themes tested; widget and intents not compiled |
+| 11 | Personalisation, settings, widget, intents | 🟡 | Themes and settings tested in simulator; widget and intents compile, untested at runtime |
 | 12 | Accessibility | 🟡 | Implemented in code; no device audit |
 | 13 | Testing | 🟡 | Unit tests only; no UI tests |
 | 14 | Documentation and App Store preparation | 🟡 | All 16 documents written; store assets are drafts |

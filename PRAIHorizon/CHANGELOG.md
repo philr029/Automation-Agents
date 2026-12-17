@@ -17,5 +17,9 @@ First drop. Not yet built in Xcode.
 - Arctic and Lavender theme accents darkened to pass 4.5:1 contrast.
 - Search no longer ranks the "Seasonal" category for the query "sea".
 
+### Verified on macOS
+- App, widget and App Intents compile with Xcode 26.6; 8 simulator UI tests pass in CI.
+- Fixed from simulator screenshots: preview clock wrapping, cut-off device picker labels, search results hidden while typing, low-contrast viewer title.
+
 ### Known limitations
 See TESTING.md ("Not executed") and FEATURES.md.

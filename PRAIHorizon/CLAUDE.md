@@ -8,6 +8,7 @@ Guidance for AI coding agents and new contributors. Scope: the `PRAIHorizon/` fo
 - Without a local toolchain: `docker run --rm -v "$PWD":/app -w /app/Packages/HorizonKit swift:6.1-noble swift test` from `PRAIHorizon/`.
 - Syntax-check app sources on Linux: `swiftc -parse App/**/*.swift`. This does not type-check SwiftUI.
 - Xcode project: `xcodegen generate` (macOS only).
+- App build and simulator UI tests run in GitHub Actions (`.github/workflows/horizon-ios.yml`) on pull requests touching `PRAIHorizon/`. UI tests live in `App/HorizonUITests`; the app honours `-uitest-reset` and `-uitest-skip-onboarding` in debug builds only.
 - Artwork: `python3 Tools/wallpaper-generator/generate.py --out Resources/Wallpapers`. Use `--preview` and `contact_sheet.py` to review before committing.
 
 ## Rules that are easy to break
