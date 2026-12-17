@@ -9,6 +9,12 @@
 - The website header and footer are now shared (`src/app/welcome/site.tsx`). The overview links to
   the new page, and it is also open while a deployment is waiting for its settings.
 - Viewed in a browser locally at desktop and phone width, light and dark. 1 new test.
+- **Polish pass, designed in Figma first**: the plugins page gains a "How a request travels" panel
+  beside the heading, a tile that completes the add-on grid and points to the install steps, aligned
+  "Needs" rows, a closing band, and a marked current page in the header. The set-up page is redrawn to
+  match the website (frame "PR AI — Connect / Set-up needed (1440)"): three steps, then the missing
+  setting names. Still names only, never values. Viewed locally at 390, 768 and 1440 px, light and
+  dark: no console errors and no sideways scrolling.
 
 ## Unreleased — set-up page for an unconfigured deployment (17 December 2026)
 

@@ -7,12 +7,12 @@ import { brand } from "@/lib/brand";
 export const PILL = "inline-flex items-center justify-center rounded-full px-[22px] py-[13px] text-[15px] leading-tight font-semibold whitespace-nowrap transition";
 export const WRAP = "mx-auto w-full max-w-[1440px] px-5 sm:px-10 xl:px-[120px]";
 
-export function SiteHeader({ nav }: { nav: string[][] }) {
+export function SiteHeader({ nav, current }: { nav: string[][]; current?: string }) {
   return (
     <header className="sticky top-0 z-10 border-b border-line bg-surface">
       <div className={`${WRAP} flex items-center justify-between gap-4 py-3 lg:py-5`}>
         <Link href="/welcome" className="flex items-center gap-2 text-lg tracking-[-0.01em] text-ink-2" aria-label={`${brand.full} home`}><Logo compact /><span>{brand.product}</span></Link>
-        <nav aria-label="Sections" className="hidden items-center gap-9 text-[15px] font-medium text-ink-2 lg:flex">{nav.map(([href, label]) => <a key={href} href={href} className="hover:text-ink">{label}</a>)}</nav>
+        <nav aria-label="Sections" className="hidden items-center gap-9 text-[15px] font-medium text-ink-2 lg:flex">{nav.map(([href, label]) => <a key={href} href={href} aria-current={href === current ? "page" : undefined} className="hover:text-ink aria-[current=page]:font-semibold aria-[current=page]:text-ink">{label}</a>)}</nav>
         <Link href="/" className={`${PILL} bg-accent text-accent-ink hover:bg-brand-700 max-sm:px-4 max-sm:py-2.5`}>Open {brand.product}</Link>
       </div>
     </header>
