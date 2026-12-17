@@ -227,6 +227,9 @@ details, for the retention period above.
   fails the build if storage is added.
 - `/install`, `/manifest.webmanifest` and `/sw.js` are served without a session and contain the
   application name, icons and instructions only.
+- `/welcome`, the product website, is also served without a session. It is fixed wording and one
+  illustration labelled as an example; it reads no records and has no forms. A test fails the build
+  if it gains database, session or server-action access. It is not indexed (`robots: noindex`).
 - The worker is sent with `no-store` and its own script policy, so an update takes effect on the
   next visit.
 - A lost or shared device is protected by the session (8 hours, revocable by an administrator) and

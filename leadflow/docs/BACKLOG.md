@@ -176,6 +176,15 @@ Full table in `docs/CONNECT.md`. Open items:
 | Shared store for rate limits and nonces if more than one instance runs | Open | Hosting decision |
 | Translation files for the plugin | Open | Strings are English and escaped but not yet wrapped for translation |
 
+## Product website (added 17 December 2026)
+
+| Item | Status |
+|---|---|
+| `/welcome` page from the Figma design, phone to desktop, light and dark | Built, viewed locally |
+| Official PR AI logo on the page | Uses the placeholder wordmark until logo files are supplied |
+| The "Status" section wording | Fixed text; update it by hand when the test record in `docs/CONNECT.md` changes |
+| Additional pages (per-plugin pages, documentation) | Not built |
+
 ## Not yet verified
 
 - No connector has called a live service. No Dynamics record has been read or written.

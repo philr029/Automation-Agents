@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased — product website (17 December 2026)
+
+- **`/welcome`**: a product website for Connect, built from the Figma file "PR AI — Connect website".
+  Open without sign-in; wording only, no records. Works from 390 px to desktop, light and dark.
+  Linked from the sign-in page. Plugin versions on it come from the plugin list.
+- Viewed in a browser locally only. No pricing, sign-up or contact form, by design.
+
 ## Unreleased — PR AI Connect, phases 2 to 5 (17 December 2026)
 
 Built and tested on synthetic records and a local WordPress only. Status table: `docs/CONNECT.md` section 6.

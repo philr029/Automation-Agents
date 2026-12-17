@@ -37,7 +37,7 @@ export default async function Login({ searchParams }: { searchParams: Promise<{ 
             <button className="btn btn-primary w-full">Continue</button>
           </form>
         ) : (<a href="/api/auth/login" className="btn btn-primary mt-5 w-full">Sign in with Microsoft</a>)}
-        <p className="mt-4 text-center text-xs text-ink-2"><a href="/install" className="underline hover:text-ink">Install as an app on this device</a></p>
+        <p className="mt-4 text-center text-xs text-ink-2"><a href="/install" className="underline hover:text-ink">Install as an app on this device</a> · <a href="/welcome" className="underline hover:text-ink">What is {brand.product}?</a></p>
       </div>
     </main>
   );

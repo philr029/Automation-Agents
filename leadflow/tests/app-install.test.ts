@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { NextRequest } from "next/server";
 import manifest from "@/app/manifest";
+import { PLUGINS } from "@/modules/connect/plugins";
 import { proxy } from "@/proxy";
 
 const root = join(__dirname, "..");
@@ -43,8 +44,17 @@ describe("installable app", () => {
   });
 
   it("install page, manifest and worker need no session; everything else still does", () => {
-    for (const p of ["/install", "/manifest.webmanifest", "/sw.js", "/brand/app/icon-192.png"]) expect(proxy(req(p)).headers.get("location"), p).toBeNull();
-    for (const p of ["/", "/enquiries", "/install/anything", "/installer", "/sw.js.map"]) expect(proxy(req(p)).headers.get("location"), p).toContain("/login");
+    for (const p of ["/install", "/welcome", "/manifest.webmanifest", "/sw.js", "/brand/app/icon-192.png"]) expect(proxy(req(p)).headers.get("location"), p).toBeNull();
+    for (const p of ["/", "/enquiries", "/install/anything", "/installer", "/welcome/anything", "/welcomes", "/sw.js.map"]) expect(proxy(req(p)).headers.get("location"), p).toContain("/login");
     expect(proxy(req("/api/export/audit")).status).toBe(401);
+  });
+
+  it("product website reads no data and lists every plugin at its real version", () => {
+    const page = readFileSync(join(root, "src/app/welcome/page.tsx"), "utf8");
+    // Served without a session: it must not reach the database, the session or any server action.
+    for (const banned of ["@/db", "@/lib/session", "actions", "<form", "fetch("]) expect(page, banned).not.toContain(banned);
+    for (const p of PLUGINS.filter((x) => x.slug.startsWith("pr-ai-"))) expect(page, p.slug).toContain(`"${p.slug}"`);
+    expect(page).toMatch(/synthetic figures/);
+    expect(page).not.toMatch(/pricing plan|subscribe|sign up|free trial/i);
   });
 });

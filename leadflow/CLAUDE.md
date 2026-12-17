@@ -69,7 +69,8 @@ npm run db:generate # after editing src/db/schema.ts — commit the generated dr
 28. **Erasure goes through `eraseEnquiry`**, which leaves identifier-only tombstones. Audit pruning
     goes through `pruneAudit`, which anchors the chain. Do not delete from either table elsewhere.
 29. **The service worker stores nothing.** `public/sw.js` may show the offline notice and nothing else:
-    no Cache API, IndexedDB, push or background sync. `/install` and the manifest carry no data.
+    no Cache API, IndexedDB, push or background sync. `/install`, `/welcome` (the product website) and the manifest carry no data:
+    `/welcome` is wording only, with no database, session, form or server action.
 30. **Websites never get Dynamics access.** WordPress plugins hold one site key and call
     `/api/connect/v1/*`; they never receive Entra or Dataverse credentials, and that API never
     returns data the calling site is not entitled to. Every route there goes through

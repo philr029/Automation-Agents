@@ -14,6 +14,8 @@
   --positive-soft: rgba(10, 172, 35, 0.12); --negative-soft: rgba(220, 60, 61, 0.1); --warning-soft: rgba(251, 179, 21, 0.18);
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(0, 0, 0, 0.04);
   --chart-1: #257de0; --chart-2: #f47230; --chart-3: #00b894; --chart-4: #f2a600; --chart-grid: #e7e7e7; --chart-axis: #c2c2c2;
+  /* Always-dark bands on the product website (/welcome). The same in both themes by design. */
+  --night: #0b0b0d; --night-2: #161618; --night-ink: #f5f5f7; --night-ink-2: #b4b4ba; --night-line: #2a2a2e; --night-accent: #2997ff;
 }
 
 /* Dark values, used when the OS prefers dark and no explicit light choice was made… */
@@ -68,6 +70,7 @@
   --color-ink: var(--ink); --color-ink-2: var(--ink-2); --color-ink-3: var(--ink-3); --color-line: var(--line); --color-line-strong: var(--line-strong);
   --color-accent: var(--accent); --color-accent-ink: var(--accent-ink); --color-accent-soft: var(--accent-soft);
   --color-positive: var(--positive); --color-negative: var(--negative); --color-warning: var(--warning);
+  --color-night: var(--night); --color-night-2: var(--night-2); --color-night-ink: var(--night-ink); --color-night-ink-2: var(--night-ink-2); --color-night-line: var(--night-line); --color-night-accent: var(--night-accent);
   --color-positive-soft: var(--positive-soft); --color-negative-soft: var(--negative-soft); --color-warning-soft: var(--warning-soft);
   /* The original "brand" scale now resolves to the PR AI accent. */
   --color-brand-50: var(--accent-soft); --color-brand-100: var(--accent-soft); --color-brand-600: var(--accent); --color-brand-700: var(--accent-strong); --color-brand-900: var(--ink);
@@ -77,7 +80,7 @@
   --radius-card: 14px;
 }
 
-html { background: var(--page); }
+html { background: var(--page); scroll-behavior: smooth; }
 body { background: var(--page); color: var(--ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
