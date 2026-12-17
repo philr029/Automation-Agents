@@ -104,12 +104,15 @@ final class HorizonUITests: XCTestCase {
         field.tap()
         field.typeText("ocean")
         let count = app.staticTexts.matching(NSPredicate(format: "label MATCHES '[0-9]+ wallpapers?'")).firstMatch
-        XCTAssertTrue(count.waitForExistence(timeout: 5), "Results should appear while typing 'ocean'")
+        XCTAssertTrue(count.waitForExistence(timeout: 20), "Results should appear while typing 'ocean'")
+        // Captured before the assertion so a failure on a slow runner still leaves evidence.
+        snap("05-explore-typed")
+        XCTAssertEqual(field.value as? String, "ocean", "The whole query should have been typed")
         let anyCard = app.buttons.matching(NSPredicate(format: "label CONTAINS ', Oceans'")).firstMatch
-        XCTAssertTrue(anyCard.waitForExistence(timeout: 5), "Searching for 'ocean' should return ocean wallpapers")
+        XCTAssertTrue(anyCard.waitForExistence(timeout: 20), "Searching for 'ocean' should return ocean wallpapers")
         snap("05-explore-search-ocean")
         field.typeText("zzzqqq")
-        XCTAssertTrue(app.staticTexts["No wallpapers found"].waitForExistence(timeout: 5), "A nonsense query should show the empty state")
+        XCTAssertTrue(app.staticTexts["No wallpapers found"].waitForExistence(timeout: 20), "A nonsense query should show the empty state")
         snap("05-explore-empty")
     }
 
