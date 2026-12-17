@@ -42,12 +42,38 @@ jobs:
         working-directory: PRAIHorizon/Packages/HorizonKit
         run: swift test 2>&1 | tail -40
 
-      - name: Build the app for the iOS Simulator
+      - name: Build and run the UI tests in the iOS Simulator
         run: |
           set -o pipefail
-          xcodebuild build \
+          xcodebuild test \
             -project Horizon.xcodeproj -scheme Horizon \
-            -destination 'generic/platform=iOS Simulator' \
-            -derivedDataPath build \
-            CODE_SIGNING_ALLOWED=NO \
-            2>&1 | tee build.log | grep -E "error:|warning: var|BUILD (SUCCEEDED|FAILED)" | sort -u | head -300
+            -destination 'platform=iOS Simulator,name=iPhone 17 Pro' \
+            -derivedDataPath build -resultBundlePath ui.xcresult \
+            2>&1 | tee build.log | grep -E "error:|Test Case .*(passed|failed)|XCTAssert|Executed|\*\* (BUILD|TEST)" | head -300
+
+      - name: Export screenshots
+        if: always()
+        run: |
+          [ -d ui.xcresult ] || exit 0
+          xcrun xcresulttool export attachments --path ui.xcresult --output-path shots
+          python3 - <<'PY'
+          import json, os, re, subprocess, base64
+          os.makedirs("named", exist_ok=True)
+          for test in json.load(open("shots/manifest.json")):
+              for a in test.get("attachments", []):
+                  name = re.sub(r"_\d+_[0-9A-F-]{36}\.png$", "", a.get("suggestedHumanReadableName", ""))
+                  if not a["exportedFileName"].endswith(".png") or not name: continue
+                  os.replace(os.path.join("shots", a["exportedFileName"]), f"named/{name}.png")
+                  small = f"/tmp/{name}.jpg"
+                  subprocess.run(["sips", "-Z", "560", "-s", "format", "jpeg", "-s", "formatOptions", "45", f"named/{name}.png", "--out", small], check=True, capture_output=True)
+                  print(f"SHOT:{name}:" + base64.b64encode(open(small, "rb").read()).decode())
+          PY
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: horizon-ui-screenshots
+          path: |
+            PRAIHorizon/named
+            PRAIHorizon/build.log
+          if-no-files-found: ignore
