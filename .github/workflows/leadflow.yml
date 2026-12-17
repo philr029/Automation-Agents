@@ -1,0 +1,48 @@
+name: leadflow
+
+# The LeadFlow application lives in leadflow/ and is checked separately from the Python agent kit.
+on:
+  push:
+    branches: [main]
+    paths: ["leadflow/**", ".github/workflows/leadflow.yml"]
+  pull_request:
+    paths: ["leadflow/**", ".github/workflows/leadflow.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: leadflow
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: leadflow/package-lock.json
+
+      - run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Tests
+        # Uses an in-memory database and mock connectors: no network and no credentials.
+        run: npm test
+
+      - name: Production build
+        run: npm run build
+
+      - name: Lint and package the WordPress plugins
+        run: npm run build:plugins
+
+      - name: Dependency audit (production dependencies, high and above)
+        run: npm audit --omit=dev --audit-level=high
