@@ -13,6 +13,8 @@ Only what actually ran is listed as run.
 | HorizonKit unit tests on macOS | `swift test`, Swift 6.3.3, GitHub Actions `macos-latest` runner | **56 tests, 0 failures** |
 | App, widget, App Intents and UI test target compile | `xcodegen generate`, then `xcodebuild` for the iOS Simulator, Xcode 26.6 | Build succeeded (one access-level error fixed first) |
 | UI tests in the iOS Simulator | `xcodebuild test`, iPhone 17 Pro simulator, 8 tests in `App/HorizonUITests` | **8 tests, 0 failures**; 22 screenshots reviewed |
+| AI backend handler (`Backend/`) | `npm test`, Node 22.23, fake provider | **14 tests, 0 failures** |
+| AI backend usage counters | `npm run test:db`, throwaway PostgreSQL 16: limits, release, tidy-up, permissions, 20-way concurrency race | Pass |
 | Figma | Scripts returned success; screens checked by screenshot; prototype interactions read back on creation | 26 interactions created; 14 image uploads returned success and were checked by screenshot |
 
 ### Unit test coverage by area
@@ -40,7 +42,7 @@ Problems found from the screenshots and fixed: the simulated lock-screen clock w
 | `KeychainStore`, `URLSessionHTTPClient` live paths | No backend | Covered only through in-memory and stub substitutes |
 | Accessibility audit (VoiceOver, largest text sizes) | Needs a person listening and looking | Labels are in code and used by the UI tests, but unheard |
 | Performance profiling | Needs Instruments on a device | Unmeasured |
-| Live AI generation | No backend, no approval to spend | Contract tested against a stub only |
+| Live AI generation | Backend code exists but is not deployed; no provider key, no approval to spend | App and backend each tested against stubs only; the real provider's request format and the Supabase deployment are unverified |
 | Strict Swift 6 concurrency | Not enabled | Possible `Sendable` warnings |
 
 ## Still to check by hand — checklist

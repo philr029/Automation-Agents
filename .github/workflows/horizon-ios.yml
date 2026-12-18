@@ -77,3 +77,19 @@ jobs:
             PRAIHorizon/named
             PRAIHorizon/build.log
           if-no-files-found: ignore
+
+  backend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: PRAIHorizon/Backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Handler tests
+        run: npm test
+      - name: Usage counter tests (PostgreSQL)
+        run: npm run test:db

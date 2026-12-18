@@ -13,6 +13,11 @@ First drop. Not yet built in Xcode.
 - Figma file: variables (primitives, semantic Light/Dark, nine themes, layout), text and effect styles, 12 components, 28 icons, 10 iPhone screens, light examples, iPad and Mac concepts, App Store frames, 26-interaction prototype, documentation pages.
 - Project documentation.
 
+- AI backend source (`Backend/`): Supabase Edge Function with daily and per-caller limits, 14 handler tests and database tests. Not deployed.
+
+### Removed
+- The earlier `PRAIWallpaperStudio/` app and its workflow, replaced by Horizon. Both remain in the git history.
+
 ### Changed during development
 - Arctic and Lavender theme accents darkened to pass 4.5:1 contrast.
 - Search no longer ranks the "Seasonal" category for the query "sea".

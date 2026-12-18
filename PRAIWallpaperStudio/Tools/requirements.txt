@@ -1,5 +1,0 @@
-# Only needed to regenerate the wallpaper and icon assets; the app itself
-# has no third-party dependencies.
-numpy>=1.26
-pillow>=10
-scipy>=1.11

@@ -9,6 +9,7 @@ Guidance for AI coding agents and new contributors. Scope: the `PRAIHorizon/` fo
 - Syntax-check app sources on Linux: `swiftc -parse App/**/*.swift`. This does not type-check SwiftUI.
 - Xcode project: `xcodegen generate` (macOS only).
 - App build and simulator UI tests run in GitHub Actions (`.github/workflows/horizon-ios.yml`) on pull requests touching `PRAIHorizon/`. UI tests live in `App/HorizonUITests`; the app honours `-uitest-reset` and `-uitest-skip-onboarding` in debug builds only.
+- AI backend: `cd Backend && npm test && npm run test:db` (Node 22.18+, PostgreSQL server binaries). It is not deployed; deploying or adding a provider key needs the owner's approval.
 - Artwork: `python3 Tools/wallpaper-generator/generate.py --out Resources/Wallpapers`. Use `--preview` and `contact_sheet.py` to review before committing.
 
 ## Rules that are easy to break

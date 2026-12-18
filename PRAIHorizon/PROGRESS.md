@@ -13,7 +13,7 @@ Live checklist against the 14 phases in the brief. ✅ done and verified here ·
 | 7 | iPhone app: browse, search, viewer | 🟡 | Compiles; covered by simulator UI tests |
 | 8 | Library, collections, offline | 🟡 | Logic tested; favourites UI tested in simulator, collections UI untested |
 | 9 | Preview Studio and editor | 🟡 | Maths tested; both screens open in simulator tests, export untested |
-| 10 | AI Studio | 🟡 | Demo mode and proxy contract tested with stubs; no live backend |
+| 10 | AI Studio | 🟡 | Demo mode and proxy contract tested with stubs; backend written and tested locally in `Backend/`, not deployed |
 | 11 | Personalisation, settings, widget, intents | 🟡 | Themes and settings tested in simulator; widget and intents compile, untested at runtime |
 | 12 | Accessibility | 🟡 | Implemented in code; no device audit |
 | 13 | Testing | 🟡 | Unit tests only; no UI tests |
@@ -43,4 +43,4 @@ Live checklist against the 14 phases in the brief. ✅ done and verified here ·
 
 1. PR AI logo files (export from ChatGPT).
 2. A Mac build, or access to one.
-3. Decision on whether to fund and host an AI backend.
+3. Go-ahead to deploy the AI backend: a Supabase project, an image-provider key and a spending cap (see `Backend/README.md`).
