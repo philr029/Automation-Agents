@@ -12,6 +12,11 @@ struct ExploreView: View {
     private let engine = SearchEngine()
 
     private var results: [Wallpaper] { engine.search(query, filters: filters, in: model.wallpapers) }
+    /// Related searches, offered alongside live results rather than in place of them.
+    private var suggestions: [String] {
+        let trimmed = query.trimmingCharacters(in: .whitespaces).lowercased()
+        return engine.suggestions(for: query, in: model.wallpapers).filter { $0.lowercased() != trimmed }
+    }
     private var isBrowsing: Bool { query.trimmingCharacters(in: .whitespaces).isEmpty && filters.isEmpty }
 
     var body: some View {
@@ -19,6 +24,18 @@ struct ExploreView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 20) {
                     categoryChips
+                    if !suggestions.isEmpty {
+                        ScrollView(.horizontal, showsIndicators: false) {
+                            HStack(spacing: 8) {
+                                ForEach(suggestions, id: \.self) { suggestion in
+                                    Button(suggestion.capitalized) { query = suggestion }
+                                        .buttonStyle(.bordered)
+                                        .buttonBorderShape(.capsule)
+                                        .accessibilityHint("Searches for this instead")
+                                }
+                            }
+                        }
+                    }
                     if isBrowsing {
                         categoryGrid
                     } else if results.isEmpty {
@@ -43,11 +60,6 @@ struct ExploreView: View {
             .background(theme.background.ignoresSafeArea())
             .navigationTitle("Explore")
             .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: "Colours, moods, places")
-            .searchSuggestions {
-                ForEach(engine.suggestions(for: query, in: model.wallpapers), id: \.self) { suggestion in
-                    Text(suggestion.capitalized).searchCompletion(suggestion)
-                }
-            }
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button { showFilters = true } label: {

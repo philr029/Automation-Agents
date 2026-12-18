@@ -110,6 +110,13 @@ struct WallpaperDetailView: View {
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 8)
+        .background(alignment: .bottom) {
+            // Keeps the title readable over pale artwork.
+            LinearGradient(colors: [.clear, .black.opacity(0.5)], startPoint: .top, endPoint: .bottom)
+                .frame(height: 280)
+                .ignoresSafeArea()
+                .allowsHitTesting(false)
+        }
     }
 
     private func toolbarLabel(_ systemName: String, _ label: String, isOn: Bool = false) -> some View {

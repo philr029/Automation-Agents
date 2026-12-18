@@ -1,0 +1,4 @@
+# The function does its own caller checks (ACCESS_TOKENS) because the app's
+# optional bearer token is not a Supabase JWT.
+[functions.horizon-ai]
+verify_jwt = false
