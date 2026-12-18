@@ -93,6 +93,18 @@ final class HorizonUITests: XCTestCase {
         snap("04-editor-rotated")
     }
 
+    /// The simulator sometimes drops keystrokes on a busy runner. Type what is still
+    /// missing, without tapping the field again: if the app had dropped keyboard
+    /// focus, the retry fails rather than hiding it.
+    private func type(_ text: String, into field: XCUIElement) {
+        for _ in 0..<4 {
+            let current = (field.value as? String) ?? ""
+            guard current != text, text.hasPrefix(current) else { break }
+            field.typeText(String(text.dropFirst(current.count)))
+            _ = XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: NSPredicate(format: "value == %@", text), object: field)], timeout: 3)
+        }
+    }
+
     func test05ExploreSearch() {
         launch()
         XCTAssertTrue(tab("Explore").waitForExistence(timeout: 20))
@@ -102,7 +114,7 @@ final class HorizonUITests: XCTestCase {
         let field = app.searchFields.firstMatch
         XCTAssertTrue(field.waitForExistence(timeout: 5))
         field.tap()
-        field.typeText("ocean")
+        type("ocean", into: field)
         let count = app.staticTexts.matching(NSPredicate(format: "label MATCHES '[0-9]+ wallpapers?'")).firstMatch
         XCTAssertTrue(count.waitForExistence(timeout: 20), "Results should appear while typing 'ocean'")
         // Captured before the assertion so a failure on a slow runner still leaves evidence.
@@ -111,7 +123,7 @@ final class HorizonUITests: XCTestCase {
         let anyCard = app.buttons.matching(NSPredicate(format: "label CONTAINS ', Oceans'")).firstMatch
         XCTAssertTrue(anyCard.waitForExistence(timeout: 20), "Searching for 'ocean' should return ocean wallpapers")
         snap("05-explore-search-ocean")
-        field.typeText("zzzqqq")
+        type("oceanzzzqqq", into: field)
         XCTAssertTrue(app.staticTexts["No wallpapers found"].waitForExistence(timeout: 20), "A nonsense query should show the empty state")
         snap("05-explore-empty")
     }
