@@ -74,7 +74,9 @@ export async function clearSession() {
 }
 export async function getUser(): Promise<SessionUser | null> {
   const u = await readSessionToken((await cookies()).get(SESSION_COOKIE)?.value);
-  return u && (await sessionIsLive(await getDb(), u)) ? u : null;
+  // Demo databases live in memory per server instance, so a session row written by one instance is unknown to the
+  // next. The signed cookie alone is accepted there: demo holds only synthetic data and anyone may pick any role.
+  return u && (env.isDemo || (await sessionIsLive(await getDb(), u))) ? u : null;
 }
 
 export class ForbiddenError extends Error { constructor(p: Permission) { super(`You do not have permission to do this (requires ${p}).`); } }

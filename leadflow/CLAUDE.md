@@ -69,8 +69,8 @@ npm run db:generate # after editing src/db/schema.ts — commit the generated dr
 28. **Erasure goes through `eraseEnquiry`**, which leaves identifier-only tombstones. Audit pruning
     goes through `pruneAudit`, which anchors the chain. Do not delete from either table elsewhere.
 29. **The service worker stores nothing.** `public/sw.js` may show the offline notice and nothing else:
-    no Cache API, IndexedDB, push or background sync. `/install`, `/welcome` and `/welcome/plugins` (the product website) and the manifest carry no data:
-    `/welcome` is wording only, with no database, session, form or server action.
+    no Cache API, IndexedDB, push or background sync. `/install`, `/welcome`, `/welcome/plugins` and `/welcome/plugins/<slug>` (the product website) and the manifest carry no data:
+    the website is wording only (plugin facts live in `src/app/welcome/plugins/data.ts` and restate each readme), with no database, session, form or server action.
 30. **Websites never get Dynamics access.** WordPress plugins hold one site key and call
     `/api/connect/v1/*`; they never receive Entra or Dataverse credentials, and that API never
     returns data the calling site is not entitled to. Every route there goes through
@@ -99,8 +99,11 @@ npm run db:generate # after editing src/db/schema.ts — commit the generated dr
     report "all clear" while a source is failing. Decisions stay on the pages that hold the safeguards.
 40. **A public host is production.** `src/lib/setup.ts` turns an unset `LEADFLOW_ENV` into `production`
     when `VERCEL` is set, and every module that reads `LEADFLOW_ENV` directly imports it. While required
-    settings are missing, `proxy.ts` serves only `/welcome`, `/welcome/plugins`, `/setup` and brand files. `/setup` may show
+    settings are missing, `proxy.ts` serves only the `/welcome` website pages, `/setup` and brand files. `/setup` may show
     setting names, never values.
+41. **Demo mode is explicit and sealed.** `LEADFLOW_ENV=demo` (never a default) forces in-memory data,
+    role-picker sign-in and no Dynamics writes, and refuses outbound requests. Every network call goes
+    through `netFetch` or `assertOutboundAllowed` in `src/lib/http.ts`; never call global `fetch` elsewhere.
 
 Permissions (`src/lib/session.ts`): `view`, `review`, `export`, `audit`, `automation`, `admin` across
 six roles. Pick the narrowest one for a new page or action. Operations code: `src/engine/{sla,slaRun,

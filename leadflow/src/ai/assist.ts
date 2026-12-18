@@ -13,7 +13,7 @@
 import { z } from "zod";
 import { CATEGORIES, type Category } from "@/domain/types";
 import { env } from "@/lib/env";
-import { type FetchLike, assertSafeUrl } from "@/lib/http";
+import { type FetchLike, assertSafeUrl, netFetch } from "@/lib/http";
 import { normEmail, normPhone } from "@/lib/normalise";
 
 export type AiSuggestion = { category: Category; confidence: number; rationale: string; contact: { name?: string; email?: string; phone?: string; company?: string }; discarded: string[] };
@@ -66,7 +66,7 @@ export async function suggest(input: { subject?: string; body: string }, opts: {
   if (env.aiApiKey) headers["api-key"] = env.aiApiKey;
   else { const { getAppToken } = await import("@/lib/tokens"); headers.authorization = `Bearer ${await (opts.getToken ?? getAppToken)("https://cognitiveservices.azure.com/.default")}`; }
   const url = `${base.origin}/openai/deployments/${encodeURIComponent(env.aiDeployment)}/chat/completions?api-version=${encodeURIComponent(env.aiApiVersion)}`;
-  const res = await (opts.fetchImpl ?? fetch)(url, {
+  const res = await (opts.fetchImpl ?? netFetch)(url, {
     method: "POST", headers, signal: AbortSignal.timeout(20_000),
     body: JSON.stringify({ messages: [{ role: "system", content: SYSTEM }, { role: "user", content: `<<<ENQUIRY\n${fenced}\nENQUIRY>>>` }], temperature: 0, max_tokens: 300, response_format: { type: "json_object" } }),
   });

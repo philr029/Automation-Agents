@@ -4,9 +4,9 @@ import { ArrowRight, CalendarCheck, Check, FileText, GraduationCap, Inbox, KeyRo
 import type { ReactNode } from "react";
 import { brand } from "@/lib/brand";
 import { PLUGINS } from "@/modules/connect/plugins";
-import { PILL, SiteFooter, SiteHeader, WRAP } from "./site";
+import { PILL, SiteFooter, SiteHeader, WRAP, social } from "./site";
 
-export const metadata: Metadata = { title: "Welcome", description: brand.description };
+export const metadata: Metadata = { title: "Welcome", description: brand.description, ...social(brand.tagline, brand.description, "/welcome") };
 export const dynamic = "force-dynamic";
 
 /*
@@ -52,7 +52,6 @@ const STATUS: { tone: Tone; label: string; sub: string; items: string[] }[] = [
   { tone: "warning", label: "Needs your credentials", sub: "Before first real use", items: ["A development Dynamics 365 environment", "Your table and column mappings", "A staging WordPress site"] },
   { tone: "accent", label: "Not yet verified", sub: "Planned checks", items: ["Hosted WordPress and MySQL", "Multisite and older PHP versions", "A security scan of the running platform"] },
 ];
-const NAV = [["#how-it-works", "How it works"], ["#plugins", "Plugins"], ["#safeguards", "Safeguards"], ["#status", "Status"]];
 
 const TONE: Record<Tone, string> = { accent: "bg-accent-soft text-accent", positive: "bg-positive-soft text-positive", warning: "bg-warning-soft text-warning" };
 const Tag = ({ tone, children }: { tone: Tone; children: ReactNode }) => <span className={`inline-flex rounded-full px-2.5 py-1 text-xs leading-tight font-semibold ${TONE[tone]}`}>{children}</span>;
@@ -71,7 +70,7 @@ export default function Welcome() {
   const version = new Map(PLUGINS.map((p) => [p.slug, p.version]));
   return (
     <div className="bg-page text-ink">
-      <SiteHeader nav={NAV} />
+      <SiteHeader />
 
       <main>
         <section className="bg-surface bg-[linear-gradient(90deg,transparent_35%,var(--accent-soft))]">

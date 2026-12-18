@@ -9,6 +9,14 @@
  */
 if (!process.env.LEADFLOW_ENV && process.env.VERCEL) process.env.LEADFLOW_ENV = "production";
 
+/**
+ * Demo mode (LEADFLOW_ENV=demo): the application runs on built-in synthetic data only. It always uses an
+ * in-memory database (DATABASE_URL is ignored, so synthetic records can never reach a real one), sign-in is
+ * the labelled role picker, Dynamics writes are off and every outbound connection is refused. It is chosen
+ * explicitly; an unset LEADFLOW_ENV on a hosted platform still means production.
+ */
+export const isDemo = () => process.env.LEADFLOW_ENV === "demo";
+
 const has = (name: string) => !!process.env[name]?.trim();
 
 /** Names (never values) of required production settings that are missing or too short. Empty outside production. */

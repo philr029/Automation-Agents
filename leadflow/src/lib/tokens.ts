@@ -1,11 +1,12 @@
 import { ConfidentialClientApplication, type Configuration } from "@azure/msal-node";
 import { env } from "./env";
-import { ConnectorError } from "./http";
+import { ConnectorError, assertOutboundAllowed } from "./http";
 
 let app: ConfidentialClientApplication | undefined, service: ConfidentialClientApplication | undefined;
 type Cred = { clientId: string; secret?: string; thumbprint?: string; privateKey?: string; what: string };
 
 function config(c: Cred): Configuration {
+  assertOutboundAllowed(); // demo mode never builds a Microsoft identity client
   if (!env.tenantId || !c.clientId) throw new ConnectorError("config", `ENTRA_TENANT_ID and the ${c.what} client id are not configured`);
   // Certificate credentials are preferred over client secrets (Microsoft identity platform guidance).
   const auth: Configuration["auth"] = { clientId: c.clientId, authority: `https://login.microsoftonline.com/${env.tenantId}` };

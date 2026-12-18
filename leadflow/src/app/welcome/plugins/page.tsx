@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowDown, ArrowLeft, CalendarCheck, Check, Database, FileText, Globe, GraduationCap, Inbox, type LucideIcon, MessageCircle, Server, ShieldCheck, Tag as TagIcon, UserRound } from "lucide-react";
+import { ArrowDown, ArrowLeft, ArrowRight, Check, ChevronDown, Database, Globe, type LucideIcon, Server, ShieldCheck } from "lucide-react";
 import { brand } from "@/lib/brand";
 import { PLUGINS } from "@/modules/connect/plugins";
-import { PILL, SiteFooter, SiteHeader, WRAP } from "../site";
+import { PILL, SiteFooter, SiteHeader, WRAP, social } from "../site";
+import { ADDON_PAGES, CORE_SLUG, QUESTIONS } from "./data";
 
-export const metadata: Metadata = { title: "WordPress plugins", description: `The WordPress plugins that connect a website to ${brand.full}.` };
+const DESCRIPTION = `The WordPress plugins that connect a website to ${brand.full}: what each one does, what it needs and how to install it.`;
+export const metadata: Metadata = { title: "WordPress plugins", description: DESCRIPTION, ...social("WordPress plugins", DESCRIPTION, "/welcome/plugins") };
 export const dynamic = "force-dynamic";
 
 /*
@@ -14,16 +16,6 @@ export const dynamic = "force-dynamic";
  * no records, no forms, no downloads. Versions come from the plugin list so they cannot drift.
  */
 
-const CORE = "pr-ai-connect-core";
-const ADDONS: { slug: string; icon: LucideIcon; name: string; text: string; needs: string }[] = [
-  { slug: "pr-ai-course-sync", icon: GraduationCap, name: "Course Sync", text: "Creates and updates course pages from the approved catalogue. Hand-edited text is left alone unless you say otherwise, and withdrawn courses move to draft.", needs: "The Course mapping, and an approved course publication." },
-  { slug: "pr-ai-pricing-sync", icon: TagIcon, name: "Pricing Sync", text: "Shows approved public prices. Customer-specific and corporate prices never leave Connect; with no approved price it shows contact text.", needs: "The Price mapping with the public audience column, and an approved price publication." },
-  { slug: "pr-ai-lead-capture", icon: Inbox, name: "Lead Capture", text: "An accessible enquiry form with a local queue and safe retries, so nothing is lost while Connect is unreachable.", needs: "Nothing further. Other form plugins are not captured yet." },
-  { slug: "pr-ai-availability", icon: CalendarCheck, name: "Availability and Booking", text: "Course dates with a live places check. Booking requests wait for a person; nothing is confirmed automatically.", needs: "The Course date and Booking mappings." },
-  { slug: "pr-ai-content-sync", icon: FileText, name: "Content Sync", text: "Copies chosen fields of approved course information into pages an administrator has linked, with a preview and one-step undo.", needs: "Pages linked by an administrator." },
-  { slug: "pr-ai-course-assistant", icon: MessageCircle, name: "Course Assistant", text: "Answers visitors from published course information using fixed rules. Anything it does not hold is handed to a person.", needs: "Nothing further. No language model is involved." },
-  { slug: "pr-ai-customer-portal", icon: UserRound, name: "Customer Portal", text: "Signed-in customers see their own booking requests, and no one else’s.", needs: "The portal switched on for the site, and WordPress accounts with verified email addresses." },
-];
 const CORE_NEEDS = ["Your Connect address (https)", "A key id and signing secret from Connect", "WordPress 6.0 and PHP 7.4, or later"];
 const PATH: [LucideIcon, string, string][] = [
   [Globe, "Your website", "PR AI plugins. No Dynamics credential."],
@@ -38,7 +30,6 @@ const STEPS = [
   ["Add the add-ons", "Upload and activate the ones you want. Each checks its own requirements."],
 ];
 const FACTS: [string, string][] = [["bg-positive-soft text-positive", "Tested on a local WordPress"], ["bg-accent-soft text-accent", "Signed per site"], ["bg-warning-soft text-warning", "Hosted WordPress not yet verified"]];
-const NAV = [["/welcome#how-it-works", "How it works"], ["/welcome/plugins", "Plugins"], ["/welcome#safeguards", "Safeguards"], ["/welcome#status", "Status"]];
 const EYEBROW = "text-[13px] leading-tight font-semibold tracking-[0.08em] uppercase";
 const H2 = "text-[32px] leading-[1.1] font-bold tracking-[-0.03em] sm:text-[40px] lg:text-[48px]";
 
@@ -46,7 +37,7 @@ export default function Plugins() {
   const version = new Map(PLUGINS.map((p) => [p.slug, p.version]));
   return (
     <div className="bg-page text-ink">
-      <SiteHeader nav={NAV} current="/welcome/plugins" />
+      <SiteHeader current="/welcome/plugins" />
       <main>
         <section className={`${WRAP} flex flex-col gap-10 pt-12 pb-12 lg:flex-row lg:items-center lg:gap-14 lg:pt-[88px] lg:pb-[72px]`}>
           <div className="flex min-w-0 flex-1 flex-col gap-6">
@@ -75,9 +66,10 @@ export default function Plugins() {
         <section aria-labelledby="core" className={`${WRAP} pb-16 lg:pb-[88px]`}>
           <div className="flex flex-col gap-8 rounded-[28px] bg-night p-7 sm:p-10 lg:flex-row lg:items-center lg:gap-12 lg:p-12">
             <div className="flex flex-1 flex-col gap-4">
-              <p className={`${EYEBROW} text-night-accent`}>Start here · Version {version.get(CORE)}</p>
+              <p className={`${EYEBROW} text-night-accent`}>Start here · Version {version.get(CORE_SLUG)}</p>
               <h2 id="core" className="text-[32px] leading-[1.1] font-bold tracking-[-0.03em] text-night-ink lg:text-[40px]">Connect Core</h2>
               <p className="max-w-[560px] text-[17px] leading-[1.55] text-night-ink-2 lg:text-lg">The signed connection between your website and Connect, with settings, diagnostics, caching and error reporting. Every other PR AI plugin needs it.</p>
+              <Link href={`/welcome/plugins/${CORE_SLUG}`} className="inline-flex items-center gap-1.5 self-start text-[15px] font-semibold text-night-accent hover:underline">More about Connect Core<ArrowRight size={16} aria-hidden /></Link>
             </div>
             <div className="flex flex-col gap-3.5 rounded-[20px] border border-night-line bg-night-2 p-7 lg:w-[420px]">
               <p className="text-xs leading-tight font-semibold tracking-[0.08em] text-night-ink-2 uppercase">You will need</p>
@@ -92,7 +84,7 @@ export default function Plugins() {
             <h2 id="addons" className={`${H2} max-w-[820px]`}>Add only what the website needs.</h2>
           </div>
           <ul className="grid gap-6 lg:grid-cols-2">
-            {ADDONS.map((p) => (
+            {ADDON_PAGES.map((p) => (
               <li key={p.slug} className="flex flex-col gap-4 rounded-[20px] border border-line bg-surface p-6 shadow-[0_8px_24px_rgba(0,0,0,0.05)] sm:p-7">
                 <div className="flex items-center gap-3.5">
                   <span aria-hidden className="grid size-11 shrink-0 place-items-center rounded-xl bg-accent-soft text-accent"><p.icon size={22} strokeWidth={1.75} /></span>
@@ -104,6 +96,7 @@ export default function Plugins() {
                   <p className="text-xs font-semibold tracking-[0.08em] text-ink-3 uppercase">Needs</p>
                   <p className="text-sm leading-[1.45] lg:min-h-[2.9em]">{p.needs}</p>
                 </div>
+                <Link href={`/welcome/plugins/${p.slug}`} className="inline-flex items-center gap-1.5 self-start text-[15px] font-semibold text-accent hover:underline">Details<span className="sr-only"> of {p.name}</span><ArrowRight size={16} aria-hidden /></Link>
               </li>
             ))}
             <li className="flex flex-col justify-center gap-3 rounded-[20px] border-[1.5px] border-dashed border-line bg-surface-2 p-6 sm:p-7">
@@ -128,6 +121,22 @@ export default function Plugins() {
               </li>
             ))}
           </ol>
+        </section>
+
+        <section aria-labelledby="questions" className={`${WRAP} grid gap-8 pb-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-14 lg:pb-[88px]`}>
+          <div className="flex flex-col gap-4">
+            <p className={`${EYEBROW} text-accent`}>Questions</p>
+            <h2 id="questions" className={`${H2} scroll-mt-28`}>Asked before installing.</h2>
+            <p className="text-[17px] leading-[1.55] text-ink-2">Each answer comes from the plugin’s own readme.</p>
+          </div>
+          <div className="overflow-hidden rounded-[20px] border border-line bg-surface">
+            {QUESTIONS.map(([q, a]) => (
+              <details key={q} className="group border-t border-line first:border-t-0">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-5 text-[17px] leading-snug font-semibold hover:bg-surface-2 sm:px-7 [&::-webkit-details-marker]:hidden">{q}<ChevronDown size={20} aria-hidden className="shrink-0 text-ink-3 transition-transform group-open:rotate-180" /></summary>
+                <p className="px-5 pb-6 text-base leading-[1.55] text-ink-2 sm:px-7">{a}</p>
+              </details>
+            ))}
+          </div>
         </section>
 
         <section aria-labelledby="closing" className={`${WRAP} pb-16 lg:pb-28`}>

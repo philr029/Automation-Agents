@@ -2,7 +2,7 @@ import { and, desc, eq } from "drizzle-orm";
 import { type Db, schema } from "@/db/client";
 import { sendMail } from "@/connectors/graphMail";
 import { env } from "@/lib/env";
-import { ConnectorError, assertSafeUrl, type FetchLike } from "@/lib/http";
+import { ConnectorError, assertSafeUrl, netFetch, type FetchLike } from "@/lib/http";
 import { getIntegration, recordUsage } from "@/modules/integrations/store";
 import { audit, getSettings } from "@/lib/store";
 import { getAppToken } from "@/lib/tokens";
@@ -55,7 +55,7 @@ async function sendTeams(db: Db, key: string, n: NotifyInput, fetchImpl?: FetchL
   const url = assertSafeUrl(i.secrets.url ?? ""), started = Date.now();
   let ok = false;
   try {
-    const res = await (fetchImpl ?? fetch)(url.toString(), { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(teamsPayload(n, env.baseUrl)), signal: AbortSignal.timeout(15_000), redirect: "error" });
+    const res = await (fetchImpl ?? netFetch)(url.toString(), { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(teamsPayload(n, env.baseUrl)), signal: AbortSignal.timeout(15_000), redirect: "error" });
     if (!res.ok) throw new ConnectorError(res.status === 429 ? "throttled" : "unavailable", `The Teams webhook answered HTTP ${res.status}`); // the URL is a secret: never put it in an error
     ok = true;
   } catch (e) { if (e instanceof ConnectorError) throw e; throw new ConnectorError("unavailable", "The Teams webhook could not be reached"); }

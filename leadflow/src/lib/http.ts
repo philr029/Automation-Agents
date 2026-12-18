@@ -1,3 +1,5 @@
+import { isDemo } from "@/lib/setup";
+
 /** Typed connector failures so the monitor can tell "no data" from "could not ask". */
 export class ConnectorError extends Error {
   constructor(public kind: "auth" | "throttled" | "unavailable" | "config" | "protocol", message: string, public retryAfterSec?: number) { super(message); }
@@ -5,10 +7,17 @@ export class ConnectorError extends Error {
 
 export type FetchLike = typeof fetch;
 
+/** Demo mode makes no outbound connection of any kind: every network call site goes through this check. */
+export function assertOutboundAllowed() {
+  if (isDemo()) throw new ConnectorError("config", "Outbound connections are switched off in demo mode. Nothing leaves this deployment.");
+}
+/** The only place the global fetch is used. Call sites default to this instead of `fetch`. */
+export const netFetch: FetchLike = (input, init) => { assertOutboundAllowed(); return fetch(input, init); };
+
 /** JSON request with timeout and uniform error mapping. Never logs headers or bodies. */
 export async function httpJson<T = unknown>(url: string, init: RequestInit & { fetchImpl?: FetchLike; timeoutMs?: number } = {}):
   Promise<{ data: T; headers: Headers; status: number }> {
-  const { fetchImpl = fetch, timeoutMs = 30_000, ...rest } = init;
+  const { fetchImpl = netFetch, timeoutMs = 30_000, ...rest } = init;
   let res: Response;
   try {
     res = await fetchImpl(url, { ...rest, signal: AbortSignal.timeout(timeoutMs), redirect: "error" });

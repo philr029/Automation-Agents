@@ -6,9 +6,11 @@ import { missingSettings } from "@/lib/setup";
  * The real checks (signature-verified session, role permissions) run on the server in every
  * page, server action and route handler via requireUser()/getUser().
  */
-const PUBLIC = [/^\/login$/, /^\/api\/auth\//, /^\/api\/webhooks\//, /^\/api\/workflows\/hooks\//, /^\/brand\//, /^\/api\/internal\//, /^\/api\/health$/, /^\/install$/, /^\/welcome$/, /^\/welcome\/plugins$/, /^\/setup$/, /^\/manifest\.webmanifest$/, /^\/sw\.js$/, /^\/api\/connect\/v1\//];
+/** The eight plugin pages of the product website (wording only). Anything else under /welcome/plugins/ stays behind sign-in. */
+const PLUGIN_PAGE = /^\/welcome\/plugins\/pr-ai-[a-z]+(-[a-z]+)*$/;
+const PUBLIC = [/^\/login$/, /^\/api\/auth\//, /^\/api\/webhooks\//, /^\/api\/workflows\/hooks\//, /^\/brand\//, /^\/api\/internal\//, /^\/api\/health$/, /^\/install$/, /^\/welcome$/, /^\/welcome\/plugins$/, PLUGIN_PAGE, /^\/setup$/, /^\/manifest\.webmanifest$/, /^\/sw\.js$/, /^\/api\/connect\/v1\//];
 
-const SETUP_OPEN = [/^\/welcome$/, /^\/welcome\/plugins$/, /^\/setup$/, /^\/brand\//, /^\/manifest\.webmanifest$/, /^\/sw\.js$/];
+const SETUP_OPEN = [/^\/welcome$/, /^\/welcome\/plugins$/, PLUGIN_PAGE, /^\/setup$/, /^\/brand\//, /^\/manifest\.webmanifest$/, /^\/sw\.js$/];
 
 export function proxy(req: NextRequest) {
   const { pathname } = req.nextUrl;

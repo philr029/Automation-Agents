@@ -1,10 +1,12 @@
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { NextRequest } from "next/server";
 import manifest from "@/app/manifest";
 import { PLUGINS } from "@/modules/connect/plugins";
 import { proxy } from "@/proxy";
+import { CORE_SLUG, PLUGIN_PAGES, QUESTIONS, pluginPage } from "@/app/welcome/plugins/data";
+import { NAV, social } from "@/app/welcome/site";
 import { eq } from "drizzle-orm";
 import { schema } from "@/db/client";
 import type { Role, SessionUser } from "@/domain/types";
@@ -97,11 +99,40 @@ describe("installable app", () => {
     expect(page).not.toMatch(/pricing plan|subscribe|sign up|free trial/i);
   });
 
-  it("plugins page reads no data, offers no download and covers every plugin", () => {
-    const page = readFileSync(join(root, "src/app/welcome/plugins/page.tsx"), "utf8");
-    const frame = readFileSync(join(root, "src/app/welcome/site.tsx"), "utf8");
-    for (const src of [page, frame]) for (const banned of ["@/db", "@/lib/session", "actions", "<form", "fetch(", ".zip\"", "download="]) expect(src, banned).not.toContain(banned);
-    for (const p of PLUGINS.filter((x) => x.slug.startsWith("pr-ai-"))) expect(page, p.slug).toContain(`"${p.slug}"`);
-    expect(page).not.toMatch(/pricing plan|subscribe|sign up|free trial/i);
+  it("plugins pages read no data, offer no download and cover every plugin", () => {
+    const read = (f: string) => readFileSync(join(root, "src/app/welcome", f), "utf8");
+    const files = ["plugins/page.tsx", "plugins/[slug]/page.tsx", "plugins/data.ts", "site.tsx", "site-menu.tsx"].map(read);
+    for (const src of files) for (const banned of ["@/db", "@/lib/session", "actions", "<form", "fetch(", ".zip\"", "download="]) expect(src, banned).not.toContain(banned);
+    for (const src of files) expect(src).not.toMatch(/pricing plan|subscribe|sign up|free trial/i);
+    // One page per plugin, at the address the proxy opens, and nothing else under it.
+    const slugs = PLUGINS.filter((x) => x.slug.startsWith("pr-ai-")).map((x) => x.slug);
+    expect(PLUGIN_PAGES.map((x) => x.slug).sort()).toEqual([...slugs].sort());
+    for (const slug of slugs) {
+      expect(PLUGINS.find((x) => x.slug === slug)!.name, slug).toContain(pluginPage(slug)!.name);
+      expect(proxy(req(`/welcome/plugins/${slug}`)).headers.get("location"), slug).toBeNull();
+    }
+    for (const p of ["/welcome/plugins/pr-ai-", "/welcome/plugins/pr-ai-x/y", "/welcome/plugins/PR-AI-X", "/welcome/plugins/pr-ai-x.zip"]) expect(proxy(req(p)).headers.get("location"), p).toContain("/login");
+    expect(pluginPage("pr-ai-nothing")).toBeUndefined();
+  });
+
+  it("plugin pages only name shortcodes and health tests that the plugin code registers", () => {
+    for (const page of PLUGIN_PAGES) {
+      const dir = join(root, "wordpress-plugin", page.slug);
+      const php = (readdirSync(dir, { recursive: true }) as string[]).filter((f) => f.endsWith(".php")).map((f) => readFileSync(join(dir, f), "utf8")).join("\n");
+      for (const [code] of page.shortcodes) {
+        const tag = /^\[([a-z_]+)/.exec(code)?.[1];
+        expect(tag, code).toBeTruthy();
+        expect(php, `${page.slug} ${tag}`).toContain(`add_shortcode( '${tag}'`);
+      }
+    }
+    expect(pluginPage(CORE_SLUG)!.check).toContain("PR AI Connect connection");
+    expect(QUESTIONS.length).toBeGreaterThan(3);
+  });
+
+  it("link previews use the generated picture and the shared menu lists real pages", () => {
+    expect(existsSync(join(root, "public/brand/social-preview.png"))).toBe(true);
+    const meta = social("T", "D", "/welcome");
+    expect(JSON.stringify(meta)).toContain("/brand/social-preview.png");
+    for (const [href, label] of NAV) expect(href, label).toMatch(/^\/welcome(\/plugins)?(#[a-z-]+)?$/);
   });
 });

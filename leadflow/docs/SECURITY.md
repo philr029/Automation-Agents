@@ -126,6 +126,13 @@ injects them; moving to a nonce-based policy is a listed hardening item.
 
 ## Environment separation
 
+**Demo mode** (`LEADFLOW_ENV=demo`) is a fourth, explicit value for a public look-around copy. It
+forces an in-memory database (ignoring `DATABASE_URL`), the role-picker sign-in, Dynamics writes off,
+and refuses every outbound request in `netFetch` / `assertOutboundAllowed` (`src/lib/http.ts`), the
+only place the application calls the network. It never applies by default: an unset value on a
+public host is production. A demo deployment is open to anyone with its address and must hold only
+the synthetic data it seeds.
+
 `LEADFLOW_ENV` distinguishes development, test and production. Production refuses: development
 sign-in, a missing session secret or encryption key, the embedded database, and creation of mock
 sources. Use separate Entra app registrations, databases, Key Vaults and a Dynamics **sandbox**

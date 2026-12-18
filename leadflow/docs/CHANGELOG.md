@@ -1,5 +1,24 @@
 # Changelog
 
+## Unreleased — demo mode and website additions (18 December 2026)
+
+- **Demo mode** (`LEADFLOW_ENV=demo`): one setting turns a deployment into a look-around copy with no
+  database, Entra or Dynamics needed. Data is synthetic and held in memory, sign-in is the role picker
+  ("Open the demo"), Dynamics writes are off, and every outbound request is refused at one guarded
+  `netFetch`. An amber "DEMO" banner stays on every page. It must be chosen: an unset value on a public
+  host is still production. Checked locally on a production build (all 34 pages open, no errors);
+  **not yet tried on Vercel**, where each server instance would hold its own temporary data.
+- **A page for each plugin** (`/welcome/plugins/<slug>`): what it adds, where its settings are, what
+  it stores, what happens when Connect is unavailable, how to check it and what deleting removes.
+  All restated from each plugin's readme; a test checks shortcode names against the plugin code.
+  There are no WordPress screenshots: none have been taken on a real site.
+- **Common questions** on the plugins page, a **phone menu** on the website, and **link previews**
+  (title, description and `public/brand/social-preview.png`, generated from the placeholder wordmark
+  by `scripts/social-preview.cjs`; regenerate it when the official logo arrives).
+- The app address now falls back to the Vercel address when `APP_BASE_URL` is unset.
+- Fixed a test that depended on the calendar (retention), which began failing on 18 December.
+- 214 tests in twelve files. Website pages viewed locally at 390, 768 and 1440 px, light and dark.
+
 ## Unreleased — plugins page on the product website (17 December 2026)
 
 - **`/welcome/plugins`**: a public page for the WordPress plugins, designed in the Figma file

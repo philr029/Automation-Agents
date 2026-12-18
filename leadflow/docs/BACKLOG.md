@@ -185,6 +185,10 @@ Full table in `docs/CONNECT.md`. Open items:
 | The "Status" section wording | Fixed text; update it by hand when the test record in `docs/CONNECT.md` changes |
 | Additional pages (documentation) | Not built |
 | Plugins page (`/welcome/plugins`) | Implemented, viewed locally; not yet seen on the live address |
+| A page per plugin, common questions, phone menu, link previews | Implemented, viewed locally; previews not yet checked on a live address |
+| Demo mode (`LEADFLOW_ENV=demo`) | Implemented, tested locally on a production build; not yet tried on Vercel |
+| WordPress screenshots on the plugin pages | Planned: needs pictures from a real WordPress site |
+| Official PR AI logo and link-preview picture | Needs the official files; placeholders in `public/brand/` |
 
 ## Phone home screen (added 17 December 2026)
 

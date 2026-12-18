@@ -54,6 +54,18 @@ Generate each secret yourself and paste it into Vercel only. Never commit them.
 
 The full list with explanations is in `.env.example`.
 
+## Demo mode (look around without any set-up)
+
+Set **one** environment variable on a Vercel project, `LEADFLOW_ENV` = `demo`, and redeploy. Nothing
+else is needed: no database, no Entra, no Dynamics. Use a separate project from the real one.
+
+- Data is synthetic and kept in memory. Changes are temporary, and on Vercel each server instance has
+  its own copy, so two visitors (or two clicks) may not see each other's changes.
+- Anyone with the address can open it, using the role picker. It holds no real data.
+- Dynamics writes are off and every outbound request is refused, whatever other settings say.
+  `DATABASE_URL` is ignored.
+- **Status: checked locally on a production build; not yet tried on Vercel.**
+
 ## Scheduler
 
 Connect's background work (checking sources, reconciliation, SLA checks, retries) runs when

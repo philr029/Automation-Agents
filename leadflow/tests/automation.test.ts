@@ -191,6 +191,8 @@ describe("background jobs", () => {
     const [old] = await enquiryFor(db, "amara.okafor");
     await db.update(schema.enquiries).set({ submittedAt: new Date(Date.now() - 40 * 86400_000) }).where(eq(schema.enquiries.id, old.id));
     const [keep] = await enquiryFor(db, "priya.raman");
+    // Pin the kept enquiry to today: the sample data has fixed dates, which eventually pass the 30-day limit.
+    await db.update(schema.enquiries).set({ submittedAt: new Date() }).where(eq(schema.enquiries.id, keep.id));
     await db.update(schema.sourceEvents).set({ occurredAt: new Date(Date.now() - 10 * 86400_000) }).where(eq(schema.sourceEvents.enquiryId, keep.id));
     await db.delete(schema.jobs);
     await enqueue(db, "retention", {}, { runAt: new Date(0) });
