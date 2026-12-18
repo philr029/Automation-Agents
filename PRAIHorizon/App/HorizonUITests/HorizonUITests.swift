@@ -98,7 +98,9 @@ final class HorizonUITests: XCTestCase {
     /// focus, the retry fails rather than hiding it.
     private func type(_ text: String, into field: XCUIElement) {
         for _ in 0..<4 {
-            let current = (field.value as? String) ?? ""
+            // An empty search field reports its placeholder as its value.
+            var current = (field.value as? String) ?? ""
+            if current == field.placeholderValue { current = "" }
             guard current != text, text.hasPrefix(current) else { break }
             field.typeText(String(text.dropFirst(current.count)))
             _ = XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: NSPredicate(format: "value == %@", text), object: field)], timeout: 3)
