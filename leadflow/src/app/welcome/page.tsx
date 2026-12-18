@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, CalendarCheck, Check, FileText, GraduationCap, Inbox, KeyRound, Lock, type LucideIcon, MessageCircle, Plug, ScrollText, ShieldCheck, Tag as TagIcon, TriangleAlert, UserCheck, UserRound } from "lucide-react";
 import type { ReactNode } from "react";
-import { Logo } from "@/components/logo";
 import { brand } from "@/lib/brand";
 import { PLUGINS } from "@/modules/connect/plugins";
+import { PILL, SiteFooter, SiteHeader, WRAP, social } from "./site";
 
-export const metadata: Metadata = { title: "Welcome", description: brand.description };
+export const metadata: Metadata = { title: "Welcome", description: brand.description, ...social(brand.tagline, brand.description, "/welcome") };
 export const dynamic = "force-dynamic";
 
 /*
@@ -52,12 +52,9 @@ const STATUS: { tone: Tone; label: string; sub: string; items: string[] }[] = [
   { tone: "warning", label: "Needs your credentials", sub: "Before first real use", items: ["A development Dynamics 365 environment", "Your table and column mappings", "A staging WordPress site"] },
   { tone: "accent", label: "Not yet verified", sub: "Planned checks", items: ["Hosted WordPress and MySQL", "Multisite and older PHP versions", "A security scan of the running platform"] },
 ];
-const NAV = [["#how-it-works", "How it works"], ["#plugins", "Plugins"], ["#safeguards", "Safeguards"], ["#status", "Status"]];
 
 const TONE: Record<Tone, string> = { accent: "bg-accent-soft text-accent", positive: "bg-positive-soft text-positive", warning: "bg-warning-soft text-warning" };
 const Tag = ({ tone, children }: { tone: Tone; children: ReactNode }) => <span className={`inline-flex rounded-full px-2.5 py-1 text-xs leading-tight font-semibold ${TONE[tone]}`}>{children}</span>;
-const PILL = "inline-flex items-center justify-center rounded-full px-[22px] py-[13px] text-[15px] leading-tight font-semibold whitespace-nowrap transition";
-const WRAP = "mx-auto w-full max-w-[1440px] px-5 sm:px-10 xl:px-[120px]";
 
 function Heading({ eyebrow, title, sub, night = false }: { eyebrow: string; title: string; sub?: string; night?: boolean }) {
   return (
@@ -73,13 +70,7 @@ export default function Welcome() {
   const version = new Map(PLUGINS.map((p) => [p.slug, p.version]));
   return (
     <div className="bg-page text-ink">
-      <header className="sticky top-0 z-10 border-b border-line bg-surface">
-        <div className={`${WRAP} flex items-center justify-between gap-4 py-3 lg:py-5`}>
-          <Link href="/welcome" className="flex items-center gap-2 text-lg tracking-[-0.01em] text-ink-2" aria-label={`${brand.full} home`}><Logo compact /><span>{brand.product}</span></Link>
-          <nav aria-label="Sections" className="hidden items-center gap-9 text-[15px] font-medium text-ink-2 lg:flex">{NAV.map(([href, label]) => <a key={href} href={href} className="hover:text-ink">{label}</a>)}</nav>
-          <Link href="/" className={`${PILL} bg-accent text-accent-ink hover:bg-brand-700 max-sm:px-4 max-sm:py-2.5`}>Open {brand.product}</Link>
-        </div>
-      </header>
+      <SiteHeader />
 
       <main>
         <section className="bg-surface bg-[linear-gradient(90deg,transparent_35%,var(--accent-soft))]">
@@ -169,6 +160,7 @@ export default function Welcome() {
               </li>
             ))}
           </ul>
+          <p><Link href="/welcome/plugins" className="inline-flex items-center gap-1.5 text-[15px] font-semibold text-accent hover:underline">What each plugin does and needs <ArrowRight size={16} aria-hidden /></Link></p>
         </section>
 
         <section id="safeguards" className="scroll-mt-20 bg-night">
@@ -214,13 +206,7 @@ export default function Welcome() {
         </section>
       </main>
 
-      <footer className="border-t border-line bg-surface">
-        <div className={`${WRAP} flex flex-col gap-4 py-8 lg:flex-row lg:items-center lg:justify-between lg:py-10`}>
-          <span className="flex items-center gap-2 text-[15px] text-ink-2"><Logo compact /><span>{brand.product}</span></span>
-          <p className="text-sm text-ink-3">Internal platform. Figures shown are synthetic examples.</p>
-          <nav aria-label="Footer" className="flex gap-7 text-sm font-medium text-ink-2"><Link href="/login" className="hover:text-ink">Sign in</Link><Link href="/install" className="hover:text-ink">Install the app</Link></nav>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }

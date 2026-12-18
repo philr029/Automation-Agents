@@ -1,3 +1,4 @@
+import "@/lib/setup";
 import { createCipheriv, createDecipheriv, createHmac, createHash, randomBytes, timingSafeEqual } from "node:crypto";
 
 /** Key comes from LEADFLOW_ENCRYPTION_KEY (base64, 32 bytes) — in Azure, a Key Vault reference. */

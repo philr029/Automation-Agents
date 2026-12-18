@@ -1,10 +1,13 @@
 /**
- * Server start-up. In development this seeds the labelled mock deployment and runs the scheduler
+ * Server start-up. In development and demo mode this seeds the labelled mock deployment and runs the scheduler
  * in-process. In production the scheduler runs in-process on a single always-on instance
  * (LEADFLOW_INPROCESS_WORKER=true) or is driven externally through POST /api/internal/tick.
  */
 export async function register() {
   if (process.env.NEXT_RUNTIME !== "nodejs") return;
+  // A deployment that has not been given its settings yet serves the set-up page (see proxy.ts) instead of crashing.
+  const missing = (await import("@/lib/setup")).missingSettings();
+  if (missing.length) { console.error(`[leadflow] not started: missing settings ${missing.join(", ")}`); return; }
   const { env } = await import("@/lib/env");
   void env.authMode; void env.sessionSecret; // fail fast on unsafe production configuration
   const { getDb } = await import("@/db/client");
@@ -16,6 +19,8 @@ export async function register() {
   }
   // Built-in agents, workflow templates and the regression pack (idempotent; no customer data).
   await (await import("@/modules/seed")).ensureSuite(db);
+  // Demo: do the first collection and reconciliation before serving, so every screen has synthetic data on a cold start.
+  if (env.isDemo) { try { await tick(db); await drain(db, 200); } catch (e) { console.error("[leadflow] demo warm-up error:", (e as Error).message); } }
   const inProcess = process.env.LEADFLOW_INPROCESS_WORKER ?? (env.isProd ? "false" : "true");
   if (inProcess !== "true") return;
   let busy = false;

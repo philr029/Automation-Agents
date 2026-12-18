@@ -1,4 +1,4 @@
-import { ConnectorError, httpJson } from "@/lib/http";
+import { ConnectorError, httpJson, netFetch } from "@/lib/http";
 import { parseEmail, type MailMessage } from "@/engine/emailParse";
 import type { NormalisedEvent } from "@/domain/types";
 import type { Connector, SyncContext, SyncResult } from "./types";
@@ -80,7 +80,7 @@ export const graphMailConnector: Connector = {
 /** Send the daily report: POST /users/{sender}/sendMail (application permission Mail.Send, RBAC-scoped to the sender mailbox). */
 export async function sendMail(opts: { sender: string; to: string[]; subject: string; html: string; getToken: (s: string) => Promise<string>; fetchImpl?: typeof fetch }) {
   const token = await opts.getToken(SCOPE);
-  const res = await (opts.fetchImpl ?? fetch)(`${GRAPH}/users/${encodeURIComponent(opts.sender)}/sendMail`, {
+  const res = await (opts.fetchImpl ?? netFetch)(`${GRAPH}/users/${encodeURIComponent(opts.sender)}/sendMail`, {
     method: "POST", headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" }, signal: AbortSignal.timeout(30_000),
     body: JSON.stringify({ message: { subject: opts.subject, body: { contentType: "HTML", content: opts.html }, toRecipients: opts.to.map((address) => ({ emailAddress: { address } })) } }),
   });

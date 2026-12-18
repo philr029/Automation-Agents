@@ -1,3 +1,4 @@
+import { isDemo } from "@/lib/setup";
 import path from "node:path";
 import type { PgDatabase, PgQueryResultHKT } from "drizzle-orm/pg-core";
 import * as schema from "./schema";
@@ -12,10 +13,13 @@ const migrationsFolder = () => path.join(process.cwd(), "drizzle");
 
 /**
  * DATABASE_URL set  -> PostgreSQL (Azure Database for PostgreSQL in production).
+ * LEADFLOW_ENV=demo -> embedded PGlite in memory, whatever DATABASE_URL says.
  * otherwise         -> embedded PGlite (same SQL dialect) for local development and tests.
  */
 export async function createDb(opts: { url?: string; pgliteDir?: string } = {}): Promise<Db> {
-  const url = opts.url ?? process.env.DATABASE_URL;
+  // Demo mode never connects to a real database: synthetic records stay in memory and vanish on restart.
+  const demo = isDemo() && !opts.url && !opts.pgliteDir;
+  const url = demo ? undefined : opts.url ?? process.env.DATABASE_URL;
   if (url) {
     const { Pool } = await import("pg");
     const { drizzle } = await import("drizzle-orm/node-postgres");
@@ -29,7 +33,7 @@ export async function createDb(opts: { url?: string; pgliteDir?: string } = {}):
   const { PGlite } = await import("@electric-sql/pglite");
   const { drizzle } = await import("drizzle-orm/pglite");
   const { migrate } = await import("drizzle-orm/pglite/migrator");
-  const dir = opts.pgliteDir ?? process.env.LEADFLOW_PGLITE_DIR ?? path.join(process.cwd(), ".data", "pglite");
+  const dir = demo ? "memory" : opts.pgliteDir ?? process.env.LEADFLOW_PGLITE_DIR ?? path.join(process.cwd(), ".data", "pglite");
   if (dir !== "memory") (await import("node:fs")).mkdirSync(path.dirname(dir), { recursive: true });
   const client = dir === "memory" ? new PGlite() : new PGlite(dir);
   const db = drizzle(client, { schema });

@@ -1,4 +1,4 @@
-import { ConnectorError, httpJson, assertSafeUrl } from "@/lib/http";
+import { ConnectorError, httpJson, assertSafeUrl, netFetch } from "@/lib/http";
 import type { CrmAccount, CrmContact, CrmLead, CrmOwner, CrmTask } from "@/domain/types";
 import type { CrmProvider, CrmSnapshot, CrmSyncContext, SyncContext } from "./types";
 
@@ -109,7 +109,7 @@ export const dataverseProvider: CrmProvider = {
       companyname: input.company, subject: input.subject, description: input.description,
       ...(refField && input.sourceRef ? { [refField]: input.sourceRef } : {}),
     };
-    const res = await (ctx.fetchImpl ?? fetch)(`${a.base}/leads`, {
+    const res = await (ctx.fetchImpl ?? netFetch)(`${a.base}/leads`, {
       method: "POST", body: JSON.stringify(body), signal: AbortSignal.timeout(30_000),
       // Ask Dataverse to apply the organisation's duplicate detection rules rather than suppress them.
       headers: await a.headers({ "Content-Type": "application/json", "MSCRM.SuppressDuplicateDetection": "false" }),
@@ -126,7 +126,7 @@ export const dataverseProvider: CrmProvider = {
       [`${nav[0]}@odata.bind`]: `/${nav[1]}(${guid(input.regarding.id)})`,
       ...(input.ownerId ? { "ownerid@odata.bind": `/${input.ownerType === "team" ? "teams" : "systemusers"}(${guid(input.ownerId)})` } : {}),
     };
-    const res = await (ctx.fetchImpl ?? fetch)(`${a.base}/tasks`, { method: "POST", body: JSON.stringify(body), signal: AbortSignal.timeout(30_000), headers: await a.headers({ "Content-Type": "application/json" }) });
+    const res = await (ctx.fetchImpl ?? netFetch)(`${a.base}/tasks`, { method: "POST", body: JSON.stringify(body), signal: AbortSignal.timeout(30_000), headers: await a.headers({ "Content-Type": "application/json" }) });
     return { id: entityId(res, "tasks") };
   },
 };

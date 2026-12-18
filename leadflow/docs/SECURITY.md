@@ -126,6 +126,13 @@ injects them; moving to a nonce-based policy is a listed hardening item.
 
 ## Environment separation
 
+**Demo mode** (`LEADFLOW_ENV=demo`) is a fourth, explicit value for a public look-around copy. It
+forces an in-memory database (ignoring `DATABASE_URL`), the role-picker sign-in, Dynamics writes off,
+and refuses every outbound request in `netFetch` / `assertOutboundAllowed` (`src/lib/http.ts`), the
+only place the application calls the network. It never applies by default: an unset value on a
+public host is production. A demo deployment is open to anyone with its address and must hold only
+the synthetic data it seeds.
+
 `LEADFLOW_ENV` distinguishes development, test and production. Production refuses: development
 sign-in, a missing session secret or encryption key, the embedded database, and creation of mock
 sources. Use separate Entra app registrations, databases, Key Vaults and a Dynamics **sandbox**
@@ -192,6 +199,10 @@ details, for the retention period above.
 - **Scheduler endpoint** (`/api/internal/tick`): `POST` needs `WORKER_SECRET`; `GET` (for schedulers
   that cannot post, such as Vercel's) needs `CRON_SECRET` or `WORKER_SECRET`. Secrets under 24
   characters are refused. It returns only a count of jobs run.
+- **Unconfigured hosted deployment**: on a host that sets `VERCEL`, an unset `LEADFLOW_ENV` is
+  treated as production, so the development sign-in is never served on a public address. Until the
+  required settings exist, only `/welcome`, `/welcome/plugins`, `/setup` and brand files are served; `/setup` lists
+  setting names, never values (`src/lib/setup.ts`, `src/proxy.ts`).
 - No DAST scan has been run. No compliance or certification is claimed.
 
 ## Added in the completion increment
@@ -231,7 +242,7 @@ details, for the retention period above.
   fails the build if storage is added.
 - `/install`, `/manifest.webmanifest` and `/sw.js` are served without a session and contain the
   application name, icons and instructions only.
-- `/welcome`, the product website, is also served without a session. It is fixed wording and one
+- `/welcome` and `/welcome/plugins`, the product website, are also served without a session. It is fixed wording and one
   illustration labelled as an example; it reads no records and has no forms. A test fails the build
   if it gains database, session or server-action access. It is not indexed (`robots: noindex`).
 - The worker is sent with `no-store` and its own script policy, so an update takes effect on the

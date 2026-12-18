@@ -3,6 +3,7 @@ import { eq } from "drizzle-orm";
 import { type Db, schema } from "@/db/client";
 import type { Enrichment } from "@/domain/types";
 import { normEmail } from "@/lib/normalise";
+import { assertOutboundAllowed } from "@/lib/http";
 import { safeFetch, type SafeFetchDeps } from "@/lib/safeFetch";
 import { audit, getSettings } from "@/lib/store";
 
@@ -39,6 +40,7 @@ export async function buildEnrichment(e: Subject, cfg: { mxLookup: boolean; webs
   if (domainType === "free_mail") out.notes.push("A personal mail provider: the domain says nothing about the enquirer's organisation.");
   if (cfg.mxLookup) {
     try {
+      if (!deps.resolveMx) assertOutboundAllowed();
       const mx = await Promise.race([(deps.resolveMx ?? dnsResolveMx)(domain), new Promise<never>((_r, rej) => setTimeout(() => rej(new Error("timed out")), 4000))]);
       out.mx = { checked: true, found: mx.length > 0 };
       out.notes.push(mx.length ? "The domain publishes mail servers, so it can receive email. This does not show that this particular mailbox exists." : "The domain publishes no mail servers, so email to it is unlikely to arrive.");

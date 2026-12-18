@@ -25,6 +25,7 @@ Everything here costs or creates something in your own accounts. Nothing is crea
 2. Set **Root Directory** to `leadflow`. Leave the framework as Next.js and the build settings as
    detected.
 3. Add the environment variables below for the **Production** environment, then deploy.
+   If a setting is missing, every page shows a set-up page naming what is missing; add it and redeploy.
 4. Open `https://<your address>/welcome` (no sign-in) to confirm the site is up, then sign in.
 5. After about twenty minutes open **Schedules** in Connect: "Evaluate SLA clocks" should show a
    recent last run. If it says "never", the scheduled call is not arriving; see *Scheduler* below.
@@ -52,6 +53,18 @@ Generate each secret yourself and paste it into Vercel only. Never commit them.
 | `DYNAMICS_WRITE_ENABLED` | leave unset until writes are authorised |
 
 The full list with explanations is in `.env.example`.
+
+## Demo mode (look around without any set-up)
+
+Set **one** environment variable on a Vercel project, `LEADFLOW_ENV` = `demo`, and redeploy. Nothing
+else is needed: no database, no Entra, no Dynamics. Use a separate project from the real one.
+
+- Data is synthetic and kept in memory. Changes are temporary, and on Vercel each server instance has
+  its own copy, so two visitors (or two clicks) may not see each other's changes.
+- Anyone with the address can open it, using the role picker. It holds no real data.
+- Dynamics writes are off and every outbound request is refused, whatever other settings say.
+  `DATABASE_URL` is ignored.
+- **Status: checked locally on a production build; not yet tried on Vercel.**
 
 ## Scheduler
 

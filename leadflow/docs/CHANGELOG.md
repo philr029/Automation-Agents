@@ -1,5 +1,49 @@
 # Changelog
 
+## Unreleased — demo mode and website additions (18 December 2026)
+
+- **Demo mode** (`LEADFLOW_ENV=demo`): one setting turns a deployment into a look-around copy with no
+  database, Entra or Dynamics needed. Data is synthetic and held in memory, sign-in is the role picker
+  ("Open the demo"), Dynamics writes are off, and every outbound request is refused at one guarded
+  `netFetch`. An amber "DEMO" banner stays on every page. It must be chosen: an unset value on a public
+  host is still production. Checked locally on a production build (all 34 pages open, no errors);
+  **not yet tried on Vercel**, where each server instance would hold its own temporary data.
+- **A page for each plugin** (`/welcome/plugins/<slug>`): what it adds, where its settings are, what
+  it stores, what happens when Connect is unavailable, how to check it and what deleting removes.
+  All restated from each plugin's readme; a test checks shortcode names against the plugin code.
+  There are no WordPress screenshots: none have been taken on a real site.
+- **Common questions** on the plugins page, a **phone menu** on the website, and **link previews**
+  (title, description and `public/brand/social-preview.png`, generated from the placeholder wordmark
+  by `scripts/social-preview.cjs`; regenerate it when the official logo arrives).
+- The app address now falls back to the Vercel address when `APP_BASE_URL` is unset.
+- Fixed a test that depended on the calendar (retention), which began failing on 18 December.
+- 214 tests in twelve files. Website pages viewed locally at 390, 768 and 1440 px, light and dark.
+
+## Unreleased — plugins page on the product website (17 December 2026)
+
+- **`/welcome/plugins`**: a public page for the WordPress plugins, designed in the Figma file
+  "PR AI — Connect website" (frame "PR AI — Connect / Plugins (1440)") and built from it. Connect Core
+  first, then what each add-on does and needs, then the four install steps. Wording only: no records,
+  no forms and no downloads; the ZIP files stay with the administrator.
+- The website header and footer are now shared (`src/app/welcome/site.tsx`). The overview links to
+  the new page, and it is also open while a deployment is waiting for its settings.
+- Viewed in a browser locally at desktop and phone width, light and dark. 1 new test.
+- **Polish pass, designed in Figma first**: the plugins page gains a "How a request travels" panel
+  beside the heading, a tile that completes the add-on grid and points to the install steps, aligned
+  "Needs" rows, a closing band, and a marked current page in the header. The set-up page is redrawn to
+  match the website (frame "PR AI — Connect / Set-up needed (1440)"): three steps, then the missing
+  setting names. Still names only, never values. Viewed locally at 390, 768 and 1440 px, light and
+  dark: no console errors and no sideways scrolling.
+
+## Unreleased — set-up page for an unconfigured deployment (17 December 2026)
+
+- A deployment on a public host with no settings used to crash on start, so nothing was visible.
+  It now serves a **set-up page** (`/setup`) listing the names of the missing settings. The product
+  page `/welcome` stays open; every other page shows the set-up page and every API answers 503.
+- **Safety fix:** on a host that sets `VERCEL`, an unset `LEADFLOW_ENV` now means production. Before,
+  such a deployment would have been in development mode (role-picker sign-in, known session secret).
+- Checked locally with a production build started as an unconfigured hosted deployment. 3 new tests.
+
 ## Unreleased — Vercel free plan (17 December 2026)
 
 - Vercel's free plan refused the five-minute schedule at deploy time. `vercel.json` now asks for one

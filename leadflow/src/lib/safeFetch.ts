@@ -10,6 +10,7 @@
 import { lookup as dnsLookup } from "node:dns/promises";
 import { request } from "node:https";
 import { isIP } from "node:net";
+import { assertOutboundAllowed } from "@/lib/http";
 
 export class UnsafeUrlError extends Error {}
 export type Pinned = { status: number; location?: string; contentType?: string; body: string };
@@ -71,6 +72,7 @@ function defaultFetchPinned(url: URL, address: string, opts: { timeoutMs: number
 export type SafeResult = { ok: boolean; status?: number; finalHost?: string; body?: string; contentType?: string; error?: string };
 
 export async function safeFetch(raw: string, deps: SafeFetchDeps = {}, opts: { timeoutMs?: number; maxBytes?: number; maxRedirects?: number } = {}): Promise<SafeResult> {
+  if (!deps.lookup || !deps.fetchPinned) assertOutboundAllowed();
   const lookup = deps.lookup ?? defaultLookup, fetchPinned = deps.fetchPinned ?? defaultFetchPinned;
   const o = { timeoutMs: opts.timeoutMs ?? 5000, maxBytes: opts.maxBytes ?? 65536 };
   let target = raw;

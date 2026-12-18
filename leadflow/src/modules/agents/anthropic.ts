@@ -8,7 +8,7 @@
  * - The assistant turn is replayed exactly as returned, including thinking blocks.
  */
 import Anthropic from "@anthropic-ai/sdk";
-import { ConnectorError, type FetchLike } from "@/lib/http";
+import { ConnectorError, netFetch, type FetchLike } from "@/lib/http";
 import type { Resolved } from "@/modules/integrations/store";
 import type { Provider } from "./providers";
 
@@ -19,7 +19,7 @@ export function anthropicProvider(i: Resolved, fetchImpl?: FetchLike): Provider 
   if (!i.secrets.apiKey) throw new ConnectorError("config", "No API key is stored for this integration");
   const model = i.config.model || "claude-opus-5-5";
   const effort = (EFFORTS as readonly string[]).includes(i.config.effort ?? "") ? (i.config.effort as (typeof EFFORTS)[number]) : "medium";
-  const client = new Anthropic({ apiKey: i.secrets.apiKey, maxRetries: 2, timeout: 120_000, ...(fetchImpl ? { fetch: fetchImpl } : {}) });
+  const client = new Anthropic({ apiKey: i.secrets.apiKey, maxRetries: 2, timeout: 120_000, fetch: fetchImpl ?? netFetch });
   return {
     name: "anthropic", model,
     async step(req) {
@@ -55,7 +55,7 @@ export function anthropicProvider(i: Resolved, fetchImpl?: FetchLike): Provider 
 /** Connectivity check that spends no tokens: confirms the key works and the configured model exists. */
 export async function anthropicCheck(i: Resolved, fetchImpl?: FetchLike): Promise<string> {
   if (!i.secrets.apiKey) throw new ConnectorError("config", "No API key is stored for this integration");
-  const client = new Anthropic({ apiKey: i.secrets.apiKey, maxRetries: 1, timeout: 20_000, ...(fetchImpl ? { fetch: fetchImpl } : {}) });
+  const client = new Anthropic({ apiKey: i.secrets.apiKey, maxRetries: 1, timeout: 20_000, fetch: fetchImpl ?? netFetch });
   try { const m = await client.models.retrieve(i.config.model || "claude-opus-5-5"); return `Key accepted; model ${m.id} is available.`; }
   catch (e) {
     if (e instanceof Anthropic.AuthenticationError) throw new ConnectorError("auth", "Anthropic rejected the API key");

@@ -41,7 +41,8 @@ export default async function AppLayout({ children }: { children: React.ReactNod
       </aside>
       <MobileNav pending={pending} alerts={alerts} footer={footer}><Logo compact /></MobileNav>
       <div className="min-w-0 flex-1">
-        {mock > 0 && <div className="border-b border-amber-300 bg-amber-100 px-4 py-1.5 text-xs font-medium text-amber-900 lg:px-6">MOCK DATA — {mock} of {srcs.length} source connections use synthetic records. Nothing shown from them comes from a real system.</div>}
+        {env.isDemo && <div className="border-b border-amber-300 bg-amber-100 px-4 py-1.5 text-xs font-medium text-amber-900 lg:px-6">DEMO — synthetic data only. Nothing here is connected to Dynamics, a mailbox or a website, nothing is sent anywhere, and changes are lost when the demo resets.</div>}
+        {mock > 0 && !env.isDemo && <div className="border-b border-amber-300 bg-amber-100 px-4 py-1.5 text-xs font-medium text-amber-900 lg:px-6">MOCK DATA — {mock} of {srcs.length} source connections use synthetic records. Nothing shown from them comes from a real system.</div>}
         {st.automation.killSwitch && <div className="border-b border-red-300 bg-red-100 px-4 py-1.5 text-xs font-medium text-red-900 lg:px-6">EMERGENCY STOP ENGAGED — automation rules and live workflow runs are not proposing or executing anything.</div>}
         {failing.length > 0 && <div className="border-b border-red-200 bg-red-50 px-4 py-1.5 text-xs text-red-900 lg:px-6"><b>{failing.length} source connection{failing.length > 1 ? "s are" : " is"} failing</b> ({failing.map((f) => f.name).join(", ")}). Figures exclude any enquiries those sources could not deliver — see <a className="underline" href="/monitoring">Monitoring</a>.</div>}
         <main id="main" className="app-main mx-auto max-w-[1400px] px-4 py-5 lg:px-6">{children}</main>
