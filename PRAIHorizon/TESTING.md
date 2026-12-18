@@ -42,7 +42,7 @@ Problems found from the screenshots and fixed: the simulated lock-screen clock w
 | `KeychainStore`, `URLSessionHTTPClient` live paths | No backend | Covered only through in-memory and stub substitutes |
 | Accessibility audit (VoiceOver, largest text sizes) | Needs a person listening and looking | Labels are in code and used by the UI tests, but unheard |
 | Performance profiling | Needs Instruments on a device | Unmeasured |
-| Live AI generation | Backend code exists but is not deployed; no provider key, no approval to spend | App and backend each tested against stubs only; the real provider's request format and the Supabase deployment are unverified |
+| Live AI generation | Backend is deployed but has no provider key; validation and routing checked on the live endpoint | App and backend each tested against stubs only; the real provider's request format and the Supabase deployment are unverified |
 | Strict Swift 6 concurrency | Not enabled | Possible `Sendable` warnings |
 
 ## Still to check by hand — checklist

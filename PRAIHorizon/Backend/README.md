@@ -2,7 +2,7 @@
 
 A small server that sits between the Horizon app and an image model, so the model provider's key never ships in the app. It implements the contract in [`../API_SETUP.md`](../API_SETUP.md).
 
-**Status: written and tested locally, not deployed.** No account has been created, no key issued and no money spent. It has never called the real image provider, so the provider request format is unverified until someone runs it with a key.
+**Status: deployed to a Supabase project (18 December 2026), without a provider key.** The migration is applied and the function is live; checked there: wrong method 405, unknown path 404, upscale 422, empty prompt 422, bad JSON 400, and a valid request 503 "not configured" because `OPENAI_API_KEY` is not set. No money spent. It has never called the real image provider, so the provider request format is unverified until someone runs it with a key.
 
 ## What it does
 
@@ -29,7 +29,7 @@ A small server that sits between the Horizon app and an image model, so the mode
 
 **Known gap: callers are not strongly authenticated.** Without `ACCESS_TOKENS`, anyone who learns the URL can use it, up to the daily limit. With it, the token has to reach the app's Keychain, and the app has no screen for that yet. App Attest is the proper fix and is not built. Until then, keep `DAILY_IMAGE_LIMIT` low and set a spending cap in the provider's dashboard.
 
-## Deploying to Supabase (not done)
+## Deploying to Supabase (steps 1–3 done; the key in step 4 is not set)
 
 1. Create or choose a Supabase project.
 2. Apply `supabase/migrations/20261218000000_horizon_ai_usage.sql`.

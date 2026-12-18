@@ -2,7 +2,7 @@
 
 Horizon ships in **demo mode**: AI Studio lets people write and save prompts but generates nothing. Connecting a backend is optional and **will incur costs with whichever image provider you choose**. Nothing here has been deployed or paid for.
 
-A ready-to-deploy backend that implements this contract is in [`Backend/`](Backend/README.md). It is tested locally but has not been deployed or run against the real provider.
+A ready-to-deploy backend that implements this contract is in [`Backend/`](Backend/README.md). It is deployed to a Supabase project without a provider key, so it generates nothing yet; it has not been run against the real provider and the app is not pointed at it.
 
 ## Why a backend
 
