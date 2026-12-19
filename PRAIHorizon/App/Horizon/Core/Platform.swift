@@ -23,7 +23,7 @@ enum PhotoSaveError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .denied: return "Horizon needs permission to add photos. You can allow this in Settings › Privacy & Security › Photos."
+        case .denied: return "Horizon needs permission to add photos. Open Settings, tap Photos and choose Add Photos Only."
         case .failed: return "The image couldn't be saved to Photos."
         }
     }

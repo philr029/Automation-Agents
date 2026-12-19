@@ -65,6 +65,10 @@ struct WallpaperDetailView: View {
             }
         }
         .alert("Couldn't save", isPresented: Binding(get: { saveError != nil }, set: { if !$0 { saveError = nil } })) {
+            // Takes the person straight to Horizon's own page in Settings, where Photos access is changed.
+            Button("Open Settings") {
+                if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
+            }
             Button("OK", role: .cancel) {}
         } message: { Text(saveError ?? "") }
         .toast(Bindable(model).toast)
