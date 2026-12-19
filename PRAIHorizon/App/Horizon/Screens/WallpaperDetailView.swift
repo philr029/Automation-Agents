@@ -65,6 +65,10 @@ struct WallpaperDetailView: View {
             }
         }
         .alert("Couldn't save", isPresented: Binding(get: { saveError != nil }, set: { if !$0 { saveError = nil } })) {
+            // Takes the person straight to Horizon's own page in Settings, where Photos access is changed.
+            Button("Open Settings") {
+                if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
+            }
             Button("OK", role: .cancel) {}
         } message: { Text(saveError ?? "") }
         .toast(Bindable(model).toast)
@@ -110,6 +114,13 @@ struct WallpaperDetailView: View {
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 8)
+        .background(alignment: .bottom) {
+            // Keeps the title readable over pale artwork.
+            LinearGradient(colors: [.clear, .black.opacity(0.5)], startPoint: .top, endPoint: .bottom)
+                .frame(height: 280)
+                .ignoresSafeArea()
+                .allowsHitTesting(false)
+        }
     }
 
     private func toolbarLabel(_ systemName: String, _ label: String, isOn: Bool = false) -> some View {

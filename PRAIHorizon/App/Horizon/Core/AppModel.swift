@@ -59,6 +59,9 @@ final class AppModel {
         httpClient: HTTPClient = URLSessionHTTPClient(),
         syncEngine: SyncEngine = UnavailableSyncEngine()
     ) {
+        #if DEBUG
+        Self.applyUITestArguments()
+        #endif
         let support = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
             ?? FileManager.default.temporaryDirectory
         let root = support.appendingPathComponent("Horizon", isDirectory: true)
@@ -93,6 +96,23 @@ final class AppModel {
             loadError = "The bundled catalogue is missing or damaged. Reinstalling the app should fix this."
         }
     }
+
+    #if DEBUG
+    /// Launch arguments used only by the UI tests, so each test starts from a known state.
+    private static func applyUITestArguments() {
+        let arguments = ProcessInfo.processInfo.arguments
+        guard arguments.contains("-uitest-reset") else { return }
+        if let domain = Bundle.main.bundleIdentifier { UserDefaults.standard.removePersistentDomain(forName: domain) }
+        if let support = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first {
+            try? FileManager.default.removeItem(at: support.appendingPathComponent("Horizon", isDirectory: true))
+        }
+        if arguments.contains("-uitest-skip-onboarding") {
+            var settings = AppSettings()
+            settings.hasCompletedOnboarding = true
+            CodableStore<AppSettings>(key: StorageKeys.settings, store: UserDefaultsStore()).save(settings)
+        }
+    }
+    #endif
 
     // MARK: Appearance
 

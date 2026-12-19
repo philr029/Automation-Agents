@@ -305,6 +305,7 @@ documentation and does not use the Python agent kit.
 
 ## Also in this repository
 
-[`PRAIWallpaperStudio/`](PRAIWallpaperStudio/) holds **PR AI — Wallpaper
-Studio**, a separate native iOS app. It shares nothing with the Python
-project above; see its own [README](PRAIWallpaperStudio/README.md).
+[`PRAIHorizon/`](PRAIHorizon/) holds **PR AI — Horizon**, a separate native
+iOS wallpaper app. It shares nothing with the Python project above; see its
+own [README](PRAIHorizon/README.md). It replaces the earlier
+`PRAIWallpaperStudio/` app, which was removed and remains in the git history.

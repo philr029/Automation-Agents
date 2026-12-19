@@ -76,3 +76,27 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: ai.pr.horizon.widget
         TARGETED_DEVICE_FAMILY: "1,2"
+  HorizonUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: App/HorizonUITests
+    dependencies:
+      - target: Horizon
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: ai.pr.horizon.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: Horizon
+schemes:
+  Horizon:
+    build:
+      targets:
+        Horizon: all
+        HorizonUITests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - HorizonUITests
