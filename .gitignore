@@ -13,3 +13,13 @@ venv/
 runs/
 workspace/*
 !workspace/.gitkeep
+
+# Xcode (PRAIWallpaperStudio)
+xcuserdata/
+DerivedData/
+*.xcresult
+PRAIWallpaperStudio/build/
+PRAIWallpaperStudio/results/
+PRAIWallpaperStudio/screenshots/
+PRAIWallpaperStudio/*.log
+.DS_Store

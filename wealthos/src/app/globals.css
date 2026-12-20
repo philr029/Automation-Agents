@@ -1,0 +1,233 @@
+@import "tailwindcss";
+
+/*
+ * PR AI — WealthOS design tokens.
+ *
+ * Every colour in the product comes from this file. To apply the real PR AI
+ * palette, change the values here (and re-run the chart palette validator
+ * described in .claude/skills/wealthos-design/SKILL.md). Components never
+ * hard-code a colour.
+ *
+ * Until official brand colours are supplied these values follow the palette
+ * already used on this repository's project site.
+ */
+
+:root {
+  color-scheme: light;
+  --page: #f5f5f7;
+  --surface: #ffffff;
+  --surface-2: #f5f5f7;
+  --glass: rgba(255, 255, 255, 0.72);
+  --ink: #1d1d1f;
+  --ink-2: #5c5c61;
+  --ink-3: #6e6e73;
+  --line: rgba(0, 0, 0, 0.1);
+  --line-strong: rgba(0, 0, 0, 0.18);
+  --accent: #0066cc;
+  --accent-ink: #ffffff;
+  --accent-soft: rgba(0, 113, 227, 0.1);
+  --positive: #006c10;
+  --negative: #b3261e;
+  --warning: #8a5a00;
+  --positive-soft: rgba(10, 172, 35, 0.12);
+  --negative-soft: rgba(220, 60, 61, 0.1);
+  --warning-soft: rgba(251, 179, 21, 0.18);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(0, 0, 0, 0.04);
+
+  /* Charts: validated categorical order (see dataviz notes in the design skill). */
+  --chart-1: #257de0;
+  --chart-2: #f47230;
+  --chart-3: #00b894;
+  --chart-4: #f2a600;
+  --chart-5: #ee7fac;
+  --chart-6: #008a17;
+  --chart-7: #6a4ce2;
+  --chart-8: #ec4647;
+  --chart-grid: #e7e7e7;
+  --chart-axis: #c2c2c2;
+}
+
+/* Dark values, used when the OS prefers dark and no explicit light choice was made… */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --page: #000000;
+    --surface: #161618;
+    --surface-2: #1f1f22;
+    --glass: rgba(22, 22, 24, 0.72);
+    --ink: #f5f5f7;
+    --ink-2: #b4b4ba;
+    --ink-3: #98989f;
+    --line: rgba(255, 255, 255, 0.12);
+    --line-strong: rgba(255, 255, 255, 0.22);
+    --accent: #2997ff;
+    --accent-ink: #00101f;
+    --accent-soft: rgba(41, 151, 255, 0.16);
+    --positive: #53c556;
+    --negative: #ff7b72;
+    --warning: #fbb315;
+    --positive-soft: rgba(83, 197, 86, 0.16);
+    --negative-soft: rgba(255, 123, 114, 0.16);
+    --warning-soft: rgba(251, 179, 21, 0.16);
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --chart-1: #338ced;
+    --chart-2: #e76624;
+    --chart-3: #00a888;
+    --chart-4: #d28e05;
+    --chart-5: #e24d8b;
+    --chart-6: #0aac23;
+    --chart-7: #9887ef;
+    --chart-8: #eb6263;
+    --chart-grid: #303030;
+    --chart-axis: #474747;
+  }
+}
+
+/* …and when dark is chosen explicitly in Settings. Keep both blocks in step. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #000000;
+  --surface: #161618;
+  --surface-2: #1f1f22;
+  --glass: rgba(22, 22, 24, 0.72);
+  --ink: #f5f5f7;
+  --ink-2: #b4b4ba;
+  --ink-3: #98989f;
+  --line: rgba(255, 255, 255, 0.12);
+  --line-strong: rgba(255, 255, 255, 0.22);
+  --accent: #2997ff;
+  --accent-ink: #00101f;
+  --accent-soft: rgba(41, 151, 255, 0.16);
+  --positive: #53c556;
+  --negative: #ff7b72;
+  --warning: #fbb315;
+  --positive-soft: rgba(83, 197, 86, 0.16);
+  --negative-soft: rgba(255, 123, 114, 0.16);
+  --warning-soft: rgba(251, 179, 21, 0.16);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --chart-1: #338ced;
+  --chart-2: #e76624;
+  --chart-3: #00a888;
+  --chart-4: #d28e05;
+  --chart-5: #e24d8b;
+  --chart-6: #0aac23;
+  --chart-7: #9887ef;
+  --chart-8: #eb6263;
+  --chart-grid: #303030;
+  --chart-axis: #474747;
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-glass: var(--glass);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-positive: var(--positive);
+  --color-negative: var(--negative);
+  --color-warning: var(--warning);
+  --color-positive-soft: var(--positive-soft);
+  --color-negative-soft: var(--negative-soft);
+  --color-warning-soft: var(--warning-soft);
+  --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --shadow-card: var(--shadow);
+  --radius-card: 18px;
+}
+
+html {
+  background: var(--page);
+}
+
+body {
+  background: var(--page);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "cv11", "ss01";
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* One visible, consistent focus ring for keyboard users. */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Page transition: a short fade and rise as each route mounts. */
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.page-in {
+  animation: page-in 0.28s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+.skeleton {
+  background: linear-gradient(90deg, var(--surface-2) 25%, var(--line) 37%, var(--surface-2) 63%);
+  background-size: 400% 100%;
+  animation: shimmer 1.4s ease infinite;
+  border-radius: 10px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Recharts: keep focus outlines off the SVG wrapper, on our own controls instead. */
+.recharts-wrapper:focus,
+.recharts-surface:focus {
+  outline: none;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body,
+  html {
+    background: #fff;
+  }
+}
+
+/* Logo variants: one file per theme, switched without script. */
+.logo-dark { display: none; }
+[data-theme="dark"] .logo-light { display: none; }
+[data-theme="dark"] .logo-dark { display: block; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .logo-light { display: none; }
+  :root:not([data-theme]) .logo-dark { display: block; }
+}
