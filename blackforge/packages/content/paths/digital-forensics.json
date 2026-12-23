@@ -1,0 +1,359 @@
+{
+  "slug": "digital-forensics",
+  "title": "Digital Forensics",
+  "summary": "Acquire evidence that stands up to challenge, interpret Windows artefacts within their limits and build a defensible timeline.",
+  "domain": "Defence",
+  "level": "intermediate",
+  "order": 15,
+  "certification": null,
+  "disclaimer": null,
+  "prerequisites": [
+    "incident-response",
+    "windows-administration"
+  ],
+  "lessons": [
+    {
+      "slug": "acquisition",
+      "title": "Acquisition and chain of custody",
+      "minutes": 14,
+      "xp": 45,
+      "objectives": [
+        "Order collection by volatility",
+        "Acquire and verify a disk image",
+        "Keep a chain of custody that answers challenges"
+      ],
+      "body": "## Collect what will vanish first\n\nEvidence disappears at different speeds. Memory and network connections go in seconds, temporary files in days, disk contents in months, and archived logs last for years. Collect in that order.\n\nBefore you switch anything off, check for disk encryption. If BitLocker is on and nobody holds the recovery key, a shutdown can leave you with a perfect image of unreadable data. Find the key first, or acquire while the machine is running.\n\n## Image and verify\n\n```text\n$ sudo blockdev --setro /dev/sdb\n$ sudo dc3dd if=/dev/sdb hash=sha256 log=EX-01.log of=/cases/0417/EX-01.dd\n$ sha256sum /cases/0417/EX-01.dd\n9c1f5a...e07b  /cases/0417/EX-01.dd      <- must match the value in EX-01.log\n```\n\nUse a hardware write blocker wherever possible. The `--setro` flag is a software precaution and does not prevent every kind of write. Simply connecting a drive to a normal desktop may mount it and change timestamps.\n\nCompare the hash of the source, calculated during reading, with the hash of the image. After that, work only on a **copy** and verify it again. If someone asks a year later whether the evidence was altered, the matching values are your answer.\n\nSolid-state drives complicate matters. The drive's own controller can erase deleted blocks at any time while it has power, even behind a write blocker. A second image may therefore produce a different hash. Record this in your notes in advance; it is a property of the device, not proof of a mistake.\n\n## Chain of custody\n\n| Date and time (UTC) | Item | From | To | Reason | Seal |\n|---|---|---|---|---|---|\n| 2026-03-02 09:40 | EX-01 laptop, serial noted | L. Price | A. Khan | Seizure | 00417 |\n| 2026-03-02 11:15 | EX-01 | A. Khan | Evidence safe | Storage | 00417 |\n\nEvery transfer has a line, without gaps. Photograph the item, its screen and its connections before you touch them.\n\nFinally, confirm that you have the authority to examine the device. A personal phone, or a machine in another country, may need legal advice first. Technical ability does not grant permission.",
+      "flashcards": [
+        {
+          "front": "What is the order of volatility?",
+          "back": "Collect the shortest-lived evidence first: memory and connections, then disk, then logs and archives."
+        },
+        {
+          "front": "Why check for encryption before shutdown?",
+          "back": "Without the recovery key, a powered-off encrypted disk may be unreadable."
+        },
+        {
+          "front": "Why might two images of the same SSD have different hashes?",
+          "back": "The controller can clear deleted blocks (TRIM and garbage collection) between readings."
+        },
+        {
+          "front": "What does a chain of custody prove?",
+          "back": "Who held an item, when and why, without gaps."
+        }
+      ],
+      "questions": [
+        {
+          "slug": "first-check",
+          "type": "single",
+          "prompt": "You arrive at a running laptop that belongs to a suspect. What should you establish before you power it off?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Whether the operating system is fully patched"
+            },
+            {
+              "id": "b",
+              "text": "Whether the disk is encrypted and a key is available"
+            },
+            {
+              "id": "c",
+              "text": "Whether the disk is large enough to image quickly"
+            },
+            {
+              "id": "d",
+              "text": "Whether the user has installed games"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation": "Losing access to an encrypted disk cannot be undone. Disk size affects your schedule and seems practical to ask about, but does not affect whether evidence survives."
+        },
+        {
+          "slug": "hash-differs",
+          "type": "scenario",
+          "prompt": "You image an SSD twice through a write blocker, a week apart. The hashes differ. Opposing counsel suggests tampering. Which explanation is technically sound?",
+          "options": [
+            {
+              "id": "a",
+              "text": "SHA-256 often gives different results for the same data"
+            },
+            {
+              "id": "b",
+              "text": "Write blockers add a small signature to the disk"
+            },
+            {
+              "id": "c",
+              "text": "The image file was compressed"
+            },
+            {
+              "id": "d",
+              "text": "The drive can erase unused blocks internally whenever it is powered"
+            }
+          ],
+          "answer": [
+            "d"
+          ],
+          "explanation": "A write blocker stops commands from the computer, not the drive's own housekeeping. SHA-256 always gives the same result for identical input. Record hashes at the first acquisition and treat that image as the reference."
+        },
+        {
+          "slug": "custody-items",
+          "type": "multi",
+          "prompt": "Which entries strengthen a chain of custody?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The reason for each transfer"
+            },
+            {
+              "id": "b",
+              "text": "A single entry written at the end of the case"
+            },
+            {
+              "id": "c",
+              "text": "Seal numbers recorded at every transfer"
+            },
+            {
+              "id": "d",
+              "text": "\"Kept in the office\" for a period of three weeks"
+            }
+          ],
+          "answer": [
+            "a",
+            "c"
+          ],
+          "explanation": "Specific records made at the time leave no gaps. A summary written later may be perfectly honest, but cannot be distinguished from a reconstruction."
+        }
+      ]
+    },
+    {
+      "slug": "windows-artefacts",
+      "title": "Windows artefacts and what they really prove",
+      "minutes": 14,
+      "xp": 50,
+      "objectives": [
+        "Match an artefact to the question it can answer",
+        "State the limits of evidence of execution",
+        "Avoid common timestamp errors"
+      ],
+      "body": "## Ask what each artefact proves\n\n| Artefact | Supports | Does not prove |\n|---|---|---|\n| Prefetch | A program ran, with recent run times | Who ran it |\n| Amcache | A file was present, often with its SHA-1 | That it ran |\n| ShimCache | A file was known to the system | That it ran, on current versions |\n| LNK files, Jump Lists | A file was opened through the shell | That its contents were read |\n| Event 4688 | A process started, by which account | Anything, if auditing was off |\n\nTreating Amcache or ShimCache as proof of execution is the most frequent mistake in reports. Write \"the file was present on 3 March\". Then look for a second source, such as Prefetch or an event log, before you write \"was executed\".\n\nAbsence needs care too. Prefetch is normally off on Windows Server, so a missing file there means nothing.\n\n## Timestamps\n\nNTFS keeps two sets of times for each file. `$STANDARD_INFORMATION` is what Explorer displays, and ordinary programs can change it. `$FILE_NAME` is maintained by the system and is harder to alter.\n\n```text\nFile: C:\\Users\\Public\\svchelper.exe\n$STANDARD_INFORMATION  created 2019-08-14 06:20:11.0000000\n$FILE_NAME             created 2026-03-03 22:47:09.4183320\n```\n\nThe displayed date claims that the file is years old, while the other says that it arrived last month. The zeros in the fraction of a second are a further hint of manipulation. Neither is conclusive: installers and archive tools can produce similar patterns. Confirm with the change journal (`$UsnJrnl`).\n\nCopying also creates confusion. A copied file usually has a *new* created time and keeps its *old* modified time. A file \"modified before it was created\" is a normal copy, not a mystery.\n\n## Time zones\n\nNTFS stores UTC, FAT-formatted USB drives store local time, and some logs use local time without saying so. Set your tools to UTC. Note the system's time zone and how far its clock was wrong. One hour of confusion around a clock change has ruined more than one timeline.",
+      "flashcards": [
+        {
+          "front": "Does Amcache prove that a program ran?",
+          "back": "No. It shows that a file was present. Corroborate execution elsewhere."
+        },
+        {
+          "front": "Which NTFS attribute is harder for ordinary programs to change?",
+          "back": "$FILE_NAME. $STANDARD_INFORMATION is easily altered."
+        },
+        {
+          "front": "Why might a file be modified before it was created?",
+          "back": "It was copied: created is reset to the time of copying, while modified is kept."
+        },
+        {
+          "front": "Why is missing Prefetch on a server not significant?",
+          "back": "Prefetch is normally disabled on Windows Server."
+        }
+      ],
+      "questions": [
+        {
+          "slug": "execution-proof",
+          "type": "single",
+          "prompt": "You find `tool.exe` in Amcache, but nowhere else. What may you state in the report?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The file was present on the system"
+            },
+            {
+              "id": "b",
+              "text": "The file was run by the logged-on user"
+            },
+            {
+              "id": "c",
+              "text": "The file was run at least once"
+            },
+            {
+              "id": "d",
+              "text": "The file was downloaded from the internet"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation": "Presence is all that this supports. \"Run at least once\" is the tempting step, since Amcache is often taught as an execution artefact, but entries are also created without execution."
+        },
+        {
+          "slug": "odd-times",
+          "type": "scenario",
+          "prompt": "A colleague argues that a document must have been tampered with, because it was modified on 2 February but created on 9 February. What do you tell her?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The clock must have been moved back"
+            },
+            {
+              "id": "b",
+              "text": "The pattern is normal for a file copied on 9 February"
+            },
+            {
+              "id": "c",
+              "text": "She is right; creation always comes first"
+            },
+            {
+              "id": "d",
+              "text": "The document was encrypted between the two dates"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation": "Copying sets a new creation time and keeps the modification time. Her logic is sensible in everyday language, but \"created\" here means created at this location."
+        },
+        {
+          "slug": "timestomp-signs",
+          "type": "multi",
+          "prompt": "Which findings suggest that a file's displayed times were altered?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The change journal shows the file first appearing last week"
+            },
+            {
+              "id": "b",
+              "text": "`$FILE_NAME` creation is years later than `$STANDARD_INFORMATION` creation"
+            },
+            {
+              "id": "c",
+              "text": "The file is larger than expected"
+            },
+            {
+              "id": "d",
+              "text": "The accessed time is recent"
+            }
+          ],
+          "answer": [
+            "a",
+            "b"
+          ],
+          "explanation": "Disagreement between sources is what matters. A recent access time is ordinary, and backup or antivirus software may cause it. Even strong signs need an innocent explanation ruled out, such as extraction from an archive."
+        }
+      ]
+    },
+    {
+      "slug": "timeline-and-report",
+      "title": "Timelines and the forensic report",
+      "minutes": 14,
+      "xp": 50,
+      "objectives": [
+        "Build a timeline from several sources",
+        "Separate fact, inference and opinion",
+        "Write findings that others can reproduce"
+      ],
+      "body": "## Pivot, do not read everything\n\nA full timeline of one laptop may contain millions of lines. Start with one event that you trust, and work outwards for a few minutes in each direction.\n\n```text\n2026-03-03T22:41:52Z  proxy     lt-kh04  GET files.example.net/invoice.zip  200\n2026-03-03T22:42:10Z  $UsnJrnl  lt-kh04  create  Downloads\\invoice.zip\n2026-03-03T22:43:37Z  LNK       lt-kh04  opened  Downloads\\invoice\\invoice.js\n2026-03-03T22:43:39Z  4688      lt-kh04  wscript.exe  user=k.hale\n2026-03-03T22:47:09Z  $FILE_NAME lt-kh04 create  C:\\Users\\Public\\svchelper.exe\n2026-03-03T22:47:15Z  proxy     lt-kh04  CONNECT 198.51.100.91:443\n```\n\nFour independent sources tell one story. That is what makes a timeline persuasive: if a single artefact were wrong, the sequence would still stand. Record the source on every line so that others can check.\n\nTools such as Plaso (`log2timeline.py` and `psort.py`) collect events automatically. They do not judge them. They also label times in ways that need knowledge to read, so confirm any key event with a second tool or by hand.\n\n## Fact, inference, opinion\n\n- **Fact:** \"The change journal records the creation of svchelper.exe at 22:47:09Z.\"\n- **Inference:** \"The file was probably written by the script started at 22:43:39Z, because no other process created files in that period.\"\n- **Opinion beyond the evidence:** \"The user knew that the file was malicious.\"\n\nLeave the third out. You can show what an account did, but seldom who sat at the keyboard, and never what they were thinking. Write \"the account k.hale\", not \"Mr Hale\".\n\n## Reporting\n\nPut conclusions first, in language that a manager can use. Then give scope, method, findings with sources, **limitations** and alternatives that you considered. Say what you were not given: \"Firewall logs before 1 March had been overwritten.\" An examiner who states the limits is harder to discredit than one who appears to know everything.\n\nInclude tool names and versions, and the hashes of the evidence. The test is simple. Could a competent colleague, with the same image, follow your report and reach the same facts? If not, it is not finished.",
+      "flashcards": [
+        {
+          "front": "How do you begin with a very large timeline?",
+          "back": "Start from one trusted event and expand in small windows around it."
+        },
+        {
+          "front": "Fact versus inference in a report?",
+          "back": "A fact is recorded directly by an artefact. An inference is a reasoned conclusion and must be labelled with its basis."
+        },
+        {
+          "front": "Why write \"the account\" rather than the person's name?",
+          "back": "Artefacts show account activity, not who was at the keyboard."
+        },
+        {
+          "front": "Why include limitations?",
+          "back": "They show what the evidence cannot support and make the conclusions more credible."
+        }
+      ],
+      "questions": [
+        {
+          "slug": "wording",
+          "type": "single",
+          "prompt": "Logs show that the account `m.ode` copied 300 files to a USB drive. Which sentence belongs in the report?",
+          "options": [
+            {
+              "id": "a",
+              "text": "\"M. Ode stole 300 files\""
+            },
+            {
+              "id": "b",
+              "text": "\"M. Ode copied 300 files, probably to sell them\""
+            },
+            {
+              "id": "c",
+              "text": "\"The account m.ode copied 300 files to a removable drive\""
+            },
+            {
+              "id": "d",
+              "text": "\"300 files were lost\""
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation": "The first states what the artefact records. Naming the person seems a small step, but needs further evidence, such as door records or video. Motive is beyond the scope of the examination."
+        },
+        {
+          "slug": "tool-conflict",
+          "type": "scenario",
+          "prompt": "A timeline tool shows a key file created at 21:47Z, while manual inspection of `$FILE_NAME` shows 22:47Z. What do you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Find the cause, such as a time zone setting, and document it"
+            },
+            {
+              "id": "b",
+              "text": "Use the tool's value, because it is automated"
+            },
+            {
+              "id": "c",
+              "text": "Use whichever time fits the other events"
+            },
+            {
+              "id": "d",
+              "text": "Leave the event out of the report"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation": "An exact hour suggests a time zone or clock-change setting. Choosing the value that fits is the most tempting and the most dangerous course: it bends evidence to suit the theory. Omitting a known conflict is worse if it is found later."
+        },
+        {
+          "slug": "report-parts",
+          "type": "multi",
+          "prompt": "Which elements let another examiner reproduce your work?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The source of each event in the timeline"
+            },
+            {
+              "id": "b",
+              "text": "Tool names and versions"
+            },
+            {
+              "id": "c",
+              "text": "Your personal view of the suspect's character"
+            },
+            {
+              "id": "d",
+              "text": "Hashes of the evidence examined"
+            }
+          ],
+          "answer": [
+            "a",
+            "b",
+            "d"
+          ],
+          "explanation": "Versions, hashes and sources allow repetition and challenge. Remarks on character are irrelevant and make readers doubt your neutrality."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,549 @@
+{
+  "slug": "simulated-incident-ransomware-precursor",
+  "title": "Simulated incident: before the ransomware",
+  "summary": "Piece together endpoint, network and backup evidence from an intrusion that has not reached encryption.",
+  "topic": "Response",
+  "level": "advanced",
+  "minutes": 50,
+  "xp": 240,
+  "order": 7,
+  "scenario": "It is 12:20 UTC on 23 September 2026. You are on call for **Oakhaven Legal Services** when a cluster of endpoint alerts is raised as INC-0923.\n\nYou have endpoint events, network flow totals, the backup console log and an asset sheet. Several pieces of normal activity look similar to the hostile ones.\n\nNo encryption has been reported. Your decisions in the next few minutes affect whether it stays that way. Commands in the evidence are cut short on purpose, and all data is synthetic.",
+  "objectives": [
+    "Build an attack sequence across several evidence sources",
+    "Tell approved administration from hostile use of similar tools",
+    "Identify preparation to prevent recovery",
+    "Prioritise containment and describe data loss accurately"
+  ],
+  "evidence": [
+    {
+      "id": "edr",
+      "title": "Endpoint events",
+      "kind": "table",
+      "columns": [
+        "#",
+        "Time (UTC)",
+        "Host",
+        "User",
+        "Process",
+        "Activity",
+        "Severity and note"
+      ],
+      "rows": [
+        [
+          "1",
+          "2026-09-23 08:02:11",
+          "SCCM01",
+          "svc_sccm",
+          "powershell.exe",
+          "-EncodedCommand SQBu...[truncated]  (parent: ccmexec.exe)",
+          "Info: signed management agent"
+        ],
+        [
+          "2",
+          "2026-09-23 08:47:30",
+          "HR-WS-05",
+          "k.imrie",
+          "excel.exe",
+          "Opened leave-planner.xlsx",
+          "Info"
+        ],
+        [
+          "3",
+          "2026-09-23 09:12:44",
+          "FIN-WS-22",
+          "o.baptiste",
+          "explorer.exe",
+          "Opened Statement_Sept.lnk from Statement_Sept.zip (Downloads)",
+          "Low: shortcut file from internet"
+        ],
+        [
+          "4",
+          "2026-09-23 09:12:46",
+          "FIN-WS-22",
+          "o.baptiste",
+          "powershell.exe",
+          "-w hidden -enc JABj...[truncated]  (parent: explorer.exe)",
+          "High: hidden encoded script"
+        ],
+        [
+          "5",
+          "2026-09-23 09:12:58",
+          "FIN-WS-22",
+          "o.baptiste",
+          "powershell.exe",
+          "Outbound tcp/443 to 198.51.100.77",
+          "Medium: new destination"
+        ],
+        [
+          "6",
+          "2026-09-23 09:31:05",
+          "FIN-WS-22",
+          "o.baptiste",
+          "net.exe",
+          "group \"Domain Admins\" /domain",
+          "Medium: account discovery"
+        ],
+        [
+          "7",
+          "2026-09-23 09:31:40",
+          "FIN-WS-22",
+          "o.baptiste",
+          "nltest.exe",
+          "/dclist:oakhaven",
+          "Medium: domain discovery"
+        ],
+        [
+          "8",
+          "2026-09-23 09:33:12",
+          "FIN-WS-22",
+          "o.baptiste",
+          "net.exe",
+          "view \\\\FS02",
+          "Low: share discovery"
+        ],
+        [
+          "9",
+          "2026-09-23 10:00:00",
+          "SCAN01",
+          "svc_vulnscan",
+          "scanner.exe",
+          "Scheduled scan of 10.70.0.0/20",
+          "Info: approved scanner"
+        ],
+        [
+          "10",
+          "2026-09-23 10:05:27",
+          "FS02",
+          "svc_deploy",
+          "(network logon)",
+          "Logon type 3 from 10.70.3.22",
+          "Medium: first use of account on this host"
+        ],
+        [
+          "11",
+          "2026-09-23 10:11:52",
+          "DC02",
+          "j.mbeki",
+          "mmc.exe",
+          "Active Directory Users and Computers",
+          "Info: administrator workstation"
+        ],
+        [
+          "12",
+          "2026-09-23 10:40:19",
+          "FS02",
+          "svc_deploy",
+          "msiexec.exe",
+          "Installed 'HelpBridge Remote' (remote support tool)",
+          "Medium: not on approved software list"
+        ],
+        [
+          "13",
+          "2026-09-23 11:20:03",
+          "FS02",
+          "svc_deploy",
+          "7z.exe",
+          "a D:\\Temp\\fs.7z D:\\Shares\\Finance D:\\Shares\\Legal",
+          "Medium: bulk archive"
+        ],
+        [
+          "14",
+          "2026-09-23 11:49:36",
+          "FS02",
+          "svc_deploy",
+          "7z.exe",
+          "Exit code 0, archive size 41.9 GB",
+          "Info"
+        ],
+        [
+          "15",
+          "2026-09-23 12:03:10",
+          "HR-WS-05",
+          "k.imrie",
+          "outlook.exe",
+          "Normal start",
+          "Info"
+        ],
+        [
+          "16",
+          "2026-09-23 12:10:22",
+          "BKP01",
+          "svc_deploy",
+          "bkconsole.exe",
+          "Interactive sign-in to backup console",
+          "Medium: account not in backup operators list"
+        ],
+        [
+          "17",
+          "2026-09-23 12:14:09",
+          "FS02",
+          "svc_deploy",
+          "vssadmin.exe",
+          "delete sh...[truncated]",
+          "Critical: recovery point removal, ALLOWED (detect-only policy)"
+        ],
+        [
+          "18",
+          "2026-09-23 12:16:33",
+          "FS02",
+          "svc_deploy",
+          "sc.exe",
+          "stop EdrSensor",
+          "Critical: tamper attempt, BLOCKED"
+        ],
+        [
+          "19",
+          "2026-09-23 12:18:20",
+          "FIN-WS-22",
+          "o.baptiste",
+          "(screen)",
+          "Session locked",
+          "Info"
+        ],
+        [
+          "20",
+          "2026-09-23 12:20:00",
+          "SOC",
+          "-",
+          "-",
+          "Alert group raised to on-call analyst",
+          "Incident INC-0923"
+        ]
+      ]
+    },
+    {
+      "id": "flows",
+      "title": "Outbound and notable internal flows",
+      "kind": "table",
+      "columns": [
+        "#",
+        "Start (UTC)",
+        "Source",
+        "Destination",
+        "Port",
+        "GB sent",
+        "Note"
+      ],
+      "rows": [
+        [
+          "1",
+          "2026-09-23 01:00:00",
+          "10.70.1.40 (BKP01)",
+          "203.0.113.90",
+          "443",
+          "212.4",
+          "Nightly offsite backup destination"
+        ],
+        [
+          "2",
+          "2026-09-23 08:15:02",
+          "10.70.9.12 (ops PC)",
+          "10.70.1.40 (BKP01)",
+          "9443",
+          "0.02",
+          "Backup console, r.solberg"
+        ],
+        [
+          "3",
+          "2026-09-23 08:30:00",
+          "10.70.4.0/24 (users)",
+          "192.0.2.80",
+          "443",
+          "6.1",
+          "Office web proxy"
+        ],
+        [
+          "4",
+          "2026-09-23 09:12:58",
+          "10.70.3.22 (FIN-WS-22)",
+          "198.51.100.77",
+          "443",
+          "0.004",
+          "Not seen before today, repeats every 60 s"
+        ],
+        [
+          "5",
+          "2026-09-23 10:00:02",
+          "10.70.1.90 (SCAN01)",
+          "10.70.0.0/20",
+          "many",
+          "0.3",
+          "Internal scan"
+        ],
+        [
+          "6",
+          "2026-09-23 10:05:27",
+          "10.70.3.22 (FIN-WS-22)",
+          "10.70.1.22 (FS02)",
+          "445",
+          "0.02",
+          "Internal file sharing"
+        ],
+        [
+          "7",
+          "2026-09-23 10:41:07",
+          "10.70.1.22 (FS02)",
+          "198.51.100.140",
+          "443",
+          "0.01",
+          "Remote support service relay"
+        ],
+        [
+          "8",
+          "2026-09-23 10:55:00",
+          "10.70.4.61 (MKT-WS-02)",
+          "203.0.113.18",
+          "443",
+          "3.2",
+          "Approved video upload"
+        ],
+        [
+          "9",
+          "2026-09-23 11:52:14",
+          "10.70.1.22 (FS02)",
+          "198.51.100.203",
+          "443",
+          "41.8",
+          "Not seen before today, ended 12:07:55"
+        ],
+        [
+          "10",
+          "2026-09-23 12:05:30",
+          "10.70.1.15 (SCCM01)",
+          "192.0.2.44",
+          "443",
+          "1.7",
+          "Software update download, vendor on allow list"
+        ],
+        [
+          "11",
+          "2026-09-23 12:08:40",
+          "10.70.1.22 (FS02)",
+          "10.70.1.40 (BKP01)",
+          "9443",
+          "0.01",
+          "Backup console"
+        ],
+        [
+          "12",
+          "2026-09-23 12:12:00",
+          "10.70.1.40 (BKP01)",
+          "203.0.113.90",
+          "443",
+          "0.0",
+          "Connection test, no data"
+        ]
+      ]
+    },
+    {
+      "id": "backup",
+      "title": "Backup console log, BKP01",
+      "kind": "text",
+      "language": "text",
+      "content": "2026-09-22 23:30:00  scheduler    JOB nightly-full started\n2026-09-23 00:52:18  scheduler    JOB nightly-full completed, 212.4 GB, local repository\n2026-09-23 01:00:00  scheduler    COPY offsite started, target 203.0.113.90 (immutable, 14 days)\n2026-09-23 02:36:41  scheduler    COPY offsite completed, 212.4 GB, verified\n2026-09-23 08:15:02  r.solberg    LOGIN ok from 10.70.9.12\n2026-09-23 08:21:47  r.solberg    REPORT weekly capacity\n2026-09-23 12:10:22  svc_deploy   LOGIN ok from 10.70.1.22\n2026-09-23 12:11:05  svc_deploy   JOB nightly-full DISABLED\n2026-09-23 12:11:48  svc_deploy   REPOSITORY local: delete all restore points, COMPLETED\n2026-09-23 12:13:30  svc_deploy   COPY offsite: delete all restore points, REFUSED (immutability lock)"
+    },
+    {
+      "id": "assets",
+      "title": "Asset and account sheet",
+      "kind": "text",
+      "language": "text",
+      "content": "FIN-WS-22   10.70.3.22   Finance PC, o.baptiste\nFS02        10.70.1.22   File server: Finance, Legal, Projects shares\nBKP01       10.70.1.40   Backup server, operators: r.solberg, t.quaye\nSCCM01      10.70.1.15   Software deployment, svc_sccm\nSCAN01      10.70.1.90   Vulnerability scanner, Wednesdays 10:00\nsvc_deploy  Software deployment account. Local administrator on all servers.\n            Expected source: SCCM01 only. Retired from use in July 2026.\nApproved remote support tool: none on servers."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "prompt": "On which host does the hostile activity first appear? Enter the host name.",
+      "type": "text",
+      "accept": [
+        "FIN-WS-22",
+        "FINWS22",
+        "10.70.3.22"
+      ],
+      "points": 10,
+      "hint": "An encoded script is not automatically hostile. Check what started it.",
+      "explanation": "Row 3 shows a shortcut from a downloaded zip opened on FIN-WS-22, and two seconds later row 4 starts a hidden encoded script. Row 1 on SCCM01 is earlier but was started by the signed management agent. FIN-WS-22 is the first *observed* host; the evidence does not say how the zip arrived."
+    },
+    {
+      "id": "t2",
+      "prompt": "Which account was used to move from the first host to the file server and then to the backup server?",
+      "type": "text",
+      "accept": [
+        "svc_deploy",
+        "svc-deploy",
+        "oakhaven\\svc_deploy"
+      ],
+      "points": 10,
+      "hint": "Follow the logons to FS02 and BKP01, then read the account notes.",
+      "explanation": "Row 10 shows svc_deploy logging on to FS02 from 10.70.3.22, and the backup log shows it signing in from 10.70.1.22 at 12:10:22. The asset sheet says it should only come from SCCM01 and was retired in July. How its credential was obtained is not shown."
+    },
+    {
+      "id": "t3",
+      "prompt": "Which items show an attempt to **prevent recovery or defence**, as opposed to discovery or collection? Select all that apply.",
+      "type": "multi",
+      "options": [
+        {
+          "id": "a",
+          "text": "Row 13: archive of Finance and Legal shares"
+        },
+        {
+          "id": "b",
+          "text": "Row 9: scheduled scan"
+        },
+        {
+          "id": "c",
+          "text": "Backup log 12:11:48: local restore points deleted"
+        },
+        {
+          "id": "d",
+          "text": "Row 18: attempt to stop the endpoint sensor"
+        },
+        {
+          "id": "e",
+          "text": "Row 6: listing the Domain Admins group"
+        },
+        {
+          "id": "f",
+          "text": "Row 17: recovery point removal on FS02"
+        }
+      ],
+      "answer": [
+        "c",
+        "d",
+        "f"
+      ],
+      "points": 10,
+      "hint": "Ask what each action would do to your ability to detect or restore.",
+      "explanation": "The local restore points were deleted, shadow copies were targeted in row 17 (allowed, because the policy was detect-only) and row 18 tried to stop the sensor but was blocked. Row 6 is discovery, row 13 is collection and row 9 is the approved Wednesday scan."
+    },
+    {
+      "id": "t4",
+      "prompt": "How many gigabytes left FS02 for the previously unseen external address starting at 11:52? Give the number.",
+      "type": "text",
+      "accept": [
+        "41.8",
+        "41.8 GB",
+        "41.8GB",
+        "41.8 gigabytes"
+      ],
+      "points": 10,
+      "hint": "Use the flow table, and do not confuse the archive size with the amount sent.",
+      "explanation": "Flow row 9 shows 41.8 GB from FS02 to 198.51.100.203. The archive in row 14 was 41.9 GB and finished less than three minutes earlier. The much larger 212.4 GB flow in flow row 1 is the normal offsite backup."
+    },
+    {
+      "id": "t5",
+      "prompt": "What is the best description of data loss at this point?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Confirmed: the Finance and Legal archive was sent out and has since been published online by the intruder"
+        },
+        {
+          "id": "b",
+          "text": "None: no encryption has occurred"
+        },
+        {
+          "id": "c",
+          "text": "Likely: the size and timing match the new archive, but flow data does not show the contents"
+        },
+        {
+          "id": "d",
+          "text": "Unknowable: encrypted connections make every estimate worthless"
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "points": 10,
+      "hint": "Match the strength of the wording to the kind of evidence you hold.",
+      "explanation": "Endpoint row 14 and flow row 9 agree closely on size, time and host, which is strong circumstantial evidence that the archive was sent. Flow records count bytes and do not show content, and nothing here shows publication. Treat the Finance and Legal shares as probably taken and involve the data protection lead."
+    },
+    {
+      "id": "t6",
+      "prompt": "Which first containment action is best at 12:20?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Shut down every server at once, including the domain controllers and the scanner"
+        },
+        {
+          "id": "b",
+          "text": "Network-isolate FS02, FIN-WS-22 and BKP01, and disable svc_deploy"
+        },
+        {
+          "id": "c",
+          "text": "Wait for encryption so that the malware family can be identified"
+        },
+        {
+          "id": "d",
+          "text": "Email all staff to change their passwords"
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "points": 10,
+      "hint": "Aim at the hosts and account that are known to be involved, and keep volatile evidence.",
+      "explanation": "Those three hosts and one account link rows 5, 10, 12 and the backup log. Isolation cuts off the remote tool relay (flow row 7) and the repeating connection (flow row 4) while memory is preserved. Hunt for the same addresses and account elsewhere straight afterwards, because other hosts may be affected."
+    },
+    {
+      "id": "t7",
+      "prompt": "Which statements about recovery are supported? Select all that apply.",
+      "type": "multi",
+      "options": [
+        {
+          "id": "a",
+          "text": "Changes made on 23 September after the nightly job are not covered by that copy"
+        },
+        {
+          "id": "b",
+          "text": "The offsite copy is proven free of the intruder's tools"
+        },
+        {
+          "id": "c",
+          "text": "The attempt to delete the offsite copy was refused"
+        },
+        {
+          "id": "d",
+          "text": "The offsite copy finished and was verified at 02:36:41"
+        },
+        {
+          "id": "e",
+          "text": "All backups have been lost"
+        }
+      ],
+      "answer": [
+        "a",
+        "c",
+        "d"
+      ],
+      "points": 10,
+      "hint": "Read the result word at the end of each backup log line.",
+      "explanation": "The backup log shows the copy verified at 02:36:41 and deletion REFUSED at 12:13:30. The nightly job started at 23:30 the evening before, so the day's work is not included. The first observed hostile event was 09:12, which is encouraging, but an earlier unseen foothold is possible, so test-restore in isolation."
+    }
+  ],
+  "feedback": {
+    "pass": "Excellent. You connected the sources, protected the recovery route and kept the data-loss statement accurate.",
+    "retry": "Make one timeline from all three sources. Then label each hostile event: entry, discovery, movement, collection, transfer or recovery prevention."
+  },
+  "further": [
+    {
+      "path": "incident-response",
+      "label": "Containment and recovery planning"
+    },
+    {
+      "path": "soc-analysis",
+      "label": "Correlating endpoint and network alerts"
+    },
+    {
+      "path": "digital-forensics",
+      "label": "Preserving volatile evidence"
+    },
+    {
+      "path": "microsoft-sc-200",
+      "label": "Investigating multi-stage incidents"
+    }
+  ]
+}

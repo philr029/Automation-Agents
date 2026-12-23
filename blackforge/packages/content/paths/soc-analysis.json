@@ -1,0 +1,359 @@
+{
+  "slug": "soc-analysis",
+  "title": "SOC Analysis",
+  "summary": "Triage alerts consistently, write detections that earn their noise and hand over work that survives the end of a shift.",
+  "domain": "Defence",
+  "level": "intermediate",
+  "order": 12,
+  "certification": null,
+  "disclaimer": null,
+  "prerequisites": [
+    "networking-fundamentals",
+    "windows-administration"
+  ],
+  "lessons": [
+    {
+      "slug": "triage-and-base-rates",
+      "title": "Triage, context and base rates",
+      "minutes": 14,
+      "xp": 45,
+      "objectives": [
+        "Calculate how many alerts will be real",
+        "Apply a consistent triage sequence",
+        "Record a disposition that improves detection"
+      ],
+      "body": "## Why most alerts are false\n\nSuppose a rule catches 99% of malicious events and wrongly fires on just 0.1% of harmless ones. That sounds excellent. Your network produces one million relevant events a day, of which ten are malicious.\n\n| | Malicious | Harmless |\n|---|---|---|\n| Events | 10 | 999,990 |\n| Alerts | about 10 | about 1,000 |\n\nRoughly 1 alert in 100 is real. This is the **base rate** effect. The rule is not bad; malicious events are rare. It explains why an analyst who sees 99 false alarms starts closing the hundredth without looking. That is a system problem, so tune the rule instead of telling people to concentrate harder.\n\n## A sequence that does not depend on mood\n\n1. **What exactly fired?** Read the rule logic, not only the title.\n2. **Who and what?** Asset role, user role, criticality.\n3. **Is it normal here?** Has this pairing been seen in the last 30 days?\n4. **What came before and after?** Widen the time window by 30 minutes each way.\n5. **Can I disprove the innocent explanation?** Do not merely find one that fits.\n\nStep 5 matters most. \"It is probably a backup job\" is a guess until you check the backup schedule.\n\n```text\nAlert: Unusual outbound volume   host=SRV-FILE-02   dst=203.0.113.200\nbytes_out=41 GB   start=01:12Z\nBaseline (30d): median nightly outbound 0.3 GB, max 1.1 GB\nBackup target per CMDB: 10.9.0.40    <- not this destination\nChange calendar: no entries\n```\n\nThe innocent story fails here: the volume is about 40 times the recorded maximum, and the destination is wrong. Escalate.\n\n## Close with a reason\n\nUse fixed categories: true positive, benign true positive (the rule was right, the activity was authorised), and false positive (the rule was wrong). The middle one is important. An approved penetration test is not a rule fault, and \"fixing\" the rule because of it creates a blind spot. Count these by rule each month; the numbers show you what to tune.",
+      "flashcards": [
+        {
+          "front": "What is the base rate effect in detection?",
+          "back": "When malicious events are rare, even an accurate rule produces mostly false alerts."
+        },
+        {
+          "front": "Benign true positive versus false positive?",
+          "back": "Benign true positive: detected correctly, but authorised. False positive: the logic matched something it should not have."
+        },
+        {
+          "front": "What is the key test in triage?",
+          "back": "Trying to disprove the innocent explanation rather than finding one that fits."
+        },
+        {
+          "front": "Why widen the time window around an alert?",
+          "back": "The events just before and after show cause and consequence."
+        }
+      ],
+      "questions": [
+        {
+          "slug": "precision-calc",
+          "type": "single",
+          "prompt": "A rule produces 500 alerts a week, of which 5 are real. A colleague says \"the rule is 99% accurate, so nearly all alerts are real\". What is the actual precision?",
+          "options": [
+            {
+              "id": "a",
+              "text": "99%"
+            },
+            {
+              "id": "b",
+              "text": "5%"
+            },
+            {
+              "id": "c",
+              "text": "50%"
+            },
+            {
+              "id": "d",
+              "text": "1%"
+            }
+          ],
+          "answer": [
+            "d"
+          ],
+          "explanation": "Precision is real alerts divided by all alerts: 5 / 500 = 1%. The 99% figure may describe how the rule treats individual events, which is a different measure and easily confused with this one."
+        },
+        {
+          "slug": "plausible-story",
+          "type": "scenario",
+          "prompt": "An alert shows a service account logging on interactively to a server at 03:00. A teammate says \"that will be the patching job\" and wants to close it. What do you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Check the patching schedule and how that job normally logs on"
+            },
+            {
+              "id": "b",
+              "text": "Close it, because 03:00 is within the maintenance window"
+            },
+            {
+              "id": "c",
+              "text": "Disable the service account immediately"
+            },
+            {
+              "id": "d",
+              "text": "Add an exception for this account to the rule"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation": "The story must be tested. A scheduled job would not normally produce an interactive logon, so the detail matters. The time makes the explanation feel right but proves nothing. Disabling the account might stop production over an unverified alert."
+        },
+        {
+          "slug": "tuning-data",
+          "type": "multi",
+          "prompt": "Which records help you decide how to tune a noisy rule?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The total number of alerts from all rules"
+            },
+            {
+              "id": "b",
+              "text": "Which analyst closed the most alerts"
+            },
+            {
+              "id": "c",
+              "text": "The share of its alerts closed as false positives"
+            },
+            {
+              "id": "d",
+              "text": "The field values most common among those false alerts"
+            }
+          ],
+          "answer": [
+            "c",
+            "d"
+          ],
+          "explanation": "The first two show whether to tune, and where. Counts per analyst are easy to collect, but encourage quick closure rather than good judgement."
+        }
+      ]
+    },
+    {
+      "slug": "writing-detections",
+      "title": "Writing detections that last",
+      "minutes": 14,
+      "xp": 50,
+      "objectives": [
+        "Write a Sigma rule and explain each part",
+        "Judge how easily a detection is evaded",
+        "Test a rule for both firing and silence"
+      ],
+      "body": "## Detect behaviour, not decoration\n\nA rule for one file hash fails when a single byte changes. A rule for a tool's name fails when the file is renamed. A rule for what the attacker *must do* lasts longer. The higher you aim, the more expensive you make evasion, and usually the more context you need to separate it from normal administration.\n\nHere is a detection for deletion of Windows shadow copies, a frequent step before ransomware encrypts a machine:\n\n```yaml\ntitle: Shadow Copy Deletion Through Built-in Tools\nstatus: test\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  sel_vssadmin:\n    Image|endswith: '\\vssadmin.exe'\n    CommandLine|contains|all: ['delete', 'shadows']\n  sel_wmic:\n    Image|endswith: '\\wmic.exe'\n    CommandLine|contains|all: ['shadowcopy', 'delete']\n  filter_backup:\n    ParentImage: 'C:\\Program Files\\BackupVendor\\agent.exe'\n  condition: 1 of sel_* and not filter_backup\nfalsepositives:\n  - Backup software and some disk clean-up scripts\nlevel: high\ntags:\n  - attack.impact\n  - attack.t1490\n```\n\n`contains|all` allows any order and any spacing between the words. The filter gives the **full path** of the backup agent. Filtering on the file name alone would let anybody call a program `agent.exe` and disappear.\n\n## Know what it misses\n\nThis rule does not see deletion through PowerShell or a direct system call. Write that down next to the rule. A known gap can be covered by a second detection, whereas an unknown gap becomes a finding in someone else's report.\n\n## Test twice\n\nFirst, run the command on a test machine and confirm that the alert appears in the console, with the right host and user. Do not stop at \"the query returns a row\". Second, run the rule across 30 days of history and read what matches. If it fires 400 times, it is not ready.\n\nThen add a health check. A rule goes quiet when attackers stop, and also when a log source breaks or a field is renamed in an update. Silence looks the same in both cases. Alert when a source stops reporting, and re-run your tests on a schedule.",
+      "flashcards": [
+        {
+          "front": "Why filter by full path rather than file name?",
+          "back": "Anyone can reuse a file name; a protected full path is harder to imitate."
+        },
+        {
+          "front": "What does `contains|all` mean in Sigma?",
+          "back": "Every listed string must appear, in any order."
+        },
+        {
+          "front": "What two tests does every new detection need?",
+          "back": "That it fires on the real behaviour, and that it stays acceptably quiet on historical data."
+        },
+        {
+          "front": "Why can silence from a rule be dangerous?",
+          "back": "It may mean a broken log source or a renamed field rather than no attacks."
+        }
+      ],
+      "questions": [
+        {
+          "slug": "durable-logic",
+          "type": "single",
+          "prompt": "Which detection would be hardest for an attacker to avoid?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A file with a known malicious SHA-256 hash"
+            },
+            {
+              "id": "b",
+              "text": "Any non-system process reading the memory of the LSASS process"
+            },
+            {
+              "id": "c",
+              "text": "A process named `mimikatz.exe`"
+            },
+            {
+              "id": "d",
+              "text": "A connection to one listed IP address"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation": "Reading credential memory is part of the technique itself. The other three are cheap to change. A hash match is precise, which makes it attractive, but one altered byte defeats it."
+        },
+        {
+          "slug": "quiet-rule",
+          "type": "scenario",
+          "prompt": "A rule that normally fires about ten times a week has been silent for three weeks. Endpoint agents were upgraded three weeks ago. What do you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Report that the threat has declined"
+            },
+            {
+              "id": "b",
+              "text": "Raise the rule's severity so that it is noticed"
+            },
+            {
+              "id": "c",
+              "text": "Remove the rule, since it no longer finds anything"
+            },
+            {
+              "id": "d",
+              "text": "Run the test behaviour and check whether fields changed"
+            }
+          ],
+          "answer": [
+            "d"
+          ],
+          "explanation": "The timing suggests a broken field mapping or source. Falling numbers look like good news, and that is exactly why this fault can last for months. Severity has no effect on whether logic matches."
+        },
+        {
+          "slug": "rule-docs",
+          "type": "multi",
+          "prompt": "What should be recorded with each detection?",
+          "options": [
+            {
+              "id": "a",
+              "text": "How to test it"
+            },
+            {
+              "id": "b",
+              "text": "Known ways in which the behaviour could evade it"
+            },
+            {
+              "id": "c",
+              "text": "Expected false positives"
+            },
+            {
+              "id": "d",
+              "text": "The name of the analyst who will be blamed if it fails"
+            }
+          ],
+          "answer": [
+            "a",
+            "b",
+            "c"
+          ],
+          "explanation": "Gaps, noise sources and a test let others maintain the rule. An owner is useful, but for upkeep; blame discourages people from writing down gaps."
+        }
+      ]
+    },
+    {
+      "slug": "shifts-and-measures",
+      "title": "Handover, escalation and useful measures",
+      "minutes": 13,
+      "xp": 50,
+      "objectives": [
+        "Write a handover that preserves context",
+        "Choose measures that do not reward bad behaviour",
+        "Decide when to act before you are certain"
+      ],
+      "body": "## Handover\n\nIncidents are often mishandled at a shift change. A case that was \"nearly finished\" starts again from nothing, or is assumed to be closed.\n\n```text\nCASE 4471  Severity: High   State: containment approved, NOT yet done\nKnown:   LAP-088 ran an unsigned loader at 14:20Z (EDR); user r.haddad\nDoubt:   Unknown whether credentials were taken\nDone:    Password reset 15:05Z. Sessions NOT revoked, ticket 8812 open\nNext:    1) Isolate LAP-088, approval from duty lead 15:40Z\n         2) Revoke sessions   3) Hunt loader hash on all hosts\nContact: Duty lead until 22:00Z, then on-call rota\n```\n\nThe capital letters are deliberate. State what has **not** been done. The incoming analyst should repeat the next action back to you. If you cannot explain a case in two minutes, the notes are not ready.\n\n## Measures that mislead\n\n| Measure | What goes wrong |\n|---|---|\n| Alerts closed per analyst | Rewards closing without reading |\n| Mean time to respond | One long case hides twenty good ones |\n| Number of rules | Rewards quantity and noise |\n\nBetter choices: the *median* and the 90th percentile of time from alert to decision; the share of alerts per rule that led to action; the percentage of critical assets that send logs; and the number of incidents first reported by someone **outside** the SOC. That last one is uncomfortable, and tells you more than the others together.\n\nWhatever you measure will be improved, sometimes at the cost of what you wanted. Say so when you present the figures.\n\n## Acting under uncertainty\n\nCompare two mistakes. If you isolate a laptop needlessly, one person loses an hour. If you wait and ransomware spreads, everybody loses a week. When action is cheap and reversible and delay is costly, act on reasonable suspicion.\n\nReverse the case for a payment server at midday on a Friday. Isolation stops the business, so you need stronger evidence or a decision from someone who owns that risk. Agree these thresholds **before** the incident, in writing. At three in the morning, nobody wants to find out who is allowed to say yes.",
+      "flashcards": [
+        {
+          "front": "What should a handover state that people often leave out?",
+          "back": "What has not been done, and what is still uncertain."
+        },
+        {
+          "front": "Why prefer the median to the mean for response times?",
+          "back": "One extreme case distorts the mean, while the median shows the typical experience."
+        },
+        {
+          "front": "What does \"incidents reported from outside the SOC\" reveal?",
+          "back": "Failures of detection: events that your monitoring missed."
+        },
+        {
+          "front": "When is it right to act on suspicion alone?",
+          "back": "When the action is cheap and reversible and delay could be very costly."
+        }
+      ],
+      "questions": [
+        {
+          "slug": "bad-metric",
+          "type": "single",
+          "prompt": "Management wants to rank analysts by the number of alerts closed. What is the most likely effect?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Difficult alerts will be closed without proper investigation"
+            },
+            {
+              "id": "b",
+              "text": "Detection rules will become more accurate"
+            },
+            {
+              "id": "c",
+              "text": "More incidents will be escalated"
+            },
+            {
+              "id": "d",
+              "text": "Response times will become impossible to measure"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation": "People optimise what is counted, and simple closures count most. It can look like better productivity, because the queue shrinks. Escalation takes time and lowers the score, so it would fall."
+        },
+        {
+          "slug": "isolate-or-wait",
+          "type": "scenario",
+          "prompt": "At 02:10 a receptionist's PC begins renaming files on a shared drive at a rate of hundreds a minute. You are 80% sure that it is ransomware. The duty lead has not answered, and your runbook lets you isolate standard workstations. What do you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Wait for the lead, because you are not certain"
+            },
+            {
+              "id": "b",
+              "text": "Isolate the PC now and keep trying the lead"
+            },
+            {
+              "id": "c",
+              "text": "Collect a full disk image before you do anything else"
+            },
+            {
+              "id": "d",
+              "text": "Send the receptionist an email to ask what she is doing"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation": "Isolation is reversible, authorised and cheap compared with the loss of a shared drive. Certainty would arrive when the files are gone. Evidence matters, and network isolation normally preserves it, unlike a shutdown."
+        },
+        {
+          "slug": "handover-content",
+          "type": "multi",
+          "prompt": "Which handover statements are most useful to the next shift?",
+          "options": [
+            {
+              "id": "a",
+              "text": "\"Case is basically done\""
+            },
+            {
+              "id": "b",
+              "text": "\"See the ticket for everything\""
+            },
+            {
+              "id": "c",
+              "text": "\"Sessions have not been revoked; ticket 8812 is open\""
+            },
+            {
+              "id": "d",
+              "text": "\"We do not know whether mail was accessed\""
+            }
+          ],
+          "answer": [
+            "c",
+            "d"
+          ],
+          "explanation": "Outstanding actions and open doubts prevent wrong assumptions. \"See the ticket\" sounds efficient, but forces the next person to rebuild the picture while the clock is running."
+        }
+      ]
+    }
+  ]
+}

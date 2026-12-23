@@ -1,12 +1,15 @@
 # Repository guide for AI coding sessions
 
-This repository holds three unrelated projects:
+This repository holds four unrelated projects:
 
 - **`/` (root): Automation Agents** — a Python project. Its tests run from
   `.github/workflows/tests.yml`. Leave it alone unless the task is about it.
 - **`leadflow/`: PR AI — Connect** (formerly Dynamics Automation Suite) — an internal lead automation, integration and workflow
   platform for Dynamics 365 (Next.js). It has its own `leadflow/CLAUDE.md`; read that and
   `leadflow/README.md` before working on it. Leave it alone unless the task is about it.
+- **`blackforge/`: BLACKFORGE CLOUD** — a private defensive cybersecurity
+  workstation (Next.js and FastAPI). Read `blackforge/CLAUDE.md` first. Leave it
+  alone unless the task is about it.
 - **`wealthos/`: PR AI — WealthOS** — a private personal wealth management app
   (Next.js). Everything below is about WealthOS.
 

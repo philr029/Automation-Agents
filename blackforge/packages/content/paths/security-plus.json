@@ -1,0 +1,358 @@
+{
+  "slug": "security-plus",
+  "title": "Security+ Study Companion",
+  "summary": "Build the reasoning behind Security+ topics: matching controls to threats, applying cryptography correctly and prioritising risk.",
+  "domain": "Certification",
+  "level": "beginner",
+  "order": 6,
+  "certification": "CompTIA Security+",
+  "disclaimer": "This is independent, original study material. It is not affiliated with, endorsed by or approved by CompTIA, and it contains no real exam questions. Objectives, versions and availability change, so check CompTIA's current published exam objectives before you book or plan your revision. CompTIA replaces exam versions periodically, and two versions can overlap, so make sure you know which exam code you are studying for.",
+  "prerequisites": [
+    "networking-fundamentals",
+    "linux-administration"
+  ],
+  "lessons": [
+    {
+      "slug": "threats-and-controls",
+      "title": "Matching controls to threats",
+      "minutes": 14,
+      "xp": 40,
+      "objectives": [
+        "Classify controls by category and by purpose",
+        "Choose a compensating control and explain its limits",
+        "Tell related attack types apart"
+      ],
+      "body": "## Two labels for every control\n\nA control has a **category** (technical, managerial, operational or physical) and a **purpose** (preventive, deterrent, detective, corrective, compensating or directive). The two are independent, and one item can serve several purposes.\n\n| Control | Category | Main purpose |\n|---|---|---|\n| Firewall rule | Technical | Preventive |\n| Log review by an analyst | Operational | Detective |\n| Risk assessment | Managerial | Preventive |\n| Restoring from backup | Technical | Corrective |\n| Warning sign | Physical | Deterrent |\n| Acceptable use policy | Managerial | Directive |\n\nWhen you are unsure about purpose, ask *when* it acts. Before the event suggests preventive or deterrent, during or after suggests detective, and repairing damage suggests corrective.\n\n## Compensating controls in practice\n\nA hospital scanner runs an operating system that no longer receives updates, and the manufacturer forbids changes. You cannot patch it, so you compensate:\n\n```text\n# Segment VLAN 60 - imaging devices\npermit tcp 10.60.0.10 -> 10.20.0.15 port 11112   # images to archive\npermit udp 10.60.0.10 -> 10.20.0.5  port 123     # time\ndeny   ip  10.60.0.0/24 -> any       log\ndeny   ip  any -> 10.60.0.0/24       log\n```\n\nThis does not fix the flaw. It reduces who can reach it and records attempts. Write down the reason, the owner and a review date. A compensating control with no end date is just an accepted risk that nobody signed.\n\n## Attacks people confuse\n\n- **Password spraying** tries one or two passwords against many accounts, staying below lockout limits. **Brute force** tries many passwords against one account. **Credential stuffing** replays pairs stolen from another site.\n- **Phishing** is broad, **spear phishing** is tailored, and **whaling** targets executives. **Vishing** uses voice and **smishing** uses text messages.\n- **Cross-site scripting** runs script in a victim's browser. **SQL injection** changes a database query on the server. Both are input-handling failures, but the first needs output encoding, and the second needs parameterised queries.\n\nDo not learn these as a list of words. For each one, say what evidence it leaves and which control would have stopped it. If you can do that, unfamiliar wording will not throw you.",
+      "flashcards": [
+        {
+          "front": "Control category versus control purpose?",
+          "back": "Category says what kind it is (technical, managerial, operational, physical). Purpose says what it achieves (preventive, detective and so on)."
+        },
+        {
+          "front": "How does password spraying avoid lockout?",
+          "back": "It tries very few passwords per account across many accounts."
+        },
+        {
+          "front": "What is credential stuffing?",
+          "back": "Replaying user name and password pairs stolen from another service."
+        },
+        {
+          "front": "Primary defence against SQL injection?",
+          "back": "Parameterised queries, so that input is never treated as SQL."
+        }
+      ],
+      "questions": [
+        {
+          "slug": "spray-or-stuff",
+          "type": "single",
+          "prompt": "Logs show one attempt against each of 600 accounts in ten minutes, all with the same wrong password. What is this?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Credential stuffing"
+            },
+            {
+              "id": "b",
+              "text": "Brute force against one account"
+            },
+            {
+              "id": "c",
+              "text": "Password spraying"
+            },
+            {
+              "id": "d",
+              "text": "A replay attack"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation": "One common password across many accounts is spraying. Credential stuffing also touches many accounts, which makes it tempting, but each attempt would use that person's own stolen password."
+        },
+        {
+          "slug": "legacy-device",
+          "type": "scenario",
+          "prompt": "A factory controller cannot be patched, and replacement is planned for next year. Engineers must still reach it from two workstations. Which action is best for now?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Install the vendor's patch for a similar model"
+            },
+            {
+              "id": "b",
+              "text": "Record the risk and leave the network as it is"
+            },
+            {
+              "id": "c",
+              "text": "Put a warning label on the controller"
+            },
+            {
+              "id": "d",
+              "text": "Isolate it and permit only those two workstations"
+            }
+          ],
+          "answer": [
+            "d"
+          ],
+          "explanation": "Segmentation is a compensating control that keeps the business working. Recording the risk is necessary, but on its own changes nothing when an affordable reduction exists. Unsupported patches may stop production."
+        },
+        {
+          "slug": "detective-controls",
+          "type": "multi",
+          "prompt": "Which are primarily detective controls?",
+          "options": [
+            {
+              "id": "a",
+              "text": "File integrity monitoring"
+            },
+            {
+              "id": "b",
+              "text": "Reviewing door access records"
+            },
+            {
+              "id": "c",
+              "text": "A locked server room"
+            },
+            {
+              "id": "d",
+              "text": "Full-disk encryption"
+            }
+          ],
+          "answer": [
+            "a",
+            "b"
+          ],
+          "explanation": "Monitoring and record review reveal events. A locked door is tempting alongside the access records, but the lock prevents while the record detects. Encryption prevents disclosure."
+        }
+      ]
+    },
+    {
+      "slug": "applied-cryptography",
+      "title": "Cryptography that solves the right problem",
+      "minutes": 14,
+      "xp": 45,
+      "objectives": [
+        "Select hashing, encryption or signatures for a purpose",
+        "Explain how passwords should be stored",
+        "Describe what a certificate proves"
+      ],
+      "body": "## Start with the property you need\n\n| Need | Use | Not enough on its own |\n|---|---|---|\n| Keep data secret | Symmetric encryption (AES-GCM) | Hashing |\n| Detect tampering by anyone | HMAC or a signature | A plain hash sent with the file |\n| Prove who sent it | Digital signature | HMAC, since both sides share the key |\n| Agree a key in public | Ephemeral Diffie-Hellman | Emailing a key |\n| Store passwords | Argon2id, scrypt or bcrypt | SHA-256 |\n\nA plain hash published beside a download only catches accidents. An attacker who can replace the file can replace the hash too.\n\n## Signing and encrypting use opposite keys\n\nTo sign, you use **your private** key, and anybody can verify with your public key. To encrypt to somebody, you use **their public** key. If you ever find yourself encrypting with a private key, stop and check which property you wanted.\n\n```bash\nopenssl dgst -sha256 -sign release.key -out app.sig app.tar.gz\nopenssl dgst -sha256 -verify release.pub -signature app.sig app.tar.gz\n# Verified OK\n```\n\nIn practice, large data is encrypted with a fast symmetric key, and asymmetric cryptography is used to agree or protect that key. TLS works this way. Ephemeral keys add **forward secrecy**: stealing the server's private key next year does not reveal traffic recorded today.\n\n## Passwords\n\nSHA-256 is an excellent hash and a poor password store, because it is fast. An attacker with the database can test billions of guesses per second. A password function is deliberately slow and often memory-hungry. A **salt**, unique to each user and not secret, prevents precomputed tables and hides the fact that two people chose the same password. A **pepper** is one secret value kept outside the database.\n\n## What a certificate says\n\nA certificate binds a public key to a name, and an issuer signs that statement. It does not say that the site is honest; a phishing site can hold a perfectly valid certificate for its own domain. Clients check the name, the dates, the chain to a trusted root and, less consistently, revocation. Because revocation checks can fail silently, the industry is moving to shorter lifetimes. That makes automated renewal a security control as well as a convenience.",
+      "flashcards": [
+        {
+          "front": "Which key creates a digital signature?",
+          "back": "The signer's private key. The public key verifies it."
+        },
+        {
+          "front": "Why is SHA-256 unsuitable for storing passwords?",
+          "back": "It is fast, so guesses are cheap. Use Argon2id, scrypt or bcrypt."
+        },
+        {
+          "front": "What does a salt achieve?",
+          "back": "It makes each hash unique, defeating precomputed tables and hiding shared passwords. It need not be secret."
+        },
+        {
+          "front": "What is forward secrecy?",
+          "back": "Compromise of a long-term key does not expose past sessions, because each used ephemeral keys."
+        }
+      ],
+      "questions": [
+        {
+          "slug": "non-repudiation",
+          "type": "single",
+          "prompt": "Two companies need to prove to a third party which of them issued an order. Which mechanism fits?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A digital signature"
+            },
+            {
+              "id": "b",
+              "text": "An HMAC with a shared key"
+            },
+            {
+              "id": "c",
+              "text": "AES-GCM encryption"
+            },
+            {
+              "id": "d",
+              "text": "A salted hash of the order"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation": "Only the signer holds the private key. An HMAC proves integrity to the two parties, which is tempting, but either of them could have produced it, so it settles no dispute."
+        },
+        {
+          "slug": "breach-triage",
+          "type": "scenario",
+          "prompt": "A supplier tells you: \"Our user table was stolen, but passwords were hashed with unsalted SHA-256, so they are safe.\" How should you respond?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Accept this, because SHA-256 cannot be reversed"
+            },
+            {
+              "id": "b",
+              "text": "Ask the supplier to encrypt the table from now on and take no other action"
+            },
+            {
+              "id": "c",
+              "text": "Treat the passwords as exposed and have users change them wherever reused"
+            },
+            {
+              "id": "d",
+              "text": "Wait for evidence that specific accounts are being abused"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation": "The hash cannot be reversed, but it can be guessed at enormous speed, and without salts one guess tests every account. The irreversibility argument is true and misses the point."
+        },
+        {
+          "slug": "certificate-meaning",
+          "type": "multi",
+          "prompt": "A browser shows no certificate warning for a site. What has been established?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The organisation behind the site is trustworthy"
+            },
+            {
+              "id": "b",
+              "text": "The site contains no malicious content"
+            },
+            {
+              "id": "c",
+              "text": "The certificate covers the host name in the address bar"
+            },
+            {
+              "id": "d",
+              "text": "The certificate chains to an authority that the device trusts"
+            }
+          ],
+          "answer": [
+            "c",
+            "d"
+          ],
+          "explanation": "Validation covers name, dates and chain. It does not assess intentions, although many people were once told to \"look for the padlock\". Criminals obtain valid certificates for their own domains."
+        }
+      ]
+    },
+    {
+      "slug": "risk-and-resilience",
+      "title": "Risk, vulnerability priority and resilience",
+      "minutes": 14,
+      "xp": 50,
+      "objectives": [
+        "Prioritise vulnerabilities by context as well as score",
+        "Calculate annualised loss expectancy",
+        "Distinguish RTO from RPO"
+      ],
+      "body": "## A score is not a priority\n\nYou have four findings and time for one tonight.\n\n| Finding | CVSS | Exposure | Exploited in the wild | Asset |\n|---|---|---|---|---|\n| A | 9.8 | Isolated lab | No | Test server |\n| B | 8.1 | Internet | Yes | VPN gateway |\n| C | 7.5 | Internal | No | File server |\n| D | 5.3 | Internet | No | Brochure website |\n\nChoose B. The CVSS *base* score describes the flaw in general and knows nothing about your network. Known exploitation, exposure and asset value change the answer. A calculation based on score alone sends you to a lab machine that nobody can reach.\n\n## Putting numbers on risk\n\n- **SLE** = asset value × exposure factor\n- **ALE** = SLE × annual rate of occurrence\n\nSuppose an outage costs £40,000 and happens once every four years. SLE is £40,000, the annual rate is 0.25, and ALE is £10,000. A £25,000-a-year service that prevents it does not pay for itself on these figures. The inputs are estimates, so show them. A precise-looking result built on a guess is still a guess. Regulatory duties and safety can also justify spending that the arithmetic does not.\n\n## Four responses\n\nYou can **mitigate**, **transfer**, **avoid** or **accept** a risk. Insurance transfers part of the financial effect, never the responsibility: customers will still blame you. Acceptance needs a named person with the authority to accept, not an engineer who ran out of time.\n\n## Recovery targets\n\n**RTO** is how long you can be without the service. **RPO** is how much data you can afford to lose, measured back from the failure. Nightly backups give an RPO of up to 24 hours, whatever the policy document says.\n\nHigh availability and backup answer different problems. Replication copies a deletion or ransomware encryption within seconds. You need an offline or immutable copy, and you need to restore from it regularly. Until you have timed a real restore, your RTO is only an aspiration.",
+      "flashcards": [
+        {
+          "front": "What does the CVSS base score leave out?",
+          "back": "Your environment: exposure, asset value, compensating controls and, usually, current exploitation."
+        },
+        {
+          "front": "How is ALE calculated?",
+          "back": "Single loss expectancy multiplied by the annual rate of occurrence."
+        },
+        {
+          "front": "RTO versus RPO?",
+          "back": "RTO is the tolerable time to recover. RPO is the tolerable amount of data loss, expressed as time."
+        },
+        {
+          "front": "Why is replication not a backup?",
+          "back": "It faithfully copies deletions, corruption and encryption to the replica."
+        }
+      ],
+      "questions": [
+        {
+          "slug": "ale-calc",
+          "type": "single",
+          "prompt": "A laptop theft costs £3,000 on average, and it happens four times a year. What is the ALE?",
+          "options": [
+            {
+              "id": "a",
+              "text": "£3,000"
+            },
+            {
+              "id": "b",
+              "text": "£750"
+            },
+            {
+              "id": "c",
+              "text": "£48,000"
+            },
+            {
+              "id": "d",
+              "text": "£12,000"
+            }
+          ],
+          "answer": [
+            "d"
+          ],
+          "explanation": "£3,000 × 4 = £12,000. Dividing gives £750, a common slip when \"four times a year\" is confused with \"once every four years\"."
+        },
+        {
+          "slug": "rpo-gap",
+          "type": "scenario",
+          "prompt": "A policy states an RPO of one hour for the orders database. Backups run at 01:00 each day, and the database also replicates to a second site. At 16:00 a script corrupts the table, and replication copies the corruption. What did you learn?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The real RPO for corruption is up to 24 hours"
+            },
+            {
+              "id": "b",
+              "text": "The RPO was met, because a live replica exists"
+            },
+            {
+              "id": "c",
+              "text": "The RTO is zero, because the second site is running"
+            },
+            {
+              "id": "d",
+              "text": "The replica should be promoted to restore the data"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation": "The only clean copy is from 01:00, so 15 hours are lost. The replica is tempting because it is current, but what it holds is the corruption. Frequent log backups or point-in-time recovery would close the gap."
+        },
+        {
+          "slug": "patch-first",
+          "type": "multi",
+          "prompt": "Which facts should raise the priority of a vulnerability?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The scanner lists it first in the report"
+            },
+            {
+              "id": "b",
+              "text": "The affected service faces the internet"
+            },
+            {
+              "id": "c",
+              "text": "It is known to be exploited in real attacks"
+            },
+            {
+              "id": "d",
+              "text": "It affects the greatest number of test machines"
+            }
+          ],
+          "answer": [
+            "b",
+            "c"
+          ],
+          "explanation": "Exploitation and exposure increase the likelihood of harm. Scanner order usually reflects the base score alone, and a high count of isolated machines says little about consequence."
+        }
+      ]
+    }
+  ]
+}

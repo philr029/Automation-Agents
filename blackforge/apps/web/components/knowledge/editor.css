@@ -1,0 +1,12 @@
+.bf-editor .ProseMirror { outline: none; min-height: 46dvh; padding: 18px 2px 60px; font-size: 15px; line-height: 25px; max-width: 76ch; }
+.bf-editor .ProseMirror li > p { margin: 0; } .bf-editor .ProseMirror li > p + *, .bf-editor .ProseMirror li > * + p { margin-top: 0.4em; }
+.bf-editor .ProseMirror ul[data-type="taskList"] { list-style: none; padding-left: 0; }
+.bf-editor .ProseMirror ul[data-type="taskList"] > li { display: flex; gap: 0.6em; align-items: flex-start; } .bf-editor .ProseMirror ul[data-type="taskList"] > li > label { flex: none; padding-top: 1px; } .bf-editor .ProseMirror ul[data-type="taskList"] > li > div { flex: 1; min-width: 0; }
+.bf-editor .ProseMirror input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--bf-cyan); vertical-align: middle; }
+.bf-editor .ProseMirror table { display: table; width: 100%; table-layout: auto; } .bf-editor .ProseMirror th, .bf-editor .ProseMirror td { border: 1px solid var(--bf-line-strong); padding: 5px 10px; position: relative; min-width: 72px; }
+.bf-editor .ProseMirror .tableWrapper { overflow-x: auto; } .bf-editor .ProseMirror .selectedCell { background: color-mix(in srgb, var(--bf-cyan) 14%, transparent); }
+.bf-editor .ProseMirror .ProseMirror-selectednode { outline: 2px solid var(--bf-cyan); outline-offset: 1px; border-radius: 3px; } .bf-editor .ProseMirror hr { border: 0; border-top: 1px solid var(--bf-line-strong); margin: 1.6em 0; }
+.bf-wiki { color: var(--bf-cyan); text-decoration: underline; text-underline-offset: 3px; cursor: default; }
+.bf-editor .ProseMirror > p:first-child:last-child:has(> br:only-child)::before { content: "Write here. Type [[a title]] to link to another note."; color: var(--bf-text-3); float: left; height: 0; pointer-events: none; }
+.bf-reader > :first-child .prose-bf > :first-child, .bf-editor .ProseMirror > :first-child { margin-top: 0; }
+.bf-reader input[type="checkbox"] { width: 15px; height: 15px; accent-color: var(--bf-cyan); vertical-align: -2px; margin-right: 0.35em; }

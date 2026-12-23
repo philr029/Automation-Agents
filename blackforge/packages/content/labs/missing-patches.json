@@ -1,0 +1,484 @@
+{
+  "slug": "missing-patches",
+  "title": "Finding missing patches",
+  "summary": "Match a server inventory to a set of advisories and decide what to patch first.",
+  "topic": "Endpoint",
+  "level": "beginner",
+  "minutes": 25,
+  "xp": 110,
+  "order": 10,
+  "scenario": "It is **16 November 2026** at **Ravenscourt Libraries**. This month's advisories have arrived and the operations team has one maintenance window tonight.\n\nA system is affected when it runs the named product at a version **lower than** the \"Fixed in\" version. Some advisories cover one major version only. The \"Exploited\" column says whether the supplier reports real attacks.\n\nThe products, organisations and `DEMO-` identifiers are invented for this lab. They are not real vulnerabilities.",
+  "objectives": [
+    "Compare software versions correctly",
+    "Match advisories to assets without false alarms",
+    "Prioritise using exposure, exploitation and data value",
+    "Record a sensible temporary measure when patching must wait"
+  ],
+  "evidence": [
+    {
+      "id": "inventory",
+      "title": "Software inventory, scanned 15 November 2026",
+      "kind": "table",
+      "columns": [
+        "Host",
+        "Product",
+        "Version",
+        "Exposure",
+        "Purpose",
+        "Environment"
+      ],
+      "rows": [
+        [
+          "WEB-01",
+          "Tarnwick Web Server",
+          "9.10.2",
+          "Internet",
+          "Public website",
+          "Production"
+        ],
+        [
+          "WEB-02",
+          "Tarnwick Web Server",
+          "9.8.4",
+          "Internet",
+          "Customer bookings",
+          "Production"
+        ],
+        [
+          "WEB-03",
+          "Tarnwick Web Server",
+          "9.9.0",
+          "Internal",
+          "Staff wiki",
+          "Production"
+        ],
+        [
+          "VPN-01",
+          "Gatelight VPN",
+          "5.2.1",
+          "Internet",
+          "Staff remote access",
+          "Production"
+        ],
+        [
+          "VPN-02",
+          "Gatelight VPN",
+          "5.2.3",
+          "Internet",
+          "Standby remote access",
+          "Production"
+        ],
+        [
+          "DB-01",
+          "Corvid Database",
+          "14.6",
+          "Internal",
+          "Customer records",
+          "Production"
+        ],
+        [
+          "DB-02",
+          "Corvid Database",
+          "14.11",
+          "Internal",
+          "Reporting copy",
+          "Production"
+        ],
+        [
+          "DB-03",
+          "Corvid Database",
+          "13.20",
+          "Internal",
+          "Test data only",
+          "Test"
+        ],
+        [
+          "FS-01",
+          "Ember File Service",
+          "3.4.0",
+          "Internal",
+          "Department shares",
+          "Production"
+        ],
+        [
+          "MAIL-01",
+          "Postbell Mail Relay",
+          "2.7.5",
+          "Internet",
+          "Inbound mail",
+          "Production"
+        ],
+        [
+          "HR-01",
+          "PeopleNest",
+          "22.1",
+          "Internal",
+          "HR records",
+          "Production"
+        ],
+        [
+          "LIB-APP",
+          "Tarnwick Web Server",
+          "9.10.0",
+          "Internal",
+          "Catalogue",
+          "Production"
+        ],
+        [
+          "KIOSK-01",
+          "Lantern Browser",
+          "118.2",
+          "Internal",
+          "Reception kiosk",
+          "Production"
+        ],
+        [
+          "KIOSK-02",
+          "Lantern Browser",
+          "121.0",
+          "Internal",
+          "Reception kiosk",
+          "Production"
+        ],
+        [
+          "MON-01",
+          "Watchpost Monitor",
+          "6.0.9",
+          "Internal",
+          "Monitoring",
+          "Production"
+        ],
+        [
+          "DEV-01",
+          "Tarnwick Web Server",
+          "9.7.1",
+          "Internal",
+          "Developer sandbox",
+          "Test"
+        ]
+      ]
+    },
+    {
+      "id": "advisories",
+      "title": "Advisories received this month",
+      "kind": "table",
+      "columns": [
+        "ID",
+        "Product",
+        "Fixed in",
+        "Severity",
+        "Exploited",
+        "Summary"
+      ],
+      "rows": [
+        [
+          "DEMO-2026-0001",
+          "Tarnwick Web Server",
+          "9.9.0",
+          "Critical 9.8",
+          "Yes",
+          "Remote code execution without sign-in"
+        ],
+        [
+          "DEMO-2026-0002",
+          "Gatelight VPN",
+          "5.2.3",
+          "High 8.6",
+          "Yes",
+          "Sign-in bypass in web portal"
+        ],
+        [
+          "DEMO-2026-0003",
+          "Corvid Database",
+          "14.10",
+          "High 8.1",
+          "No",
+          "Privilege increase for a signed-in user (14.x only)"
+        ],
+        [
+          "DEMO-2026-0004",
+          "Ember File Service",
+          "3.3.7",
+          "High 7.5",
+          "No",
+          "Crash from malformed request"
+        ],
+        [
+          "DEMO-2026-0005",
+          "Postbell Mail Relay",
+          "2.7.5",
+          "Critical 9.1",
+          "No",
+          "Remote code execution"
+        ],
+        [
+          "DEMO-2026-0006",
+          "Lantern Browser",
+          "120.0",
+          "High 8.8",
+          "Yes",
+          "Code execution from a malicious page"
+        ],
+        [
+          "DEMO-2026-0007",
+          "PeopleNest",
+          "22.0",
+          "Medium 6.4",
+          "No",
+          "Stored script injection"
+        ],
+        [
+          "DEMO-2026-0008",
+          "Watchpost Monitor",
+          "6.1.0",
+          "Medium 5.3",
+          "No",
+          "Information disclosure on dashboard"
+        ],
+        [
+          "DEMO-2026-0009",
+          "Corvid Database",
+          "13.18",
+          "Medium 5.9",
+          "No",
+          "Denial of service (13.x only)"
+        ],
+        [
+          "DEMO-2026-0010",
+          "Quillmark Editor",
+          "4.0",
+          "Critical 9.6",
+          "Yes",
+          "Code execution from a document"
+        ],
+        [
+          "DEMO-2026-0011",
+          "Tarnwick Web Server",
+          "9.10.3",
+          "Low 3.1",
+          "No",
+          "Version shown in error page"
+        ],
+        [
+          "DEMO-2026-0012",
+          "Harbour Print Agent",
+          "1.9",
+          "High 7.8",
+          "No",
+          "Local privilege increase"
+        ]
+      ]
+    },
+    {
+      "id": "notes",
+      "title": "Operations notes",
+      "kind": "text",
+      "language": "text",
+      "content": "PATCHING POLICY\n  Internet-facing + critical or high + exploited     within 48 hours\n  Other critical or high                             within 14 days\n  Medium                                             within 30 days\n  Low                                                next routine cycle\n\nTHIS WEEK\n  - VPN-02 can carry all remote staff. Tested failover on 9 November.\n  - WEB-02 update tested on DEV-01's twin last week, 20 minutes downtime.\n  - DB-01 supplier must approve updates. Approval expected 23 November.\n  - KIOSK-01 needs a site visit. Kiosks can open the library catalogue\n    only; web filtering blocks everything else.\n  - Inventory scanner does not cover laptops."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "prompt": "Which hosts are affected by DEMO-2026-0001? Select all that apply.",
+      "type": "multi",
+      "options": [
+        {
+          "id": "a",
+          "text": "WEB-01"
+        },
+        {
+          "id": "b",
+          "text": "WEB-02"
+        },
+        {
+          "id": "c",
+          "text": "WEB-03"
+        },
+        {
+          "id": "d",
+          "text": "LIB-APP"
+        },
+        {
+          "id": "e",
+          "text": "DEV-01"
+        }
+      ],
+      "answer": [
+        "b",
+        "e"
+      ],
+      "points": 10,
+      "hint": "Compare each part of the version as a whole number. Ten is greater than nine.",
+      "explanation": "The fix is in 9.9.0. WEB-02 (9.8.4) and DEV-01 (9.7.1) are lower. WEB-03 is exactly 9.9.0, so it is fixed. WEB-01 (9.10.2) and LIB-APP (9.10.0) are newer, because 10 is greater than 9, even though 9.10 looks smaller as a decimal."
+    },
+    {
+      "id": "t2",
+      "prompt": "Which single host is affected by DEMO-2026-0002?",
+      "type": "text",
+      "accept": [
+        "VPN-01",
+        "VPN01"
+      ],
+      "points": 10,
+      "hint": "Two hosts run the product. Compare both with the fixed version.",
+      "explanation": "VPN-01 runs Gatelight VPN 5.2.1, below 5.2.3. VPN-02 is already at 5.2.3. A version match shows the host is likely to be vulnerable; it does not show that anyone has used the weakness against it."
+    },
+    {
+      "id": "t3",
+      "prompt": "DEMO-2026-0005 is rated Critical 9.1. What action does MAIL-01 need for it?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Emergency patching within 48 hours, because it is internet-facing"
+        },
+        {
+          "id": "b",
+          "text": "Shut the mail relay down until next month"
+        },
+        {
+          "id": "c",
+          "text": "None: version 2.7.5 already includes the fix"
+        },
+        {
+          "id": "d",
+          "text": "Patch within 30 days"
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "points": 10,
+      "hint": "Read the phrase 'lower than' in the scenario again.",
+      "explanation": "MAIL-01 runs 2.7.5 and the advisory is fixed in 2.7.5, so it is not affected. Severity matters only when the product and version match. A quick check that the update was fully applied, including any restart, is still good practice."
+    },
+    {
+      "id": "t4",
+      "prompt": "Which two hosts must be patched within 48 hours under the policy? Select all that apply.",
+      "type": "multi",
+      "options": [
+        {
+          "id": "a",
+          "text": "DB-01"
+        },
+        {
+          "id": "b",
+          "text": "VPN-01"
+        },
+        {
+          "id": "c",
+          "text": "KIOSK-01"
+        },
+        {
+          "id": "d",
+          "text": "WEB-02"
+        },
+        {
+          "id": "e",
+          "text": "DEV-01"
+        },
+        {
+          "id": "f",
+          "text": "WEB-01"
+        }
+      ],
+      "answer": [
+        "b",
+        "d"
+      ],
+      "points": 10,
+      "hint": "Three conditions must all be true: exposure, severity and exploitation.",
+      "explanation": "WEB-02 is internet-facing with DEMO-2026-0001 (critical, exploited), and VPN-01 is internet-facing with DEMO-2026-0002 (high, exploited). DEV-01 and KIOSK-01 are internal. DB-01 is internal and DEMO-2026-0003 is not reported as exploited. WEB-01 is affected only by the low-rated DEMO-2026-0011."
+    },
+    {
+      "id": "t5",
+      "prompt": "Which advisory ID applies to DB-01?",
+      "type": "text",
+      "accept": [
+        "DEMO-2026-0003",
+        "0003",
+        "2026-0003"
+      ],
+      "points": 10,
+      "hint": "Check the major version note in each database advisory.",
+      "explanation": "DB-01 runs 14.6, below 14.10, and DEMO-2026-0003 applies to 14.x. DEMO-2026-0009 covers 13.x only. DB-02 at 14.11 is fixed. Patching after approval on 23 November is still inside the 14-day limit, which ends on 30 November."
+    },
+    {
+      "id": "t6",
+      "prompt": "What is the best plan for VPN-01 tonight?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Leave it until DB-01 is approved so that everything is done together"
+        },
+        {
+          "id": "b",
+          "text": "Move remote staff to VPN-02, update VPN-01, then review its sign-in logs"
+        },
+        {
+          "id": "c",
+          "text": "Disable VPN-02 because it is the same product"
+        },
+        {
+          "id": "d",
+          "text": "Accept the risk for this month, because a VPN is itself a security product"
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "points": 10,
+      "hint": "The operations notes describe a tested way to avoid disruption.",
+      "explanation": "VPN-02 is already fixed and its failover was tested on 9 November. As DEMO-2026-0002 is a sign-in bypass reported as exploited, reviewing VPN-01's logs is a sensible extra. Patching closes the weakness but does not tell you whether it was used earlier."
+    },
+    {
+      "id": "t7",
+      "prompt": "Which statement about coverage is correct?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Every device in the organisation has been checked"
+        },
+        {
+          "id": "b",
+          "text": "No device in the organisation runs Quillmark Editor, so DEMO-2026-0010 can be closed"
+        },
+        {
+          "id": "c",
+          "text": "All test systems can be ignored"
+        },
+        {
+          "id": "d",
+          "text": "Laptops are not in this inventory, so DEMO-2026-0010 cannot be ruled out"
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "points": 10,
+      "hint": "Read the last operations note and look for an advisory with no matching row.",
+      "explanation": "No inventory row lists Quillmark Editor, but the notes say the scanner does not cover laptops, which is where an editor would usually be installed. Absence from the list is not proof of absence. That advisory is critical and exploited, so check laptops promptly."
+    }
+  ],
+  "feedback": {
+    "pass": "Good judgement. You matched versions accurately and used exposure and exploitation to choose tonight's work.",
+    "retry": "Rewrite versions as separate whole numbers, such as 9, 10, 2. Then test each host against the three parts of the 48-hour rule."
+  },
+  "further": [
+    {
+      "path": "cyber-essentials",
+      "label": "Security update management"
+    },
+    {
+      "path": "security-plus",
+      "label": "Vulnerability management"
+    },
+    {
+      "path": "governance-risk-compliance",
+      "label": "Risk-based prioritisation"
+    }
+  ]
+}

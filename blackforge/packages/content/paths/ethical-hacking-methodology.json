@@ -1,0 +1,361 @@
+{
+  "slug": "ethical-hacking-methodology",
+  "title": "Ethical Hacking Methodology",
+  "summary": "Plan, run and report authorised security testing professionally, with the emphasis on permission, scope, safety and clear findings.",
+  "domain": "Defence",
+  "level": "intermediate",
+  "order": 19,
+  "certification": null,
+  "disclaimer": null,
+  "prerequisites": [
+    "networking-fundamentals",
+    "governance-risk-compliance"
+  ],
+  "lessons": [
+    {
+      "slug": "authorisation",
+      "title": "Authorisation: the line between testing and crime",
+      "minutes": 13,
+      "xp": 45,
+      "objectives": [
+        "Explain why written permission is essential",
+        "Check that the person giving permission has the authority",
+        "Recognise when permission does not cover something"
+      ],
+      "body": "## Permission is the profession\n\nThe same action can be a paid service or a criminal offence. What separates them is authorisation. In the United Kingdom, the Computer Misuse Act 1990 makes unauthorised access to computer material an offence. It does not matter that you meant well, caused no damage or planned to report the flaw. Other countries have similar laws, and testing across borders may involve more than one. This lesson is general information and not legal advice.\n\n\"My manager said it was fine\" is not enough. Get it in writing, from somebody with the authority to give it, before you send a single packet.\n\n## What the document must say\n\n```text\nAUTHORISATION TO CONDUCT SECURITY TESTING\nClient:        Northmoor Ltd   Signed by: Chief Operating Officer\nTester:        Fernhill Security Ltd (named staff: listed in Annex 1)\nSystems:       portal.example.com (198.51.100.20); 10.40.0.0/24\nExcluded:      10.40.0.9 (payment system); all third-party services\nPeriod:        2026-09-07 09:00 to 2026-09-18 17:00, UK time\nPermitted:     Vulnerability identification and controlled validation\nNot permitted: Denial of service, contact with staff, data removal\nSource:        Tests will come from 203.0.113.60\nContact 24h:   Name and phone on both sides\n```\n\nCarry a copy during physical or on-site work.\n\n## Does the signatory own it?\n\nClients often authorise things that are not theirs. Check each target.\n\n| Asset | Who else must agree |\n|---|---|\n| Server in the client's own data centre | Usually nobody |\n| Virtual machine in a public cloud | Follow the provider's published testing rules |\n| Shared web hosting | The hosting company |\n| SaaS product | The vendor; the client's subscription gives no right to test |\n| Office building with several tenants | The landlord, for physical tests |\n\nAn IP address may also have been reassigned since the client made the list. Confirm ownership before you start. Testing a stranger's server because of a typing error is still testing without permission.\n\n## Bug bounties\n\nA published programme is permission too, but only on its own terms. Read the scope and the prohibited methods. If there is no programme, finding an open door does not entitle you to walk in. Report what you noticed, without exploring further.",
+      "flashcards": [
+        {
+          "front": "What separates a penetration test from a criminal offence?",
+          "back": "Prior authorisation from someone entitled to give it, and staying within its limits."
+        },
+        {
+          "front": "Can a client authorise tests of a SaaS product that it subscribes to?",
+          "back": "No. The vendor's permission is needed."
+        },
+        {
+          "front": "Why confirm IP address ownership before testing?",
+          "back": "Addresses may be mistyped or reassigned, and testing a third party would be unauthorised."
+        },
+        {
+          "front": "Is a bug bounty programme unlimited permission?",
+          "back": "No. It covers only the listed targets and methods."
+        }
+      ],
+      "questions": [
+        {
+          "slug": "signatory",
+          "type": "single",
+          "prompt": "Who is the best person to authorise testing of a company's internal network?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The network engineer who asked for the test"
+            },
+            {
+              "id": "b",
+              "text": "The tester's own manager"
+            },
+            {
+              "id": "c",
+              "text": "Any employee with an administrator password"
+            },
+            {
+              "id": "d",
+              "text": "A director with documented responsibility for those systems"
+            }
+          ],
+          "answer": [
+            "d"
+          ],
+          "explanation": "Authorisation needs authority over the asset. The engineer knows the systems best and is the natural contact, but technical access is not the same as the right to consent for the company."
+        },
+        {
+          "slug": "extra-target",
+          "type": "scenario",
+          "prompt": "On day three you discover that the client's portal sends data to an application run by another company. It looks weak. The client's project manager says by phone, \"Have a look at that one as well\". What do you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Test it, since the client has approved it"
+            },
+            {
+              "id": "b",
+              "text": "Leave it alone until its owner gives written permission"
+            },
+            {
+              "id": "c",
+              "text": "Run only a light scan, as that does no harm"
+            },
+            {
+              "id": "d",
+              "text": "Test it, but leave the results out of the report"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation": "The client cannot consent for another company, and a phone call does not extend a written scope anyway. A \"light scan\" is the usual compromise, but it is still unauthorised. Report the dependency as an observation."
+        },
+        {
+          "slug": "authorisation-parts",
+          "type": "multi",
+          "prompt": "Which items must the written authorisation include?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The start and end of the testing period"
+            },
+            {
+              "id": "b",
+              "text": "An emergency contact on both sides"
+            },
+            {
+              "id": "c",
+              "text": "The systems that may be tested"
+            },
+            {
+              "id": "d",
+              "text": "A guarantee that vulnerabilities will be found"
+            }
+          ],
+          "answer": [
+            "a",
+            "b",
+            "c"
+          ],
+          "explanation": "Targets, dates and contacts define the limits and make it possible to stop safely. No honest tester can guarantee findings; a clean result is a valid outcome."
+        }
+      ]
+    },
+    {
+      "slug": "scoping",
+      "title": "Scoping and rules of engagement",
+      "minutes": 14,
+      "xp": 50,
+      "objectives": [
+        "Turn a vague request into a testable scope",
+        "Set limits and stop conditions",
+        "Handle events that no one planned for"
+      ],
+      "body": "## \"Please hack us\"\n\nA request like this hides several different needs. Ask what decision the result will support.\n\n| The client says | They may need |\n|---|---|\n| \"We need a pen test for a customer\" | A defined test of one product, with a summary they can share |\n| \"Are we patched?\" | A vulnerability assessment |\n| \"Would we notice an attack?\" | An exercise that measures detection and response |\n| \"We have never tested anything\" | A review of basics first; a test would only list the obvious |\n\nSelling a sophisticated exercise to an organisation without basic patching wastes its money.\n\nThen agree how much the testers will know. Giving them documents and test accounts normally finds *more* in the same time. A test with no information spends paid days rediscovering what the client could have told you.\n\n## Rules of engagement\n\n```text\nHours:         Weekdays 08:00-18:00; no testing 28-30 Sept (month-end)\nAccounts:      2 test users + 1 test admin, created and removed by client\nRate limit:    Automated tools limited to 10 requests/second on the portal\nData:          Record the minimum needed as proof; never copy real records\nCritical find: Phone the client contact within 1 hour, then confirm in writing\nSTOP IF:       service slows or fails | signs of a real intruder |\n               personal data exposed beyond the proof needed | client asks\nClean-up:      Tester lists every account, file and setting changed\nStorage:       Encrypted; deleted 90 days after the final report\n```\n\nDecide who inside the client knows about the test. If the monitoring team is not told, name one person who can confirm, at any hour, that the activity is yours. Otherwise a real attack might be dismissed as \"probably the testers\".\n\n## The unexpected\n\n**Production falls over.** Stop, phone, and hand over exact times and actions. Your log will show whether you were the cause. Hiding it for an hour does more damage than the outage.\n\n**You find a real intruder.** Stop testing in that area so that you do not destroy evidence, and call the contact. Do not investigate unless you are asked to.\n\n**You find something illegal.** Do not copy or share it. Stop, and take legal advice at once. Agree in the contract how such discoveries will be handled.\n\n**The scope is wrong.** Pause and amend it in writing.",
+      "flashcards": [
+        {
+          "front": "What question should open a scoping meeting?",
+          "back": "Which decision will the result of this test support?"
+        },
+        {
+          "front": "Why provide testers with accounts and documents?",
+          "back": "They find more in the same time, instead of paying to rediscover known facts."
+        },
+        {
+          "front": "What should you do if you discover a real intruder?",
+          "back": "Stop testing in that area, preserve evidence and call the agreed contact immediately."
+        },
+        {
+          "front": "Name three sensible stop conditions.",
+          "back": "Service degradation, signs of a real intrusion, and exposure of personal data beyond the proof needed."
+        }
+      ],
+      "questions": [
+        {
+          "slug": "right-service",
+          "type": "single",
+          "prompt": "A client wants to know whether its monitoring team would notice an intruder. Which engagement fits?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A vulnerability scan with a list of missing patches"
+            },
+            {
+              "id": "b",
+              "text": "A review of the password policy"
+            },
+            {
+              "id": "c",
+              "text": "An exercise that measures detection and response"
+            },
+            {
+              "id": "d",
+              "text": "A certification audit"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation": "The question concerns people and processes that notice. A scan is cheaper and often sold as a \"test\", but shows weaknesses and says nothing about whether anyone would see them used."
+        },
+        {
+          "slug": "outage",
+          "type": "scenario",
+          "prompt": "Twenty minutes after you start an authorised scan, the client's booking system stops responding. You are not sure that you caused it. What do you do first?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Finish the scan quickly, then check the system"
+            },
+            {
+              "id": "b",
+              "text": "Check your logs in detail before you tell anyone"
+            },
+            {
+              "id": "c",
+              "text": "Restart the booking system yourself"
+            },
+            {
+              "id": "d",
+              "text": "Stop the scan and phone the emergency contact"
+            }
+          ],
+          "answer": [
+            "d"
+          ],
+          "explanation": "Stop, then tell. Checking the logs first feels responsible, and you will need them, but every minute counts for the people trying to restore service. Restarting a client's system goes beyond your authority."
+        },
+        {
+          "slug": "rules-content",
+          "type": "multi",
+          "prompt": "Which belong in the rules of engagement?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Periods when testing is not allowed"
+            },
+            {
+              "id": "b",
+              "text": "A list of colleagues whom the client dislikes"
+            },
+            {
+              "id": "c",
+              "text": "How test data will be stored and deleted"
+            },
+            {
+              "id": "d",
+              "text": "How quickly critical findings must be reported"
+            }
+          ],
+          "answer": [
+            "a",
+            "c",
+            "d"
+          ],
+          "explanation": "Reporting times, data handling and blackout periods prevent predictable disputes. Personal opinions have no place in a contract document, and testing staff needs clear agreement and care."
+        }
+      ]
+    },
+    {
+      "slug": "methodology-and-reporting",
+      "title": "Method, evidence and the report",
+      "minutes": 14,
+      "xp": 55,
+      "objectives": [
+        "Describe the phases of a structured test",
+        "Rate findings by consequence in context",
+        "Write a finding that leads to a fix"
+      ],
+      "body": "## Why follow a method\n\nA method makes your coverage repeatable, and lets you say what you did **not** test. Published guides such as the OWASP Web Security Testing Guide, NIST SP 800-115 and the PTES are good starting points. Most follow a similar path:\n\n1. **Plan**: authorisation, scope, rules.\n2. **Understand**: map the systems in scope and how they are used.\n3. **Identify**: look for weaknesses with tools and by hand.\n4. **Validate**: confirm that a finding is real, with the least intrusive proof.\n5. **Report**, clean up and retest.\n\nValidation needs restraint. Once you have shown that one test account can view another test account's invoice, the point is proved. Opening real customers' invoices adds nothing except harm. Scanner output is a list of suspicions, and passing it on unchecked is not a penetration test.\n\nKeep a log with times, source address, target and action. If the client's team sees something odd at 14:07, you can answer in a minute.\n\n## A finding that gets fixed\n\n```text\nF-03  Users can view other customers' invoices            Severity: High\nAffected   portal.example.com, invoice download\nWhat       The server checks that a user is signed in, but not that the\n           invoice belongs to them.\nEvidence   Test user A opened an invoice created by test user B\n           (screenshot 4, 2026-09-09 10:32Z). No real data was viewed.\nImpact     Any customer could read names, addresses and prices of others.\n           Likely to be a reportable personal data breach if misused.\nFix        Check ownership on the server for every invoice request.\n           Unpredictable invoice numbers alone are not sufficient.\nRetest     User A receives \"not found\" for B's invoices.\n```\n\n## Rate it in context\n\nStart with a score such as CVSS, then explain what is different here. The same flaw matters more on a public portal than on an isolated test server. If you change a rating, state why. Do not inflate severity to look productive; the client will stop believing the real ones.\n\n## Two readers\n\nThe executive summary is for someone who will read one page. Give the overall position, the two or three risks that matter to the business, and the decisions needed. Leave out tool names. The technical section is for the person who must reproduce and correct the problem.\n\nAlso state limitations, and what was done well. Send the report encrypted: it is a map of the client's weaknesses.",
+      "flashcards": [
+        {
+          "front": "Why use a published testing methodology?",
+          "back": "It makes coverage repeatable, and lets you state clearly what was and was not tested."
+        },
+        {
+          "front": "How much proof should validation collect?",
+          "back": "The minimum that shows the issue is real, using test accounts where possible."
+        },
+        {
+          "front": "What parts does a good finding contain?",
+          "back": "Affected asset, description, evidence, impact, fix and how to retest."
+        },
+        {
+          "front": "What belongs in an executive summary?",
+          "back": "Overall position, the main business risks and the decisions needed, without tool detail."
+        }
+      ],
+      "questions": [
+        {
+          "slug": "enough-proof",
+          "type": "single",
+          "prompt": "You confirm with two test accounts that one user can open another's documents. What should you do next?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Record the evidence and move on"
+            },
+            {
+              "id": "b",
+              "text": "Download a sample of real customer documents to show the scale"
+            },
+            {
+              "id": "c",
+              "text": "Try every document number to count those affected"
+            },
+            {
+              "id": "d",
+              "text": "Change a document to prove that writing is possible"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation": "The flaw is proved. Showing scale with real data looks persuasive in a report, but exposes personal data for no gain; estimate the scale from the design instead. Modifying data needs explicit permission."
+        },
+        {
+          "slug": "client-pressure",
+          "type": "scenario",
+          "prompt": "Before the final report, the client asks you to remove a high-severity finding, because a customer will read the document. What is the professional answer?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Remove it, because the client pays for the report"
+            },
+            {
+              "id": "b",
+              "text": "Lower it to informational without comment"
+            },
+            {
+              "id": "c",
+              "text": "Keep the finding, and offer a retest or a separate summary letter"
+            },
+            {
+              "id": "d",
+              "text": "Send the full report to the customer yourself"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation": "The record must remain accurate, but you can help: a retest after the fix, or an agreed summary that is truthful. Quietly lowering the rating appears diplomatic and is misleading in the same way. The report is confidential to the client."
+        },
+        {
+          "slug": "finding-quality",
+          "type": "multi",
+          "prompt": "Which features make a finding more useful to the team that must fix it?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Steps and evidence that let them reproduce it"
+            },
+            {
+              "id": "b",
+              "text": "A fix that deals with the cause"
+            },
+            {
+              "id": "c",
+              "text": "The longest possible list of tool output"
+            },
+            {
+              "id": "d",
+              "text": "A clear test for success"
+            }
+          ],
+          "answer": [
+            "a",
+            "b",
+            "d"
+          ],
+          "explanation": "Reproduction, cause and a retest criterion lead to a real correction. Pages of raw output look thorough, but bury the one line that matters."
+        }
+      ]
+    }
+  ]
+}

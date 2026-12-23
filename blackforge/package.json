@@ -1,0 +1,13 @@
+{
+  "name": "blackforge",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@10.28.0",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev": "bash scripts/dev.sh",
+    "test": "pnpm -r --parallel test",
+    "typecheck": "pnpm -r --parallel typecheck",
+    "build": "pnpm --filter @blackforge/web build"
+  }
+}

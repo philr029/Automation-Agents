@@ -1,0 +1,649 @@
+{
+  "slug": "network-capture-analysis",
+  "title": "Network capture analysis",
+  "summary": "Read packet and conversation summaries to identify a port scan and an unsafe management session.",
+  "topic": "Network",
+  "level": "intermediate",
+  "minutes": 35,
+  "xp": 160,
+  "order": 8,
+  "scenario": "**Fernhill College** mirrored one hour of traffic from its server and staff switches on 14 October 2026 after a user reported a \"slow intranet\".\n\nYou have a 30-packet excerpt, a summary of the hour's conversations and the network team's asset list. Packet times are seconds from the start of the excerpt.\n\nThere are two things worth raising, and neither is necessarily the cause of the slowness. Read the TCP flags carefully.",
+  "objectives": [
+    "Recognise a completed TCP handshake",
+    "Work out port state from the replies to a scan",
+    "Identify a protocol that exposes credentials",
+    "Use asset records to explain large or noisy flows"
+  ],
+  "evidence": [
+    {
+      "id": "packets",
+      "title": "Packet excerpt",
+      "kind": "table",
+      "columns": [
+        "#",
+        "Time (s)",
+        "Source",
+        "Destination",
+        "Protocol",
+        "Length",
+        "Info"
+      ],
+      "rows": [
+        [
+          "1",
+          "0.000",
+          "10.40.6.31",
+          "10.40.1.53",
+          "DNS",
+          "78",
+          "Query A intranet.fernhill.example"
+        ],
+        [
+          "2",
+          "0.004",
+          "10.40.1.53",
+          "10.40.6.31",
+          "DNS",
+          "94",
+          "Response A 10.40.2.30"
+        ],
+        [
+          "3",
+          "0.006",
+          "10.40.6.31",
+          "10.40.2.30",
+          "TCP",
+          "66",
+          "51544 > 443 [SYN]"
+        ],
+        [
+          "4",
+          "0.007",
+          "10.40.2.30",
+          "10.40.6.31",
+          "TCP",
+          "66",
+          "443 > 51544 [SYN, ACK]"
+        ],
+        [
+          "5",
+          "0.007",
+          "10.40.6.31",
+          "10.40.2.30",
+          "TCP",
+          "60",
+          "51544 > 443 [ACK]"
+        ],
+        [
+          "6",
+          "0.011",
+          "10.40.6.31",
+          "10.40.2.30",
+          "TLSv1.3",
+          "571",
+          "Client Hello (SNI=intranet.fernhill.example)"
+        ],
+        [
+          "7",
+          "4.120",
+          "10.40.6.88",
+          "10.40.2.10",
+          "TCP",
+          "60",
+          "40112 > 21 [SYN]"
+        ],
+        [
+          "8",
+          "4.121",
+          "10.40.2.10",
+          "10.40.6.88",
+          "TCP",
+          "60",
+          "21 > 40112 [RST, ACK]"
+        ],
+        [
+          "9",
+          "4.131",
+          "10.40.6.88",
+          "10.40.2.10",
+          "TCP",
+          "60",
+          "40113 > 22 [SYN]"
+        ],
+        [
+          "10",
+          "4.132",
+          "10.40.2.10",
+          "10.40.6.88",
+          "TCP",
+          "66",
+          "22 > 40113 [SYN, ACK]"
+        ],
+        [
+          "11",
+          "4.133",
+          "10.40.6.88",
+          "10.40.2.10",
+          "TCP",
+          "60",
+          "40113 > 22 [RST]"
+        ],
+        [
+          "12",
+          "4.142",
+          "10.40.6.88",
+          "10.40.2.10",
+          "TCP",
+          "60",
+          "40114 > 23 [SYN]"
+        ],
+        [
+          "13",
+          "4.143",
+          "10.40.2.10",
+          "10.40.6.88",
+          "TCP",
+          "60",
+          "23 > 40114 [RST, ACK]"
+        ],
+        [
+          "14",
+          "4.153",
+          "10.40.6.88",
+          "10.40.2.10",
+          "TCP",
+          "60",
+          "40115 > 80 [SYN]"
+        ],
+        [
+          "15",
+          "4.154",
+          "10.40.2.10",
+          "10.40.6.88",
+          "TCP",
+          "60",
+          "80 > 40115 [RST, ACK]"
+        ],
+        [
+          "16",
+          "4.164",
+          "10.40.6.88",
+          "10.40.2.10",
+          "TCP",
+          "60",
+          "40116 > 445 [SYN]"
+        ],
+        [
+          "17",
+          "4.165",
+          "10.40.2.10",
+          "10.40.6.88",
+          "TCP",
+          "66",
+          "445 > 40116 [SYN, ACK]"
+        ],
+        [
+          "18",
+          "4.166",
+          "10.40.6.88",
+          "10.40.2.10",
+          "TCP",
+          "60",
+          "40116 > 445 [RST]"
+        ],
+        [
+          "19",
+          "4.175",
+          "10.40.6.88",
+          "10.40.2.10",
+          "TCP",
+          "60",
+          "40117 > 3389 [SYN]"
+        ],
+        [
+          "20",
+          "7.176",
+          "10.40.6.88",
+          "10.40.2.10",
+          "TCP",
+          "60",
+          "40117 > 3389 [SYN] (retransmission, no reply seen)"
+        ],
+        [
+          "21",
+          "7.190",
+          "10.40.6.88",
+          "10.40.2.10",
+          "TCP",
+          "60",
+          "40118 > 8080 [SYN]"
+        ],
+        [
+          "22",
+          "7.191",
+          "10.40.2.10",
+          "10.40.6.88",
+          "TCP",
+          "66",
+          "8080 > 40118 [SYN, ACK]"
+        ],
+        [
+          "23",
+          "7.192",
+          "10.40.6.88",
+          "10.40.2.10",
+          "TCP",
+          "60",
+          "40118 > 8080 [RST]"
+        ],
+        [
+          "24",
+          "12.400",
+          "10.40.6.45",
+          "10.40.1.2",
+          "TCP",
+          "66",
+          "49820 > 23 [SYN]"
+        ],
+        [
+          "25",
+          "12.401",
+          "10.40.1.2",
+          "10.40.6.45",
+          "TCP",
+          "66",
+          "23 > 49820 [SYN, ACK]"
+        ],
+        [
+          "26",
+          "12.402",
+          "10.40.6.45",
+          "10.40.1.2",
+          "TCP",
+          "60",
+          "49820 > 23 [ACK]"
+        ],
+        [
+          "27",
+          "12.460",
+          "10.40.1.2",
+          "10.40.6.45",
+          "TELNET",
+          "74",
+          "Data: \"Username: \""
+        ],
+        [
+          "28",
+          "14.018",
+          "10.40.6.45",
+          "10.40.1.2",
+          "TELNET",
+          "67",
+          "Data: \"netadmin\""
+        ],
+        [
+          "29",
+          "14.050",
+          "10.40.1.2",
+          "10.40.6.45",
+          "TELNET",
+          "70",
+          "Data: \"Password: \""
+        ],
+        [
+          "30",
+          "16.733",
+          "10.40.6.45",
+          "10.40.1.2",
+          "TELNET",
+          "69",
+          "Data: [readable in capture, removed for this lab]"
+        ]
+      ]
+    },
+    {
+      "id": "flows",
+      "title": "Conversation summary for the full hour",
+      "kind": "table",
+      "columns": [
+        "#",
+        "Client",
+        "Server",
+        "Port",
+        "Application",
+        "MB from client",
+        "MB from server",
+        "Duration (s)"
+      ],
+      "rows": [
+        [
+          "1",
+          "10.40.6.31",
+          "10.40.2.30",
+          "tcp/443",
+          "TLSv1.3",
+          "2.1",
+          "18.4",
+          "412"
+        ],
+        [
+          "2",
+          "10.40.6.45",
+          "10.40.1.2",
+          "tcp/23",
+          "Telnet",
+          "0.01",
+          "0.06",
+          "96"
+        ],
+        [
+          "3",
+          "10.40.6.88",
+          "10.40.2.10",
+          "tcp/many",
+          "-",
+          "0.001",
+          "0.001",
+          "3"
+        ],
+        [
+          "4",
+          "10.40.2.50",
+          "203.0.113.90",
+          "tcp/443",
+          "TLSv1.2",
+          "18,240",
+          "22",
+          "3,310"
+        ],
+        [
+          "5",
+          "10.40.6.52",
+          "198.51.100.21",
+          "tcp/443",
+          "TLSv1.3",
+          "14.2",
+          "940",
+          "1,802"
+        ],
+        [
+          "6",
+          "10.40.6.60",
+          "192.0.2.123",
+          "udp/123",
+          "NTP",
+          "0.001",
+          "0.001",
+          "1"
+        ],
+        [
+          "7",
+          "10.40.6.71",
+          "198.51.100.88",
+          "tcp/443",
+          "TLSv1.3",
+          "640",
+          "9.5",
+          "1,240"
+        ],
+        [
+          "8",
+          "10.40.9.5",
+          "10.40.2.0/24",
+          "tcp/many",
+          "-",
+          "5.5",
+          "3.1",
+          "1,500"
+        ],
+        [
+          "9",
+          "10.40.6.31",
+          "10.40.1.53",
+          "udp/53",
+          "DNS",
+          "0.02",
+          "0.05",
+          "3,600"
+        ],
+        [
+          "10",
+          "10.40.6.52",
+          "10.40.2.21",
+          "tcp/445",
+          "SMB3 (encrypted)",
+          "88",
+          "214",
+          "2,700"
+        ],
+        [
+          "11",
+          "10.40.6.60",
+          "10.40.2.60",
+          "tcp/9100",
+          "Printing",
+          "12",
+          "0.2",
+          "40"
+        ],
+        [
+          "12",
+          "10.40.2.10",
+          "10.40.2.40",
+          "tcp/5432",
+          "TLSv1.2",
+          "33",
+          "71",
+          "3,600"
+        ]
+      ]
+    },
+    {
+      "id": "assets",
+      "title": "Asset list",
+      "kind": "text",
+      "language": "text",
+      "content": "10.40.1.2     Core switch SW-CORE-1. Management: SSH enabled, Telnet\n              \"to be disabled\" since March 2026\n10.40.1.53    Internal DNS server\n10.40.2.10    Student records application server\n10.40.2.21    File server\n10.40.2.30    Intranet\n10.40.2.40    Records database\n10.40.2.50    Backup server, hourly offsite copy to 203.0.113.90\n10.40.2.60    Print server\n10.40.6.31    Staff PC, admissions\n10.40.6.45    Network engineer's PC\n10.40.6.52    Staff PC, library\n10.40.6.60    Reception PC\n10.40.6.71    Media studio PC, uploads to video host 198.51.100.88\n10.40.6.88    NOT REGISTERED. DHCP lease first issued today at 13:02\n10.40.9.5     Approved vulnerability scanner"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "prompt": "Which source address is probing a series of ports on the student records server in the packet excerpt?",
+      "type": "text",
+      "accept": [
+        "10.40.6.88"
+      ],
+      "points": 10,
+      "hint": "Look for one client port going up by one each time while the destination port changes.",
+      "explanation": "Packets 7 to 23 show 10.40.6.88 contacting ports 21, 22, 23, 80, 445, 3389 and 8080 on 10.40.2.10. The asset list says it is not registered. The approved scanner is 10.40.9.5, which does not appear in the excerpt. An unregistered device is not automatically malicious, so find it and ask."
+    },
+    {
+      "id": "t2",
+      "prompt": "Which ports on 10.40.2.10 are shown to be **open** by the replies? Select all that apply.",
+      "type": "multi",
+      "options": [
+        {
+          "id": "a",
+          "text": "21"
+        },
+        {
+          "id": "b",
+          "text": "22"
+        },
+        {
+          "id": "c",
+          "text": "23"
+        },
+        {
+          "id": "d",
+          "text": "445"
+        },
+        {
+          "id": "e",
+          "text": "3389"
+        },
+        {
+          "id": "f",
+          "text": "8080"
+        }
+      ],
+      "answer": [
+        "b",
+        "d",
+        "f"
+      ],
+      "points": 10,
+      "hint": "Two different flag combinations come back from the server. Which one means 'yes, continue'?",
+      "explanation": "SYN, ACK replies come from port 22 (packet 10), 445 (packet 17) and 8080 (packet 22). Ports 21, 23 and 80 replied RST, ACK, meaning closed. Port 3389 did not reply at all."
+    },
+    {
+      "id": "t3",
+      "prompt": "What do packets 19 and 20 suggest about port 3389?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "It is probably filtered, because no reply was captured"
+        },
+        {
+          "id": "b",
+          "text": "It is closed, because the server answered both attempts with a reset"
+        },
+        {
+          "id": "c",
+          "text": "It is open, because the client tried twice"
+        },
+        {
+          "id": "d",
+          "text": "Remote Desktop was used successfully"
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "points": 10,
+      "hint": "Compare it with a port that returned RST, ACK. What is missing here?",
+      "explanation": "Packet 20 is marked 'retransmission, no reply seen'. A firewall silently dropping packets is the usual explanation. It is not certain: the reply could have been lost, or taken a path the mirror port did not see."
+    },
+    {
+      "id": "t4",
+      "prompt": "Which packets show a complete TCP handshake?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Packets 3, 4 and 5"
+        },
+        {
+          "id": "b",
+          "text": "Packets 7 and 8"
+        },
+        {
+          "id": "c",
+          "text": "Packets 10 and 11"
+        },
+        {
+          "id": "d",
+          "text": "Packets 19 and 20"
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "points": 10,
+      "hint": "You need SYN, then SYN, ACK, then one more flag from the client.",
+      "explanation": "Packets 3 to 5 are SYN, SYN-ACK and ACK between 10.40.6.31 and the intranet, followed by a TLS Client Hello in packet 6. In packet 11 the scanner sends RST rather than ACK, so that connection was never completed."
+    },
+    {
+      "id": "t5",
+      "prompt": "Which protocol in the capture exposes an administrator's credentials to anybody who can see the traffic?",
+      "type": "text",
+      "accept": [
+        "Telnet",
+        "tcp/23",
+        "port 23",
+        "23"
+      ],
+      "points": 10,
+      "hint": "Find a session where the login prompts are readable in the Info column.",
+      "explanation": "Packets 27 to 30 show the Telnet login to 10.40.1.2 in clear text, including the username netadmin; the password was removed only for this lab. SSH is already enabled on that switch. Change the password and disable Telnet. The capture shows exposure, not that somebody else intercepted it."
+    },
+    {
+      "id": "t6",
+      "prompt": "The largest flow sends 18,240 MB to 203.0.113.90. What is the best assessment?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Data theft: any outbound flow of more than 10 GB in an hour is malicious"
+        },
+        {
+          "id": "b",
+          "text": "Expected: it is the backup server's documented offsite copy"
+        },
+        {
+          "id": "c",
+          "text": "A denial of service attack on the college"
+        },
+        {
+          "id": "d",
+          "text": "Caused by the unregistered device"
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "points": 10,
+      "hint": "Look up both ends of the conversation.",
+      "explanation": "The client is 10.40.2.50, and the asset list describes an hourly offsite copy to exactly that address. It may be worth checking whether it contributes to the slowness, but these totals do not prove that. Confirm the backup job's log if the size looks unusual."
+    },
+    {
+      "id": "t7",
+      "prompt": "Which conclusion about 10.40.6.88 is justified?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "It broke into the student records system over SMB, because port 445 answered with SYN, ACK"
+        },
+        {
+          "id": "b",
+          "text": "It is a student's laptop"
+        },
+        {
+          "id": "c",
+          "text": "It ran a short port scan; the excerpt shows no completed connection or login"
+        },
+        {
+          "id": "d",
+          "text": "It is responsible for the slow intranet"
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "points": 10,
+      "hint": "After each SYN, ACK, what did this device send next?",
+      "explanation": "Packets 10 to 11 show the pattern: open reply, then an immediate reset. The hour's summary shows only 0.001 MB sent over 3 seconds. Nothing here identifies the owner. Next steps are to trace the switch port, isolate the device if it cannot be explained, and check the server's own logs."
+    }
+  ],
+  "feedback": {
+    "pass": "Very good. You read port states from flags and used the asset list before raising concerns.",
+    "retry": "Follow one client port number at a time and note the reply flags. SYN, ACK means open; RST, ACK means closed; silence needs caution."
+  },
+  "further": [
+    {
+      "path": "networking-fundamentals",
+      "label": "TCP handshakes and ports"
+    },
+    {
+      "path": "ethical-hacking-methodology",
+      "label": "How authorised scanning works"
+    },
+    {
+      "path": "soc-analysis",
+      "label": "Network evidence in triage"
+    }
+  ]
+}

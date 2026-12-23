@@ -1,0 +1,359 @@
+{
+  "slug": "microsoft-ms-102",
+  "title": "MS-102 Study Companion: Microsoft 365 Administration",
+  "summary": "Run a Microsoft 365 tenant: domains and mail authentication, directory synchronisation, and protection and retention of data.",
+  "domain": "Certification",
+  "level": "advanced",
+  "order": 10,
+  "certification": "Exam MS-102: Microsoft 365 Administrator",
+  "disclaimer": "This is independent, original study material. It is not affiliated with, endorsed by or approved by Microsoft, and it contains no real exam questions. Objectives, versions and availability change, so check Microsoft's current published exam objectives before you book or plan your revision. Microsoft's study guide lists this exam as retired on 30 November 2026. The skills remain useful for administrators, but check Microsoft's site for current certification options.",
+  "prerequisites": [
+    "microsoft-entra-id",
+    "powershell-administration"
+  ],
+  "lessons": [
+    {
+      "slug": "tenant-and-mail",
+      "title": "Domains, mail authentication and delegated administration",
+      "minutes": 14,
+      "xp": 50,
+      "objectives": [
+        "Publish the DNS records a mail domain needs",
+        "Interpret SPF, DKIM and DMARC results together",
+        "Delegate administration with limited scope"
+      ],
+      "body": "## Three records, three questions\n\n| Record | Question it answers | Common mistake |\n|---|---|---|\n| SPF | May this server send for the envelope domain? | Two SPF records, or more than ten DNS lookups |\n| DKIM | Was the message signed by this domain and left unaltered? | Never enabled for the custom domain |\n| DMARC | Does the visible From domain match, and what if not? | Left at `p=none` for ever |\n\n```text\nexample.com.         TXT \"v=spf1 include:spf.protection.outlook.com ip4:192.0.2.25 -all\"\n_dmarc.example.com.  TXT \"v=DMARC1; p=quarantine; rua=mailto:dmarc@example.com\"\n```\n\nSPF checks the *envelope* sender, which users never see. Only DMARC ties the result to the address on screen, and it needs **alignment**: the domain that passed SPF or DKIM must match the From domain. Consider this result from a newsletter service:\n\n```text\nspf=pass smtp.mailfrom=bounce.mailer.example.net\ndkim=pass header.d=mailer.example.net\ndmarc=fail header.from=example.com\n```\n\nBoth checks passed, but for the supplier's domain. The remedy is to have the supplier sign with DKIM as `example.com`. Adding the supplier to your SPF record does not help while it uses its own envelope domain.\n\nMove to enforcement in stages. Publish `p=none`, read the aggregate reports, correct legitimate senders, then go to `quarantine` and `reject`. Somebody in marketing always has a service that nobody mentioned.\n\nForwarding usually breaks SPF, since the forwarder's server is not on your list. DKIM often survives if the content is not altered. That is why you want both.\n\n## Delegating safely\n\nDo not make regional support staff User Administrators for the whole tenant. Create an **administrative unit** for the region, and assign the role with that scope. The administrator can then manage only the users in the unit. Remember that adding a *group* to a unit lets them manage the group itself, not the accounts inside it. Add those users directly, or by a dynamic rule.",
+      "flashcards": [
+        {
+          "front": "What does DMARC alignment require?",
+          "back": "The domain that passed SPF or DKIM must match the domain in the visible From address."
+        },
+        {
+          "front": "How many SPF records may a domain publish?",
+          "back": "One. Multiple records cause a permanent error."
+        },
+        {
+          "front": "Why does forwarding often break SPF but not DKIM?",
+          "back": "SPF depends on the sending server; a DKIM signature travels with the message if it is not altered."
+        },
+        {
+          "front": "What does an administrative unit do?",
+          "back": "It limits an Entra role assignment to chosen users, groups or devices."
+        }
+      ],
+      "questions": [
+        {
+          "slug": "dmarc-align",
+          "type": "single",
+          "prompt": "A message shows `spf=pass`, `dkim=pass` and `dmarc=fail`. What explains this?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The passing domains do not match the From address"
+            },
+            {
+              "id": "b",
+              "text": "The sender's DMARC policy is set to `p=none`"
+            },
+            {
+              "id": "c",
+              "text": "The message was sent without encryption"
+            },
+            {
+              "id": "d",
+              "text": "The SPF record contains too many lookups"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation": "DMARC needs an aligned pass. A policy of `p=none` affects what the receiver does after failure, not whether the check fails. Too many lookups would stop SPF from passing at all."
+        },
+        {
+          "slug": "dmarc-rollout",
+          "type": "scenario",
+          "prompt": "You publish `p=reject` on day one. By lunchtime, invoices from a cloud accounting service are bouncing. What should you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Remove the SPF record so that nothing can fail"
+            },
+            {
+              "id": "b",
+              "text": "Return to `p=none`, then correct the service using the reports"
+            },
+            {
+              "id": "c",
+              "text": "Ask customers to add you to their safe senders lists"
+            },
+            {
+              "id": "d",
+              "text": "Keep the policy and send the invoices by post"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation": "Restore delivery first, then use aggregate reports to find each unaligned sender. Removing SPF makes matters worse, because it takes away one of the two ways to pass. Recipients cannot be expected to undo your policy."
+        },
+        {
+          "slug": "au-scope",
+          "type": "multi",
+          "prompt": "A regional helpdesk should manage only accounts in Wales. Which steps are needed?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Create an administrative unit that contains the user accounts"
+            },
+            {
+              "id": "b",
+              "text": "Add only a group of Welsh users to the unit"
+            },
+            {
+              "id": "c",
+              "text": "Assign the role with that unit as its scope"
+            },
+            {
+              "id": "d",
+              "text": "Assign the role across the tenant and ask staff to be careful"
+            }
+          ],
+          "answer": [
+            "a",
+            "c"
+          ],
+          "explanation": "The unit must hold the accounts and the role must be scoped to it. Adding the group is the usual error: it lets staff manage the group object, not the people in it."
+        }
+      ]
+    },
+    {
+      "slug": "hybrid-identity",
+      "title": "Directory synchronisation without surprises",
+      "minutes": 14,
+      "xp": 50,
+      "objectives": [
+        "Choose between Connect Sync and Cloud Sync",
+        "Explain the sync schedules and deletion protection",
+        "Diagnose an object that does not synchronise"
+      ],
+      "body": "## Two engines\n\n**Microsoft Entra Connect Sync** runs on a server you own and keeps its configuration there. **Microsoft Entra Cloud Sync** uses light agents, with the configuration held in the cloud. Cloud Sync is easier to make highly available, because you can install several agents. Connect Sync supports some more complicated cases. Check Microsoft's comparison table before you choose, since the gap keeps narrowing.\n\n| | Connect Sync | Cloud Sync |\n|---|---|---|\n| Configuration stored | On the server | In the cloud |\n| Object changes | Every 30 minutes by default | Roughly every 10 to 20 minutes |\n| Password hashes | About every 2 minutes | About every 2 to 5 minutes |\n\nPassword changes therefore arrive well before a new job title does. That is expected.\n\nFor resilience, run a second Connect server in **staging mode**. It imports and calculates, but exports nothing and does not synchronise passwords. Never let two active servers write to one tenant.\n\n## The failure everybody fears\n\nSomeone moves an OU, or clears a tick box in the filter. To the sync engine those users have left scope, so it plans to delete them from the cloud. Both engines stop when an export would delete more than 500 objects by default. In a company of 300 people that default protects nothing, so lower it:\n\n```powershell\nEnable-ADSyncExportDeletionThreshold -DeletionThreshold 25 `\n  -AADUserName \"sync-admin@example.com\"\nStart-ADSyncSyncCycle -PolicyType Delta\n```\n\nWhen the threshold trips, find out *why* before you approve anything. If users were removed by mistake, correct the scope and synchronise again. Deleted users stay recoverable for 30 days.\n\n## One user will not sync\n\nWork in order. Is the account in a synchronised OU? Is an attribute duplicated, such as `proxyAddresses` or `userPrincipalName`? Is the UPN suffix a verified domain? If it is not, the user appears in the cloud with an `onmicrosoft.com` name. The IdFix tool finds most of these problems before you begin.\n\nRemember where authority lies. For synchronised users, edit most attributes on-premises. The admin centre will refuse, or the next cycle will overwrite you.",
+      "flashcards": [
+        {
+          "front": "What does staging mode do?",
+          "back": "The server imports and calculates changes, but does not export them or synchronise password hashes."
+        },
+        {
+          "front": "What is the default deletion threshold?",
+          "back": "500 objects per export. Lower it for a small organisation."
+        },
+        {
+          "front": "A synchronised user has an onmicrosoft.com sign-in name. Why?",
+          "back": "The on-premises UPN suffix is not a verified domain in the tenant."
+        },
+        {
+          "front": "How long can a deleted Entra user be restored?",
+          "back": "For 30 days."
+        }
+      ],
+      "questions": [
+        {
+          "slug": "threshold-size",
+          "type": "single",
+          "prompt": "A firm with 180 staff uses Connect Sync with default settings. An administrator unticks the main OU. What does the deletion threshold do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It stops the export and sends an alert"
+            },
+            {
+              "id": "b",
+              "text": "It deletes the first 100 accounts and then pauses"
+            },
+            {
+              "id": "c",
+              "text": "Nothing, because 180 is below the default limit"
+            },
+            {
+              "id": "d",
+              "text": "It moves the accounts to staging mode"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation": "The default of 500 is never reached. People assume that the protection applies because it is on by default, but it must be set to suit the size of the organisation."
+        },
+        {
+          "slug": "new-suffix",
+          "type": "scenario",
+          "prompt": "After a merger, 40 synchronised users appear in Microsoft 365 with names ending in `onmicrosoft.com`, although their on-premises UPNs end in `newbrand.example`. What is the fix?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Verify `newbrand.example` in the tenant and synchronise again"
+            },
+            {
+              "id": "b",
+              "text": "Rename all 40 users in the admin centre"
+            },
+            {
+              "id": "c",
+              "text": "Reinstall the synchronisation server"
+            },
+            {
+              "id": "d",
+              "text": "Raise the deletion threshold"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation": "An unverified suffix cannot be used, so the service substitutes the tenant's initial domain. Renaming in the portal treats the symptom, and synchronised attributes are mastered on-premises anyway."
+        },
+        {
+          "slug": "sync-timing",
+          "type": "multi",
+          "prompt": "Which statements about Connect Sync are correct?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A staging server does not export changes"
+            },
+            {
+              "id": "b",
+              "text": "Password hash synchronisation runs every 30 minutes"
+            },
+            {
+              "id": "c",
+              "text": "Password hashes synchronise more often than other attributes"
+            },
+            {
+              "id": "d",
+              "text": "Two active servers can share the work for one tenant"
+            }
+          ],
+          "answer": [
+            "a",
+            "c"
+          ],
+          "explanation": "Hashes follow their own short cycle, and staging servers do not write. Thirty minutes is the default for object changes, which is why it looks right. Use staging for resilience, never two active exporters."
+        }
+      ]
+    },
+    {
+      "slug": "protect-and-retain",
+      "title": "Threat protection and data lifecycle",
+      "minutes": 14,
+      "xp": 55,
+      "objectives": [
+        "Investigate a reported phishing message across the tenant",
+        "Predict the result of overlapping retention settings",
+        "Prove administrator actions with the audit log"
+      ],
+      "body": "## One report, many recipients\n\nA user reports a phishing email. The question is not only \"is it bad?\" but \"who else received it, and who clicked?\" Advanced hunting answers both:\n\n```kusto\nlet bad = EmailEvents\n  | where Timestamp > ago(7d)\n  | where SenderFromAddress == \"billing@supplier.example\"\n  | where Subject has \"overdue\";\nbad\n| join kind=leftouter (UrlClickEvents\n    | project NetworkMessageId, ClickedBy = AccountUpn, ActionType)\n  on NetworkMessageId\n| project Timestamp, RecipientEmailAddress, DeliveryAction, ClickedBy, ActionType\n```\n\nThen remove the message from every mailbox, handle those who clicked as possible account compromises, and block the sender. Zero-hour auto purge may already have moved some copies, so check the *latest* delivery location as well as the original one.\n\nBe careful with allow lists. A transport rule that skips filtering for a supplier's domain also skips it when that supplier is compromised. Submit false positives to Microsoft instead, and give any exception an expiry date.\n\n## When retention settings collide\n\nRetention and deletion are worked out separately, using these principles in order:\n\n1. Retention wins over deletion.\n2. The longest retention period wins.\n3. For deletion, a label beats a policy, and a specifically scoped policy beats an organisation-wide one.\n4. The shortest deletion period wins.\n\nExample: a mailbox policy deletes items after three years, and a label retains one message for five. That message is kept for five years, and then the suspended deletion takes effect. Users may stop *seeing* an item earlier, although a copy is held for discovery.\n\nPreservation Lock makes a policy impossible to weaken, even for a Global Administrator. That is its purpose. Do not switch it on to see what happens.\n\n## Who changed that?\n\nSearch the unified audit log. Remember three limits: records can take time to appear, retention depends on licensing, and auditing has to be on before the event. Confirm that today, not during an incident:\n\n```powershell\nGet-AdminAuditLogConfig | Format-List UnifiedAuditLogIngestionEnabled\n```\n\nRun this in Exchange Online PowerShell; elsewhere the value may be reported incorrectly as False.",
+      "flashcards": [
+        {
+          "front": "What is the first principle when retention settings conflict?",
+          "back": "Retention wins over deletion."
+        },
+        {
+          "front": "Which deletion setting wins: label or policy?",
+          "back": "The delete action from a retention label."
+        },
+        {
+          "front": "Why are transport-rule allow lists risky?",
+          "back": "They skip filtering even when the trusted sender's account has been compromised."
+        },
+        {
+          "front": "Which table records link clicks in advanced hunting?",
+          "back": "UrlClickEvents, joined to EmailEvents by NetworkMessageId."
+        }
+      ],
+      "questions": [
+        {
+          "slug": "retention-math",
+          "type": "single",
+          "prompt": "A policy deletes documents seven years after creation. Another policy retains the same documents for ten years. When is a document permanently deleted?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Seven years after creation, because deletion came first"
+            },
+            {
+              "id": "b",
+              "text": "No earlier than ten years after creation"
+            },
+            {
+              "id": "c",
+              "text": "After seven years, but only if a user asks for it"
+            },
+            {
+              "id": "d",
+              "text": "Never, because the two policies cancel each other"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation": "Retention wins, so the delete action waits until the retention period ends. The seven-year answer is tempting because the shortest deletion period does win, but only between deletion settings."
+        },
+        {
+          "slug": "phish-scope",
+          "type": "scenario",
+          "prompt": "A phishing message reached 60 mailboxes. You removed it from all of them. The click data shows that four people followed the link, and one entered a password. What comes next for that person?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Nothing, because the message is gone from the mailbox"
+            },
+            {
+              "id": "b",
+              "text": "Assign awareness training and close the incident"
+            },
+            {
+              "id": "c",
+              "text": "Reset the credentials, revoke sessions and review sign-ins and inbox rules"
+            },
+            {
+              "id": "d",
+              "text": "Block the sender's address for that user only"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation": "Removing the message does not take back a stolen password. Training may follow, but as a response on its own it leaves the attacker's access in place. The other three clickers need checking too."
+        },
+        {
+          "slug": "audit-readiness",
+          "type": "multi",
+          "prompt": "Which facts matter when you rely on the audit log?",
+          "options": [
+            {
+              "id": "a",
+              "text": "How long records are kept depends on licensing"
+            },
+            {
+              "id": "b",
+              "text": "Records may not appear immediately"
+            },
+            {
+              "id": "c",
+              "text": "Global Administrators are never recorded"
+            },
+            {
+              "id": "d",
+              "text": "Auditing must have been enabled before the event"
+            }
+          ],
+          "answer": [
+            "a",
+            "b",
+            "d"
+          ],
+          "explanation": "Prior enablement, delay and retention all limit what you can prove. Administrator activity is recorded; the belief that it is not leads people to skip the best evidence available."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,359 @@
+{
+  "slug": "windows-administration",
+  "title": "Windows Administration",
+  "summary": "Administer Windows servers and Active Directory with a clear view of effective access, Group Policy and the logs that explain failures.",
+  "domain": "Administration",
+  "level": "beginner",
+  "order": 3,
+  "certification": null,
+  "disclaimer": null,
+  "prerequisites": [
+    "networking-fundamentals"
+  ],
+  "lessons": [
+    {
+      "slug": "effective-access",
+      "title": "Accounts, tokens and effective access",
+      "minutes": 13,
+      "xp": 40,
+      "objectives": [
+        "Combine share and NTFS permissions correctly",
+        "Explain why new group membership does not apply at once",
+        "Design access with groups rather than users"
+      ],
+      "body": "## Two gates, one result\n\nAccess to a file across the network passes two checks: share permissions and NTFS permissions. Within each, allowed rights add up across all of a user's groups. Between the two, the more restrictive result applies.\n\n| Layer | Groups | Result |\n|---|---|---|\n| Share | Everyone: Change | Change |\n| NTFS | Finance: Modify; Interns: Read | Modify |\n| Over the network | | Modify, but no permission changes |\n| Logged on locally | Share is ignored | Modify |\n\nA common approach is to keep share permissions simple and do the real control in NTFS, because only NTFS applies to every route in.\n\nAn explicit Deny generally beats an Allow, but an explicit Allow beats an *inherited* Deny. That ordering is one reason to avoid Deny entries. If you need one, the group design is usually wrong.\n\n```text\nPS> icacls D:\\Finance\nD:\\Finance NT AUTHORITY\\SYSTEM:(OI)(CI)(F)\n           BUILTIN\\Administrators:(OI)(CI)(F)\n           CORP\\GG-Finance-Modify:(OI)(CI)(M)\n```\n\n`(OI)(CI)` means that files and subfolders inherit the entry. If you see `(I)`, the entry itself was inherited from above.\n\n## \"I added them to the group and it still fails\"\n\nWindows builds an access token at logon, listing the user's groups. Adding somebody to a group in Active Directory does not alter a token that already exists. The user must sign out and in again. For a **computer** account, a restart is the simple answer. Check with:\n\n```powershell\nwhoami /groups\n```\n\nIf the group is missing there, no amount of permission editing will help. Replication between domain controllers can add a further delay at other sites.\n\n## Design for the leaver\n\nGrant rights to groups, never to named people. Name groups after the resource and level, such as `GG-Finance-Modify`. When someone changes role, you alter membership in one place. When a permission is given directly to a user who then leaves, the file system keeps an unresolved SID, and nobody can say what it was for.",
+      "flashcards": [
+        {
+          "front": "How do share and NTFS permissions combine over the network?",
+          "back": "Rights accumulate within each layer, then the more restrictive of the two results applies."
+        },
+        {
+          "front": "Why must a user sign in again after joining a group?",
+          "back": "Group membership is written into the access token at logon."
+        },
+        {
+          "front": "Which command lists groups in the current token?",
+          "back": "`whoami /groups`"
+        },
+        {
+          "front": "What does (I) mean in icacls output?",
+          "back": "The entry was inherited from a parent folder."
+        }
+      ],
+      "questions": [
+        {
+          "slug": "combine-access",
+          "type": "single",
+          "prompt": "A share gives Everyone Read. The NTFS permissions give Sales Modify. What can a Sales user do through the share?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Modify files, because NTFS is more specific"
+            },
+            {
+              "id": "b",
+              "text": "Modify files, because permissions are cumulative"
+            },
+            {
+              "id": "c",
+              "text": "Nothing, because the two settings conflict"
+            },
+            {
+              "id": "d",
+              "text": "Read files only"
+            }
+          ],
+          "answer": [
+            "d"
+          ],
+          "explanation": "The more restrictive result applies between layers, so Read wins. Cumulative rights are a real rule, which makes that option tempting, but they add up only within a layer."
+        },
+        {
+          "slug": "token-refresh",
+          "type": "scenario",
+          "prompt": "You add a user to `GG-Projects-Read`. Ten minutes later she still gets \"Access denied\". `whoami /groups` on her PC does not list the group, and all domain controllers show the change. What is the right next step?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Add her account directly to the folder's permissions"
+            },
+            {
+              "id": "b",
+              "text": "Ask her to sign out and sign in again"
+            },
+            {
+              "id": "c",
+              "text": "Restart the file server so that it reads the new membership"
+            },
+            {
+              "id": "d",
+              "text": "Remove the group and create it again"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation": "Her token predates the change. Granting her direct access appears to solve it, but also needs a permission nobody will track later. The file server is not holding the stale list; her logon session is."
+        },
+        {
+          "slug": "group-design",
+          "type": "multi",
+          "prompt": "Which practices make file permissions easier to manage over time?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Do detailed control in NTFS rather than on the share"
+            },
+            {
+              "id": "b",
+              "text": "Use Deny entries to handle each exception"
+            },
+            {
+              "id": "c",
+              "text": "Assign rights to groups named after the resource"
+            },
+            {
+              "id": "d",
+              "text": "Grant access to individual accounts for short projects"
+            }
+          ],
+          "answer": [
+            "a",
+            "c"
+          ],
+          "explanation": "Resource groups and NTFS control keep the picture readable. Deny entries look precise, but interact awkwardly with inheritance and overlapping groups. Short projects have a way of lasting for years, leaving orphaned entries."
+        }
+      ]
+    },
+    {
+      "slug": "group-policy",
+      "title": "Group Policy that you can predict",
+      "minutes": 13,
+      "xp": 45,
+      "objectives": [
+        "Apply the order in which policies take effect",
+        "Diagnose a policy that is not applying",
+        "Roll out a risky setting safely"
+      ],
+      "body": "## Order of application\n\nPolicies apply in the order local, site, domain, then organisational unit from the top down. Later settings overwrite earlier ones, so the closest OU normally wins. Two controls change that: an **enforced** link cannot be overridden from below, and **block inheritance** stops policies from above unless they are enforced.\n\nEach policy has a computer half and a user half. The computer half follows the location of the computer object, and the user half follows the user object. A user setting linked to an OU that contains only computers does nothing at all, unless loopback processing is on. This is the most common reason that a policy \"does not work\".\n\n## Ask the machine\n\n```text\nC:\\> gpresult /r /scope computer\nApplied Group Policy Objects\n    SRV-Baseline\n    Default Domain Policy\nThe following GPOs were not applied because they were filtered out\n    SRV-Firewall-Pilot\n        Filtering:  Denied (Security)\n```\n\n`Denied (Security)` means that the computer lacks Read or Apply on that policy. When you replace Authenticated Users in the filter with your own group, keep **Read** for Domain Computers. User policies are retrieved in the computer's security context, so removing that right breaks them silently.\n\nFor the full picture, including which policy won each setting, produce a report from an elevated prompt:\n\n```powershell\ngpresult /h C:\\Temp\\gp.html\ngpupdate /target:computer\n```\n\nDo not reach for `gpupdate /force` by habit. It reapplies everything, which matters little on one PC and rather more on five hundred. Some settings, such as software installation and folder redirection, need a restart or a fresh sign-in anyway.\n\n## Roll out carefully\n\nSettings that restrict logon rights, NTLM, or the firewall can lock you out of the very server you need. Link the new policy to a test OU, or filter it to a pilot group. Watch for a week, using audit mode where one exists. Back up policies with `Backup-GPO -All -Path D:\\GPOBackup` before you edit. Remember that some values \"tattoo\" the registry: removing the policy does not put the previous value back.",
+      "flashcards": [
+        {
+          "front": "In what order do policies apply?",
+          "back": "Local, site, domain, OU (parent to child). The last writer wins unless a link is enforced."
+        },
+        {
+          "front": "A user setting is linked to an OU of computers. What happens?",
+          "back": "Nothing, unless loopback processing is enabled."
+        },
+        {
+          "front": "What does \"Denied (Security)\" mean in gpresult?",
+          "back": "Security filtering: the account lacks Read or Apply Group Policy on that GPO."
+        },
+        {
+          "front": "What is tattooing?",
+          "back": "A setting stays in the registry after its policy is removed."
+        }
+      ],
+      "questions": [
+        {
+          "slug": "precedence",
+          "type": "single",
+          "prompt": "A domain-level policy sets a screen lock of 15 minutes and is **enforced**. A policy on the Workshop OU sets 60 minutes. What do Workshop computers get?",
+          "options": [
+            {
+              "id": "a",
+              "text": "60 minutes, because the OU is processed last"
+            },
+            {
+              "id": "b",
+              "text": "60 minutes, provided that the OU blocks inheritance"
+            },
+            {
+              "id": "c",
+              "text": "15 minutes"
+            },
+            {
+              "id": "d",
+              "text": "No screen lock, because the settings conflict"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation": "Enforced links win over anything lower down, and block inheritance does not stop them. \"OU is processed last\" describes the normal rule, which is why it tempts, but enforcement is the exception to it."
+        },
+        {
+          "slug": "filtered-gpo",
+          "type": "scenario",
+          "prompt": "You restrict a user policy to the group `HR-Users` by removing Authenticated Users from the security filter and adding `HR-Users`. It now applies to nobody, although membership is right and users have signed in again. What should you add?",
+          "options": [
+            {
+              "id": "a",
+              "text": "An enforced link at domain level"
+            },
+            {
+              "id": "b",
+              "text": "Block inheritance on the HR organisational unit"
+            },
+            {
+              "id": "c",
+              "text": "Local administrator rights for HR users"
+            },
+            {
+              "id": "d",
+              "text": "Read permission for Domain Computers"
+            }
+          ],
+          "answer": [
+            "d"
+          ],
+          "explanation": "The computer account fetches user policy, so it must be able to read the GPO. Enforcement changes precedence, not permission to read. Blocking inheritance would remove policies, not add them."
+        },
+        {
+          "slug": "safe-rollout",
+          "type": "multi",
+          "prompt": "You plan to deny NTLM by Group Policy. Which steps reduce the risk?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Back up the existing policies"
+            },
+            {
+              "id": "b",
+              "text": "Link it to the domain on a Friday so that it settles over the weekend"
+            },
+            {
+              "id": "c",
+              "text": "Filter the policy to a small pilot group"
+            },
+            {
+              "id": "d",
+              "text": "Use the audit setting first and review the events"
+            }
+          ],
+          "answer": [
+            "a",
+            "c",
+            "d"
+          ],
+          "explanation": "Auditing reveals which systems still depend on NTLM before anything breaks. A quiet weekend sounds considerate, but simply delays discovery until Monday, when every affected system fails together."
+        }
+      ]
+    },
+    {
+      "slug": "event-logs",
+      "title": "Event logs that answer questions",
+      "minutes": 13,
+      "xp": 50,
+      "objectives": [
+        "Interpret the main logon events and logon types",
+        "Trace an account lockout to its source",
+        "Query logs efficiently with PowerShell"
+      ],
+      "body": "## The logon events\n\n| Event | Meaning | Look at |\n|---|---|---|\n| 4624 | Successful logon | Logon type, source address |\n| 4625 | Failed logon | Sub status |\n| 4740 | Account locked out | Caller computer name |\n| 4672 | Special privileges assigned | Who has admin rights |\n| 1102 | Security log cleared | Who, and why |\n\nThe logon type tells you how somebody arrived: 2 is at the console, 3 is over the network, 5 is a service, and 10 is Remote Desktop. A type 10 logon from a workstation to a finance server at 03:00 deserves a phone call. Thousands of type 3 logons on a file server are just a working day.\n\nOn 4625, the sub status separates cases that look alike to a user:\n\n- `0xC000006A`: correct name, wrong password\n- `0xC0000064`: the user name does not exist\n- `0xC0000234`: account is locked\n\nA run of `0xC0000064` with different names suggests guessing at user names, not a forgetful colleague.\n\n## Tracing a lockout\n\nEvent 4740 is recorded on domain controllers, and lockouts are processed by the PDC emulator, so search there first.\n\n```powershell\n$pdc = (Get-ADDomain).PDCEmulator\nGet-WinEvent -ComputerName $pdc -FilterHashtable @{\n  LogName='Security'; Id=4740; StartTime=(Get-Date).AddHours(-12)\n} | Select-Object TimeCreated,\n  @{n='User';e={$_.Properties[0].Value}},\n  @{n='Caller';e={$_.Properties[1].Value}}\n```\n\n`Caller` names the machine that sent the bad passwords. The cause is usually dull: a mapped drive, a scheduled task or a phone still holding the old password. Unlocking the account without finding it means doing it again in half an hour.\n\n## Make sure the evidence exists\n\n`-FilterHashtable` filters on the server and is far quicker than piping everything to `Where-Object`. But no query finds what was never recorded. Default Security log sizes can roll over within hours on a busy domain controller. Increase them, enable the audit subcategories you need, and forward events elsewhere, because an intruder with administrator rights can clear the local log.",
+      "flashcards": [
+        {
+          "front": "What is logon type 10?",
+          "back": "RemoteInteractive, meaning Remote Desktop."
+        },
+        {
+          "front": "Where should you look first for lockout events?",
+          "back": "On the domain controller holding the PDC emulator role; event 4740 names the caller computer."
+        },
+        {
+          "front": "4625 with sub status 0xC0000064 means what?",
+          "back": "The user name does not exist."
+        },
+        {
+          "front": "What does event 1102 record?",
+          "back": "The Security log was cleared."
+        }
+      ],
+      "questions": [
+        {
+          "slug": "logon-type",
+          "type": "single",
+          "prompt": "You need to find people who signed in to a server by Remote Desktop. Which filter do you use?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Event 4624 with logon type 10"
+            },
+            {
+              "id": "b",
+              "text": "Event 4624 with logon type 3"
+            },
+            {
+              "id": "c",
+              "text": "Event 4625 with logon type 2"
+            },
+            {
+              "id": "d",
+              "text": "Event 4740 on the server"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation": "Type 10 is RemoteInteractive. Type 3 is tempting because RDP crosses the network, and Network Level Authentication does produce type 3 events, but these also cover file shares and much more. 4625 records failures and 4740 lockouts."
+        },
+        {
+          "slug": "lockout-source",
+          "type": "scenario",
+          "prompt": "A user changed his password on Monday and has been locked out every hour since. Event 4740 names the caller as `MEETING-PC-04`, which he used last week. What is the best next step?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Raise the lockout threshold for the domain"
+            },
+            {
+              "id": "b",
+              "text": "Reset his password again and unlock the account"
+            },
+            {
+              "id": "c",
+              "text": "Check that PC for a disconnected session or saved credential"
+            },
+            {
+              "id": "d",
+              "text": "Block his account as compromised and rebuild his laptop"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation": "The caller field points to the machine sending the old password. Another reset feels productive, but the stale credential remains and will lock him out again. Raising the threshold weakens everyone to hide one fault, and nothing yet suggests compromise."
+        },
+        {
+          "slug": "evidence-ready",
+          "type": "multi",
+          "prompt": "Which measures improve the chance that Windows logs will support an investigation?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Rely on Event Viewer's default settings on every server"
+            },
+            {
+              "id": "b",
+              "text": "Enable the relevant advanced audit subcategories"
+            },
+            {
+              "id": "c",
+              "text": "Increase the maximum size of the Security log"
+            },
+            {
+              "id": "d",
+              "text": "Forward events to a separate system"
+            }
+          ],
+          "answer": [
+            "b",
+            "c",
+            "d"
+          ],
+          "explanation": "Forwarding protects against clearing, size prevents early overwriting, and audit policy decides what is written. Defaults are tempting because the log looks busy, yet useful categories may be off and the oldest events may be only hours old."
+        }
+      ]
+    }
+  ]
+}

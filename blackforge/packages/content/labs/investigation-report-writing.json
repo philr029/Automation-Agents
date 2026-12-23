@@ -1,0 +1,425 @@
+{
+  "slug": "investigation-report-writing",
+  "title": "Writing an investigation report",
+  "summary": "Check the case notes against the audit log, then write a short, accurate report for managers.",
+  "topic": "Reporting",
+  "level": "advanced",
+  "minutes": 55,
+  "xp": 260,
+  "order": 12,
+  "scenario": "**Whitcombe Architects** has closed the technical work on a mailbox incident from **7 July 2026**. The managing partner needs a one-page report.\n\nYou have the mailbox audit log for `r.kaminski`, a colleague's rushed case notes and a confirmation from the two clients. The notes contain mistakes. Check them before you write anything.\n\nThe audit log is in **UTC**. The notes are in UK local time (**BST, one hour ahead**). Your written report is scored by checking for key facts, not by judging your style, so compare it with the model answer afterwards. All data is synthetic.",
+  "objectives": [
+    "Reconcile notes with primary evidence, including time zones",
+    "Separate the user's actions from the intruder's",
+    "Write findings that match the strength of the evidence",
+    "Structure a short report with impact, limits and recommendations"
+  ],
+  "evidence": [
+    {
+      "id": "audit",
+      "title": "Mailbox audit log for r.kaminski (UTC)",
+      "kind": "table",
+      "columns": [
+        "#",
+        "Time (UTC)",
+        "Operation",
+        "Client IP",
+        "Detail"
+      ],
+      "rows": [
+        [
+          "1",
+          "2026-07-07 07:52:10",
+          "Sign-in success",
+          "192.0.2.90",
+          "Outlook desktop, MFA satisfied by token"
+        ],
+        [
+          "2",
+          "2026-07-07 08:14:33",
+          "Send",
+          "192.0.2.90",
+          "To planning@cityworks.example, 'Site visit Thursday'"
+        ],
+        [
+          "3",
+          "2026-07-07 11:40:05",
+          "Sign-in success",
+          "192.0.2.90",
+          "Teams, MFA satisfied by token"
+        ],
+        [
+          "4",
+          "2026-07-07 13:18:47",
+          "Sign-in failure",
+          "198.51.100.24",
+          "Browser, wrong password"
+        ],
+        [
+          "5",
+          "2026-07-07 13:22:09",
+          "Sign-in success",
+          "198.51.100.24",
+          "Browser, password only, legacy exception (no MFA)"
+        ],
+        [
+          "6",
+          "2026-07-07 13:25:51",
+          "Search",
+          "198.51.100.24",
+          "Mailbox search: 'invoice'"
+        ],
+        [
+          "7",
+          "2026-07-07 13:26:40",
+          "Search",
+          "198.51.100.24",
+          "Mailbox search: 'bank details'"
+        ],
+        [
+          "8",
+          "2026-07-07 13:31:15",
+          "New-InboxRule",
+          "198.51.100.24",
+          "Name '..'  If subject contains 'invoice' or 'payment', move to RSS Feeds, mark as read"
+        ],
+        [
+          "9",
+          "2026-07-07 13:36:02",
+          "Send",
+          "192.0.2.90",
+          "To studio-all, 'Model photos'"
+        ],
+        [
+          "10",
+          "2026-07-07 13:44:28",
+          "Send",
+          "198.51.100.24",
+          "To accounts@bellwether.example, 'Invoice WA-1182 - revised account'"
+        ],
+        [
+          "11",
+          "2026-07-07 13:58:12",
+          "Send",
+          "198.51.100.24",
+          "To finance@orchardhomes.example, 'Invoice WA-1190 - revised account'"
+        ],
+        [
+          "12",
+          "2026-07-07 14:20:37",
+          "Rule action",
+          "-",
+          "Reply from accounts@bellwether.example moved to RSS Feeds"
+        ],
+        [
+          "13",
+          "2026-07-07 14:41:50",
+          "Send",
+          "192.0.2.90",
+          "To accounts@bellwether.example, 'Drawings revision C'"
+        ],
+        [
+          "14",
+          "2026-07-07 14:55:00",
+          "User report",
+          "-",
+          "Bellwether phoned R. Kaminski to query new bank details"
+        ],
+        [
+          "15",
+          "2026-07-07 15:05:18",
+          "Session revoke",
+          "192.0.2.90",
+          "By IT administrator, all sessions"
+        ],
+        [
+          "16",
+          "2026-07-07 15:06:02",
+          "Password reset",
+          "192.0.2.90",
+          "By IT administrator"
+        ],
+        [
+          "17",
+          "2026-07-07 15:09:44",
+          "Sign-in failure",
+          "198.51.100.24",
+          "Browser, wrong password"
+        ],
+        [
+          "18",
+          "2026-07-07 15:12:30",
+          "Remove-InboxRule",
+          "192.0.2.90",
+          "Rule '..' removed by IT administrator"
+        ],
+        [
+          "19",
+          "2026-07-07 15:20:11",
+          "Policy change",
+          "192.0.2.90",
+          "Legacy MFA exception removed for r.kaminski"
+        ]
+      ]
+    },
+    {
+      "id": "notes",
+      "title": "Case notes, times in BST",
+      "kind": "text",
+      "language": "text",
+      "content": "CASE WA-IR-07   Analyst: P. Osborne   (rough notes, not checked)\n\n14:22  Unknown sign-in to r.kaminski from 198.51.100.24. MFA was used.\n14:31  Hidden inbox rule created.\n14:44  Fake invoice email to Bellwether.\n14:58  Fake invoice email to Orchard Homes.\n15:41  Third fake email, to Bellwether, 'Drawings revision C'.\n15:55  Bellwether rang Rosa Kaminski. She called IT straight away.\n16:05  Sessions revoked, then password reset.\n16:12  Rule removed.\n16:20  MFA exception removed.\n\nOffice IP is 192.0.2.90. Rosa was in the office all day.\nAttacker read all of Rosa's email. Password was phished.\nMailbox plan does not record which individual messages were opened.\nNo phishing message found in Rosa's mailbox so far."
+    },
+    {
+      "id": "clients",
+      "title": "Client confirmations, 8 July 2026",
+      "kind": "text",
+      "language": "text",
+      "content": "From: accounts@bellwether.example\n  We received the message about WA-1182 and replied to ask about it.\n  We did not change any bank details. No payment was made.\n\nFrom: finance@orchardhomes.example\n  We received the message about WA-1190. It was held for approval.\n  No payment was made and the details have been deleted."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "prompt": "At what time, in **UTC**, was the inbox rule created? Use HH:MM:SS.",
+      "type": "text",
+      "accept": [
+        "13:31:15",
+        "13:31",
+        "13:31:15 UTC",
+        "2026-07-07 13:31:15"
+      ],
+      "points": 10,
+      "hint": "Use the audit log rather than the notes, and look for the operation name.",
+      "explanation": "Audit row 8 records New-InboxRule at 13:31:15 UTC from 198.51.100.24. The notes give 14:31 because they use BST. A report must state its time zone, or readers will see two different times for one event."
+    },
+    {
+      "id": "t2",
+      "prompt": "How many fraudulent emails did the intruder send? Give a number.",
+      "type": "text",
+      "accept": [
+        "2",
+        "two"
+      ],
+      "points": 10,
+      "hint": "Check the client IP on every Send row, not just the recipient.",
+      "explanation": "Rows 10 and 11 were sent from 198.51.100.24. The notes count a third, 'Drawings revision C', but row 13 shows it came from the office address 192.0.2.90, and its subject is ordinary project work."
+    },
+    {
+      "id": "t3",
+      "prompt": "Which statements in the case notes are **wrong or not supported** by the evidence? Select all that apply.",
+      "type": "multi",
+      "options": [
+        {
+          "id": "a",
+          "text": "The unknown sign-in used MFA"
+        },
+        {
+          "id": "b",
+          "text": "Sessions were revoked at 16:05 BST"
+        },
+        {
+          "id": "c",
+          "text": "The attacker read all of Rosa's email"
+        },
+        {
+          "id": "d",
+          "text": "The password was phished"
+        },
+        {
+          "id": "e",
+          "text": "The rule was removed at 16:12 BST"
+        }
+      ],
+      "answer": [
+        "a",
+        "c",
+        "d"
+      ],
+      "points": 10,
+      "hint": "Convert the times first. Then look for claims about method or extent with nothing behind them.",
+      "explanation": "Row 5 says 'password only, legacy exception (no MFA)'. The plan does not record opened messages, so 'read all' cannot be shown. No phishing message has been found, so the method is unknown. Rows 15 and 18 match 16:05 and 16:12 once converted."
+    },
+    {
+      "id": "t4",
+      "prompt": "Which sentence best describes the main finding?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Rosa Kaminski sent two fraudulent invoices to clients"
+        },
+        {
+          "id": "b",
+          "text": "An unauthorised party signed in to r.kaminski's mailbox and sent two emails asking clients to use a different account"
+        },
+        {
+          "id": "c",
+          "text": "There may have been some kind of email problem on 7 July"
+        },
+        {
+          "id": "d",
+          "text": "A hacker phished Rosa Kaminski's password, read all of her email and sent three fraudulent invoices to two of the firm's clients"
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "points": 10,
+      "hint": "Good findings are specific, neutral and provable.",
+      "explanation": "This wording matches rows 5, 10 and 11 without blaming the account holder or stretching the impact. Row 9 shows normal office activity during the same period, which supports treating the two sources separately."
+    },
+    {
+      "id": "t5",
+      "prompt": "What should the report say about the messages the intruder may have seen?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nothing: leave the gap out so that the report looks complete"
+        },
+        {
+          "id": "b",
+          "text": "No messages were seen, because the audit log lists every action by the intruder and none of them is an opened message"
+        },
+        {
+          "id": "c",
+          "text": "Searches for 'invoice' and 'bank details' are recorded, but the log cannot show which messages were opened"
+        },
+        {
+          "id": "d",
+          "text": "All messages were certainly copied"
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "points": 10,
+      "hint": "State the evidence you have, and then its limit.",
+      "explanation": "Rows 6 and 7 record the two searches, and the notes confirm the logging limit. Stating the gap lets the partner decide whether to treat the mailbox content as exposed. Lack of a record is not proof that nothing was read."
+    },
+    {
+      "id": "t6",
+      "prompt": "Write a report of 200 to 350 words for the managing partner. Cover what happened, when (state the time zone), the impact, what was done, what remains unknown and what you recommend.",
+      "type": "report",
+      "rubric": [
+        {
+          "id": "r1",
+          "label": "Names the affected account",
+          "keywords": [
+            "r.kaminski",
+            "kaminski"
+          ],
+          "points": 5
+        },
+        {
+          "id": "r2",
+          "label": "Gives the source address of the unauthorised sign-in",
+          "keywords": [
+            "198.51.100.24"
+          ],
+          "points": 5
+        },
+        {
+          "id": "r3",
+          "label": "Gives the time of the first unauthorised access",
+          "keywords": [
+            "13:22",
+            "14:22"
+          ],
+          "points": 5
+        },
+        {
+          "id": "r4",
+          "label": "States the time zone used",
+          "keywords": [
+            "UTC",
+            "BST"
+          ],
+          "points": 5
+        },
+        {
+          "id": "r5",
+          "label": "Describes the hidden inbox rule",
+          "keywords": [
+            "inbox rule",
+            "mailbox rule",
+            "RSS Feeds"
+          ],
+          "points": 5
+        },
+        {
+          "id": "r6",
+          "label": "Identifies both clients contacted",
+          "keywords": [
+            "Orchard Homes",
+            "orchardhomes"
+          ],
+          "points": 5
+        },
+        {
+          "id": "r7",
+          "label": "States that no payment was made",
+          "keywords": [
+            "no payment",
+            "not paid",
+            "no money"
+          ],
+          "points": 5
+        },
+        {
+          "id": "r8",
+          "label": "Records the containment step",
+          "keywords": [
+            "revoked",
+            "password reset",
+            "reset the password"
+          ],
+          "points": 5
+        },
+        {
+          "id": "r9",
+          "label": "States what is not known",
+          "keywords": [
+            "unknown",
+            "not known",
+            "cannot show",
+            "cannot confirm",
+            "not established"
+          ],
+          "points": 5
+        },
+        {
+          "id": "r10",
+          "label": "Recommends stronger sign-in protection",
+          "keywords": [
+            "MFA",
+            "multi-factor",
+            "multifactor"
+          ],
+          "points": 5
+        }
+      ],
+      "points": 50,
+      "hint": "Use six short headings and put one or two sentences under each. Check every time and number against the audit log.",
+      "explanation": "**Summary.** On 7 July 2026 an unauthorised party accessed the mailbox of r.kaminski and sent two emails asking clients to pay into a different bank account. No payment was made.\n\n**What happened (all times UTC).** At 13:22 there was a successful sign-in from 198.51.100.24, an address not used by the firm. The account had a legacy exception, so only a password was needed. The intruder searched for \"invoice\" and \"bank details\". At 13:31 they created an inbox rule that moved messages about invoices and payments to the RSS Feeds folder. They then emailed Bellwether (13:44, invoice WA-1182) and Orchard Homes (13:58, invoice WA-1190).\n\n**Impact.** Both clients confirmed that no payment was made. A reply from Bellwether was hidden by the rule at 14:20.\n\n**Response.** Bellwether phoned at 14:55. IT revoked all sessions at 15:05, reset the password at 15:06, removed the rule at 15:12 and removed the exception at 15:20. A further attempt from the same address failed at 15:09.\n\n**What is not known.** How the password was obtained is unknown. The log cannot show which messages were opened, so the mailbox content should be treated as possibly exposed. We have not identified who was responsible.\n\n**Recommendations.** Require MFA for every account and remove remaining exceptions. Alert on new inbox rules. Confirm bank changes by phone using stored numbers. Review whether personal data in the mailbox needs a data protection assessment.\n\n*Evidence: audit rows 5, 6, 8, 10, 11, 12, 15 to 19, and both client confirmations.*"
+    }
+  ],
+  "feedback": {
+    "pass": "Excellent. You corrected the notes, kept the user's actions separate from the intruder's and stated the limits clearly.",
+    "retry": "Convert all times to one zone and sort the Send rows by client IP. Then rebuild the report from the audit log, not the notes."
+  },
+  "further": [
+    {
+      "path": "incident-response",
+      "label": "Reporting and lessons learned"
+    },
+    {
+      "path": "digital-forensics",
+      "label": "Evidence handling and timelines"
+    },
+    {
+      "path": "governance-risk-compliance",
+      "label": "Writing for decision makers"
+    }
+  ]
+}

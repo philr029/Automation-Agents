@@ -1,0 +1,471 @@
+{
+  "slug": "cloud-security-settings",
+  "title": "Cloud security settings review",
+  "summary": "Review storage, network and role settings from a small cloud subscription and rank the real exposures.",
+  "topic": "Cloud",
+  "level": "intermediate",
+  "minutes": 35,
+  "xp": 160,
+  "order": 6,
+  "scenario": "**Merlin Coastal Ferries** runs a small Azure-style subscription. You have been asked for a settings review dated **6 July 2026**.\n\nThe JSON has been shortened to the settings that matter. Network rules are evaluated by **priority number, lowest first**, and processing stops at the first match. They are not listed in priority order.\n\nSome public settings are intentional. Use the tags, the inventory and the role list to decide which ones are not.",
+  "objectives": [
+    "Distinguish intended public access from accidental exposure",
+    "Work out effective access from prioritised network rules",
+    "Find excessive and lasting role assignments",
+    "Say what missing logs prevent you from proving"
+  ],
+  "evidence": [
+    {
+      "id": "storage",
+      "title": "Storage account settings",
+      "kind": "text",
+      "language": "json",
+      "content": "[\n  {\n    \"name\": \"stmerlinweb\",\n    \"type\": \"storageAccount\",\n    \"tags\": {\n      \"owner\": \"digital\",\n      \"classification\": \"public\"\n    },\n    \"properties\": {\n      \"allowBlobPublicAccess\": true,\n      \"minimumTlsVersion\": \"TLS1_2\",\n      \"supportsHttpsTrafficOnly\": true,\n      \"networkAcls\": {\n        \"defaultAction\": \"Allow\",\n        \"ipRules\": []\n      }\n    },\n    \"containers\": [\n      {\n        \"name\": \"site-images\",\n        \"publicAccess\": \"Blob\"\n      }\n    ],\n    \"diagnosticSettings\": {\n      \"blobReadLogs\": true\n    }\n  },\n  {\n    \"name\": \"stmerlinexports\",\n    \"type\": \"storageAccount\",\n    \"tags\": {\n      \"owner\": \"finance\",\n      \"classification\": \"confidential\"\n    },\n    \"properties\": {\n      \"allowBlobPublicAccess\": true,\n      \"minimumTlsVersion\": \"TLS1_0\",\n      \"supportsHttpsTrafficOnly\": true,\n      \"networkAcls\": {\n        \"defaultAction\": \"Allow\",\n        \"ipRules\": []\n      }\n    },\n    \"containers\": [\n      {\n        \"name\": \"ledger-archive\",\n        \"publicAccess\": \"None\"\n      },\n      {\n        \"name\": \"q2-extracts\",\n        \"publicAccess\": \"Container\"\n      }\n    ],\n    \"diagnosticSettings\": {\n      \"blobReadLogs\": false\n    }\n  },\n  {\n    \"name\": \"stmerlinbackup\",\n    \"type\": \"storageAccount\",\n    \"tags\": {\n      \"owner\": \"infrastructure\",\n      \"classification\": \"confidential\"\n    },\n    \"properties\": {\n      \"allowBlobPublicAccess\": false,\n      \"minimumTlsVersion\": \"TLS1_2\",\n      \"supportsHttpsTrafficOnly\": true,\n      \"networkAcls\": {\n        \"defaultAction\": \"Deny\",\n        \"ipRules\": [\n          \"192.0.2.64/28\"\n        ]\n      }\n    },\n    \"containers\": [\n      {\n        \"name\": \"vm-backups\",\n        \"publicAccess\": \"None\"\n      }\n    ],\n    \"diagnosticSettings\": {\n      \"blobReadLogs\": true\n    }\n  }\n]"
+    },
+    {
+      "id": "nsg",
+      "title": "Network security group for the jump host",
+      "kind": "text",
+      "language": "json",
+      "content": "{\n  \"name\": \"nsg-merlin-jump\",\n  \"associatedTo\": [\n    \"vm-jump01\"\n  ],\n  \"securityRules\": [\n    {\n      \"priority\": 300,\n      \"name\": \"Deny-SSH-Internet\",\n      \"direction\": \"Inbound\",\n      \"access\": \"Deny\",\n      \"protocol\": \"Tcp\",\n      \"sourceAddressPrefix\": \"Internet\",\n      \"destinationPortRange\": \"22\"\n    },\n    {\n      \"priority\": 110,\n      \"name\": \"Allow-SSH-Office\",\n      \"direction\": \"Inbound\",\n      \"access\": \"Allow\",\n      \"protocol\": \"Tcp\",\n      \"sourceAddressPrefix\": \"192.0.2.64/28\",\n      \"destinationPortRange\": \"22\"\n    },\n    {\n      \"priority\": 250,\n      \"name\": \"Allow-SSH-Temp\",\n      \"direction\": \"Inbound\",\n      \"access\": \"Allow\",\n      \"protocol\": \"Tcp\",\n      \"sourceAddressPrefix\": \"*\",\n      \"destinationPortRange\": \"22\"\n    },\n    {\n      \"priority\": 400,\n      \"name\": \"Allow-Monitoring\",\n      \"direction\": \"Inbound\",\n      \"access\": \"Allow\",\n      \"protocol\": \"Tcp\",\n      \"sourceAddressPrefix\": \"10.60.8.0/24\",\n      \"destinationPortRange\": \"9100\"\n    }\n  ],\n  \"defaultRules\": [\n    {\n      \"priority\": 65500,\n      \"name\": \"DenyAllInBound\",\n      \"access\": \"Deny\",\n      \"sourceAddressPrefix\": \"*\",\n      \"destinationPortRange\": \"*\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "roles",
+      "title": "Role assignments",
+      "kind": "table",
+      "columns": [
+        "#",
+        "Principal",
+        "Type",
+        "Role",
+        "Scope",
+        "Assignment",
+        "Last used",
+        "Justification"
+      ],
+      "rows": [
+        [
+          "1",
+          "Platform Admins",
+          "Group",
+          "Owner",
+          "Subscription",
+          "Eligible, 4-hour activation",
+          "2026-07-02",
+          "Platform team, reviewed June"
+        ],
+        [
+          "2",
+          "dev_quayside.example#EXT#",
+          "Guest user",
+          "Owner",
+          "Subscription",
+          "Permanent",
+          "2026-02-19",
+          "Website build, contract ended 27 February"
+        ],
+        [
+          "3",
+          "pipeline-web",
+          "Service principal",
+          "Contributor",
+          "rg-web",
+          "Permanent",
+          "2026-07-06",
+          "Website deployment"
+        ],
+        [
+          "4",
+          "finance-etl",
+          "Managed identity",
+          "Storage Blob Data Contributor",
+          "stmerlinexports",
+          "Permanent",
+          "2026-07-05",
+          "Monthly export job"
+        ],
+        [
+          "5",
+          "audit-readers",
+          "Group",
+          "Reader",
+          "Subscription",
+          "Permanent",
+          "2026-06-30",
+          "Internal audit"
+        ],
+        [
+          "6",
+          "i.maddox",
+          "User",
+          "Virtual Machine Contributor",
+          "rg-ops",
+          "Eligible, 8-hour activation",
+          "2026-07-01",
+          "Operations"
+        ],
+        [
+          "7",
+          "backup-vault",
+          "Managed identity",
+          "Storage Blob Data Contributor",
+          "stmerlinbackup",
+          "Permanent",
+          "2026-07-06",
+          "Backup service"
+        ],
+        [
+          "8",
+          "l.trevanion",
+          "User",
+          "Reader",
+          "rg-web",
+          "Permanent",
+          "2026-05-14",
+          "Digital manager"
+        ],
+        [
+          "9",
+          "s.penhale",
+          "User",
+          "Reader",
+          "rg-finance",
+          "Permanent",
+          "2026-07-03",
+          "Finance analyst"
+        ],
+        [
+          "10",
+          "monitor-agent",
+          "Managed identity",
+          "Monitoring Reader",
+          "Subscription",
+          "Permanent",
+          "2026-07-06",
+          "Dashboards"
+        ],
+        [
+          "11",
+          "Cost Reviewers",
+          "Group",
+          "Billing Reader",
+          "Subscription",
+          "Permanent",
+          "2026-06-28",
+          "Monthly cost review"
+        ],
+        [
+          "12",
+          "booking-app",
+          "Managed identity",
+          "Key Vault Secrets User",
+          "kv-merlin",
+          "Permanent",
+          "2026-07-06",
+          "Booking service secrets"
+        ]
+      ]
+    },
+    {
+      "id": "inventory",
+      "title": "Resource inventory",
+      "kind": "table",
+      "columns": [
+        "Resource",
+        "Type",
+        "Resource group",
+        "Public endpoint",
+        "Notes"
+      ],
+      "rows": [
+        [
+          "stmerlinweb",
+          "Storage",
+          "rg-web",
+          "Yes",
+          "Images for the public timetable site"
+        ],
+        [
+          "stmerlinexports",
+          "Storage",
+          "rg-finance",
+          "Yes",
+          "Finance extracts, includes customer refunds"
+        ],
+        [
+          "stmerlinbackup",
+          "Storage",
+          "rg-ops",
+          "Restricted",
+          "VM backups"
+        ],
+        [
+          "app-timetable",
+          "Web app",
+          "rg-web",
+          "Yes",
+          "Public website"
+        ],
+        [
+          "vm-jump01",
+          "Virtual machine",
+          "rg-ops",
+          "192.0.2.130",
+          "Linux jump host, key sign-in only"
+        ],
+        [
+          "vm-booking01",
+          "Virtual machine",
+          "rg-ops",
+          "No",
+          "Booking service"
+        ],
+        [
+          "vm-booking02",
+          "Virtual machine",
+          "rg-ops",
+          "No",
+          "Booking service"
+        ],
+        [
+          "sql-booking",
+          "SQL database",
+          "rg-ops",
+          "No",
+          "Private endpoint only"
+        ],
+        [
+          "kv-merlin",
+          "Key vault",
+          "rg-ops",
+          "No",
+          "Private endpoint only"
+        ],
+        [
+          "log-merlin",
+          "Log workspace",
+          "rg-ops",
+          "No",
+          "90-day retention"
+        ],
+        [
+          "vnet-merlin",
+          "Virtual network",
+          "rg-ops",
+          "No",
+          "10.60.0.0/16"
+        ],
+        [
+          "pip-old",
+          "Public IP",
+          "rg-web",
+          "Unattached",
+          "No resource using it"
+        ]
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "prompt": "Which storage **container** exposes confidential data to anonymous users? Enter the container name.",
+      "type": "text",
+      "accept": [
+        "q2-extracts",
+        "stmerlinexports/q2-extracts",
+        "q2 extracts"
+      ],
+      "points": 10,
+      "hint": "You need three things together: the account setting, the container setting and the classification tag.",
+      "explanation": "In stmerlinexports, `allowBlobPublicAccess` is true, `q2-extracts` has `publicAccess: Container`, and the tag is `confidential`. The setting `Container` also lets anonymous visitors list the contents. `ledger-archive` in the same account is `None`."
+    },
+    {
+      "id": "t2",
+      "prompt": "How should the public access on `stmerlinweb` be recorded?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Intended: it holds website images and is tagged public"
+        },
+        {
+          "id": "b",
+          "text": "High: it allows TLS 1.0"
+        },
+        {
+          "id": "c",
+          "text": "Critical: it has no read logging"
+        },
+        {
+          "id": "d",
+          "text": "Critical: any container that allows public access is a data breach"
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "points": 10,
+      "hint": "Check the purpose and tags, then verify each technical claim in the options.",
+      "explanation": "The tag is `public`, the inventory says 'Images for the public timetable site', and `site-images` uses `Blob`, which does not permit anonymous listing. Its minimum TLS version is TLS1_2 and read logging is on, so two of the options are simply false. A quick check that only images are stored there is still sensible."
+    },
+    {
+      "id": "t3",
+      "prompt": "An SSH connection comes from 203.0.113.9 to vm-jump01. What happens at the network security group?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Denied by Deny-SSH-Internet, because deny rules win"
+        },
+        {
+          "id": "b",
+          "text": "Allowed by Allow-SSH-Temp at priority 250"
+        },
+        {
+          "id": "c",
+          "text": "Allowed by Allow-SSH-Office at priority 110"
+        },
+        {
+          "id": "d",
+          "text": "Denied by DenyAllInBound at priority 65500"
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "points": 10,
+      "hint": "Rewrite the rules in number order before testing the address.",
+      "explanation": "Priority 110 covers only 192.0.2.64/28. Priority 250, Allow-SSH-Temp, has source `*` and matches, so processing stops before Deny-SSH-Internet at 300. Deny does not automatically win. This is network reachability only: the inventory says the host uses key sign-in, so it does not mean anyone has logged in."
+    },
+    {
+      "id": "t4",
+      "prompt": "Which NSG rule should be removed so that SSH works only from the office range?",
+      "type": "text",
+      "accept": [
+        "Allow-SSH-Temp",
+        "Allow SSH Temp",
+        "250"
+      ],
+      "points": 10,
+      "hint": "Which rule lets traffic through before the internet deny can act?",
+      "explanation": "Removing `Allow-SSH-Temp` (priority 250) leaves Allow-SSH-Office at 110 for 192.0.2.64/28, and everything else on port 22 meets the deny at 300. Check with operations first in case somebody relies on the temporary access."
+    },
+    {
+      "id": "t5",
+      "prompt": "Why is the role assignment in row 2 a priority finding? Select all that apply.",
+      "type": "multi",
+      "options": [
+        {
+          "id": "a",
+          "text": "The recorded contract ended on 27 February"
+        },
+        {
+          "id": "b",
+          "text": "It is permanent rather than time-limited"
+        },
+        {
+          "id": "c",
+          "text": "It gives Owner over the whole subscription"
+        },
+        {
+          "id": "d",
+          "text": "It was used to open the storage container to the public"
+        },
+        {
+          "id": "e",
+          "text": "Guest accounts are never allowed to hold any role"
+        }
+      ],
+      "answer": [
+        "a",
+        "b",
+        "c"
+      ],
+      "points": 10,
+      "hint": "Use only facts that appear in the row. One option is a tempting story.",
+      "explanation": "Row 2 shows Owner, Subscription, Permanent, with a contract that ended on 27 February and last use on 19 February. Nothing links the account to the storage setting. The last use date gives no sign of later activity in this data, but the access is still live and should be removed."
+    },
+    {
+      "id": "t6",
+      "prompt": "The finance director asks, \"Did anyone outside download the extracts?\" What is the accurate answer?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "No, because nobody has complained"
+        },
+        {
+          "id": "b",
+          "text": "Yes, because the container was public and its contents could be listed by anybody online"
+        },
+        {
+          "id": "c",
+          "text": "No, because HTTPS was required"
+        },
+        {
+          "id": "d",
+          "text": "We cannot tell from these settings: blob read logging was off for that account"
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "points": 10,
+      "hint": "Look for the setting that would have recorded reads.",
+      "explanation": "`diagnosticSettings.blobReadLogs` is false on stmerlinexports. Exposure is confirmed; access is neither confirmed nor ruled out. Other sources, such as billing or transaction metrics, may help. Because the inventory mentions customer refunds, tell the data protection lead now rather than waiting for certainty."
+    },
+    {
+      "id": "t7",
+      "prompt": "Which changes should be made to `stmerlinexports`? Select all that apply.",
+      "type": "multi",
+      "options": [
+        {
+          "id": "a",
+          "text": "Turn off public blob access at account level"
+        },
+        {
+          "id": "b",
+          "text": "Set the minimum TLS version to 1.2"
+        },
+        {
+          "id": "c",
+          "text": "Delete the account, including ledger-archive"
+        },
+        {
+          "id": "d",
+          "text": "Turn on blob read logging"
+        },
+        {
+          "id": "e",
+          "text": "Remove the finance-etl identity"
+        }
+      ],
+      "answer": [
+        "a",
+        "b",
+        "d"
+      ],
+      "points": 10,
+      "hint": "Compare it with the best configured account in the same file.",
+      "explanation": "stmerlinbackup already has `allowBlobPublicAccess: false`, `TLS1_2` and read logs, so use it as the pattern. finance-etl needs its role for the monthly export job. Restricting the network default action from Allow is also worthwhile once the job's network path is known."
+    }
+  ],
+  "feedback": {
+    "pass": "Great work. You judged each setting by purpose and effect, and were honest about what the missing logs hide.",
+    "retry": "List the network rules by priority number first. For storage, read the account setting, container setting and tag as one set."
+  },
+  "further": [
+    {
+      "path": "azure-security",
+      "label": "Storage, network and logging controls"
+    },
+    {
+      "path": "microsoft-entra-id",
+      "label": "Roles, guests and time-limited access"
+    },
+    {
+      "path": "microsoft-sc-900",
+      "label": "Cloud security concepts"
+    }
+  ]
+}

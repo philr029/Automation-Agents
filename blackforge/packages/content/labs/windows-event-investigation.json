@@ -1,0 +1,593 @@
+{
+  "slug": "windows-event-investigation",
+  "title": "Windows event investigation",
+  "summary": "Rebuild an overnight sequence from Windows security events and pick out the parts that need urgent action.",
+  "topic": "Endpoint",
+  "level": "intermediate",
+  "minutes": 40,
+  "xp": 170,
+  "order": 4,
+  "scenario": "At 08:30 UTC on 19 May 2026, a systems administrator at **Pellworth Logistics** notices an account called `helpdesk_tmp` that nobody remembers creating.\n\nYou have a merged extract of Windows security events from the central log collector, a short event reference, and asset and change records. Rebuild what happened, then decide what you can say with confidence.\n\nLogon types: **2** console, **3** network, **5** service, **10** remote interactive (Remote Desktop). All times are UTC and all data is synthetic.",
+  "objectives": [
+    "Link logon, account and group events into one timeline",
+    "Separate routine administration from suspicious administration",
+    "Understand what a cleared log does and does not remove",
+    "Avoid blaming a person on the strength of a device name"
+  ],
+  "evidence": [
+    {
+      "id": "events",
+      "title": "Merged security events from the log collector",
+      "kind": "table",
+      "columns": [
+        "#",
+        "Time (UTC)",
+        "Host",
+        "Event ID",
+        "Actor",
+        "Target account",
+        "Logon type",
+        "Source IP",
+        "Detail"
+      ],
+      "rows": [
+        [
+          "1",
+          "2026-05-19 01:00:04",
+          "SRV-BK01",
+          "4624",
+          "SYSTEM",
+          "svc_backup",
+          "5",
+          "-",
+          "Service logon for nightly backup"
+        ],
+        [
+          "2",
+          "2026-05-19 01:00:05",
+          "SRV-BK01",
+          "4672",
+          "svc_backup",
+          "svc_backup",
+          "-",
+          "-",
+          "Special privileges assigned"
+        ],
+        [
+          "3",
+          "2026-05-19 01:47:12",
+          "DC01",
+          "4625",
+          "-",
+          "c.lindqvist",
+          "3",
+          "10.30.4.112",
+          "Bad password"
+        ],
+        [
+          "4",
+          "2026-05-19 01:47:30",
+          "DC01",
+          "4624",
+          "-",
+          "c.lindqvist",
+          "3",
+          "10.30.4.112",
+          "Successful logon (night shift)"
+        ],
+        [
+          "5",
+          "2026-05-19 02:08:03",
+          "DC01",
+          "4625",
+          "-",
+          "svc_backup",
+          "3",
+          "10.30.4.57",
+          "Bad password"
+        ],
+        [
+          "6",
+          "2026-05-19 02:08:09",
+          "DC01",
+          "4625",
+          "-",
+          "svc_backup",
+          "3",
+          "10.30.4.57",
+          "Bad password"
+        ],
+        [
+          "7",
+          "2026-05-19 02:08:16",
+          "DC01",
+          "4625",
+          "-",
+          "svc_backup",
+          "3",
+          "10.30.4.57",
+          "Bad password"
+        ],
+        [
+          "8",
+          "2026-05-19 02:08:22",
+          "DC01",
+          "4625",
+          "-",
+          "svc_backup",
+          "3",
+          "10.30.4.57",
+          "Bad password"
+        ],
+        [
+          "9",
+          "2026-05-19 02:09:01",
+          "DC01",
+          "4625",
+          "-",
+          "svc_backup",
+          "3",
+          "10.30.4.57",
+          "Bad password"
+        ],
+        [
+          "10",
+          "2026-05-19 02:09:08",
+          "DC01",
+          "4625",
+          "-",
+          "svc_backup",
+          "3",
+          "10.30.4.57",
+          "Bad password"
+        ],
+        [
+          "11",
+          "2026-05-19 02:13:40",
+          "DC01",
+          "4624",
+          "-",
+          "svc_backup",
+          "3",
+          "10.30.4.57",
+          "Successful logon"
+        ],
+        [
+          "12",
+          "2026-05-19 02:13:40",
+          "DC01",
+          "4672",
+          "svc_backup",
+          "svc_backup",
+          "-",
+          "-",
+          "Special privileges assigned"
+        ],
+        [
+          "13",
+          "2026-05-19 02:19:27",
+          "DC01",
+          "4720",
+          "svc_backup",
+          "helpdesk_tmp",
+          "-",
+          "-",
+          "User account created"
+        ],
+        [
+          "14",
+          "2026-05-19 02:19:28",
+          "DC01",
+          "4722",
+          "svc_backup",
+          "helpdesk_tmp",
+          "-",
+          "-",
+          "User account enabled"
+        ],
+        [
+          "15",
+          "2026-05-19 02:19:28",
+          "DC01",
+          "4724",
+          "svc_backup",
+          "helpdesk_tmp",
+          "-",
+          "-",
+          "Password set by another account"
+        ],
+        [
+          "16",
+          "2026-05-19 02:21:05",
+          "DC01",
+          "4728",
+          "svc_backup",
+          "helpdesk_tmp",
+          "-",
+          "-",
+          "Added to global group: Domain Admins"
+        ],
+        [
+          "17",
+          "2026-05-19 02:30:00",
+          "DC01",
+          "4624",
+          "SYSTEM",
+          "svc_patch",
+          "5",
+          "-",
+          "Service logon for update task"
+        ],
+        [
+          "18",
+          "2026-05-19 02:34:51",
+          "FS01",
+          "4624",
+          "-",
+          "helpdesk_tmp",
+          "10",
+          "10.30.4.57",
+          "Successful remote interactive logon"
+        ],
+        [
+          "19",
+          "2026-05-19 02:34:51",
+          "FS01",
+          "4672",
+          "helpdesk_tmp",
+          "helpdesk_tmp",
+          "-",
+          "-",
+          "Special privileges assigned"
+        ],
+        [
+          "20",
+          "2026-05-19 02:58:16",
+          "FS01",
+          "1102",
+          "helpdesk_tmp",
+          "-",
+          "-",
+          "-",
+          "The audit log was cleared"
+        ],
+        [
+          "21",
+          "2026-05-19 03:02:44",
+          "FS01",
+          "4634",
+          "-",
+          "helpdesk_tmp",
+          "10",
+          "-",
+          "Logoff"
+        ],
+        [
+          "22",
+          "2026-05-19 07:41:09",
+          "WS-ACC-07",
+          "4624",
+          "-",
+          "m.pryce",
+          "2",
+          "-",
+          "Successful console logon"
+        ],
+        [
+          "23",
+          "2026-05-19 08:05:33",
+          "DC01",
+          "4720",
+          "hr_provision",
+          "j.adeyemi",
+          "-",
+          "-",
+          "User account created"
+        ],
+        [
+          "24",
+          "2026-05-19 08:05:34",
+          "DC01",
+          "4722",
+          "hr_provision",
+          "j.adeyemi",
+          "-",
+          "-",
+          "User account enabled"
+        ],
+        [
+          "25",
+          "2026-05-19 08:06:10",
+          "DC01",
+          "4728",
+          "hr_provision",
+          "j.adeyemi",
+          "-",
+          "-",
+          "Added to global group: Warehouse Staff"
+        ],
+        [
+          "26",
+          "2026-05-19 08:15:22",
+          "DC01",
+          "4625",
+          "-",
+          "m.pryce",
+          "3",
+          "10.30.4.57",
+          "Bad password"
+        ],
+        [
+          "27",
+          "2026-05-19 08:15:39",
+          "DC01",
+          "4624",
+          "-",
+          "m.pryce",
+          "3",
+          "10.30.4.57",
+          "Successful logon"
+        ]
+      ]
+    },
+    {
+      "id": "reference",
+      "title": "Event ID reference",
+      "kind": "table",
+      "columns": [
+        "Event ID",
+        "Meaning"
+      ],
+      "rows": [
+        [
+          "1102",
+          "Security audit log cleared"
+        ],
+        [
+          "4624",
+          "Successful logon"
+        ],
+        [
+          "4625",
+          "Failed logon"
+        ],
+        [
+          "4634",
+          "Logoff"
+        ],
+        [
+          "4672",
+          "Special privileges assigned to new logon"
+        ],
+        [
+          "4720",
+          "User account created"
+        ],
+        [
+          "4722",
+          "User account enabled"
+        ],
+        [
+          "4724",
+          "Attempt to reset an account's password"
+        ],
+        [
+          "4728",
+          "Member added to a security-enabled global group"
+        ]
+      ]
+    },
+    {
+      "id": "records",
+      "title": "Asset, account and change records",
+      "kind": "text",
+      "language": "text",
+      "content": "DHCP / ASSETS\n  10.30.4.57    WS-ACC-07   Accounts office PC, usual user m.pryce\n  10.30.4.112   WS-WH-02    Warehouse night-shift PC, usual user c.lindqvist\n  10.30.1.10    DC01        Domain controller\n  10.30.1.21    FS01        File server (finance and HR shares)\n  10.30.1.30    SRV-BK01    Backup server\n\nSERVICE ACCOUNTS\n  svc_backup    Runs on SRV-BK01 only. Never used interactively.\n                Member of Domain Admins (exception EX-12, due for review)\n  svc_patch     Runs on DC01, 02:30 daily\n\nCHANGES, 18-19 MAY\n  CHG-2207      Joiner j.adeyemi, warehouse, 08:00 on 19 May, via hr_provision\n  CHG-2209      Printer driver update on WS-ACC-07, 14:00 on 19 May\n  (No other changes approved)\n\nLOGGING\n  All servers and WS-ACC-07 forward security events to LOG01 in near real time."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "prompt": "Which existing account was used from an unexpected computer to begin this activity?",
+      "type": "text",
+      "accept": [
+        "svc_backup",
+        "svc-backup",
+        "pellworth\\svc_backup"
+      ],
+      "points": 10,
+      "hint": "Look for repeated failures followed by a success, then check where that account is supposed to run.",
+      "explanation": "Rows 5 to 10 show six failed logons for svc_backup from 10.30.4.57, then a success in row 11. The records say this account runs on SRV-BK01 only. Its normal service logon is row 1. The events do not show how the right password was found."
+    },
+    {
+      "id": "t2",
+      "prompt": "What is the host name of the computer that the unexpected logons came from?",
+      "type": "text",
+      "accept": [
+        "WS-ACC-07",
+        "WSACC07",
+        "ws-acc-07.pellworth.example"
+      ],
+      "points": 10,
+      "hint": "Take the source IP from the logon events to the asset list.",
+      "explanation": "Rows 11 and 18 both have source 10.30.4.57, which the asset list gives as WS-ACC-07. That is the origin recorded by Windows. The machine might itself have been controlled from somewhere else."
+    },
+    {
+      "id": "t3",
+      "prompt": "Which sequence matches the evidence?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Account created, failed logons, log cleared, group change"
+        },
+        {
+          "id": "b",
+          "text": "Failed logons, account created, successful logon, group change, log cleared, remote logon"
+        },
+        {
+          "id": "c",
+          "text": "Log cleared, failed logons, successful logon, account created, group change, remote logon"
+        },
+        {
+          "id": "d",
+          "text": "Failed logons, successful logon, account created, group change, remote logon, log cleared"
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "points": 10,
+      "hint": "Write down the time of each key event ID before looking at the options.",
+      "explanation": "Failures from 02:08:03 (row 5), success 02:13:40 (row 11), account created 02:19:27 (row 13), Domain Admins 02:21:05 (row 16), Remote Desktop to FS01 02:34:51 (row 18), log cleared 02:58:16 (row 20)."
+    },
+    {
+      "id": "t4",
+      "prompt": "Two accounts were created that day. Why is `j.adeyemi` (row 23) not a concern?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "It was created after 08:00, and accounts created during working hours are always genuine requests"
+        },
+        {
+          "id": "b",
+          "text": "The name looks like a real person"
+        },
+        {
+          "id": "c",
+          "text": "It matches approved change CHG-2207, the expected provisioning account and an ordinary group"
+        },
+        {
+          "id": "d",
+          "text": "It was never enabled"
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "points": 10,
+      "hint": "Test it against three things: approval, who created it, and what access it received.",
+      "explanation": "CHG-2207 covers this joiner at 08:00 through hr_provision, and row 25 adds only the Warehouse Staff group. By contrast `helpdesk_tmp` (row 13) has no change record, was created by a backup service account and was made a Domain Admin within two minutes."
+    },
+    {
+      "id": "t5",
+      "prompt": "What is the most useful response to the cleared log in row 20?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Conclude that nothing on FS01 can now be investigated"
+        },
+        {
+          "id": "b",
+          "text": "Restore FS01 from last night's backup straight away, so that the cleared log is recovered in place"
+        },
+        {
+          "id": "c",
+          "text": "Close the incident, because clearing a log is routine maintenance"
+        },
+        {
+          "id": "d",
+          "text": "Preserve the forwarded copy on LOG01 and look for FS01 events between 02:34 and 02:58"
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "points": 10,
+      "hint": "Read the final section of the records.",
+      "explanation": "Event 1102 clears the local log, but the records say servers forward events to LOG01 in near real time, so copies should exist. Row 20 shows that helpdesk_tmp cleared the log. It suggests an attempt to hide activity but does not prove what was hidden. Restoring over FS01 would destroy evidence."
+    },
+    {
+      "id": "t6",
+      "prompt": "Which actions belong in immediate containment? Select all that apply.",
+      "type": "multi",
+      "options": [
+        {
+          "id": "a",
+          "text": "Rotate the svc_backup credential and restrict where it may log on"
+        },
+        {
+          "id": "b",
+          "text": "Ask m.pryce to run a clean-up tool on WS-ACC-07"
+        },
+        {
+          "id": "c",
+          "text": "Disable helpdesk_tmp and end its sessions"
+        },
+        {
+          "id": "d",
+          "text": "Disable j.adeyemi"
+        },
+        {
+          "id": "e",
+          "text": "Isolate WS-ACC-07 from the network but keep it powered on"
+        },
+        {
+          "id": "f",
+          "text": "Delete helpdesk_tmp and clear LOG01 to tidy up"
+        }
+      ],
+      "answer": [
+        "a",
+        "c",
+        "e"
+      ],
+      "points": 10,
+      "hint": "Stop the access paths while keeping the evidence.",
+      "explanation": "Rows 11, 13, 16 and 18 identify three access paths: the backup account, the new administrator and the source PC. Disabling is better than deleting because it preserves the account's details. Clean-up tools would alter evidence on WS-ACC-07. svc_backup still has a job to do, so coordinate the change with the backup team."
+    },
+    {
+      "id": "t7",
+      "prompt": "A manager says, \"So m.pryce did this.\" What is the best reply?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Yes: the PC is assigned to m.pryce, and the person assigned to a device is responsible for everything it does"
+        },
+        {
+          "id": "b",
+          "text": "Not established: the events tie the activity to the PC, and m.pryce's first recorded console logon was at 07:41"
+        },
+        {
+          "id": "c",
+          "text": "No: m.pryce is definitely innocent"
+        },
+        {
+          "id": "d",
+          "text": "Yes: m.pryce also had a failed logon at 08:15, which shows knowledge of the attack"
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "points": 10,
+      "hint": "Ask what the log identifies: a person, an account or a device?",
+      "explanation": "Row 22 is the only console logon for m.pryce in the extract, almost five hours after the activity. The failure in row 26 is a normal single typo. This neither clears nor implicates anybody. Building access records and forensic examination of WS-ACC-07 would help."
+    }
+  ],
+  "feedback": {
+    "pass": "Strong work. You built a timeline from separate event types and kept device, account and person apart.",
+    "retry": "Sort your notes by time and follow one source IP address through the log. Check each account creation against the change list."
+  },
+  "further": [
+    {
+      "path": "windows-administration",
+      "label": "Accounts, groups and event logs"
+    },
+    {
+      "path": "digital-forensics",
+      "label": "Preserving and correlating logs"
+    },
+    {
+      "path": "incident-response",
+      "label": "Containment decisions"
+    },
+    {
+      "path": "powershell-administration",
+      "label": "Querying event logs"
+    }
+  ]
+}

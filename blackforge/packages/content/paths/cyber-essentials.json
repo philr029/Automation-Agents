@@ -1,0 +1,358 @@
+{
+  "slug": "cyber-essentials",
+  "title": "Cyber Essentials",
+  "summary": "Prepare for the UK Cyber Essentials scheme: set an honest scope, meet the five technical controls and check your answers first.",
+  "domain": "Governance",
+  "level": "beginner",
+  "order": 17,
+  "certification": null,
+  "disclaimer": " This is independent guidance. It is not affiliated with or approved by the NCSC or IASME. Requirements and question sets are updated, usually each year, so always work from the current Requirements for IT Infrastructure document and question set.",
+  "prerequisites": [
+    "governance-risk-compliance"
+  ],
+  "lessons": [
+    {
+      "slug": "scope",
+      "title": "Getting the scope right",
+      "minutes": 13,
+      "xp": 40,
+      "objectives": [
+        "Decide which devices and services are in scope",
+        "Handle home working and personal devices",
+        "Avoid scoping errors that sink an application"
+      ],
+      "body": "## What the scheme is for\n\nCyber Essentials is a UK government-backed scheme. It covers five technical controls that stop common, unsophisticated attacks from the internet. The basic level is a self-assessment that an assessor marks. **Cyber Essentials Plus** covers the same requirements, but an assessor tests your systems.\n\nIt is not a full security programme. It asks little about backups, incident response or staff training. Backing up is recommended, not assessed. Treat certification as a floor.\n\n## Draw the boundary\n\nWhole-organisation scope is the best choice. If you must use less, the excluded part has to be separated by a firewall or VLAN, and described clearly. You cannot leave a system out merely because it would fail.\n\n| Item | In scope? |\n|---|---|\n| Company laptop used at home | Yes |\n| Employee's own phone that reads company email | Yes |\n| Own phone used only for calls, texts or an MFA app | No |\n| Microsoft 365, cloud accounting, cloud CRM | Yes, cloud services cannot be excluded |\n| Home worker's own broadband router | Normally no; the device firewall protects the laptop |\n| Home router supplied by the company | Yes |\n\nThe second line surprises many organisations. If staff read work email on their own phones, those phones must meet the requirements. You can either manage that access or prevent it.\n\n## Start with a list\n\n```text\nAsset register - minimum columns\nDevice | Make/model | Operating system + version | User | Owner (co/personal)\nPC-014 | Dell 5440  | Windows 11 Pro 24H2        | S. Ali | company\nPH-022 | Pixel 7    | Android 15                 | T. Rowe | personal\nCloud services: name | admin accounts | MFA for all users? (Y/N)\n```\n\nRecord exact versions, because assessors check whether each one is still supported. \"Windows 11\" is not enough; the *edition* and release determine the end date.\n\nTo find forgotten cloud services, do not ask IT alone. Ask finance for a list of card payments. The marketing subscription that nobody mentioned usually appears there. Do this at least two months before you apply. Discovering an unsupported server the evening before leaves you with no honest options.",
+      "flashcards": [
+        {
+          "front": "What separates Cyber Essentials from Cyber Essentials Plus?",
+          "back": "The requirements are the same. Plus includes hands-on technical testing by an assessor."
+        },
+        {
+          "front": "Can cloud services be left out of scope?",
+          "back": "No, not if they hold or process your organisation's data."
+        },
+        {
+          "front": "Is an employee's own phone in scope if it reads company email?",
+          "back": "Yes. A phone used only for calls, texts or MFA is not."
+        },
+        {
+          "front": "Where can you find forgotten cloud services?",
+          "back": "In finance records of subscriptions and card payments."
+        }
+      ],
+      "questions": [
+        {
+          "slug": "byod-scope",
+          "type": "single",
+          "prompt": "An employee uses her own phone only to approve MFA prompts and to receive work calls. Is it in scope?",
+          "options": [
+            {
+              "id": "a",
+              "text": "No"
+            },
+            {
+              "id": "b",
+              "text": "Yes, because it is used for work"
+            },
+            {
+              "id": "c",
+              "text": "Yes, but only for Cyber Essentials Plus"
+            },
+            {
+              "id": "d",
+              "text": "Only if it is more than two years old"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation": "Calls, texts and MFA applications do not bring a personal device into scope. Once she reads company email or files on it, the answer changes, which is why \"used for work\" is such a tempting simplification."
+        },
+        {
+          "slug": "awkward-server",
+          "type": "scenario",
+          "prompt": "A small company has one unsupported server on the main office network, running stock software. The director suggests leaving it out of the description, since \"nobody uses it much\". What is the right advice?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Leave it out, because the assessment is self-declared"
+            },
+            {
+              "id": "b",
+              "text": "Mention it only if the assessor asks"
+            },
+            {
+              "id": "c",
+              "text": "Replace it, or segregate it properly and define the scope accordingly"
+            },
+            {
+              "id": "d",
+              "text": "Mark it as supported, because it still receives antivirus updates"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation": "An excluded system must really be separated. The self-assessment is signed by a senior person as true, so an omission is a false declaration. Antivirus does not make an operating system supported."
+        },
+        {
+          "slug": "in-scope-items",
+          "type": "multi",
+          "prompt": "Which are in scope for a company that applies for whole-organisation certification?",
+          "options": [
+            {
+              "id": "a",
+              "text": "An employee's own television"
+            },
+            {
+              "id": "b",
+              "text": "The cloud accounting service"
+            },
+            {
+              "id": "c",
+              "text": "Laptops used only at home"
+            },
+            {
+              "id": "d",
+              "text": "A customer's laptop on the separate guest Wi-Fi"
+            }
+          ],
+          "answer": [
+            "b",
+            "c"
+          ],
+          "explanation": "Cloud services and company devices are in scope, wherever they are. A guest network that is properly separated stays outside, although it shares the building and the internet connection."
+        }
+      ]
+    },
+    {
+      "slug": "firewalls-config-updates",
+      "title": "Firewalls, secure configuration and updates",
+      "minutes": 13,
+      "xp": 45,
+      "objectives": [
+        "Configure boundary and software firewalls",
+        "Remove default settings that attackers rely on",
+        "Meet the 14-day update requirement"
+      ],
+      "body": "## Firewalls\n\nEvery device in scope needs a correctly configured firewall, at the boundary, on the device, or both. Block unauthenticated inbound connections by default. Each open inbound rule needs a business reason, approval and a record, and must be removed when it is no longer needed. The administration page must not be open to the internet, unless there is a documented need and it is protected by MFA or by an address allow list.\n\nDevices used on untrusted networks, such as a café or a home, need their own software firewall:\n\n```powershell\nGet-NetFirewallProfile | Select-Object Name, Enabled, DefaultInboundAction\nGet-NetFirewallRule -Enabled True -Direction Inbound -Action Allow |\n  Select-Object DisplayName, Profile\n```\n\n`NotConfigured` for the inbound action means that Windows uses its default, which is to block. Then read the second list. Games, remote support tools and old printers often add rules that nobody remembers.\n\n## Secure configuration\n\n- Remove or disable accounts and software you do not need.\n- Change every default or guessable password, including those on routers and cameras.\n- Disable auto-run.\n- Require a PIN, password or biometric to unlock a device.\n\nThe router password is the typical gap. If it is still printed on the label, a visitor may have photographed it.\n\n## Security update management\n\nSoftware must be licensed, supported and removed once support ends. Updates that fix **critical or high-risk** vulnerabilities, including those with a CVSS v3 score of 7 or above, must be installed within **14 days of release**. This also applies if the vendor gives no severity. It covers applications, browsers, firmware on routers and firewalls, and registry or configuration changes that the vendor says are needed.\n\n| Common claim | Reality |\n|---|---|\n| \"Windows Update is on\" | Browsers, PDF readers and firmware still need attention |\n| \"We patch monthly\" | A monthly cycle can miss 14 days |\n| \"The update is downloaded\" | It counts when installed, often after a restart |\n\nThe clock starts when the vendor releases the fix, not when you notice it. Laptops in cupboards are a hazard: switch them on, or take them out of use formally.",
+      "flashcards": [
+        {
+          "front": "How quickly must high-risk and critical updates be installed?",
+          "back": "Within 14 days of release by the vendor."
+        },
+        {
+          "front": "What if a vendor gives no severity for a fix?",
+          "back": "Treat it as if it needs the 14-day limit."
+        },
+        {
+          "front": "When does an inbound firewall rule have to be removed?",
+          "back": "When its documented business need has ended."
+        },
+        {
+          "front": "Does the update requirement include router firmware?",
+          "back": "Yes, for routers and firewalls in scope."
+        }
+      ],
+      "questions": [
+        {
+          "slug": "patch-clock",
+          "type": "single",
+          "prompt": "A vendor releases a fix rated critical on 1 June. Your monitoring notices it on 9 June. By when must it be installed?",
+          "options": [
+            {
+              "id": "a",
+              "text": "23 June"
+            },
+            {
+              "id": "b",
+              "text": "30 June"
+            },
+            {
+              "id": "c",
+              "text": "The next monthly maintenance window"
+            },
+            {
+              "id": "d",
+              "text": "15 June"
+            }
+          ],
+          "answer": [
+            "d"
+          ],
+          "explanation": "The 14 days run from release. Counting from the day you noticed gives 23 June, which feels fair but is not the requirement. That is a good reason to follow vendor announcements."
+        },
+        {
+          "slug": "pending-restart",
+          "type": "scenario",
+          "prompt": "Your management console shows that a critical update was \"deployed\" 12 days ago. On ten laptops it is \"pending restart\". What is the position?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Those laptops are not yet updated and need a restart within two days"
+            },
+            {
+              "id": "b",
+              "text": "They comply, because the update was delivered in time"
+            },
+            {
+              "id": "c",
+              "text": "They comply, because restarting is the user's responsibility"
+            },
+            {
+              "id": "d",
+              "text": "They can wait until the next assessment"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation": "A fix has no effect until installation is complete. \"Deployed\" is a comforting word on a dashboard, and assessors look at what is really running. Set a deadline that forces the restart."
+        },
+        {
+          "slug": "config-gaps",
+          "type": "multi",
+          "prompt": "Which of these must be corrected before you apply?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A former employee's account is still active"
+            },
+            {
+              "id": "b",
+              "text": "Laptops use the built-in Windows firewall"
+            },
+            {
+              "id": "c",
+              "text": "The router still has the password printed on its label"
+            },
+            {
+              "id": "d",
+              "text": "A PDF reader is no longer supported by its vendor"
+            }
+          ],
+          "answer": [
+            "a",
+            "c",
+            "d"
+          ],
+          "explanation": "The first three breach the requirements. The built-in firewall is acceptable when correctly configured; the belief that you must buy a separate product is common but wrong."
+        }
+      ]
+    },
+    {
+      "slug": "access-and-malware",
+      "title": "User access, passwords and malware protection",
+      "minutes": 13,
+      "xp": 45,
+      "objectives": [
+        "Separate administrator accounts from daily work",
+        "Apply the password and MFA requirements",
+        "Choose an accepted form of malware protection"
+      ],
+      "body": "## Accounts\n\nEach person has their own account. Creation is approved, and accounts are disabled when people leave or have not used them for a defined period. Administrator accounts are **separate** and are not used for email or browsing. If your director's everyday account is a local administrator \"to install things\", correct that first.\n\n```powershell\nGet-LocalGroupMember -Group 'Administrators' |\n  Select-Object Name, ObjectClass, PrincipalSource\n```\n\nRun it on several real laptops, not just on the standard build. The two lists rarely agree.\n\n## Passwords and MFA\n\nMFA must be used for cloud services wherever it is available, for **all users** and not only administrators. The marking of this point was tightened in the question set introduced in April 2026, so treat any gap as a reason to delay your application. If a cloud service offers MFA only on a more expensive plan, it still counts as available.\n\nFor password-based sign-in, combine a protection against guessing with a quality rule:\n\n| Need | Accepted options |\n|---|---|\n| Stop guessing | MFA, or throttling, or lockout after no more than 10 failed attempts |\n| Quality | MFA with at least 8 characters, or at least 12 characters, or at least 8 with automatic blocking of common passwords |\n\nDo not force regular changes or awkward complexity. Both lead to `Summer2026!`. Do change a password at once if you suspect that it is known. Passwordless methods such as passkeys are accepted too.\n\nA six-digit PIN is acceptable for unlocking a device, provided it is used *only* to unlock that device.\n\n## Malware protection\n\nUse at least one of these on every device in scope:\n\n1. **Anti-malware software**, kept up to date, that blocks malicious code and connections to malicious websites.\n2. **Application allow listing**, so that only approved, signed applications run.\n\nPhones normally rely on the second: applications come only from the official store. A rooted or jailbroken phone fails that condition.\n\n## Before you submit\n\nAnswer from evidence rather than memory. Choose five devices at random and check each answer against them. The declaration is signed by a board member or equivalent, who should know what they are signing. That short sampling exercise prevents most unpleasant surprises, and it is good preparation for Plus.",
+      "flashcards": [
+        {
+          "front": "Who needs MFA on cloud services?",
+          "back": "All users, wherever the service makes MFA available."
+        },
+        {
+          "front": "What is the minimum password length without MFA or a common-password block list?",
+          "back": "12 characters."
+        },
+        {
+          "front": "May an administrator account be used for email?",
+          "back": "No. Use separate accounts for administration and everyday work."
+        },
+        {
+          "front": "Which two forms of malware protection are accepted?",
+          "back": "Up-to-date anti-malware software, or application allow listing."
+        }
+      ],
+      "questions": [
+        {
+          "slug": "mfa-plan",
+          "type": "single",
+          "prompt": "A cloud CRM offers MFA only on its premium plan. You use the basic plan. How should you treat the MFA requirement?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It does not apply, because your plan does not include MFA"
+            },
+            {
+              "id": "b",
+              "text": "MFA counts as available, so you should upgrade or change service"
+            },
+            {
+              "id": "c",
+              "text": "It applies only to the CRM's administrators"
+            },
+            {
+              "id": "d",
+              "text": "A 16-character password is an accepted replacement"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation": "Availability refers to the service, not to your present plan. The cost argument is the most frequent objection, and it is not accepted. A long password is good, but does not replace MFA for cloud services."
+        },
+        {
+          "slug": "director-admin",
+          "type": "scenario",
+          "prompt": "The managing director uses one account with administrator rights for everything, and does not want to change. What solution meets the requirement with the least disruption?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A longer password on the existing account"
+            },
+            {
+              "id": "b",
+              "text": "MFA on the existing account and nothing else"
+            },
+            {
+              "id": "c",
+              "text": "A written exception signed by the director"
+            },
+            {
+              "id": "d",
+              "text": "A standard account for daily work and a separate one for administration"
+            }
+          ],
+          "answer": [
+            "d"
+          ],
+          "explanation": "The requirement is separation. MFA is needed as well and sounds strong, but it does not stop malicious code from running with the director's rights during ordinary browsing. A signature cannot waive a scheme requirement."
+        },
+        {
+          "slug": "sample-check",
+          "type": "multi",
+          "prompt": "You test five random laptops before submission. Which findings contradict a \"compliant\" answer?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The user has a 14-character password that has not changed for a year"
+            },
+            {
+              "id": "b",
+              "text": "The browser is seven weeks behind on critical updates"
+            },
+            {
+              "id": "c",
+              "text": "The laptop unlocks with a six-digit PIN"
+            },
+            {
+              "id": "d",
+              "text": "The user belongs to the local Administrators group and uses that account daily"
+            }
+          ],
+          "answer": [
+            "b",
+            "d"
+          ],
+          "explanation": "Daily use of administrator rights and late updates both fail. An old password looks suspicious if you grew up with 90-day changes, but forced expiry is not recommended. Six digits are enough for device unlock alone."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+version: 2
+updates:
+  - { package-ecosystem: npm, directory: /blackforge, schedule: { interval: weekly }, groups: { web: { patterns: ["*"] } } }
+  - { package-ecosystem: uv, directory: /blackforge/apps/api, schedule: { interval: weekly }, groups: { api: { patterns: ["*"] } } }
+  - { package-ecosystem: github-actions, directory: /, schedule: { interval: monthly } }

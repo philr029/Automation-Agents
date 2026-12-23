@@ -1,0 +1,363 @@
+{
+  "slug": "linux-administration",
+  "title": "Linux Administration",
+  "summary": "Run and harden a Linux server: permissions, services, logs and remote access, with the mistakes that lock people out.",
+  "domain": "Administration",
+  "level": "beginner",
+  "order": 2,
+  "certification": null,
+  "disclaimer": null,
+  "prerequisites": [
+    "networking-fundamentals"
+  ],
+  "lessons": [
+    {
+      "slug": "permissions-and-sudo",
+      "title": "Permissions, ownership and sudo",
+      "minutes": 13,
+      "xp": 40,
+      "objectives": [
+        "Read symbolic and octal modes on files and directories",
+        "Explain what the special permission bits do",
+        "Grant limited administrative rights safely"
+      ],
+      "body": "## Reading a mode\n\n```text\n$ ls -ld /srv/reports /srv/reports/q3.csv\ndrwxrws--- 2 root finance 4096 Mar  4 09:12 /srv/reports\n-rw-rw---- 1 asha finance 8812 Mar  4 09:15 /srv/reports/q3.csv\n```\n\nThree sets of bits apply to owner, group and everyone else. Linux checks them in that order and stops at the **first** set that matches you. An owner with no read permission is refused even when the group could read.\n\nOn a directory the letters mean different things. `r` lists names, `w` creates and deletes entries, and `x` allows you to pass through. Deleting a file therefore needs write permission on its *directory*, not on the file. That surprises people who made a file read-only and expected it to be safe.\n\nThe `s` in the group position is setgid. New files inherit the directory's group, which is what makes a shared folder work. Set it with `chmod 2770 /srv/reports`. A sticky bit, as on `/tmp`, stops users deleting each other's files.\n\nIf one file in a path is inaccessible, check every parent:\n\n```bash\nnamei -l /srv/reports/q3.csv\n```\n\n## sudo without giving away root\n\nAlways edit with `visudo`, because it checks syntax before saving. A broken sudoers file can disable sudo for everybody. Put local rules in a separate file:\n\n```text\n# visudo -f /etc/sudoers.d/webops\n%webops ALL=(root) /usr/bin/systemctl restart nginx, \\\n                   /usr/bin/journalctl -u nginx --no-pager\n```\n\nNote the `--no-pager`. Without it, `journalctl` can open a pager as root, and a pager can start a shell. The same applies to editors, `find`, `tar` and interpreters: a rule for one of them is effectively full root.\n\nAvoid wildcards in arguments as well. A rule such as `/usr/bin/cat /var/log/*` matches `/var/log/../../etc/shadow`, since sudo's `*` matches slashes in arguments. Finally, never fix a permission problem with `chmod 777`. Find which identity the process runs as, then give that identity the access it needs.",
+      "flashcards": [
+        {
+          "front": "Which permission lets you delete a file?",
+          "back": "Write (with execute) on the directory that contains it, subject to the sticky bit."
+        },
+        {
+          "front": "What does setgid do on a directory?",
+          "back": "Files created inside inherit the directory's group."
+        },
+        {
+          "front": "Why use visudo?",
+          "back": "It locks the file and checks syntax, so an error does not disable sudo."
+        },
+        {
+          "front": "Which command shows permissions along a whole path?",
+          "back": "`namei -l /path/to/file`"
+        }
+      ],
+      "questions": [
+        {
+          "slug": "delete-readonly",
+          "type": "single",
+          "prompt": "A file is mode 0444 and owned by root. It sits in a directory where your group has `rwx` and there is no sticky bit. Can you delete it?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Yes, because deletion changes the directory"
+            },
+            {
+              "id": "b",
+              "text": "No, because you do not have write permission on the file"
+            },
+            {
+              "id": "c",
+              "text": "No, because only an owner may remove a file"
+            },
+            {
+              "id": "d",
+              "text": "Yes, but only after changing the file's mode"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation": "Removing a name modifies the directory, where you have write and execute. The read-only mode is the tempting distraction: `rm` may ask for confirmation, but the kernel allows it. The owner restriction applies only with a sticky bit."
+        },
+        {
+          "slug": "sudo-escape",
+          "type": "multi",
+          "prompt": "Which sudoers entries effectively give the user full root access?",
+          "options": [
+            {
+              "id": "a",
+              "text": "`/usr/bin/vim /etc/motd`"
+            },
+            {
+              "id": "b",
+              "text": "`/usr/bin/systemctl restart nginx`"
+            },
+            {
+              "id": "c",
+              "text": "`/usr/bin/id`"
+            },
+            {
+              "id": "d",
+              "text": "`/usr/bin/find /var/log`, with any arguments permitted"
+            }
+          ],
+          "answer": [
+            "a",
+            "d"
+          ],
+          "explanation": "Vim can start a shell, and find with free arguments can run commands. Restricting vim to a harmless file looks safe, but the editor itself still runs as root. The restart and id commands have fixed behaviour."
+        },
+        {
+          "slug": "shared-folder",
+          "type": "scenario",
+          "prompt": "A team shares `/srv/design`, mode 0770, group `design`. Members complain that they cannot edit files that colleagues create, because each new file belongs to the creator's personal group. What is the cleanest fix?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Schedule a job that runs `chmod -R 777` hourly"
+            },
+            {
+              "id": "b",
+              "text": "Set the setgid bit on the directory"
+            },
+            {
+              "id": "c",
+              "text": "Add every user to every other user's personal group"
+            },
+            {
+              "id": "d",
+              "text": "Make the directory sticky"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation": "Setgid makes new files inherit the `design` group; a suitable umask or default ACL then supplies group write. The recursive chmod works, but exposes the data to every account and marks files executable. Sticky restricts deletion and does nothing for group ownership."
+        }
+      ]
+    },
+    {
+      "slug": "services-and-logs",
+      "title": "Services, logs and finding out why",
+      "minutes": 13,
+      "xp": 45,
+      "objectives": [
+        "Diagnose a failed systemd service",
+        "Filter the journal by unit, time and priority",
+        "Confirm that a fix survives a restart"
+      ],
+      "body": "## Start with status, then the journal\n\n```text\n$ systemctl status backup-agent\n× backup-agent.service - Nightly backup agent\n     Loaded: loaded (/etc/systemd/system/backup-agent.service; disabled)\n     Active: failed (Result: exit-code) since Tue 02:00:04\n    Process: 4121 ExecStart=/opt/backup/agent (code=exited, status=203/EXEC)\n```\n\nRead two things here. `disabled` means that it will not start at boot, whatever its state today. `203/EXEC` means systemd could not execute the file at all: wrong path, no execute bit, or a missing interpreter in the script's first line. The program never ran, so its own log will be empty. An ordinary `status=1` means that it ran and gave up.\n\nNow ask the journal:\n\n```bash\njournalctl -u backup-agent -b --no-pager\njournalctl -p err --since \"02:00\" --until \"02:10\"\njournalctl -k | grep -i 'out of memory'\n```\n\n`-b` limits output to the current boot. Use `-b -1` for the previous one after an unexplained restart. If that returns nothing, the journal may be volatile: create `/var/log/journal` or set `Storage=persistent`.\n\n## Works by hand, fails as a service\n\nThis is the most common complaint. A service has a minimal environment, a different user and a different working directory. It does not read your `.bashrc`. Use absolute paths, set `User=` and `WorkingDirectory=`, and reproduce the conditions properly:\n\n```bash\nsudo -u backup env -i /opt/backup/agent --once\n```\n\nIf permissions look right and access is still denied, check mandatory access control before anything else. On SELinux systems use `ausearch -m avc -ts recent`; on AppArmor systems look for `DENIED` in the kernel log. Fix the label or the profile. Switching SELinux off to prove a point tends to become permanent.\n\n## Finish the job\n\nAfter editing a unit, run `systemctl daemon-reload`, or systemd continues with the old definition. Then use `systemctl enable --now`. Best of all, reboot in a maintenance window. A fix that has not survived a reboot is only a theory.",
+      "flashcards": [
+        {
+          "front": "What does status=203/EXEC mean in systemd?",
+          "back": "systemd could not execute the program: bad path, no execute permission or a missing interpreter."
+        },
+        {
+          "front": "enabled versus active?",
+          "back": "Enabled means it starts at boot. Active means it is running now. Neither implies the other."
+        },
+        {
+          "front": "How do you see logs from the previous boot?",
+          "back": "`journalctl -b -1`, provided the journal is persistent."
+        },
+        {
+          "front": "What must follow an edit to a unit file?",
+          "back": "`systemctl daemon-reload`, then restart the service."
+        }
+      ],
+      "questions": [
+        {
+          "slug": "exec-failure",
+          "type": "single",
+          "prompt": "A unit fails with `status=203/EXEC`. Which cause fits?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The program ran and found an invalid setting"
+            },
+            {
+              "id": "b",
+              "text": "The kernel killed the program for using too much memory"
+            },
+            {
+              "id": "c",
+              "text": "The script lacks execute permission"
+            },
+            {
+              "id": "d",
+              "text": "The service took too long to report that it was ready"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation": "203 means that execution itself failed. A bad setting is the tempting answer because it is common, but the program would have to run first and would return its own code. An out-of-memory kill is reported as a signal, and slow start-up as a timeout."
+        },
+        {
+          "slug": "manual-vs-service",
+          "type": "multi",
+          "prompt": "A script works when you run it in your shell, but fails as a systemd service. Which differences are likely causes?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The service runs as a different user"
+            },
+            {
+              "id": "b",
+              "text": "The service has a smaller PATH"
+            },
+            {
+              "id": "c",
+              "text": "Services cannot open network connections"
+            },
+            {
+              "id": "d",
+              "text": "systemd ignores the exit code of scripts"
+            },
+            {
+              "id": "e",
+              "text": "The working directory is different"
+            }
+          ],
+          "answer": [
+            "a",
+            "b",
+            "e"
+          ],
+          "explanation": "Environment, identity and directory all differ. Services can use the network, although one may start before it is ready, which makes that option tempting. systemd does act on exit codes; that is how it knows the unit failed."
+        },
+        {
+          "slug": "after-reboot",
+          "type": "scenario",
+          "prompt": "You repaired a broken unit file, ran `daemon-reload` and `systemctl start metrics`, and confirmed that it works. After a weekend of patching, monitoring shows that the service is down with no errors logged. What was missed?",
+          "options": [
+            {
+              "id": "a",
+              "text": "`systemctl enable metrics`"
+            },
+            {
+              "id": "b",
+              "text": "A second `daemon-reload` after starting the service"
+            },
+            {
+              "id": "c",
+              "text": "Clearing old entries from the journal"
+            },
+            {
+              "id": "d",
+              "text": "Setting the unit file to mode 0755"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation": "Starting a unit affects only the current boot; enabling it creates the links that start it at boot. No errors were logged because nothing tried to run. A repeat of daemon-reload is unnecessary, and unit files do not need execute permission."
+        }
+      ]
+    },
+    {
+      "slug": "ssh-and-hardening",
+      "title": "Remote access and practical hardening",
+      "minutes": 14,
+      "xp": 50,
+      "objectives": [
+        "Verify the SSH settings that are really in force",
+        "Change remote access without locking yourself out",
+        "Spot unexpected exposure on a server"
+      ],
+      "body": "## Check what is in force, not what you typed\n\nYou set `PasswordAuthentication no` in `/etc/ssh/sshd_config`, reloaded, and password logins still work. Why? For most keywords OpenSSH uses the **first** value it reads. Many distributions include `/etc/ssh/sshd_config.d/*.conf` near the top of the main file, so a drop-in left by the installer wins.\n\n```text\n$ sudo sshd -T | grep -Ei 'passwordauth|permitroot|kbdinteractive'\npermitrootlogin prohibit-password\npasswordauthentication yes\nkbdinteractiveauthentication no\n$ grep -ri passwordauthentication /etc/ssh/\n/etc/ssh/sshd_config:PasswordAuthentication no\n/etc/ssh/sshd_config.d/50-cloud-init.conf:PasswordAuthentication yes\n```\n\n`sshd -T` prints the effective configuration. Trust that output, and put your own policy in a file that sorts early, such as `00-local.conf`.\n\n## Change it without being locked out\n\n1. Keep your existing session open. A reload does not end it.\n2. Validate with `sudo sshd -t`.\n3. Reload the service.\n4. Open a **second** session with your key, and check `sudo` works.\n5. Only then close the first.\n\nApply the same discipline to firewall changes, and know how to reach the console before you need it.\n\n## Look for exposure\n\n```bash\nsudo ss -tulpn\nsystemctl list-timers --all\nfind / -xdev -perm -4000 -type f 2>/dev/null\n```\n\nA service listening on `0.0.0.0` or `[::]` accepts connections on every interface. Database and cache ports are the usual surprise. Note too that container platforms such as Docker add their own firewall rules, so a published port may be reachable even though your `ufw` policy seems to deny it. Test from another machine.\n\n## Order of effort\n\nPatching, key-only access and closing unused ports remove most of the risk on an ordinary server. Moving SSH to another port only reduces log noise. Automatic security updates are worthwhile, but plan the restarts: after a library update, long-running processes keep the old code until they are restarted. `needrestart`, or `dnf needs-restarting` on Red Hat systems, lists them.",
+      "flashcards": [
+        {
+          "front": "Which command prints sshd's effective configuration?",
+          "back": "`sudo sshd -T`"
+        },
+        {
+          "front": "When a keyword appears twice in sshd configuration, which value applies?",
+          "back": "For most keywords, the first one read."
+        },
+        {
+          "front": "What is the safest way to test an SSH change?",
+          "back": "Keep the current session open and prove a second login works before closing it."
+        },
+        {
+          "front": "Why might a patched library still be vulnerable in memory?",
+          "back": "Running processes keep the old copy loaded until they are restarted."
+        }
+      ],
+      "questions": [
+        {
+          "slug": "effective-config",
+          "type": "single",
+          "prompt": "`sshd_config` says `PasswordAuthentication no`, yet passwords are accepted after a reload. Which command shows the setting in force?",
+          "options": [
+            {
+              "id": "a",
+              "text": "`sudo sshd -t`"
+            },
+            {
+              "id": "b",
+              "text": "`sudo sshd -T`"
+            },
+            {
+              "id": "c",
+              "text": "`ssh -v localhost`"
+            },
+            {
+              "id": "d",
+              "text": "`cat /etc/ssh/ssh_config`"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation": "Capital T prints the effective configuration. Lower-case t looks almost identical, but only checks syntax. The verbose client shows the methods offered, not the source setting, and `ssh_config` configures the client."
+        },
+        {
+          "slug": "lockout",
+          "type": "scenario",
+          "prompt": "You are about to disable password logins on a remote server that has no console access. You have reloaded sshd and your session is still open. What should you do next?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Close the session and reconnect to be sure"
+            },
+            {
+              "id": "b",
+              "text": "Reboot to make sure the new setting is loaded"
+            },
+            {
+              "id": "c",
+              "text": "Open a new session using your key"
+            },
+            {
+              "id": "d",
+              "text": "Delete the drop-in configuration files"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation": "A second session proves access while the first remains as a way back. Disconnecting tests the same thing, but if it fails you have nothing left. Rebooting also ends your only session."
+        },
+        {
+          "slug": "real-reduction",
+          "type": "multi",
+          "prompt": "Which changes materially reduce the risk to an internet-facing Linux server?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Moving SSH to port 2222"
+            },
+            {
+              "id": "b",
+              "text": "Restarting services after library updates"
+            },
+            {
+              "id": "c",
+              "text": "Binding the database to the loopback address"
+            },
+            {
+              "id": "d",
+              "text": "Requiring SSH keys rather than passwords"
+            }
+          ],
+          "answer": [
+            "b",
+            "c",
+            "d"
+          ],
+          "explanation": "Keys defeat password guessing, restarts activate patches, and loopback binding removes exposure. Moving the port is popular because the logs go quiet, but a scan finds it quickly and the service is no stronger."
+        }
+      ]
+    }
+  ]
+}

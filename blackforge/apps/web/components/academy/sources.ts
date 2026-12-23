@@ -1,0 +1,22 @@
+/** Published references for each subject. The lessons are original; none of these bodies has reviewed them. */
+export const SOURCES: Record<string, { label: string; by: string; url: string }[]> = {
+  "networking-fundamentals": [{ label: "RFC 9293: Transmission Control Protocol", by: "IETF", url: "https://www.rfc-editor.org/rfc/rfc9293" }, { label: "RFC 1034: Domain names, concepts and facilities", by: "IETF", url: "https://www.rfc-editor.org/rfc/rfc1034" }, { label: "RFC 8446: TLS 1.3", by: "IETF", url: "https://www.rfc-editor.org/rfc/rfc8446" }],
+  "linux-administration": [{ label: "Linux manual pages", by: "The Linux man-pages project", url: "https://man7.org/linux/man-pages/" }],
+  "windows-administration": [{ label: "Windows Server documentation", by: "Microsoft", url: "https://learn.microsoft.com/windows-server/" }],
+  "python-for-cybersecurity": [{ label: "Python documentation", by: "Python Software Foundation", url: "https://docs.python.org/3/" }],
+  "powershell-administration": [{ label: "PowerShell documentation", by: "Microsoft", url: "https://learn.microsoft.com/powershell/" }],
+  "security-plus": [{ label: "Security+ certification page and exam objectives", by: "CompTIA", url: "https://www.comptia.org/en-us/certifications/security/" }],
+  "google-cybersecurity-certificate": [{ label: "Google Cybersecurity Certificate", by: "Google", url: "https://grow.google/certificates/cybersecurity/" }],
+  "microsoft-sc-900": [{ label: "Study guide for Exam SC-900", by: "Microsoft", url: "https://learn.microsoft.com/credentials/certifications/resources/study-guides/sc-900" }],
+  "microsoft-entra-id": [{ label: "Microsoft Entra ID documentation", by: "Microsoft", url: "https://learn.microsoft.com/entra/identity/" }],
+  "microsoft-ms-102": [{ label: "Study guide for Exam MS-102", by: "Microsoft", url: "https://learn.microsoft.com/credentials/certifications/resources/study-guides/ms-102" }],
+  "azure-security": [{ label: "Azure security documentation", by: "Microsoft", url: "https://learn.microsoft.com/azure/security/" }],
+  "soc-analysis": [{ label: "ATT&CK knowledge base", by: "MITRE", url: "https://attack.mitre.org/" }, { label: "SP 800-61 Rev. 3: Incident response recommendations", by: "NIST", url: "https://csrc.nist.gov/pubs/sp/800/61/r3/final" }],
+  "microsoft-sc-200": [{ label: "Study guide for Exam SC-200", by: "Microsoft", url: "https://learn.microsoft.com/credentials/certifications/resources/study-guides/sc-200" }],
+  "incident-response": [{ label: "SP 800-61 Rev. 3: Incident response recommendations", by: "NIST", url: "https://csrc.nist.gov/pubs/sp/800/61/r3/final" }, { label: "Incident management guidance", by: "NCSC", url: "https://www.ncsc.gov.uk/collection/incident-management" }],
+  "digital-forensics": [{ label: "SP 800-86: Integrating forensic techniques into incident response", by: "NIST", url: "https://csrc.nist.gov/pubs/sp/800/86/final" }, { label: "RFC 3227: Evidence collection and archiving", by: "IETF", url: "https://www.rfc-editor.org/rfc/rfc3227" }],
+  "governance-risk-compliance": [{ label: "Cybersecurity Framework", by: "NIST", url: "https://www.nist.gov/cyberframework" }],
+  "cyber-essentials": [{ label: "Cyber Essentials overview", by: "NCSC", url: "https://www.ncsc.gov.uk/cyberessentials/overview" }, { label: "Cyber Essentials scheme", by: "IASME", url: "https://iasme.co.uk/cyber-essentials/" }],
+  "iso-27001": [{ label: "ISO/IEC 27001", by: "ISO", url: "https://www.iso.org/standard/27001" }],
+  "ethical-hacking-methodology": [{ label: "SP 800-115: Technical guide to security testing", by: "NIST", url: "https://csrc.nist.gov/pubs/sp/800/115/final" }, { label: "Web Security Testing Guide", by: "OWASP", url: "https://owasp.org/www-project-web-security-testing-guide/" }, { label: "Computer Misuse Act 1990", by: "UK legislation", url: "https://www.legislation.gov.uk/ukpga/1990/18/contents" }],
+};

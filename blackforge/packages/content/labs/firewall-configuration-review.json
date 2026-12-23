@@ -1,0 +1,561 @@
+{
+  "slug": "firewall-configuration-review",
+  "title": "Firewall configuration review",
+  "summary": "Review an ordered rule base against its change records and find rules that do not do what their names suggest.",
+  "topic": "Network",
+  "level": "intermediate",
+  "minutes": 35,
+  "xp": 150,
+  "order": 3,
+  "scenario": "**Brackenridge Museum Trust** has asked for a firewall review before its annual audit. The review date is **8 June 2026**.\n\nThe firewall reads its rules **from top to bottom and stops at the first match**. Hit counts cover the previous 30 days. You also have the network plan and the change register that rules refer to.\n\nDecide which rules need attention, and take care to separate exposure from proof of misuse.",
+  "objectives": [
+    "Trace traffic through a first-match rule base",
+    "Spot shadowed rules and rules that outlived their approval",
+    "Compare what was approved with what was built",
+    "Interpret hit counts without over-claiming"
+  ],
+  "evidence": [
+    {
+      "id": "rules",
+      "title": "Exported rule base, evaluated top to bottom",
+      "kind": "table",
+      "columns": [
+        "#",
+        "Rule",
+        "Name",
+        "Source",
+        "Destination",
+        "Service",
+        "Action",
+        "Logged",
+        "Hits (30 days)",
+        "Comment"
+      ],
+      "rows": [
+        [
+          "1",
+          "FW-010",
+          "web-in",
+          "ANY",
+          "10.20.10.10",
+          "tcp/443",
+          "ALLOW",
+          "Yes",
+          "2,204,118",
+          "Public website"
+        ],
+        [
+          "2",
+          "FW-020",
+          "web-redirect",
+          "ANY",
+          "10.20.10.10",
+          "tcp/80",
+          "ALLOW",
+          "Yes",
+          "318,442",
+          "Redirects to 443"
+        ],
+        [
+          "3",
+          "FW-030",
+          "vpn-in",
+          "ANY",
+          "192.0.2.10",
+          "udp/500,4500",
+          "ALLOW",
+          "Yes",
+          "41,207",
+          "Staff VPN"
+        ],
+        [
+          "4",
+          "FW-040",
+          "supplier-rdp",
+          "ANY",
+          "10.20.20.25",
+          "tcp/3389",
+          "ALLOW",
+          "No",
+          "18,402",
+          "CHG-0417 Quillstone support"
+        ],
+        [
+          "5",
+          "FW-050",
+          "mail-in",
+          "198.51.100.16/28",
+          "10.20.10.15",
+          "tcp/25",
+          "ALLOW",
+          "Yes",
+          "96,310",
+          "Filtering provider only"
+        ],
+        [
+          "6",
+          "FW-060",
+          "web-to-app",
+          "10.20.10.10",
+          "10.20.20.30",
+          "tcp/8443",
+          "ALLOW",
+          "Yes",
+          "1,871,020",
+          "Website to app server"
+        ],
+        [
+          "7",
+          "FW-070",
+          "dmz-misc",
+          "10.20.10.0/24",
+          "10.20.20.0/24",
+          "ANY",
+          "ALLOW",
+          "No",
+          "5,216",
+          "CHG-0388 fault finding"
+        ],
+        [
+          "8",
+          "FW-080",
+          "dmz-block-db",
+          "10.20.10.0/24",
+          "10.20.20.40",
+          "tcp/1433",
+          "DENY",
+          "Yes",
+          "0",
+          "Keep DMZ away from database"
+        ],
+        [
+          "9",
+          "FW-090",
+          "users-proxy",
+          "10.20.30.0/24",
+          "10.20.10.20",
+          "tcp/8080",
+          "ALLOW",
+          "Yes",
+          "3,440,981",
+          "Web proxy"
+        ],
+        [
+          "10",
+          "FW-100",
+          "users-files",
+          "10.20.30.0/24",
+          "10.20.20.21",
+          "tcp/445",
+          "ALLOW",
+          "Yes",
+          "880,134",
+          "File server"
+        ],
+        [
+          "11",
+          "FW-110",
+          "guest-out",
+          "10.20.50.0/24",
+          "ANY",
+          "ANY",
+          "ALLOW",
+          "Yes",
+          "702,655",
+          "Guest Wi-Fi internet"
+        ],
+        [
+          "12",
+          "FW-120",
+          "guest-block-internal",
+          "10.20.50.0/24",
+          "10.20.0.0/16",
+          "ANY",
+          "DENY",
+          "Yes",
+          "0",
+          "Guests must not reach internal"
+        ],
+        [
+          "13",
+          "FW-130",
+          "mgmt-servers",
+          "10.20.99.0/24",
+          "10.20.20.0/24",
+          "tcp/22,3389",
+          "ALLOW",
+          "Yes",
+          "12,077",
+          "Admin access"
+        ],
+        [
+          "14",
+          "FW-140",
+          "users-block-mgmt",
+          "10.20.30.0/24",
+          "10.20.99.0/24",
+          "ANY",
+          "DENY",
+          "Yes",
+          "233",
+          "Users to management"
+        ],
+        [
+          "15",
+          "FW-150",
+          "servers-updates",
+          "10.20.20.0/24",
+          "203.0.113.200",
+          "tcp/443",
+          "ALLOW",
+          "Yes",
+          "55,903",
+          "Update mirror"
+        ],
+        [
+          "16",
+          "FW-160",
+          "backup-out",
+          "10.20.20.50",
+          "203.0.113.90",
+          "tcp/443",
+          "ALLOW",
+          "Yes",
+          "8,116",
+          "Offsite backup"
+        ],
+        [
+          "17",
+          "FW-999",
+          "default-deny",
+          "ANY",
+          "ANY",
+          "ANY",
+          "DENY",
+          "Yes",
+          "9,618,207",
+          "Default"
+        ]
+      ]
+    },
+    {
+      "id": "zones",
+      "title": "Network plan",
+      "kind": "table",
+      "columns": [
+        "Network or host",
+        "Zone",
+        "Purpose"
+      ],
+      "rows": [
+        [
+          "10.20.10.0/24",
+          "DMZ",
+          "Internet-facing services"
+        ],
+        [
+          "10.20.10.10",
+          "DMZ",
+          "Website"
+        ],
+        [
+          "10.20.10.15",
+          "DMZ",
+          "Mail relay"
+        ],
+        [
+          "10.20.10.20",
+          "DMZ",
+          "Web proxy"
+        ],
+        [
+          "10.20.20.0/24",
+          "Servers",
+          "Internal servers"
+        ],
+        [
+          "10.20.20.21",
+          "Servers",
+          "File server"
+        ],
+        [
+          "10.20.20.25",
+          "Servers",
+          "Ticketing server supported by Quillstone"
+        ],
+        [
+          "10.20.20.30",
+          "Servers",
+          "Application server"
+        ],
+        [
+          "10.20.20.40",
+          "Servers",
+          "Database, holds member records"
+        ],
+        [
+          "10.20.20.50",
+          "Servers",
+          "Backup server"
+        ],
+        [
+          "10.20.30.0/24",
+          "Users",
+          "Staff computers"
+        ],
+        [
+          "10.20.50.0/24",
+          "Guest",
+          "Visitor Wi-Fi"
+        ],
+        [
+          "10.20.99.0/24",
+          "Management",
+          "Administrator workstations"
+        ]
+      ]
+    },
+    {
+      "id": "changes",
+      "title": "Change register extract",
+      "kind": "table",
+      "columns": [
+        "Change",
+        "Requested",
+        "Approved wording",
+        "Expires",
+        "Status on 8 June 2026"
+      ],
+      "rows": [
+        [
+          "CHG-0341",
+          "2025-09-02",
+          "Restrict inbound SMTP to filtering provider 198.51.100.16/28",
+          "None",
+          "Closed, verified"
+        ],
+        [
+          "CHG-0356",
+          "2025-11-18",
+          "Block DMZ to database on tcp/1433",
+          "None",
+          "Closed, verified by config check only"
+        ],
+        [
+          "CHG-0371",
+          "2026-01-12",
+          "Visitor Wi-Fi: internet only, no internal access",
+          "None",
+          "Closed, not tested"
+        ],
+        [
+          "CHG-0388",
+          "2026-02-27",
+          "Temporary DMZ to Servers access to trace website fault",
+          "2026-03-06",
+          "Fault fixed 3 March, removal not recorded"
+        ],
+        [
+          "CHG-0402",
+          "2026-03-30",
+          "Offsite backup to 203.0.113.90 tcp/443",
+          "None",
+          "Closed, verified"
+        ],
+        [
+          "CHG-0417",
+          "2026-04-20",
+          "RDP to 10.20.20.25 from Quillstone support, 203.0.113.32/29 only",
+          "2026-07-31",
+          "Closed, source not checked"
+        ]
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "prompt": "Which rule lets any internet address attempt a Remote Desktop connection to an internal server? Enter the rule ID.",
+      "type": "text",
+      "accept": [
+        "FW-040",
+        "FW040",
+        "040",
+        "supplier-rdp"
+      ],
+      "points": 10,
+      "hint": "Find the Remote Desktop port, then look at the source column.",
+      "explanation": "FW-040 allows source ANY to 10.20.20.25 on tcp/3389. FW-130 also allows 3389, but only from the management network 10.20.99.0/24."
+    },
+    {
+      "id": "t2",
+      "prompt": "What source range *should* that rule have used, according to its approval? Give it in CIDR form.",
+      "type": "text",
+      "accept": [
+        "203.0.113.32/29"
+      ],
+      "points": 10,
+      "hint": "The rule's comment gives you a change number.",
+      "explanation": "CHG-0417 approved RDP from `203.0.113.32/29 only`. The approval does not expire until 31 July 2026, so the problem is the source, not the date. The register even notes 'source not checked'."
+    },
+    {
+      "id": "t3",
+      "prompt": "Which DENY rules can never take effect because an earlier rule already matches the same traffic? Select all that apply.",
+      "type": "multi",
+      "options": [
+        {
+          "id": "a",
+          "text": "FW-080"
+        },
+        {
+          "id": "b",
+          "text": "FW-140"
+        },
+        {
+          "id": "c",
+          "text": "FW-120"
+        },
+        {
+          "id": "d",
+          "text": "FW-999"
+        }
+      ],
+      "answer": [
+        "a",
+        "c"
+      ],
+      "points": 10,
+      "hint": "A zero in the hits column is a clue, but confirm it by finding the earlier rule that matches.",
+      "explanation": "FW-070 allows any service from the DMZ to all servers, so DMZ traffic to 10.20.20.40 never reaches FW-080. FW-110 allows guests to ANY, which includes 10.20.0.0/16, so FW-120 is never reached. FW-140 and FW-999 have 233 and 9,618,207 hits. Zero hits alone would not prove shadowing; it could simply mean nobody tried."
+    },
+    {
+      "id": "t4",
+      "prompt": "The website host 10.20.10.10 opens an SSH connection (tcp/22) to the file server 10.20.20.21. Which rule decides the outcome?",
+      "type": "text",
+      "accept": [
+        "FW-070",
+        "FW070",
+        "070",
+        "dmz-misc"
+      ],
+      "points": 10,
+      "hint": "Work down the list and check source, destination and service on every line until all three match.",
+      "explanation": "FW-060 matches the source but only covers 10.20.20.30 on 8443. FW-070 is the first full match: DMZ to Servers, ANY service, ALLOW. If the website were compromised, this rule would let it reach every internal server on any port."
+    },
+    {
+      "id": "t5",
+      "prompt": "What is the best correction for visitor Wi-Fi?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Delete FW-120, because a rule with no hits in 30 days is not needed"
+        },
+        {
+          "id": "b",
+          "text": "Move FW-120 above FW-110, then test from the guest network"
+        },
+        {
+          "id": "c",
+          "text": "Change FW-120 from DENY to ALLOW"
+        },
+        {
+          "id": "d",
+          "text": "Move FW-999 to the top of the list"
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "points": 10,
+      "hint": "The deny rule is written correctly. Think about when it is read.",
+      "explanation": "FW-120 already says the right thing but sits below FW-110. Placing it first blocks internal destinations and leaves internet access for FW-110. CHG-0371 is marked 'not tested', so testing is part of the fix. Moving FW-999 to the top would block everything."
+    },
+    {
+      "id": "t6",
+      "prompt": "FW-040 shows 18,402 hits and its logging is off. What can you conclude?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Quillstone engineers made 18,402 successful support connections, as the comment on the rule names their company"
+        },
+        {
+          "id": "b",
+          "text": "The server has been compromised, because so many hits must include a login"
+        },
+        {
+          "id": "c",
+          "text": "Traffic matched the rule, but this evidence cannot show who sent it or whether anyone logged in"
+        },
+        {
+          "id": "d",
+          "text": "Nothing used the rule, because there are no log entries"
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "points": 10,
+      "hint": "A firewall counts matches. Ask what it would need to see to know about a login.",
+      "explanation": "The count shows matching traffic only. With `Logged: No` there are no source addresses here. Internet scanning could plausibly explain much of it, but that is an inference too. The next step is to check the logon and failure records on 10.20.20.25 itself."
+    },
+    {
+      "id": "t7",
+      "prompt": "Which statements about FW-070 are correct? Select all that apply.",
+      "type": "multi",
+      "options": [
+        {
+          "id": "a",
+          "text": "The change it refers to expired on 6 March 2026"
+        },
+        {
+          "id": "b",
+          "text": "It has not been used in the last 30 days"
+        },
+        {
+          "id": "c",
+          "text": "It permits every service, not just the one being tested"
+        },
+        {
+          "id": "d",
+          "text": "It must stay because the website relies on it to reach the application server"
+        },
+        {
+          "id": "e",
+          "text": "Its traffic is not being logged"
+        }
+      ],
+      "answer": [
+        "a",
+        "c",
+        "e"
+      ],
+      "points": 10,
+      "hint": "Read the rule, its change record and the rule directly above it.",
+      "explanation": "CHG-0388 expired on 2026-03-06, and the rule has service ANY and `Logged: No`. The website's route to the application server is covered separately by FW-060. FW-070 still had 5,216 hits, so turn logging on briefly to see what depends on it before removal."
+    }
+  ],
+  "feedback": {
+    "pass": "Excellent. You read the rule base the way the firewall does, and tied each finding to an approval.",
+    "retry": "Pick one connection at a time and walk down the list until the first full match. Then compare the rule with its change record."
+  },
+  "further": [
+    {
+      "path": "networking-fundamentals",
+      "label": "Subnets, ports and packet filtering"
+    },
+    {
+      "path": "security-plus",
+      "label": "Network security controls"
+    },
+    {
+      "path": "cyber-essentials",
+      "label": "Firewall requirements"
+    },
+    {
+      "path": "governance-risk-compliance",
+      "label": "Change control and audit evidence"
+    }
+  ]
+}

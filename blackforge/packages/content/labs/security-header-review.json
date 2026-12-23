@@ -1,0 +1,280 @@
+{
+  "slug": "security-header-review",
+  "title": "Security header review",
+  "summary": "Compare the HTTP response headers of three related sites with a written baseline.",
+  "topic": "Web",
+  "level": "beginner",
+  "minutes": 25,
+  "xp": 110,
+  "order": 9,
+  "scenario": "**Sorrelbank Credit Union** has asked you to review the response headers of its public site, member portal and API. You have permission to request these pages, and the responses were captured for you.\n\nCompare each response with the baseline. Some headers are present but too weak to help, and one missing header is not a problem at all.\n\nAll names are synthetic. Cookie values have been removed.",
+  "objectives": [
+    "Check headers for strength, not just presence",
+    "Read cookie attributes and explain what each one does",
+    "Recognise an over-trusting cross-origin policy",
+    "Avoid reporting harmless differences as vulnerabilities"
+  ],
+  "evidence": [
+    {
+      "id": "www",
+      "title": "Response from www",
+      "kind": "text",
+      "language": "text",
+      "content": "$ curl -sI https://www.sorrelbank.example/\nHTTP/2 200\ndate: Mon, 02 Nov 2026 10:04:11 GMT\ncontent-type: text/html; charset=utf-8\nstrict-transport-security: max-age=31536000; includeSubDomains\ncontent-security-policy: default-src 'self'; img-src 'self' https://images.sorrelbank.example; frame-ancestors 'none'\nx-content-type-options: nosniff\nreferrer-policy: strict-origin-when-cross-origin\npermissions-policy: camera=(), microphone=(), geolocation=()\nset-cookie: theme=light; Path=/; Secure; SameSite=Lax"
+    },
+    {
+      "id": "portal",
+      "title": "Response from the member portal",
+      "kind": "text",
+      "language": "text",
+      "content": "$ curl -sI https://portal.sorrelbank.example/login\nHTTP/2 200\ndate: Mon, 02 Nov 2026 10:04:37 GMT\nserver: ExampleServer/4.1.7\ncontent-type: text/html; charset=utf-8\nstrict-transport-security: max-age=300\ncontent-security-policy: default-src 'self'; script-src * 'unsafe-inline'; object-src 'none'\nx-content-type-options: nosniff\nreferrer-policy: no-referrer\ncache-control: no-store\nset-cookie: portal_session=[removed]; Path=/; Secure; SameSite=Lax\nset-cookie: csrf_token=[removed]; Path=/; Secure; SameSite=Strict"
+    },
+    {
+      "id": "api",
+      "title": "Responses from the API, with two different Origin values",
+      "kind": "text",
+      "language": "text",
+      "content": "$ curl -sI -H 'Origin: https://unrelated.example' https://api.sorrelbank.example/v1/me\nHTTP/2 401\ndate: Mon, 02 Nov 2026 10:05:02 GMT\ncontent-type: application/json\nstrict-transport-security: max-age=31536000; includeSubDomains\nx-content-type-options: nosniff\ncache-control: no-store\naccess-control-allow-origin: https://unrelated.example\naccess-control-allow-credentials: true\nvary: Origin\n\n$ curl -sI -H 'Origin: https://portal.sorrelbank.example' https://api.sorrelbank.example/v1/me\nHTTP/2 401\ndate: Mon, 02 Nov 2026 10:05:09 GMT\ncontent-type: application/json\nstrict-transport-security: max-age=31536000; includeSubDomains\nx-content-type-options: nosniff\ncache-control: no-store\naccess-control-allow-origin: https://portal.sorrelbank.example\naccess-control-allow-credentials: true\nvary: Origin"
+    },
+    {
+      "id": "baseline",
+      "title": "Sorrelbank header baseline v3",
+      "kind": "table",
+      "columns": [
+        "Item",
+        "Applies to",
+        "Requirement"
+      ],
+      "rows": [
+        [
+          "Strict-Transport-Security",
+          "All hosts",
+          "max-age of at least 31536000 seconds"
+        ],
+        [
+          "Content-Security-Policy",
+          "HTML pages",
+          "No wildcard script source and no 'unsafe-inline' for scripts"
+        ],
+        [
+          "Framing",
+          "HTML pages",
+          "frame-ancestors in CSP, or X-Frame-Options"
+        ],
+        [
+          "X-Content-Type-Options",
+          "All hosts",
+          "nosniff"
+        ],
+        [
+          "Referrer-Policy",
+          "HTML pages",
+          "strict-origin-when-cross-origin or stricter"
+        ],
+        [
+          "Permissions-Policy",
+          "HTML pages",
+          "Recommended, not mandatory"
+        ],
+        [
+          "X-XSS-Protection",
+          "None",
+          "Obsolete. Do not add; absence is not a finding"
+        ],
+        [
+          "Session cookies",
+          "All hosts",
+          "Secure, HttpOnly and SameSite set"
+        ],
+        [
+          "CSRF token cookie",
+          "Portal",
+          "Readable by page script by design, so HttpOnly not required"
+        ],
+        [
+          "Preference cookies",
+          "All hosts",
+          "Secure; HttpOnly optional"
+        ],
+        [
+          "CORS",
+          "API",
+          "Only https://portal.sorrelbank.example may be allowed with credentials"
+        ],
+        [
+          "Server banner",
+          "All hosts",
+          "Remove version number (low priority)"
+        ]
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "prompt": "Which host has a Strict-Transport-Security header that is present but too short-lived to meet the baseline?",
+      "type": "text",
+      "accept": [
+        "portal.sorrelbank.example",
+        "portal",
+        "https://portal.sorrelbank.example"
+      ],
+      "points": 10,
+      "hint": "Compare the max-age number on each host with the baseline.",
+      "explanation": "The portal sends `max-age=300`, which is five minutes. The baseline asks for at least 31536000 seconds, about a year. Browsers would forget the HTTPS-only rule soon after a visit. The other two hosts comply."
+    },
+    {
+      "id": "t2",
+      "prompt": "Which attribute is missing from the `portal_session` cookie? Give the attribute name.",
+      "type": "text",
+      "accept": [
+        "HttpOnly",
+        "Http Only",
+        "http-only"
+      ],
+      "points": 10,
+      "hint": "Read the three attributes the baseline requires for session cookies and tick them off.",
+      "explanation": "The line is `portal_session=[removed]; Path=/; Secure; SameSite=Lax`, so HttpOnly is absent. Without it, script running in the page can read the session cookie. This makes a script injection flaw worse, but does not show that such a flaw exists."
+    },
+    {
+      "id": "t3",
+      "prompt": "What is wrong with the portal's Content-Security-Policy?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "object-src 'none' stops the page from loading its own images and styles, so members see a blank page"
+        },
+        {
+          "id": "b",
+          "text": "default-src 'self' is not allowed by the baseline"
+        },
+        {
+          "id": "c",
+          "text": "It must be sent as a cookie"
+        },
+        {
+          "id": "d",
+          "text": "script-src * 'unsafe-inline' allows scripts from anywhere as well as inline scripts"
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "points": 10,
+      "hint": "Two parts of one directive break the same baseline line.",
+      "explanation": "`script-src * 'unsafe-inline'` breaks both parts of the baseline rule and removes most of the protection the policy could give against injected script. `default-src 'self'` does not rescue it, because the more specific script-src takes over. Changing it may break existing scripts, so trial it in report-only mode first."
+    },
+    {
+      "id": "t4",
+      "prompt": "What do the two API responses show together?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "The API is safe because both returned 401"
+        },
+        {
+          "id": "b",
+          "text": "The API has no HTTPS"
+        },
+        {
+          "id": "c",
+          "text": "The API allows only the portal, as the second response names the portal and nothing else"
+        },
+        {
+          "id": "d",
+          "text": "The API echoes back whichever Origin it receives and allows credentials"
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "points": 10,
+      "hint": "Compare the Origin sent in each request with the access-control-allow-origin line that came back.",
+      "explanation": "`https://unrelated.example` was sent and returned, with `access-control-allow-credentials: true`. The baseline allows only the portal. A 401 just means these test requests were not signed in. Real impact also depends on how the API authenticates and on cookie SameSite settings, which this test did not cover."
+    },
+    {
+      "id": "t5",
+      "prompt": "Which observations should **not** be reported as failures against the baseline? Select all that apply.",
+      "type": "multi",
+      "options": [
+        {
+          "id": "a",
+          "text": "The portal sends `server: ExampleServer/4.1.7`"
+        },
+        {
+          "id": "b",
+          "text": "The `csrf_token` cookie has no HttpOnly attribute"
+        },
+        {
+          "id": "c",
+          "text": "The portal has no frame-ancestors or X-Frame-Options"
+        },
+        {
+          "id": "d",
+          "text": "No host sends X-XSS-Protection"
+        },
+        {
+          "id": "e",
+          "text": "The `theme` cookie on www has no HttpOnly attribute"
+        }
+      ],
+      "answer": [
+        "b",
+        "d",
+        "e"
+      ],
+      "points": 10,
+      "hint": "Look for baseline rows that say optional, not required or obsolete.",
+      "explanation": "The baseline calls X-XSS-Protection obsolete, makes HttpOnly optional for preference cookies and says the CSRF token is read by page script by design. The portal's missing framing control is a real gap, since neither accepted option is present. The version banner is a valid finding, though low priority."
+    },
+    {
+      "id": "t6",
+      "prompt": "Which order of work is most sensible?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "API origin allow-list and session cookie first, then CSP, framing and HSTS, then the banner"
+        },
+        {
+          "id": "b",
+          "text": "Add X-XSS-Protection everywhere, then review"
+        },
+        {
+          "id": "c",
+          "text": "Server banner and theme cookie first, then Permissions-Policy, then CSP, and the API origin allow-list last"
+        },
+        {
+          "id": "d",
+          "text": "Take all three sites offline until every header is perfect"
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "points": 10,
+      "hint": "Rank by what could affect a signed-in member's session, then by ease of change.",
+      "explanation": "The API's reflected origin and the session cookie without HttpOnly both relate to signed-in sessions, and both are small changes. CSP needs testing. The baseline itself labels the banner low priority. Headers are one layer only: this review does not show that any of the sites have been attacked."
+    }
+  ],
+  "feedback": {
+    "pass": "Nicely done. You looked at the value of each header, not just its name, and left the harmless differences out of the report.",
+    "retry": "Work through the baseline one row at a time. For each row, find the matching line on every host and compare the values."
+  },
+  "further": [
+    {
+      "path": "security-plus",
+      "label": "Web application protections"
+    },
+    {
+      "path": "ethical-hacking-methodology",
+      "label": "Scoping and reporting web findings"
+    },
+    {
+      "path": "networking-fundamentals",
+      "label": "How HTTP and TLS fit together"
+    }
+  ]
+}

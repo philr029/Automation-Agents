@@ -1,0 +1,355 @@
+{
+  "slug": "networking-fundamentals",
+  "title": "Networking Fundamentals",
+  "summary": "Work out where a connection fails, from subnet arithmetic through TCP to DNS and TLS, using evidence rather than guesswork.",
+  "domain": "Foundations",
+  "level": "beginner",
+  "order": 1,
+  "certification": null,
+  "disclaimer": null,
+  "prerequisites": [],
+  "lessons": [
+    {
+      "slug": "addressing-and-routing",
+      "title": "Addressing, subnets and the routing decision",
+      "minutes": 14,
+      "xp": 40,
+      "objectives": [
+        "Calculate the network, broadcast and usable range for an IPv4 prefix",
+        "Predict which route a host will select",
+        "Recognise the symptoms of a wrong mask"
+      ],
+      "body": "## The question every host asks\n\nBefore sending anything, a host asks one question: is the destination on my link? If it is, the host resolves the destination's MAC address directly with ARP. If not, it resolves the MAC address of a router and hands the packet over. The subnet mask decides the answer, which is why a wrong mask causes such odd faults.\n\nTake `10.20.30.77/27`. A /27 leaves five host bits, so blocks are 32 addresses wide: 0, 32, 64, 96. The address 77 sits in the block starting at 64.\n\n| Item | Value |\n|---|---|\n| Network | 10.20.30.64 |\n| Usable hosts | 10.20.30.65 to 10.20.30.94 |\n| Broadcast | 10.20.30.95 |\n\n## Longest prefix wins\n\nA routing table is not read top to bottom like a firewall policy. The most specific matching prefix is chosen, and metric only separates routes of equal length.\n\n```text\n$ ip route\ndefault via 10.20.30.65 dev eth0 metric 100\n10.0.0.0/8 via 10.20.30.66 dev eth0\n10.50.0.0/16 dev tun0 scope link\n$ ip route get 10.50.4.9\n10.50.4.9 dev tun0 src 10.50.0.12\n```\n\n`ip route get` asks the kernel for its real decision. Use it instead of reasoning over a long table by eye, particularly when a VPN client has added routes.\n\n## How it goes wrong\n\nSuppose a server is given /24 where the network uses /27. It reaches the internet perfectly well, but cannot reach a neighbour at `10.20.30.130`. It believes that host is on-link and sends ARP requests that nobody answers. `ip neigh` shows the entry as `FAILED` or `INCOMPLETE`. People then blame the firewall, but no IP packet ever reached one.\n\nThe other classic is asymmetric routing: the request arrives by one path and the reply leaves by another. A stateful firewall on the return path never saw the SYN, so it drops the reply. Check routes at **both** ends before you change a rule.",
+      "flashcards": [
+        {
+          "front": "How do you find the block size for a prefix longer than /24?",
+          "back": "Raise 2 to the number of host bits. A /27 has 5 host bits, so blocks are 32 addresses wide."
+        },
+        {
+          "front": "What decides between two routes that both match a destination?",
+          "back": "The longest (most specific) prefix. Metric only matters between routes of equal length."
+        },
+        {
+          "front": "What does a neighbour entry in FAILED state suggest?",
+          "back": "The host tried to resolve a MAC on the local link and had no answer: host down, wrong VLAN or wrong mask."
+        },
+        {
+          "front": "Why does asymmetric routing break stateful firewalls?",
+          "back": "The firewall seeing the reply never saw the SYN, so it has no state entry and drops the packet."
+        }
+      ],
+      "questions": [
+        {
+          "slug": "find-network",
+          "type": "single",
+          "prompt": "What is the broadcast address for a host configured as `172.16.8.200/26`?",
+          "options": [
+            {
+              "id": "a",
+              "text": "172.16.8.255"
+            },
+            {
+              "id": "b",
+              "text": "172.16.8.223"
+            },
+            {
+              "id": "c",
+              "text": "172.16.8.207"
+            },
+            {
+              "id": "d",
+              "text": "172.16.11.255"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation": "A /26 gives blocks of 64: 0, 64, 128, 192. The address 200 falls in 192 to 255. Choosing 223 comes from using a block size of 32, which is a /27."
+        },
+        {
+          "slug": "wrong-mask",
+          "type": "scenario",
+          "prompt": "A new server can browse the internet and reach other sites, but cannot reach one host in a neighbouring subnet that everyone else can reach. `ip neigh` lists that host as `INCOMPLETE`. What should you check first?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The perimeter firewall policy between the two subnets"
+            },
+            {
+              "id": "b",
+              "text": "Whether the default gateway is configured"
+            },
+            {
+              "id": "c",
+              "text": "The server's subnet mask"
+            },
+            {
+              "id": "d",
+              "text": "The DNS record for the neighbouring host"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation": "An ARP attempt for a host in another subnet means the server thinks it is on-link, so its mask is too short. The firewall is tempting, but the server never sent an IP packet to the router for it to filter. The gateway clearly works because internet access does."
+        },
+        {
+          "slug": "route-selection",
+          "type": "multi",
+          "prompt": "A host has routes for `0.0.0.0/0` (metric 50), `10.0.0.0/8` (metric 100) and `10.9.0.0/16` (metric 600). Which statements are correct?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Traffic to 10.9.1.1 uses the default route because its metric is lowest"
+            },
+            {
+              "id": "b",
+              "text": "Traffic to 10.9.1.1 uses the /16 route"
+            },
+            {
+              "id": "c",
+              "text": "The first route listed in the table is always tried first"
+            },
+            {
+              "id": "d",
+              "text": "Traffic to 10.200.1.1 uses the /8 route"
+            }
+          ],
+          "answer": [
+            "b",
+            "d"
+          ],
+          "explanation": "Prefix length is compared before metric, so the /16 wins for 10.9.1.1 despite its poor metric. Metric is the tempting trap: it only breaks ties between identical prefixes. Table order does not matter."
+        }
+      ]
+    },
+    {
+      "slug": "tcp-behaviour",
+      "title": "Reading TCP: open, closed, filtered and stuck",
+      "minutes": 13,
+      "xp": 45,
+      "objectives": [
+        "Interpret the TCP handshake in a packet capture",
+        "Distinguish a refused connection from a silently dropped one",
+        "Identify an MTU problem from its symptoms"
+      ],
+      "body": "## Three outcomes to a SYN\n\nWhen a client sends a SYN, the response tells you a great deal before you read a single log.\n\n| You see | Meaning | Look at |\n|---|---|---|\n| SYN-ACK | Something is listening and reachable | The application |\n| RST | The host was reached but nothing listens, or a device rejected it | Service state, bind address |\n| Nothing, then retries | The packet or its reply was dropped | Firewalls, routing, host down |\n\n```text\n$ sudo tcpdump -ni eth0 'tcp port 8443 and host 192.0.2.40'\n10:14:02.101 IP 10.1.5.20.50112 > 192.0.2.40.8443: Flags [S], seq 311, win 64240\n10:14:03.112 IP 10.1.5.20.50112 > 192.0.2.40.8443: Flags [S], seq 311, win 64240\n10:14:05.128 IP 10.1.5.20.50112 > 192.0.2.40.8443: Flags [S], seq 311, win 64240\n```\n\nThe same sequence number repeated after roughly one, then two seconds is retransmission with back-off. The client is speaking and hearing nothing. Now capture on the **server**. If the SYN arrives there, the reply is being lost; if it does not, something on the way dropped it. That single step halves the search.\n\n## Refused is good news\n\n`Connection refused` means the network path works. On the server, check what is listening and where:\n\n```bash\nsudo ss -tlnp | grep 8443\n```\n\nA service bound to `127.0.0.1:8443` works in local tests and refuses everyone else. This catches people after a container or proxy change.\n\n## Connects, then hangs\n\nIf the handshake completes and small requests work but large responses stall, suspect the path MTU. A tunnel lowers the usable size, and a firewall that blocks ICMP \"fragmentation needed\" prevents the sender from learning about it. Test with fragmentation prohibited:\n\n```bash\nping -M do -s 1472 192.0.2.40\n```\n\n1472 bytes of data plus 28 bytes of headers equals 1500. If 1472 fails and 1372 succeeds, you have found the problem. Fix the ICMP filtering or clamp the MSS; do not simply lower MTU everywhere.",
+      "flashcards": [
+        {
+          "front": "What does a RST in reply to a SYN tell you?",
+          "back": "The path works, but nothing accepts connections on that port, or a device actively rejected it."
+        },
+        {
+          "front": "What pattern shows a silently dropped SYN?",
+          "back": "The same SYN, with an identical sequence number, retransmitted at increasing intervals."
+        },
+        {
+          "front": "Why test with a 1472-byte ping payload?",
+          "back": "Adding 8 bytes of ICMP and 20 of IP header makes a 1500-byte packet, the usual Ethernet MTU."
+        },
+        {
+          "front": "Which command shows listening TCP sockets and their processes on Linux?",
+          "back": "`sudo ss -tlnp`"
+        }
+      ],
+      "questions": [
+        {
+          "slug": "refused-meaning",
+          "type": "single",
+          "prompt": "A client reports `Connection refused` immediately when connecting to a server you manage. What is the most likely situation?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A firewall is silently discarding the client's packets"
+            },
+            {
+              "id": "b",
+              "text": "The TLS certificate presented by the server has expired"
+            },
+            {
+              "id": "c",
+              "text": "The client cannot resolve the server's name"
+            },
+            {
+              "id": "d",
+              "text": "The host is reachable, but nothing is listening on that address and port"
+            }
+          ],
+          "answer": [
+            "d"
+          ],
+          "explanation": "A prompt refusal is a RST, so the path works. Silent discarding produces a timeout, not an immediate refusal. Certificate errors occur only after TCP connects, and a DNS failure would stop the client before it sent a SYN."
+        },
+        {
+          "slug": "half-search",
+          "type": "scenario",
+          "prompt": "A client capture shows three identical SYNs to your server and no reply. You capture on the server and see all three SYNs arrive, and three SYN-ACKs leave. Where is the fault?",
+          "options": [
+            {
+              "id": "a",
+              "text": "On the return path between server and client"
+            },
+            {
+              "id": "b",
+              "text": "On the forward path, where a firewall is dropping the SYNs"
+            },
+            {
+              "id": "c",
+              "text": "In the application, which is not accepting connections"
+            },
+            {
+              "id": "d",
+              "text": "In the client's DNS configuration"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation": "The SYNs arrived and were answered, so replies are being lost on the way back, often through asymmetric routing. The forward-path firewall is the instinctive suspect, but the server capture rules it out. The kernel answers SYNs only for a listening socket."
+        },
+        {
+          "slug": "mtu-signs",
+          "type": "multi",
+          "prompt": "Which observations point towards a path MTU problem?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The SYN is never answered"
+            },
+            {
+              "id": "b",
+              "text": "Every connection attempt is refused at once"
+            },
+            {
+              "id": "c",
+              "text": "Do-not-fragment pings succeed at 1372 bytes and fail at 1472"
+            },
+            {
+              "id": "d",
+              "text": "Small pages load but large downloads stall"
+            }
+          ],
+          "answer": [
+            "c",
+            "d"
+          ],
+          "explanation": "MTU problems affect full-size packets, so connections open and then hang on large transfers. An unanswered SYN is tempting because it also looks like a hang, but a SYN is tiny and would pass through a reduced MTU."
+        }
+      ]
+    },
+    {
+      "slug": "dns-and-tls",
+      "title": "DNS and TLS: the two layers people skip",
+      "minutes": 14,
+      "xp": 50,
+      "objectives": [
+        "Trace a DNS answer to the server that gave it",
+        "Explain why name changes seem to take effect unevenly",
+        "Check a server's TLS certificate from the command line"
+      ],
+      "body": "## Ask the right server\n\n\"DNS is broken\" usually means one resolver gave one answer. Name the resolver in your query and compare it with the authoritative server.\n\n```text\n$ dig @10.1.1.53 portal.example.com +noall +answer\nportal.example.com.  2714  IN  A  192.0.2.15\n$ dig @ns1.example.com portal.example.com +noall +answer\nportal.example.com.  3600  IN  A  198.51.100.15\n```\n\nThe authoritative server has the new address. The internal resolver still holds the old one and will do so for another 2,714 seconds. Nothing is broken; the cache is behaving as told. Before a planned change, lower the TTL at least one *old* TTL in advance. Lowering it at the moment of the change does not help anyone who has already cached the record.\n\nTwo response codes matter. `NXDOMAIN` means the name does not exist. `NOERROR` with no answer means the name exists but has no record of that type. That second case appears often when someone creates an A record and the client asks for AAAA. Negative answers are cached too, so testing a name before creating it can make you wait.\n\n## Then check TLS\n\nOnce TCP connects, look at the certificate that the server really presents:\n\n```bash\nopenssl s_client -connect 198.51.100.15:443 \\\n  -servername portal.example.com </dev/null 2>/dev/null |\n  openssl x509 -noout -subject -enddate -ext subjectAltName\n```\n\n`-servername` sets SNI. Leave it out and a shared host may return its default certificate, which sends you chasing a mismatch that real users never see.\n\n## A failure mode worth remembering\n\nIf the site works in a browser but fails in `curl` or an API client, the server is probably omitting its intermediate certificate. Many browsers can fill the gap from a cache or by fetching it, whereas most libraries will not. The fix belongs on the server: install the full chain. Turning verification off in the client removes protection against interception and hides the fault.",
+      "flashcards": [
+        {
+          "front": "What is the difference between NXDOMAIN and an empty NOERROR?",
+          "back": "NXDOMAIN: the name does not exist. Empty NOERROR: the name exists but has no record of the requested type."
+        },
+        {
+          "front": "When should you lower a TTL before a DNS change?",
+          "back": "At least one full old TTL beforehand, so that caches holding the long value have expired."
+        },
+        {
+          "front": "What does -servername do in openssl s_client?",
+          "back": "It sends SNI, so that a server hosting several names returns the right certificate."
+        },
+        {
+          "front": "Browser works, API client reports an untrusted issuer. Likely cause?",
+          "back": "The server is not sending its intermediate certificate."
+        }
+      ],
+      "questions": [
+        {
+          "slug": "stale-answer",
+          "type": "single",
+          "prompt": "An authoritative server returns the new address for a name, but your office resolver returns the old one with a TTL of 1200. What will happen if you do nothing?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The resolver will keep the old address until it is restarted"
+            },
+            {
+              "id": "b",
+              "text": "The resolver will ask again after about 20 minutes"
+            },
+            {
+              "id": "c",
+              "text": "Clients will be given both addresses alternately"
+            },
+            {
+              "id": "d",
+              "text": "The authoritative server will push the update to the resolver"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation": "The TTL counts down in seconds; at zero the resolver asks again. Restarting it would flush the cache, but is not required. The tempting idea of a push is wrong: authoritative servers do not notify ordinary recursive resolvers."
+        },
+        {
+          "slug": "chain-fault",
+          "type": "scenario",
+          "prompt": "After a certificate renewal, staff browse the portal normally, but a payroll integration fails with \"unable to get local issuer certificate\". The certificate name and dates are correct. What is the right fix?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Disable certificate verification in the payroll integration"
+            },
+            {
+              "id": "b",
+              "text": "Reissue the certificate with a longer validity period"
+            },
+            {
+              "id": "c",
+              "text": "Add the server's IP address to the integration's hosts file"
+            },
+            {
+              "id": "d",
+              "text": "Configure the server to send the intermediate certificate as well"
+            }
+          ],
+          "answer": [
+            "d"
+          ],
+          "explanation": "Browsers often repair an incomplete chain, while libraries usually do not. Disabling verification makes the error disappear, which is why it is tempting, but it also accepts an impostor's certificate. Validity and name resolution are not at fault."
+        },
+        {
+          "slug": "dns-checks",
+          "type": "multi",
+          "prompt": "Which steps help you decide whether a DNS problem lies with a cache or with the zone itself?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Request a new TLS certificate for the name"
+            },
+            {
+              "id": "b",
+              "text": "Ping the address in the old answer"
+            },
+            {
+              "id": "c",
+              "text": "Query the authoritative server directly"
+            },
+            {
+              "id": "d",
+              "text": "Compare the remaining TTL returned by the resolver"
+            }
+          ],
+          "answer": [
+            "c",
+            "d"
+          ],
+          "explanation": "Comparing the authoritative answer with the cached one, and its remaining TTL, separates the two. Pinging the old address only shows whether that host replies to ICMP; it says nothing about which record is right."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,358 @@
+{
+  "slug": "phishing-email-analysis",
+  "title": "Phishing email analysis",
+  "summary": "Read the headers, body and delivery trace of a reported invoice email and decide what to do.",
+  "topic": "Email",
+  "level": "beginner",
+  "minutes": 30,
+  "xp": 110,
+  "order": 2,
+  "scenario": "**Larkfield Interiors** has a genuine supplier called Marlow Print. At 09:33 UTC the payments team forwarded a message to the helpdesk asking, \"Does this look right to you?\"\n\nYou have the original headers, the message body with the link made safe, the supplier's record from the finance system and the mail gateway trace. Work out who really sent the message, who received it and what needs doing.\n\nEverything here is synthetic. Domains ending in `.example` do not exist, and links are deliberately broken with `hxxp` and `[.]`.",
+  "objectives": [
+    "Read SPF, DKIM and DMARC results together rather than one at a time",
+    "Find the true destination of a disguised link",
+    "Compare a message with trusted supplier records",
+    "Scope who received a message and who interacted with it"
+  ],
+  "evidence": [
+    {
+      "id": "headers",
+      "title": "Original message headers",
+      "kind": "text",
+      "language": "text",
+      "content": "Return-Path: <bounce-88213@mailer-queue.example>\nReceived: from mx1.larkfield.example (10.8.0.25)\n by mail.larkfield.example (10.8.0.30) with ESMTPS;\n Tue, 14 Apr 2026 09:17:08 +0000\nReceived: from out7.mailer-queue.example (out7.mailer-queue.example [198.51.100.61])\n by mx1.larkfield.example (192.0.2.40) with ESMTPS;\n Tue, 14 Apr 2026 09:17:05 +0000\nReceived: from [203.0.113.150] (unknown [203.0.113.150])\n by out7.mailer-queue.example with ESMTPA;\n Tue, 14 Apr 2026 09:16:59 +0000\nAuthentication-Results: mx1.larkfield.example;\n spf=pass smtp.mailfrom=mailer-queue.example;\n dkim=pass header.d=mailer-queue.example;\n dmarc=fail (p=none) header.from=marlowprint.example\nFrom: \"Marlow Print Accounts\" <accounts@marlowprint.example>\nReply-To: \"Marlow Print Accounts\" <accounts@marlow-print.example>\nTo: payments@larkfield.example\nSubject: RE: Overdue invoice MP-20714 - updated bank details\nDate: Tue, 14 Apr 2026 09:16:57 +0000\nMessage-ID: <5d1c0e77.88213@mailer-queue.example>\nMIME-Version: 1.0\nContent-Type: text/html; charset=\"utf-8\""
+    },
+    {
+      "id": "body",
+      "title": "Message body (link made safe)",
+      "kind": "text",
+      "language": "text",
+      "content": "Good morning,\n\nFurther to our earlier emails, invoice MP-20714 for 8,460.00 GBP is now\noverdue and your account will be placed on stop at 12:00 today.\n\nPlease note our bank has changed. Kindly disregard the details on the\noriginal invoice and use the account shown on the updated copy:\n\n  Visible link text : https://portal.marlowprint.example/invoices/MP-20714\n  Link destination  : hxxps://portal.marlowprint.example.docs-view[.]example/i/MP-20714\n\nYou will be asked to sign in with your work email to view the document.\n\nOur phone lines are down for maintenance, so please reply to this email\nonly once payment has been made.\n\nKind regards,\nSandra Pell\nAccounts Receivable, Marlow Print Ltd"
+    },
+    {
+      "id": "supplier",
+      "title": "Supplier record from the finance system",
+      "kind": "text",
+      "language": "text",
+      "content": "Supplier          Marlow Print Ltd (ID 00318), active since 2019\nEmail domain      marlowprint.example\nMail server       192.0.2.25 (from verified messages, last 12 months)\nAccounts contact  Sandra Pell, accounts@marlowprint.example\nPhone             01632 960144\nBank account      ending 4471, last verified by phone 2 February 2026\nOpen invoices     MP-20698   2,115.00 GBP   due 30 April 2026\n                  MP-20714   8,460.00 GBP   due 8 May 2026"
+    },
+    {
+      "id": "trace",
+      "title": "Mail gateway and link-click trace, 14 April 2026",
+      "kind": "table",
+      "columns": [
+        "#",
+        "Time (UTC)",
+        "From (displayed)",
+        "Recipient",
+        "Subject",
+        "Action",
+        "Link opened"
+      ],
+      "rows": [
+        [
+          "1",
+          "2026-04-14 08:41:12",
+          "rota@larkfield.example",
+          "all-staff@larkfield.example",
+          "Easter rota corrections",
+          "Delivered",
+          "-"
+        ],
+        [
+          "2",
+          "2026-04-14 08:52:30",
+          "news@tradepaper.example",
+          "j.osei@larkfield.example",
+          "Print prices this quarter",
+          "Delivered",
+          "Yes, 08:58:02"
+        ],
+        [
+          "3",
+          "2026-04-14 09:05:47",
+          "orders@marlowprint.example",
+          "j.osei@larkfield.example",
+          "Proofs for spring brochure",
+          "Delivered",
+          "Yes, 09:09:40"
+        ],
+        [
+          "4",
+          "2026-04-14 09:17:05",
+          "accounts@marlowprint.example",
+          "payments@larkfield.example",
+          "RE: Overdue invoice MP-20714 - updated bank details",
+          "Delivered",
+          "No click recorded"
+        ],
+        [
+          "5",
+          "2026-04-14 09:17:06",
+          "accounts@marlowprint.example",
+          "finance@larkfield.example",
+          "RE: Overdue invoice MP-20714 - updated bank details",
+          "Delivered",
+          "Yes, 09:24:18 by r.whitlock"
+        ],
+        [
+          "6",
+          "2026-04-14 09:17:06",
+          "accounts@marlowprint.example",
+          "director@larkfield.example",
+          "RE: Overdue invoice MP-20714 - updated bank details",
+          "Delivered",
+          "No click recorded"
+        ],
+        [
+          "7",
+          "2026-04-14 09:17:07",
+          "accounts@marlowprint.example",
+          "accounts@larkfield.example",
+          "RE: Overdue invoice MP-20714 - updated bank details",
+          "Quarantined (bulk score)",
+          "-"
+        ],
+        [
+          "8",
+          "2026-04-14 09:17:07",
+          "accounts@marlowprint.example",
+          "info@larkfield.example",
+          "RE: Overdue invoice MP-20714 - updated bank details",
+          "Quarantined (bulk score)",
+          "-"
+        ],
+        [
+          "9",
+          "2026-04-14 09:20:14",
+          "noreply@parcels.example",
+          "reception@larkfield.example",
+          "Your delivery is due today",
+          "Delivered",
+          "No click recorded"
+        ],
+        [
+          "10",
+          "2026-04-14 09:26:51",
+          "r.whitlock@larkfield.example",
+          "payments@larkfield.example",
+          "FW: Overdue invoice MP-20714 - updated bank details",
+          "Delivered (internal)",
+          "No click recorded"
+        ],
+        [
+          "11",
+          "2026-04-14 09:31:09",
+          "helpdesk@larkfield.example",
+          "r.whitlock@larkfield.example",
+          "Ticket 5520 opened",
+          "Delivered",
+          "-"
+        ],
+        [
+          "12",
+          "2026-04-14 09:33:40",
+          "payments@larkfield.example",
+          "helpdesk@larkfield.example",
+          "Does this look right to you?",
+          "Delivered (internal)",
+          "-"
+        ],
+        [
+          "13",
+          "2026-04-14 09:40:22",
+          "news@tradepaper.example",
+          "director@larkfield.example",
+          "Print prices this quarter",
+          "Delivered",
+          "No click recorded"
+        ]
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "prompt": "Which IP address connected to Larkfield's own mail gateway (mx1) to deliver the message?",
+      "type": "text",
+      "accept": [
+        "198.51.100.61",
+        "[198.51.100.61]"
+      ],
+      "points": 10,
+      "hint": "Received headers read from the bottom up. Find the line written by Larkfield's first server.",
+      "explanation": "The second `Received` header was written by mx1.larkfield.example and records `out7.mailer-queue.example [198.51.100.61]`. The earlier hop, 203.0.113.150, was recorded by the sender's own service, so Larkfield cannot vouch for it. Neither address matches the supplier's usual 192.0.2.25."
+    },
+    {
+      "id": "t2",
+      "prompt": "SPF and DKIM both say `pass`. Why does DMARC still fail?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "The message was sent outside office hours"
+        },
+        {
+          "id": "b",
+          "text": "Both passes are for mailer-queue.example, which does not match the From domain"
+        },
+        {
+          "id": "c",
+          "text": "DMARC always fails when a message contains a link whose visible text differs from its destination"
+        },
+        {
+          "id": "d",
+          "text": "The supplier's signing certificate expired before the message was sent"
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "points": 10,
+      "hint": "Look at which domain each pass refers to.",
+      "explanation": "`smtp.mailfrom` and `header.d` are both mailer-queue.example, while `header.from` is marlowprint.example. DMARC needs at least one pass to align with the visible From domain. The supplier's `p=none` policy asks receivers only to monitor, so the message was not blocked. A DMARC failure alone does not prove fraud: legitimate mailing services are often misconfigured in this way."
+    },
+    {
+      "id": "t3",
+      "prompt": "If somebody replies to the message, which domain receives the reply?",
+      "type": "text",
+      "accept": [
+        "marlow-print.example",
+        "accounts@marlow-print.example",
+        "@marlow-print.example"
+      ],
+      "points": 10,
+      "hint": "From and Reply-To are separate headers. Compare them one character at a time.",
+      "explanation": "The `Reply-To` header is accounts@marlow-print.example, with a hyphen. The supplier record shows marlowprint.example without one, so a reply would leave the genuine conversation."
+    },
+    {
+      "id": "t4",
+      "prompt": "Which domain does the link really lead to?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "docs-view.example"
+        },
+        {
+          "id": "b",
+          "text": "portal.marlowprint.example"
+        },
+        {
+          "id": "c",
+          "text": "larkfield.example"
+        },
+        {
+          "id": "d",
+          "text": "marlowprint.example"
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "points": 10,
+      "hint": "Read the host name from the right-hand end, not the left.",
+      "explanation": "The destination host is `portal.marlowprint.example.docs-view[.]example`. The controlling domain is the right-most part, docs-view.example; everything before it is a subdomain its owner can name freely. The evidence does not include the page itself, so we cannot say exactly what it did."
+    },
+    {
+      "id": "t5",
+      "prompt": "Which claims in the message are contradicted by the supplier record? Select all that apply.",
+      "type": "multi",
+      "options": [
+        {
+          "id": "a",
+          "text": "Marlow Print has a contact called Sandra Pell"
+        },
+        {
+          "id": "b",
+          "text": "The bank details to use have changed from those already verified"
+        },
+        {
+          "id": "c",
+          "text": "Invoice MP-20714 is overdue"
+        },
+        {
+          "id": "d",
+          "text": "Invoice MP-20714 is for 8,460.00 GBP"
+        }
+      ],
+      "answer": [
+        "b",
+        "c"
+      ],
+      "points": 10,
+      "hint": "Check each claim against one line of the finance record. Convincing fraud usually contains some truth.",
+      "explanation": "MP-20714 is not due until 8 May 2026, and the account ending 4471 was verified by phone on 2 February. The contact name and amount are both correct, which suggests the sender knew something about the account. The evidence does not show how: it might be a compromised mailbox, an earlier leak or something else."
+    },
+    {
+      "id": "t6",
+      "prompt": "One person's click on the link was recorded. Enter that username.",
+      "type": "text",
+      "accept": [
+        "r.whitlock",
+        "r.whitlock@larkfield.example",
+        "whitlock"
+      ],
+      "points": 10,
+      "hint": "Use the trace, and keep to rows that carry the suspicious subject.",
+      "explanation": "Row 5 records r.whitlock opening the link at 09:24:18 from the finance mailbox. Row 3 is a click on a message from orders@marlowprint.example about brochure proofs, not this one. A click does not prove that a password was entered, so ask, and check that user's sign-ins."
+    },
+    {
+      "id": "t7",
+      "prompt": "What should happen next? Select all that apply.",
+      "type": "multi",
+      "options": [
+        {
+          "id": "a",
+          "text": "Block marlowprint.example permanently"
+        },
+        {
+          "id": "b",
+          "text": "Remove the message from all mailboxes that received it, including the forwarded copy"
+        },
+        {
+          "id": "c",
+          "text": "Pay the invoice before noon to avoid the account being stopped"
+        },
+        {
+          "id": "d",
+          "text": "Call the supplier on 01632 960144 from the finance record"
+        },
+        {
+          "id": "e",
+          "text": "Reset r.whitlock's password if credentials were entered, and review sign-ins either way"
+        },
+        {
+          "id": "f",
+          "text": "Reply to the email and ask whether it is genuine"
+        }
+      ],
+      "answer": [
+        "b",
+        "d",
+        "e"
+      ],
+      "points": 10,
+      "hint": "Contain the message, verify through a channel you already trust, and look after the person who clicked.",
+      "explanation": "Rows 4 to 6 were delivered and row 10 is an internal forward, so all four copies need removing. Verify using the stored number, because the message itself says the phones are down. Blocking the genuine supplier domain would stop real mail such as row 3; blocking the lookalike and link domains is the better control."
+    }
+  ],
+  "feedback": {
+    "pass": "Good work. You read past the green 'pass' results, checked claims against trusted records and scoped the delivery properly.",
+    "retry": "Take the headers one at a time and write down the domain each refers to. Then compare the body line by line with the supplier record."
+  },
+  "further": [
+    {
+      "path": "google-cybersecurity-certificate",
+      "label": "Phishing and detection fundamentals"
+    },
+    {
+      "path": "soc-analysis",
+      "label": "Working a reported email"
+    },
+    {
+      "path": "microsoft-sc-200",
+      "label": "Email investigation concepts"
+    }
+  ]
+}

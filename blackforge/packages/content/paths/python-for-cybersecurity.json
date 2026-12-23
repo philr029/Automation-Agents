@@ -1,0 +1,357 @@
+{
+  "slug": "python-for-cybersecurity",
+  "title": "Python for Cybersecurity",
+  "summary": "Write small, dependable Python tools for parsing logs, calling APIs and handling untrusted input safely.",
+  "domain": "Foundations",
+  "level": "beginner",
+  "order": 4,
+  "certification": null,
+  "disclaimer": null,
+  "prerequisites": [
+    "networking-fundamentals"
+  ],
+  "lessons": [
+    {
+      "slug": "parsing-logs",
+      "title": "Turning log files into answers",
+      "minutes": 14,
+      "xp": 40,
+      "objectives": [
+        "Parse structured and unstructured logs line by line",
+        "Handle malformed input without losing it silently",
+        "Count events by a meaningful key"
+      ],
+      "body": "## Start with a question\n\n\"Which addresses failed to log in more than five times, and did any of them then succeed?\" is a question. \"Parse the auth log\" is not. Write the question at the top of the script, because it tells you which fields you need.\n\n```python\nimport re\nimport sys\nfrom collections import Counter\n\nLINE = re.compile(\n    r\"sshd\\[\\d+\\]: (?P<result>Failed|Accepted) \\w+ for \"\n    r\"(?:invalid user )?(?P<user>\\S+) from (?P<ip>\\S+) port \\d+\"\n)\n\nfailed, accepted, unmatched = Counter(), Counter(), 0\n\nwith open(sys.argv[1], encoding=\"utf-8\", errors=\"replace\") as fh:\n    for line in fh:\n        if \"sshd[\" not in line:\n            continue\n        m = LINE.search(line)\n        if not m:\n            unmatched += 1\n            continue\n        target = failed if m[\"result\"] == \"Failed\" else accepted\n        target[m[\"ip\"]] += 1\n\nfor ip, n in failed.most_common():\n    if n > 5:\n        print(f\"{ip}\\tfailed={n}\\taccepted={accepted[ip]}\")\nprint(f\"unmatched sshd lines: {unmatched}\", file=sys.stderr)\n```\n\n## Why it is written this way\n\nIterating over the file object reads one line at a time, so a 20 GB log needs no more memory than a small one. `fh.read()` would try to load everything.\n\n`errors=\"replace\"` keeps the script alive when an attacker, or a broken client, puts invalid bytes in a user name. Logs contain attacker-controlled text, so expect strange input.\n\nThe unmatched counter matters most. A regular expression that quietly skips lines gives you a confident wrong answer. If 40% of lines are unmatched, you want to know before you send the report. Here some unmatched lines are normal, such as disconnect messages; read a sample and satisfy yourself.\n\n## Prefer structure when you have it\n\nIf the source offers JSON, take it. Use `json.loads(line)` for JSON Lines and the `csv` module for CSV. Splitting CSV on commas works until the first quoted field containing a comma, which in security data is usually a user agent.",
+      "flashcards": [
+        {
+          "front": "Why iterate over a file rather than call read()?",
+          "back": "It handles one line at a time, so memory use stays flat for very large files."
+        },
+        {
+          "front": "Why count unmatched lines?",
+          "back": "Silent skips make results look complete when the pattern has missed data."
+        },
+        {
+          "front": "What does errors=\"replace\" do when opening a file?",
+          "back": "Invalid bytes become a replacement character instead of raising UnicodeDecodeError."
+        },
+        {
+          "front": "Which class counts occurrences conveniently?",
+          "back": "`collections.Counter`, with `most_common()`."
+        }
+      ],
+      "questions": [
+        {
+          "slug": "large-file",
+          "type": "single",
+          "prompt": "A script using `data = fh.read()` is killed when run on a 30 GB log. What is the best change?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Compress the log file before opening it"
+            },
+            {
+              "id": "b",
+              "text": "Call `fh.readlines()` and loop over the result"
+            },
+            {
+              "id": "c",
+              "text": "Move the read into a separate thread"
+            },
+            {
+              "id": "d",
+              "text": "Loop over the file object line by line"
+            }
+          ],
+          "answer": [
+            "d"
+          ],
+          "explanation": "Iterating holds only one line in memory. `readlines()` looks like the line-by-line option, but it builds a list of the entire file first. A thread changes nothing about the amount of memory needed."
+        },
+        {
+          "slug": "silent-loss",
+          "type": "scenario",
+          "prompt": "Your parser reports only 12 failed logins for a day when the SIEM shows about 900. It ran without errors. What should you check first?",
+          "options": [
+            {
+              "id": "a",
+              "text": "How many lines failed to match the pattern"
+            },
+            {
+              "id": "b",
+              "text": "Whether the script was run with administrator rights"
+            },
+            {
+              "id": "c",
+              "text": "Whether Counter has a maximum size"
+            },
+            {
+              "id": "d",
+              "text": "Whether the SIEM is counting other days"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation": "A regex that misses a format variation drops data without an error. Checking the SIEM's date range is reasonable later, but a 75-fold gap from a script with no unmatched counter points at the script. Counter has no such limit."
+        },
+        {
+          "slug": "robust-parsing",
+          "type": "multi",
+          "prompt": "Which choices make a log parser more trustworthy?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Assuming that user names contain only letters"
+            },
+            {
+              "id": "b",
+              "text": "Using the csv module for quoted fields"
+            },
+            {
+              "id": "c",
+              "text": "Wrapping the whole loop in `except: pass`"
+            },
+            {
+              "id": "d",
+              "text": "Reporting the number of lines it could not parse"
+            }
+          ],
+          "answer": [
+            "b",
+            "d"
+          ],
+          "explanation": "Counting failures and using a real parser reveal or prevent errors. The bare except is tempting because the script stops crashing, but it hides every problem, including a mistake in your own code."
+        }
+      ]
+    },
+    {
+      "slug": "apis-and-secrets",
+      "title": "Calling APIs without leaking secrets",
+      "minutes": 14,
+      "xp": 45,
+      "objectives": [
+        "Make HTTP requests with timeouts and proper error handling",
+        "Respect rate limits and pagination",
+        "Keep credentials out of code and logs"
+      ],
+      "body": "## A request that behaves\n\n```python\nimport os\nimport time\nimport requests\n\nAPI = \"https://intel.example.com/v1/indicators\"\nsession = requests.Session()\nsession.headers[\"Authorization\"] = f\"Bearer {os.environ['INTEL_TOKEN']}\"\n\ndef get_page(cursor=None, attempts=5):\n    params = {\"limit\": 100}\n    if cursor:\n        params[\"cursor\"] = cursor\n    for attempt in range(attempts):\n        r = session.get(API, params=params, timeout=(5, 30))\n        if r.status_code == 429 or r.status_code >= 500:\n            wait = r.headers.get(\"Retry-After\", \"\")\n            time.sleep(int(wait) if wait.isdigit() else 2 ** attempt)\n            continue\n        r.raise_for_status()\n        return r.json()\n    raise RuntimeError(\"API still unavailable after retries\")\n\ndef indicators():\n    cursor = None\n    while True:\n        page = get_page(cursor)\n        yield from page[\"items\"]\n        cursor = page.get(\"next\")\n        if not cursor:\n            return\n```\n\n`requests` has **no default timeout**. Without one, a scheduled job can wait for ever on a dead connection, and nobody notices until the data is a week old. The pair sets connect and read limits.\n\n`raise_for_status()` turns a 401 or 404 into an exception. Without it, `r.json()` may parse an error message and your script will treat it as an empty result. Retry 429 and 5xx responses; do not retry 401, since a wrong token stays wrong and repeated tries can lock the account.\n\nPagination is the other quiet failure. If your export always contains exactly 100 rows, you have fetched one page.\n\n## Secrets\n\nRead tokens from the environment or, better, a secrets manager. `os.environ['NAME']` fails at once if the variable is absent, whereas `.get()` returns `None` and sends `Bearer None`.\n\nNever pass a token as a command-line argument: other users can see it in the process list, and your shell stores it in history. Do not log request headers. If a token does reach a Git repository, **revoke it**. Deleting the line, or even rewriting history, does not recall copies that others have already cloned.\n\nFinally, leave `verify=True` alone. If your organisation inspects TLS, point `REQUESTS_CA_BUNDLE` at its certificate instead.",
+      "flashcards": [
+        {
+          "front": "What is the default timeout in requests?",
+          "back": "There is none. Always pass one."
+        },
+        {
+          "front": "Why not retry a 401?",
+          "back": "The credential is wrong or expired; repeating cannot succeed and may lock the account."
+        },
+        {
+          "front": "What must you do first when a token is committed to Git?",
+          "back": "Revoke or rotate it. Cleaning history comes afterwards."
+        },
+        {
+          "front": "What does Retry-After tell a client?",
+          "back": "How long to wait before the next request, often sent with a 429 response."
+        }
+      ],
+      "questions": [
+        {
+          "slug": "page-one",
+          "type": "single",
+          "prompt": "An export from an API has contained exactly 100 records every day for a month. What is the most likely fault?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The API is returning cached data"
+            },
+            {
+              "id": "b",
+              "text": "The script does not follow pagination"
+            },
+            {
+              "id": "c",
+              "text": "The token has read-only access"
+            },
+            {
+              "id": "d",
+              "text": "The request is timing out part-way through"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation": "A suspiciously round, constant number equals the page size. A timeout would raise an error or fail to parse, rather than give a neat total. Read-only access is exactly what an export needs."
+        },
+        {
+          "slug": "leaked-token",
+          "type": "scenario",
+          "prompt": "A colleague tells you that she pushed an API token to a shared repository an hour ago, and has already removed it in a new commit. What should happen first?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Rewrite the repository history to erase the commit"
+            },
+            {
+              "id": "b",
+              "text": "Make the repository private"
+            },
+            {
+              "id": "c",
+              "text": "Check the API logs and wait to see whether it is misused"
+            },
+            {
+              "id": "d",
+              "text": "Revoke the token and issue a new one"
+            }
+          ],
+          "answer": [
+            "d"
+          ],
+          "explanation": "Anyone who fetched the repository still has it, so only revocation ends the risk. Rewriting history is worthwhile afterwards, but does not reach existing clones. Reviewing logs matters too, once the token is dead."
+        },
+        {
+          "slug": "good-client",
+          "type": "multi",
+          "prompt": "Which are sound habits for an unattended API client?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Back off when the server answers 429"
+            },
+            {
+              "id": "b",
+              "text": "Set explicit connect and read timeouts"
+            },
+            {
+              "id": "c",
+              "text": "Retry a 401 response until it succeeds"
+            },
+            {
+              "id": "d",
+              "text": "Set `verify=False` to avoid proxy problems"
+            }
+          ],
+          "answer": [
+            "a",
+            "b"
+          ],
+          "explanation": "Timeouts and back-off keep the job healthy and polite. Turning verification off is the tempting quick fix behind an inspecting proxy, but it exposes the token to interception. Trust the proxy's CA certificate instead."
+        }
+      ]
+    },
+    {
+      "slug": "safe-tools",
+      "title": "Handling untrusted input in your own tools",
+      "minutes": 14,
+      "xp": 50,
+      "objectives": [
+        "Run external programs without shell injection",
+        "Validate addresses and paths properly",
+        "Recognise dangerous deserialisation"
+      ],
+      "body": "## Your tool is also a target\n\nSecurity scripts often run with high privileges and read data chosen by an attacker. That combination deserves care.\n\n## Run programs without a shell\n\n```python\nimport ipaddress\nimport subprocess\n\ndef reverse_lookup(value: str) -> str:\n    ip = ipaddress.ip_address(value)      # raises ValueError if not an address\n    result = subprocess.run(\n        [\"dig\", \"+short\", \"-x\", str(ip)],\n        capture_output=True, text=True, timeout=10, check=True,\n    )\n    return result.stdout.strip()\n```\n\nPassing a **list** means that no shell interprets the value. With `shell=True` and a formatted string, input containing `;` would start a second command. The list form does not solve everything: a value beginning with `-` may still be read as an option by the program. Validating first deals with that.\n\n`ipaddress` also beats a home-made pattern, which will usually accept `999.1.1.1` and reject IPv6. One surprise: `is_private` returns true for documentation ranges such as `203.0.113.0/24`, not only for the familiar internal ranges. Check against explicit networks if the difference matters to you.\n\n## Keep file paths where they belong\n\n```python\nfrom pathlib import Path\n\nBASE = Path(\"/srv/evidence\").resolve()\n\ndef safe_open(name: str):\n    target = (BASE / name).resolve()\n    if not target.is_relative_to(BASE):\n        raise ValueError(\"path escapes the evidence folder\")\n    return target.open(\"rb\")\n```\n\nResolve first and compare afterwards. Checking whether the text contains `..` misses absolute paths and symbolic links. Comparing strings with `startswith` accepts `/srv/evidence-old`.\n\n## Data that runs code\n\n`pickle.load` can execute code while it loads, so never use it on data you did not create. The same goes for `eval` and for `yaml.load` with an unsafe loader; use `json`, `ast.literal_eval` or `yaml.safe_load`.\n\nArchives deserve suspicion too. Entries may contain paths that climb out of the folder, and a small file can expand to fill the disk. For tar files, use `extractall(path, filter=\"data\")` and check sizes before you unpack.",
+      "flashcards": [
+        {
+          "front": "Why pass a list to subprocess.run?",
+          "back": "The arguments go straight to the program; no shell interprets special characters."
+        },
+        {
+          "front": "What is unsafe about pickle.load?",
+          "back": "Loading a crafted pickle can execute arbitrary code."
+        },
+        {
+          "front": "What is the correct order for a path check?",
+          "back": "Resolve the full path first, then test that it lies inside the base directory."
+        },
+        {
+          "front": "Which function safely parses untrusted YAML with PyYAML?",
+          "back": "`yaml.safe_load`"
+        }
+      ],
+      "questions": [
+        {
+          "slug": "shell-injection",
+          "type": "single",
+          "prompt": "Which call is safest when `host` comes from a user?",
+          "options": [
+            {
+              "id": "a",
+              "text": "`subprocess.run([\"ping\", \"-c\", \"1\", str(ipaddress.ip_address(host))])`"
+            },
+            {
+              "id": "b",
+              "text": "`subprocess.run(f\"ping -c 1 {host}\", shell=True)`"
+            },
+            {
+              "id": "c",
+              "text": "`os.system(\"ping -c 1 \" + host.strip())`"
+            },
+            {
+              "id": "d",
+              "text": "`subprocess.run(\"ping -c 1 '\" + host + \"'\", shell=True)`"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation": "The list form avoids the shell, and validation stops values that look like options. Adding quotation marks looks protective, but input containing a quotation mark closes them and carries on. Stripping spaces removes nothing dangerous."
+        },
+        {
+          "slug": "path-check",
+          "type": "scenario",
+          "prompt": "A reviewer finds that your evidence viewer rejects names containing `..`, yet still served `/etc/passwd`. Which explanation and fix are right?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The check ran in the wrong order; test for `..` twice"
+            },
+            {
+              "id": "b",
+              "text": "Joining an absolute path discards the base; resolve it, then check containment"
+            },
+            {
+              "id": "c",
+              "text": "The file was world-readable; change its permissions"
+            },
+            {
+              "id": "d",
+              "text": "The base folder lacked a trailing slash; add one"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation": "`BASE / \"/etc/passwd\"` evaluates to `/etc/passwd`, so a search for dots never triggers. Repeating a flawed test keeps the flaw. File permissions are not the fault, since that file is meant to be readable."
+        },
+        {
+          "slug": "unsafe-loaders",
+          "type": "multi",
+          "prompt": "Which operations can run attacker-supplied code when given hostile input?",
+          "options": [
+            {
+              "id": "a",
+              "text": "`eval(text)`"
+            },
+            {
+              "id": "b",
+              "text": "`pickle.load(fh)`"
+            },
+            {
+              "id": "c",
+              "text": "`ast.literal_eval(text)`"
+            },
+            {
+              "id": "d",
+              "text": "`json.loads(text)`"
+            }
+          ],
+          "answer": [
+            "a",
+            "b"
+          ],
+          "explanation": "Pickle and eval both execute. `literal_eval` is the tempting pick because of its name, but it accepts only literals such as numbers, strings and lists. It can still use a lot of memory, so limit the input size."
+        }
+      ]
+    }
+  ]
+}
