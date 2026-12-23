@@ -1,0 +1,38 @@
+name: Connect scheduler
+
+# Calls PR AI — Connect's scheduler endpoint every five minutes, for hosts whose own timer cannot
+# (Vercel's free plan allows one scheduled call a day). See leadflow/docs/DEPLOYMENT-VERCEL.md.
+# Does nothing until the repository secrets CONNECT_BASE_URL and CONNECT_WORKER_SECRET are set.
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: connect-scheduler
+  cancel-in-progress: false
+
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - name: Call the scheduler endpoint
+        env:
+          BASE_URL: ${{ secrets.CONNECT_BASE_URL }}
+          WORKER_SECRET: ${{ secrets.CONNECT_WORKER_SECRET }}
+        run: |
+          if [ -z "$BASE_URL" ] || [ -z "$WORKER_SECRET" ]; then
+            echo "CONNECT_BASE_URL or CONNECT_WORKER_SECRET is not set; nothing to do."
+            exit 0
+          fi
+          case "$BASE_URL" in https://*) ;; *) echo "CONNECT_BASE_URL must start with https://"; exit 1 ;; esac
+          code=$(curl --silent --show-error --output /dev/null --write-out '%{http_code}' \
+            --max-time 310 --request POST \
+            --header "Authorization: Bearer $WORKER_SECRET" \
+            "${BASE_URL%/}/api/internal/tick")
+          echo "Scheduler endpoint answered $code"
+          [ "$code" = "200" ]
