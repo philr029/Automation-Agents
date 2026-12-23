@@ -19,6 +19,7 @@ from .auth import C
 from .db import insert_sql, many, one, update_sql
 
 Short = Annotated[str, Field(min_length=1, max_length=300, pattern=r"\S")]
+Name = Annotated[str, Field(min_length=1, max_length=200, pattern=r"\S")]
 Line = Annotated[str, Field(max_length=500)]
 Long = Annotated[str, Field(max_length=100_000)]
 Severity = Literal["info", "low", "medium", "high", "critical"]
@@ -28,12 +29,12 @@ class In(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
 
 
-class ClientIn(In): name: Short; contact_name: Line | None = None; contact_email: Line | None = None; notes: Long | None = None
-class ProjectIn(In): name: Short; description: Long | None = None; status: Literal["active", "paused", "complete", "archived"] = "active"
+class ClientIn(In): name: Name; contact_name: Line | None = None; contact_email: Line | None = None; notes: Long | None = None
+class ProjectIn(In): name: Name; description: Long | None = None; status: Literal["active", "paused", "complete", "archived"] = "active"
 
 
 class EngagementIn(In):
-    name: Short; client_id: UUID | None = None; project_id: UUID | None = None
+    name: Name; client_id: UUID | None = None; project_id: UUID | None = None
     kind: Literal["assessment", "penetration_test", "configuration_review", "retest", "imported_report"] = "assessment"
     status: Literal["planning", "active", "reporting", "complete", "archived"] = "planning"
     methodology: Literal["ptes", "owasp_wstg", "nist_800_115", "custom"] = "ptes"
@@ -47,7 +48,7 @@ class AuthorisationIn(In):
 
 
 class AssetIn(In):
-    name: Short; engagement_id: UUID | None = None
+    name: Name; engagement_id: UUID | None = None
     kind: Literal["host", "network", "web_application", "api", "cloud", "identity", "mobile", "physical", "other"] = "host"
     identifier: Line | None = None; scope: Literal["in_scope", "excluded", "inventory"] = "in_scope"; criticality: Severity = "medium"
     owner: Line | None = None; notes: Long | None = None
@@ -93,7 +94,7 @@ class AlertIn(In):
     status: Literal["new", "triaged", "escalated", "dismissed"] = "new"; triage_note: Long | None = None; incident_id: UUID | None = None; triaged_at: datetime | None = None
 
 
-class CaptureIn(In): name: Short; description: Long | None = None
+class CaptureIn(In): name: Name; description: Long | None = None
 
 
 class CaseIn(In):
@@ -133,7 +134,7 @@ class ArticleIn(In):
 
 class WatchIn(In): kind: Literal["vendor", "product", "cve", "keyword"]; value: Annotated[str, Field(min_length=2, max_length=200)]
 class SavedAdvisoryIn(In): advisory_id: UUID; status: Literal["to_review", "reviewing", "actioned", "not_applicable"] = "to_review"; notes: Long | None = None
-class SoftwareIn(In): name: Short; vendor: Line | None = None; version: Line | None = None; host: Line | None = None; notes: Long | None = None
+class SoftwareIn(In): name: Name; vendor: Line | None = None; version: Line | None = None; host: Line | None = None; notes: Long | None = None
 class CoverageIn(In): technique_id: Annotated[str, Field(pattern=r"^T\d{4}(\.\d{3})?$")]; level: Annotated[int, Field(ge=0, le=3)] = 0; notes: Long | None = None
 class StudyIn(In): studied_on: date; minutes: Annotated[int, Field(ge=1, le=1440)]; topic: Line = ""; planned: bool = False; notes: Long | None = None
 class GoalIn(In): week_start: date; title: Annotated[str, Field(min_length=1, max_length=200)]; target: Annotated[int, Field(ge=1, le=1000)] = 1; progress: Annotated[int, Field(ge=0, le=1000)] = 0
@@ -316,6 +317,7 @@ def router_for(res: Resource) -> APIRouter:
         if not values: raise HTTPException(422, "Nothing to change")
         current = await one(ctx.conn, sql.SQL("select * from public.{} where id = %s").format(table), [id])
         if not current or (not res.personal and str(current["org_id"]) != ctx.org_id): raise HTTPException(404, "Not found")
+        if res.table == "evidence" and current["status"] == "disposed": raise HTTPException(409, "This item has been disposed of. Its record can no longer be changed.")
         # A patch may clear optional fields but must leave a valid record.
         try: res.model.model_validate({**{k: v for k, v in current.items() if k in fields}, **values})
         except _VE as e:
@@ -332,10 +334,12 @@ def router_for(res: Resource) -> APIRouter:
         @router.delete("/{id}", status_code=204, name=f"delete_{res.table}")
         async def delete_record(ctx: C, id: UUID):
             if not res.personal: ctx.require("records.delete"); ctx.require(res.write)
+            children = await many(ctx.conn, "select id from findings where engagement_id=%s", [id]) if res.table == "engagements" else []
             try: row = await one(ctx.conn, sql.SQL("delete from public.{} where id = %s{} returning *").format(table, sql.SQL("") if res.personal else sql.SQL(" and org_id = {}").format(sql.Literal(ctx.org_id))), [id])
             except psycopg.errors.Error as e: raise friendly(e) from None
             if not row: raise HTTPException(404, "Not found")
             if res.table in ATTACHED: await drop_files(ctx, res.table, id, row.get("file_id"))
+            for f in children: await drop_files(ctx, "findings", f["id"], None)
             if not res.personal: await ctx.audit(f"{res.table}.deleted", res.table, id)
     return router
 

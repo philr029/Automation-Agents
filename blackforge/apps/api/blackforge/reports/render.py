@@ -7,6 +7,7 @@ from typing import Any
 from xml.sax.saxutils import escape
 
 from .data import label, words
+from .markup import blocks
 from .model import Bars, Facts, Item, Report, Table, Text
 
 INK, MUTE, LINE, CYAN = "#0B0F17", "#5D687C", "#DCE2EA", "#00738C"
@@ -34,6 +35,17 @@ def pdf(r: Report) -> bytes:
     # Every value is escaped: ReportLab paragraphs parse markup, and record text is user-supplied.
     P = lambda t, s=base: Paragraph(escape(clean(t)).replace("\n", "<br/>"), s)  # noqa: E731
     H = lambda t, s=cell: Paragraph(escape(clean(t))[:1500].replace("\n", "<br/>"), ParagraphStyle("w", parent=s, wordWrap="CJK" if len(max(clean(t).split() or [""], key=len)) > 28 else None))  # noqa: E731
+
+    TAG = {"": "%s", "b": "<b>%s</b>", "i": "<i>%s</i>", "c": '<font face="Courier">%s</font>'}
+    kinds = {"p": base, "h": S("mh", fontName="Helvetica-Bold", spaceBefore=4, spaceAfter=3), "quote": S("mq", leftIndent=10, textColor=HexColor(MUTE)), "code": S("mc", fontSize=8, leading=11, leftIndent=6, wordWrap="CJK")}
+    def M(t) -> list[Any]:
+        """Formatted record text. Runs are escaped before any markup is added."""
+        out = []
+        for b in blocks(clean(t)):
+            html = "".join(TAG[r.style] % (escape(r.text).replace("  ", "&nbsp; ") if b.kind == "code" else escape(r.text)) for r in b.runs).replace("\n", "<br/>")
+            if b.kind == "li": out.append(Paragraph(html, S("ml", leftIndent=14 + 12 * b.depth + (6 if len(b.mark) > 2 else 0), bulletIndent=2 + 12 * b.depth, spaceAfter=2), bulletText=b.mark))
+            else: out.append(Paragraph(html or "&nbsp;", kinds[b.kind]))
+        return out
 
     class BarsF(Flowable):
         def __init__(self, b: Bars): super().__init__(); self.b = b
@@ -72,11 +84,11 @@ def pdf(r: Report) -> bytes:
     n = 0
     def heading(t):
         nonlocal n; n += 1; p = P(t, h1); p.toc = f"s{n}"; return p
-    out += [heading("Executive summary"), P(r.summary)] + ([P(r.notice, S("n", textColor=HexColor(MUTE)))] if r.notice else [])
+    out += [heading("Executive summary"), *M(r.summary)] + ([P(r.notice, S("n", textColor=HexColor(MUTE)))] if r.notice else [])
     for s in r.sections:
         out += [Spacer(1, 12), CondPageBreak(45 * mm), heading(s.title)]
         for b in s.blocks:
-            if isinstance(b, Text): out.append(P(b.body))
+            if isinstance(b, Text): out += M(b.body)
             elif isinstance(b, Bars): out.append(KeepTogether([P(b.title, h2), BarsF(b), Spacer(1, 6)]))
             elif isinstance(b, Facts):
                 if b.rows: out.append(T([[H(k, head), H(v)] for k, v in b.rows], [W * .28, W * .72], style=TableStyle([("VALIGN", (0, 0), (-1, -1), "TOP"), ("LINEBELOW", (0, 0), (-1, -1), .4, HexColor(LINE)), ("LEFTPADDING", (0, 0), (-1, -1), 0)])))
@@ -89,7 +101,7 @@ def pdf(r: Report) -> bytes:
                 out += [CondPageBreak(35 * mm), P(b.title, h2)]
                 if b.severity: out.append(P(f"{words(b.severity)} severity", S("sv", textColor=HexColor(SEVERITY.get(b.severity, MUTE)), fontName="Helvetica-Bold", fontSize=9)))
                 if b.facts: out.append(T([[H(k, head), H(v)] for k, v in b.facts], [W * .28, W * .72], style=TableStyle([("VALIGN", (0, 0), (-1, -1), "TOP"), ("LEFTPADDING", (0, 0), (-1, -1), 0), ("TOPPADDING", (0, 0), (-1, -1), 1), ("BOTTOMPADDING", (0, 0), (-1, -1), 1)])))
-                for t, body in b.sections: out += [Spacer(1, 4), P(t, h3), P(body)]
+                for t, body in b.sections: out += [Spacer(1, 4), P(t, h3), *M(body)]
     doc.multiBuild(out)
     return buf.getvalue()
 
@@ -100,6 +112,16 @@ def docx(r: Report) -> bytes:
     from docx.oxml.ns import qn
     from docx.shared import Pt, RGBColor
     d = Document(); d.styles["Normal"].font.name = "Arial"; d.styles["Normal"].font.size = Pt(10); d.core_properties.title = clean(r.title)[:250]; d.core_properties.author = clean(r.author)[:250]
+    fresh = OxmlElement("w:updateFields"); fresh.set(qn("w:val"), "true"); d.settings.element.append(fresh)  # Word offers to fill in the contents page on opening.
+
+    def rich(t) -> None:
+        for b in blocks(clean(t)):
+            p = d.add_paragraph()
+            if b.kind == "li": p.paragraph_format.left_indent = Pt(18 + 14 * b.depth); p.paragraph_format.first_line_indent = Pt(-14); p.paragraph_format.space_after = Pt(2); p.add_run(b.mark + "\t")
+            if b.kind in ("quote", "code"): p.paragraph_format.left_indent = Pt(12)
+            for r_ in b.runs:
+                x = p.add_run(r_.text); x.bold = True if r_.style == "b" or b.kind == "h" else None; x.italic = True if r_.style == "i" or b.kind == "quote" else None
+                if r_.style == "c": x.font.name = "Courier New"; x.font.size = Pt(9)
     d.add_paragraph("BLACKFORGE"); d.add_heading(clean(r.title), 0); d.add_paragraph(r.kind + (f": {clean(r.subtitle)}" if r.subtitle else ""))
     for k, v in (("Prepared for", r.organisation), ("Prepared by", r.author), ("Generated", r.generated_at)): d.add_paragraph(f"{k}: {clean(v)}")
     if r.contains_demo: d.add_paragraph().add_run(DEMO).bold = True
@@ -109,7 +131,7 @@ def docx(r: Report) -> bytes:
         if kind in ("begin", "separate", "end"): el.set(qn("w:fldCharType"), kind)
         else: el.set(qn("xml:space"), "preserve"); el.text = text
         run._r.append(el)
-    d.add_page_break(); d.add_heading("Executive summary", 1); d.add_paragraph(clean(r.summary))
+    d.add_page_break(); d.add_heading("Executive summary", 1); rich(r.summary)
     if r.notice: d.add_paragraph().add_run(r.notice).italic = True
     def grid(columns, rows):
         t = d.add_table(rows=1, cols=len(columns)); t.style = "Light List Accent 1"
@@ -121,7 +143,7 @@ def docx(r: Report) -> bytes:
     for s in r.sections:
         d.add_heading(s.title, 1)
         for b in s.blocks:
-            if isinstance(b, Text): d.add_paragraph(clean(b.body))
+            if isinstance(b, Text): rich(b.body)
             elif isinstance(b, Facts): grid(["Field", "Value"], [[k, label(v)] for k, v in b.rows])
             elif isinstance(b, Bars): d.add_heading(b.title, 2); grid(["Category", "Count"], [[k, f"{v:g}{b.unit}"] for k, v in b.data])
             elif isinstance(b, Table): d.add_heading(b.title, 2); grid(b.columns, b.rows) if b.rows else d.add_paragraph("Nothing recorded.")
@@ -129,13 +151,13 @@ def docx(r: Report) -> bytes:
                 d.add_heading(clean(b.title), 2)
                 if b.severity: x = d.add_paragraph().add_run(f"{words(b.severity)} severity"); x.bold = True; x.font.color.rgb = RGBColor.from_string(SEVERITY.get(b.severity, MUTE)[1:])
                 for k, v in b.facts: d.add_paragraph(f"{k}: {clean(v)}")
-                for t, body in b.sections: d.add_heading(t, 3); d.add_paragraph(clean(body))
+                for t, body in b.sections: d.add_heading(t, 3); rich(body)
     buf = io.BytesIO(); d.save(buf); return buf.getvalue()
 
 
 def csv_(r: Report) -> bytes:
     """Tables one after another. Leading =, +, - and @ are neutralised so a spreadsheet cannot run them as formulas."""
-    safe = lambda v: (lambda s: "'" + s if s[:1] in "=+-@\t\r" and not s.lstrip("-").replace(".", "", 1).isdigit() else s)("" if v is None else clean(v))  # noqa: E731
+    safe = lambda v: (lambda s: "'" + s if s and s[0] in "=+-@\t\r" and not s.lstrip("-").replace(".", "", 1).isdigit() else s)("" if v is None else clean(v))  # noqa: E731
     out = io.StringIO(); w = csv.writer(out); w.writerow(["Report", safe(r.title)]); w.writerow(["Generated", label(r.generated_at)])
     if r.contains_demo: w.writerow(["Notice", DEMO])
     w.writerow(["Summary", safe(r.summary)])

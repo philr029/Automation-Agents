@@ -71,15 +71,3 @@ export function EventDialog({ event: e, onClose, footer }: { event: LogEvent; on
   );
 }
 
-const NOTE: F[] = [{ name: "body", label: "Note", type: "textarea", required: true, rows: 8, help: "Markdown works here." }];
-export function Notes({ type, id }: { type: "alert" | "incident"; id: string }) {
-  const path = `/notes?entity_type=${type}&entity_id=${id}`, q = useGet<List<{ id: string; body: string; created_by: string; created_at: string; updated_at: string; is_demo: boolean }>>(path);
-  const can = useCan(), del = useCan("records.delete"), who = useMembers(), [edit, setEdit] = useState<any>(null), [gone, setGone] = useState<string | null>(null);
-  return (
-    <Region title="Notes" actions={can && <Button small onClick={() => setEdit({})}>Add note</Button>}>
-      <Load q={q} rows={2}>{(d) => d.items.length ? <ul>{d.items.map((n) => <li key={n.id} className="border-b border-line py-3 first:pt-0 last:border-0"><div className="mb-1 flex min-h-7 items-center gap-2 text-cap text-ink-3"><span className="font-medium text-ink-2">{who.name(n.created_by)}</span><time dateTime={n.created_at} title={utc(n.created_at)}>{ago(n.created_at)}</time>{n.updated_at !== n.created_at && <span>edited</span>}{can && <span className="ml-auto flex"><IconButton small icon={Pencil} label="Edit note" onClick={() => setEdit(n)} />{del && <IconButton small icon={Trash2} label="Delete note" onClick={() => setGone(n.id)} />}</span>}</div><Markdown source={n.body} /></li>)}</ul> : <p className="text-label text-ink-3">No notes yet.</p>}</Load>
-      <RecordDialog open={!!edit} onClose={() => setEdit(null)} title={edit?.id ? "Edit note" : "Add note"} path="/notes" fields={NOTE} record={edit?.id ? edit : null} extra={edit?.id ? {} : { entity_type: type, entity_id: id }} refresh={["/notes"]} />
-      <DeleteDialog open={!!gone} onClose={() => setGone(null)} path={`/notes/${gone}`} what="note" refresh={["/notes"]} />
-    </Region>
-  );
-}

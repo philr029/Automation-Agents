@@ -41,5 +41,6 @@ async def test_evidence_lifecycle(owner):
     p = storage()._p(key); p.chmod(0o600); p.write_bytes(b"altered bytes!"); assert (await owner.post(f"/evidence/{e['id']}/verify", expect=200))["ok"] is False
     assert any("integrity" in n["title"] for n in (await owner.get("/notifications"))["items"])
     await owner.patch(f"/evidence/{e['id']}", {"retention_until": "2020-01-01", "legal_hold": True}); await owner.post(f"/evidence/{e['id']}/dispose", {"reason": "done", "confirm": e["reference"]}, 409)
-    await owner.patch(f"/evidence/{e['id']}", {"legal_hold": False}); await owner.post(f"/evidence/{e['id']}/dispose", {"reason": "done", "confirm": e["reference"]}, 200)
+    await owner.patch(f"/evidence/{e['id']}", {"legal_hold": False}); await owner.patch(f"/cases/{c_['id']}", {"retention_until": "2999-01-01"}); await owner.post(f"/evidence/{e['id']}/dispose", {"reason": "done", "confirm": e["reference"]}, 409); await owner.patch(f"/cases/{c_['id']}", {"retention_until": None})
+    await owner.post(f"/evidence/{e['id']}/dispose", {"reason": "done", "confirm": e["reference"]}, 200); await owner.patch(f"/evidence/{e['id']}", {"title": "x"}, 409)
     assert not p.exists() and (await owner.get(f"/evidence/{e['id']}"))["sha256"] == f["sha256"]

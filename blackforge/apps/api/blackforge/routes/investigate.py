@@ -36,8 +36,9 @@ async def add_checklist(ctx: Writer, id: UUID, body: TemplateIn):
     rows = [(p, t) for p, items in TEMPLATES[body.template][1] for t in items]
     async with ctx.conn.cursor() as cur:
         await cur.executemany("insert into checklist_items (org_id, engagement_id, phase, title, position) select %s,%s,%s,%s,%s where not exists (select 1 from checklist_items where engagement_id=%s and phase=%s and title=%s)", [[ctx.org_id, id, p, t, i, id, p, t] for i, (p, t) in enumerate(rows)])
+        added = max(cur.rowcount, 0)
     await ctx.audit("checklist.added", "engagements", id, template=body.template)
-    return {"added": len(rows)}
+    return {"added": added}
 
 
 class ImportFindings(In): items: Annotated[list[FindingIn], Field(min_length=1, max_length=500)]
@@ -50,8 +51,8 @@ async def import_findings(ctx: Writer, id: UUID, body: ImportFindings):
         try: s = score(f.cvss_vector) if f.cvss_vector else None
         except ValueError as e: raise HTTPException(422, f"Row {n}: {e}") from None
         try:
-            await ctx.conn.execute("""insert into findings (org_id, engagement_id, title, description, impact, recommendation, reference_links, severity, cvss_vector, cvss_score, status, category, found_on, due_on, source)
-                values (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,coalesce(%s,current_date),%s,'import')""", [ctx.org_id, id, f.title, f.description, f.impact, f.recommendation, f.reference_links, f.severity, f.cvss_vector, s, f.status, f.category, f.found_on, f.due_on])
+            await ctx.conn.execute("""insert into findings (org_id, engagement_id, asset_id, title, description, impact, recommendation, reference_links, severity, cvss_vector, cvss_score, status, category, found_on, due_on, source)
+                values (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,coalesce(%s,current_date),%s,'import')""", [ctx.org_id, id, f.asset_id, f.title, f.description, f.impact, f.recommendation, f.reference_links, f.severity, f.cvss_vector, s, f.status, f.category, f.found_on, f.due_on])
         except psycopg.errors.Error as e: raise friendly(e) from None
     await ctx.audit("findings.imported", "engagements", id, count=len(body.items))
     return {"imported": len(body.items)}
@@ -228,6 +229,7 @@ async def dispose(ctx: EvidenceManager, id: UUID, body: DisposeIn):
     if not e: raise HTTPException(404, "Evidence not found")
     if body.confirm != e["reference"]: raise HTTPException(422, f"Type {e['reference']} to confirm")
     if await one(ctx.conn, "select 1 from cases where id=%s and legal_hold", [e["case_id"]]): raise HTTPException(409, "The case is under legal hold")
+    if await one(ctx.conn, "select 1 from cases where id=%s and retention_until > current_date", [e["case_id"]]): raise HTTPException(409, "The case must be kept until its retention date")
     try: await ctx.conn.execute("update evidence set status='disposed', file_id=null where id=%s", [id])
     except psycopg.errors.Error as x: raise friendly(x) from None
     await ctx.conn.execute("insert into custody_events (org_id, evidence_id, action, reason, sha256) values (%s,%s,'disposed',%s,%s)", [ctx.org_id, id, body.reason, e["sha256"]])

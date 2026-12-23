@@ -10,7 +10,7 @@ import { bytes, cx, day, num, plural, utc, words } from "@/lib/format";
 import { useCan } from "@/lib/me";
 import { useParam } from "@/lib/params";
 import { duration, working } from "./captures";
-import { CaptureNotes } from "./notes";
+import { Notes } from "@/components/notes";
 import { isPrivate, matches, observe, type Capture, type Conversation, type Observation, type Packet, type PacketFilter, type Summary } from "./observations";
 
 const PAGE = 100, end = (h: string | null, p: number | null) => (h ? (p != null ? (h.includes(":") ? `[${h}]:${p}` : `${h}:${p}`) : h) : "–");
@@ -27,7 +27,7 @@ function Body({ c }: { c: Capture }) {
   return (
     <Page back={{ href: "/network", label: "Captures" }} title={c.name} sub={<>{c.description && <p className="whitespace-pre-wrap [overflow-wrap:anywhere]">{c.description}</p>}<p className="mt-1 flex flex-wrap items-center gap-x-3 text-label text-ink-3">Uploaded {day(c.created_at)}{c.is_demo && <Demo />}</p></>}
       actions={<>{can && <Button icon={Pencil} onClick={() => setEdit(true)}>Edit details</Button>}{ev ? <LinkButton href={`/forensics/evidence/${ev.id}`}>Held as evidence {ev.reference}</LinkButton> : keep && c.file_id && held.data && <Button kind="primary" onClick={() => setSave(true)}>Save as evidence</Button>}{can && del && <Menu trigger={<Button aria-label="More actions"><MoreHorizontal size={16} aria-hidden /></Button>} items={[{ label: "Delete capture", icon: Trash2, danger: true, disabled: now, onSelect: () => setGone(true) }]} />}</>}>
-      {now ? <Waiting c={c} /> : c.status === "failed" ? <><Notice tone="crit" title="This capture could not be read">{c.error || "No reason was recorded."}</Notice><p className="max-w-[72ch] text-ink-2">Nothing was analysed. Open the file in Wireshark, save it again as .pcapng and upload the new copy. The original upload has not been changed.</p><CaptureNotes id={c.id} /></> : <Analysis c={c} s={c.summary as Summary} />}
+      {now ? <Waiting c={c} /> : c.status === "failed" ? <><Notice tone="crit" title="This capture could not be read">{c.error || "No reason was recorded."}</Notice><p className="max-w-[72ch] text-ink-2">Nothing was analysed. Open the file in Wireshark, save it again as .pcapng and upload the new copy. The original upload has not been changed.</p><Notes type="capture" id={c.id} /></> : <Analysis c={c} s={c.summary as Summary} />}
       <RecordDialog open={edit} onClose={() => setEdit(false)} title="Edit capture" path="/captures" record={c} fields={[{ name: "name", label: "Name", required: true }, { name: "description", label: "Description", type: "textarea" }]} refresh={["/captures"]} />
       {save && <Save c={c} onClose={() => setSave(false)} />}
       <DeleteDialog open={gone} onClose={() => setGone(false)} path={`/captures/${c.id}`} what="capture" refresh={[]} onDeleted={() => { router.push("/network"); void refresh("/captures?", "/dashboard"); }}><p>The analysis of “{c.name}” is deleted.{ev ? ` The file stays in the evidence store as ${ev.reference}.` : ""} This can’t be undone.</p></DeleteDialog>
@@ -60,7 +60,7 @@ function Analysis({ c, s }: { c: Capture; s: Summary }) {
         <Tab id="conversations"><Conversations s={s} show={show} /></Tab>
         <Tab id="dns"><Names s={s} show={show} /></Tab>
         <Tab id="packets"><Packets packets={packets} total={s.packets} filter={filter} setFilter={setFilter} /></Tab>
-        <Tab id="notes"><CaptureNotes id={c.id} /></Tab>
+        <Tab id="notes"><Notes type="capture" id={c.id} /></Tab>
       </Tabs></div>
     </>
   );

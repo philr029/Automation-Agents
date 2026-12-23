@@ -1,4 +1,5 @@
 "use client";
+import { Notes } from "@/components/notes";
 import { ArrowDownUp, MoreHorizontal, Pencil, Plus, Trash2 } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -10,7 +11,7 @@ import { api, useGet, useRefresh, useSend } from "@/lib/api";
 import { cx, day, overdue, plural, time, utc, words } from "@/lib/format";
 import { useCan } from "@/lib/me";
 import { IncidentDialog, useIncidentStatus } from "./incident-form";
-import { INCIDENT_STATUSES, Notes, PRIORITIES, SEVERITIES, TOUCHES, link, useMembers, type Alert, type Incident, type List } from "./shared";
+import { INCIDENT_STATUSES, PRIORITIES, SEVERITIES, TOUCHES, link, useMembers, type Alert, type Incident, type List } from "./shared";
 
 type Entry = { id: string; occurred_at: string; kind: string; title: string; detail: string | null; source: string | null; created_by: string | null };
 type Task = { id: string; title: string; description: string | null; status: string; priority: string; due_on: string | null };

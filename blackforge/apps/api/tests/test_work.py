@@ -14,7 +14,7 @@ async def test_engagement_needs_authorisation(owner):
     e = await owner.post("/engagements", {"name": "Assessment"}); await owner.post("/engagements", {"name": "x", "status": "active"}, 409); await owner.patch(f"/engagements/{e['id']}", {"status": "active"}, 409)
     await owner.post("/authorisations", {"engagement_id": e["id"], "signatory_name": "Expired", "signed_on": "2020-01-01", "valid_from": "2020-01-01", "valid_to": "2020-02-01"}); await owner.patch(f"/engagements/{e['id']}", {"status": "active"}, 409)
     await owner.post("/authorisations", {"engagement_id": e["id"], "signatory_name": "Valid", "signed_on": "2020-01-01", "valid_from": "2020-01-01", "valid_to": "2999-01-01"}); assert (await owner.patch(f"/engagements/{e['id']}", {"status": "active"}))["status"] == "active"
-    n = (await owner.post(f"/engagements/{e['id']}/checklist", {"template": "ptes"}))["added"]; await owner.post(f"/engagements/{e['id']}/checklist", {"template": "ptes"}); assert (await owner.get(f"/checklist?engagement_id={e['id']}"))["total"] == n
+    n = (await owner.post(f"/engagements/{e['id']}/checklist", {"template": "ptes"}))["added"]; await owner.post(f"/engagements/{e['id']}/checklist", {"template": "ptes"}); assert (await owner.get(f"/checklist?engagement_id={e['id']}"))["total"] == n; assert n and (await owner.post(f"/engagements/{e['id']}/checklist", {"template": "ptes"}))["added"] == 0; await owner.post("/clients", {"name": "x" * 201}, 422)
     f = await owner.post("/findings", {"title": "A", "engagement_id": e["id"], "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"}); assert float(f["cvss_score"]) == 9.8
     await owner.post("/findings", {"title": "A", "cvss_vector": "nonsense"}, 422); await owner.post("/findings", {"title": "A", "cvss_score": 3}, 422); await owner.post("/findings", {"title": "   "}, 422)
     assert (await owner.post(f"/engagements/{e['id']}/findings/import", {"items": [{"title": "Imported", "severity": "low"}]}))["imported"] == 1
@@ -63,7 +63,7 @@ async def test_reports_in_every_format(owner, drain):
     for id, fmt in ids:
         assert rows[id]["status"] == "complete", rows[id]; url = (await owner.post(f"/files/{rows[id]['file_id']}/link", expect=200))["url"]; data = (await owner.http.get("/v1" + url.split("/v1", 1)[1])).content
         assert data.startswith({"pdf": b"%PDF", "docx": b"PK", "csv": b"", "json": b"{"}[fmt]) and len(data) > 100
-        if fmt == "csv": assert not any(cell.startswith("=") for line in data.decode("utf-8-sig").splitlines() for cell in line.replace('"', "").split(","))
+        if fmt == "csv": assert not any(cell.startswith("=") for line in data.decode("utf-8-sig").splitlines() for cell in line.replace('"', "").split(",")) and ",'," not in data.decode()
 
 
 async def test_knowledge_base(owner):
@@ -81,6 +81,8 @@ async def test_deleting_a_record_removes_its_files_but_not_evidence(owner):
     async with system_tx() as c: keys = [(await one(c, "select storage_key k from files where id=%s", [x]))["k"] for x in up]
     await owner.delete(f"/findings/{f['id']}"); assert [x["id"] for x in (await owner.get(f"/files?entity_type=finding&entity_id={f['id']}"))["items"]] == [up[1]]
     root = storage().root; assert not (root / keys[0]).exists() and (root / keys[1]).exists()
+    e = await owner.post("/engagements", {"name": "E"}); f = await owner.post("/findings", {"title": "Child", "engagement_id": e["id"]}); t = await owner.post("/files/tickets", {"name": "a.txt", "size": 5, "purpose": "attachment", "entity_type": "finding", "entity_id": f["id"]}); await owner.http.put("/v1/files/upload", content=b"hello", headers={"x-upload-ticket": t["token"], "authorization": ""})
+    await owner.delete(f"/engagements/{e['id']}"); assert not (await owner.get(f"/files?entity_type=finding&entity_id={f['id']}"))["items"]
 
 
 async def test_learning(owner, stranger):

@@ -44,7 +44,7 @@ export function Shell({ children }: { children: ReactNode }) {
   const here = ITEMS.find((i) => active(path, i.href));
   return (
     <div className="min-h-dvh lg:flex">
-      <a href="#main" className="fixed left-3 top-3 z-[100] -translate-y-20 rounded-md bg-cyan px-3 py-2 text-on-accent focus:translate-y-0">Skip to content</a>
+      <a href="#main" className="print:hidden fixed left-3 top-3 z-[100] -translate-y-20 rounded-md bg-cyan px-3 py-2 text-on-accent focus:translate-y-0">Skip to content</a>
       <nav aria-label="Main" data-chrome className={cx("sticky top-0 hidden h-dvh shrink-0 flex-col border-r border-line bg-surface transition-[width] duration-200 lg:flex", closed ? "w-[60px]" : "w-[236px]")}>
         <Link href="/" className={cx("flex h-14 shrink-0 items-center", closed ? "justify-center" : "px-4")} aria-label="BLACKFORGE command centre">{closed ? <Mark size={26} /> : <Lockup />}</Link>
         <div className="flex-1 overflow-y-auto px-2 pt-2 [scrollbar-width:thin]"><NavList closed={closed} /></div>

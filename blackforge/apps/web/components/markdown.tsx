@@ -14,12 +14,12 @@ function parser(wiki?: Record<string, string>) {
   }] });
   return m;
 }
-/** Renders untrusted Markdown. Images are dropped so that viewing a note never contacts another server. */
+/** Renders untrusted Markdown. Only https, mailto and in-app links work, and images are dropped, so that viewing a note never contacts another server. */
 export function Markdown({ source, className, wiki }: { source: string; className?: string; wiki?: Record<string, string> }) {
   const html = useMemo(() => {
     if (typeof window === "undefined") return "";
-    const clean = DOMPurify.sanitize(parser(wiki).parse(source) as string, { ALLOWED_TAGS: ["h1", "h2", "h3", "h4", "h5", "p", "ul", "ol", "li", "a", "strong", "em", "del", "code", "pre", "blockquote", "table", "thead", "tbody", "tr", "th", "td", "hr", "br", "input"], ADD_URI_SAFE_ATTR: ["type", "start"], ALLOWED_ATTR: ["href", "type", "checked", "disabled", "start"], ALLOWED_URI_REGEXP: /^(?:https?:|mailto:|\/(?!\/)|#)/i, RETURN_DOM_FRAGMENT: true }) as DocumentFragment;
-    clean.querySelectorAll("a").forEach((a) => { if (/^https?:/i.test(a.getAttribute("href") ?? "")) { a.target = "_blank"; a.rel = "noopener noreferrer nofollow"; } });
+    const clean = DOMPurify.sanitize(parser(wiki).parse(source) as string, { ALLOWED_TAGS: ["h1", "h2", "h3", "h4", "h5", "p", "ul", "ol", "li", "a", "strong", "em", "del", "code", "pre", "blockquote", "table", "thead", "tbody", "tr", "th", "td", "hr", "br", "input"], ADD_URI_SAFE_ATTR: ["type", "start"], ALLOWED_ATTR: ["href", "type", "checked", "disabled", "start"], ALLOWED_URI_REGEXP: /^(?:https:|mailto:|\/(?!\/)|#)/i, RETURN_DOM_FRAGMENT: true }) as DocumentFragment;
+    clean.querySelectorAll("a").forEach((a) => { if (/^https:/i.test(a.getAttribute("href") ?? "")) { a.target = "_blank"; a.rel = "noopener noreferrer nofollow"; } });
     clean.querySelectorAll("h1").forEach((h) => { const n = document.createElement("h2"); n.append(...h.childNodes); h.replaceWith(n); });
     clean.querySelectorAll("input").forEach((i) => { i.disabled = true; i.setAttribute("aria-label", "Checklist item"); });
     clean.querySelectorAll("pre, table").forEach((p) => { p.setAttribute("tabindex", "0"); });

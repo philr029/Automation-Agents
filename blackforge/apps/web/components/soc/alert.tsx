@@ -1,11 +1,12 @@
 "use client";
+import { Notes } from "@/components/notes";
 import Link from "next/link";
 import { useMemo, useState, type ReactNode } from "react";
 import { Button, Demo, Dialog, Facts, LinkButton, Load, Notice, Page, Region, Skeleton, Status } from "@/components/ui";
 import { useGet } from "@/lib/api";
 import { ago, cx, plural, time, utc, words } from "@/lib/format";
 import { useCan } from "@/lib/me";
-import { ENTITY, EventDialog, Notes, Techniques, link, type Alert, type Incident, type List, type LogEvent, type LogImport, type Rule } from "./shared";
+import { ENTITY, EventDialog, Techniques, link, type Alert, type Incident, type List, type LogEvent, type LogImport, type Rule } from "./shared";
 import { EscalateDialog, TriageDialog, type Move } from "./triage";
 
 type Ev = Alert["evidence"][number];
