@@ -14,7 +14,7 @@ COPY --from=build /app/apps/api/.venv .venv
 COPY apps/api/blackforge blackforge
 COPY database /app/database
 COPY packages/content /app/packages/content
-ENV PATH=/app/apps/api/.venv/bin:$PATH PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 BF_STORAGE_DIR=/data PORT=8000
+ENV PATH=/app/apps/api/.venv/bin:$PATH PYTHONPATH=/app/apps/api PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 BF_STORAGE_DIR=/data PORT=8000
 USER 10001
 EXPOSE 8000
 CMD ["sh", "-c", "exec uvicorn blackforge.main:app --host 0.0.0.0 --port \"$PORT\" --no-access-log --no-server-header"]
