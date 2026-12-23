@@ -40,8 +40,10 @@ jobs:
         run: bash scripts/local-services.sh start
       - run: uv run pytest -q
         working-directory: blackforge/apps/api
+      # One exception, approved by the owner on 2026-12-23: CVE-2026-137940 is a crash in Pillow's
+      # ImageMath, which nothing here uses. No fixed release exists yet. Remove it once Pillow has one.
       - name: Known vulnerabilities in Python packages
-        run: uv export --frozen --no-dev --no-emit-project -o /tmp/requirements.txt >/dev/null && uvx pip-audit -r /tmp/requirements.txt --disable-pip
+        run: uv export --frozen --no-dev --no-emit-project -o /tmp/requirements.txt >/dev/null && uvx pip-audit -r /tmp/requirements.txt --disable-pip --ignore-vuln CVE-2026-137940
         working-directory: blackforge/apps/api
 
   web:
