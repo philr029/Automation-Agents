@@ -1,0 +1,78 @@
+@import "tailwindcss";
+@import "@fontsource-variable/archivo";
+@import "@fontsource-variable/jetbrains-mono";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* Values mirror the "Color" and "Dimension" collections in the Figma library. */
+:root, [data-theme="dark"] {
+  color-scheme: dark;
+  --bf-canvas: #080a0f; --bf-surface: #10141d; --bf-raised: #161b27; --bf-hover: #1e2533;
+  --bf-line: #222a39; --bf-line-strong: #3a465c;
+  --bf-text: #f5f7fa; --bf-text-2: #a9b3c4; --bf-text-3: #8390a5; --bf-on-accent: #04222a;
+  --bf-cyan: #00d9ff; --bf-violet: #a78bfa; --bf-good: #20e3a2; --bf-warn: #fbbf24; --bf-crit: #ff6473;
+  --bf-scrim: rgb(4 6 10 / 0.66); --bf-glass: rgb(16 20 29 / 0.78);
+}
+[data-theme="light"] {
+  color-scheme: light;
+  --bf-canvas: #f4f6f9; --bf-surface: #ffffff; --bf-raised: #f0f3f7; --bf-hover: #e4e9f0;
+  --bf-line: #dce2ea; --bf-line-strong: #b4bfce;
+  --bf-text: #0b0f17; --bf-text-2: #465064; --bf-text-3: #5d687c; --bf-on-accent: #ffffff;
+  --bf-cyan: #00738c; --bf-violet: #6d3fe0; --bf-good: #0a7552; --bf-warn: #8a5700; --bf-crit: #c1253a;
+  --bf-scrim: rgb(11 15 23 / 0.38); --bf-glass: rgb(255 255 255 / 0.82);
+}
+:root { --bf-chart-1: #00a3c4; --bf-chart-2: #8b5cf6; --bf-chart-3: #12a579; --bf-chart-4: #c98a0b; --bf-chart-5: #e0435a; }
+
+@theme inline {
+  --color-*: initial;
+  --color-transparent: transparent; --color-current: currentColor;
+  --color-canvas: var(--bf-canvas); --color-surface: var(--bf-surface); --color-raised: var(--bf-raised); --color-hover: var(--bf-hover);
+  --color-line: var(--bf-line); --color-line-strong: var(--bf-line-strong);
+  --color-ink: var(--bf-text); --color-ink-2: var(--bf-text-2); --color-ink-3: var(--bf-text-3); --color-on-accent: var(--bf-on-accent);
+  --color-cyan: var(--bf-cyan); --color-violet: var(--bf-violet); --color-good: var(--bf-good); --color-warn: var(--bf-warn); --color-crit: var(--bf-crit);
+  --font-sans: "Archivo Variable", system-ui, sans-serif; --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+  --radius-sm: 4px; --radius-md: 7px; --radius-lg: 12px;
+  --text-display: 28px; --text-display--line-height: 34px; --text-title: 18px; --text-title--line-height: 24px; --text-head: 14px; --text-head--line-height: 20px;
+  --text-body: 14px; --text-body--line-height: 21px; --text-label: 13px; --text-label--line-height: 18px; --text-cap: 12px; --text-cap--line-height: 16px; --text-figure: 30px; --text-figure--line-height: 34px;
+}
+
+@layer base {
+  * { border-color: var(--bf-line); }
+  html { background: var(--bf-canvas); color: var(--bf-text); font-family: var(--font-sans); font-size: 16px; -webkit-text-size-adjust: 100%; }
+  body { font-size: 14px; line-height: 21px; min-height: 100dvh; }
+  h1, h2, h3 { font-weight: 600; text-wrap: balance; }
+  button:not(:disabled), [role="button"], summary { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--bf-cyan); outline-offset: 2px; border-radius: 4px; }
+  ::selection { background: color-mix(in srgb, var(--bf-cyan) 30%, transparent); }
+  /* iOS zooms the page when a focused control is smaller than 16px. */
+  @media (pointer: coarse) { input, select, textarea { font-size: 16px !important; } }
+}
+
+@utility data { font-family: var(--font-mono); font-size: 12px; line-height: 18px; font-variant-ligatures: none; }
+@utility figure { font-size: 30px; line-height: 34px; font-weight: 500; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+
+.prose-bf { max-width: 72ch; overflow-wrap: anywhere; }
+.prose-bf > * + * { margin-top: 0.8em; }
+.prose-bf h1, .prose-bf h2 { font-size: 18px; line-height: 24px; margin-top: 1.7em; }
+.prose-bf h3, .prose-bf h4 { font-size: 15px; line-height: 21px; font-weight: 600; margin-top: 1.4em; }
+.prose-bf ul { list-style: disc; padding-left: 1.3em; } .prose-bf ol { list-style: decimal; padding-left: 1.5em; } .prose-bf li + li { margin-top: 0.3em; }
+.prose-bf li:has(> input[type="checkbox"]) { list-style: none; margin-left: -1.3em; }
+.prose-bf a { color: var(--bf-cyan); text-decoration: underline; text-underline-offset: 3px; }
+.prose-bf code { font-family: var(--font-mono); font-size: 0.88em; background: var(--bf-raised); padding: 0.1em 0.35em; border-radius: 4px; }
+.prose-bf pre { background: var(--bf-canvas); border: 1px solid var(--bf-line); border-radius: 7px; padding: 12px 14px; overflow-x: auto; font-size: 13px; line-height: 20px; }
+.prose-bf pre code { background: none; padding: 0; font-size: inherit; }
+.prose-bf blockquote { border-left: 3px solid var(--bf-line-strong); padding-left: 14px; color: var(--bf-text-2); }
+.prose-bf table { display: block; overflow-x: auto; border-collapse: collapse; font-size: 13px; } .prose-bf th, .prose-bf td { border-bottom: 1px solid var(--bf-line); padding: 6px 14px 6px 0; text-align: left; vertical-align: top; } .prose-bf th { font-weight: 600; }
+
+@keyframes bf-heat { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
+@keyframes bf-strike { 0% { transform: translateY(-7px); opacity: 0; } 45% { transform: none; opacity: 1; } 60% { filter: brightness(1.5); } 100% { filter: none; } }
+@keyframes bf-shimmer { to { background-position: -200% 0; } }
+@keyframes bf-in { from { opacity: 0; transform: translateY(6px); } }
+@keyframes bf-fade { from { opacity: 0; } }
+.bf-heat { animation: bf-heat 1.4s ease-in-out infinite; }
+.bf-strike { animation: bf-strike 0.7s cubic-bezier(0.2, 0.9, 0.3, 1) both; }
+.bf-skeleton { background: linear-gradient(90deg, var(--bf-raised) 25%, var(--bf-hover) 50%, var(--bf-raised) 75%); background-size: 200% 100%; animation: bf-shimmer 1.6s linear infinite; border-radius: 4px; }
+.bf-in { animation: bf-in 0.18s ease-out; } .bf-fade { animation: bf-fade 0.14s ease-out; }
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; } }
+[data-motion="off"] *, [data-motion="off"] *::before { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+@media print { :root { color-scheme: light; } [data-chrome] { display: none !important; } body { background: #fff; } }

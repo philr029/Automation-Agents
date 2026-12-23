@@ -1,5 +1,6 @@
 """Labelled demonstration data: fictional organisations, reserved addresses, and is_demo set on every row so it can be removed cleanly."""
 import json
+import re
 from datetime import UTC, date, datetime, timedelta
 from typing import Any
 
@@ -26,6 +27,14 @@ FINDINGS: list[tuple[Any, ...]] = [
     ("Printer management page uses default credentials", "low", "info", "remediated", 72, None, 50, 0, "Configuration", "Two printers accepted the vendor’s default sign-in.", "Scanned documents could be read.", "Set unique credentials and segment printers."),
     ("Missing audit log retention", "info", None, "open", 9, 40, None, 4, "Monitoring", "Audit records are kept for the default period only.", "Older activity cannot be investigated.", "Agree a retention period and export logs to longer-term storage."),
 ]
+
+
+def recent(raw: bytes) -> bytes:
+    """Moves ISO dates in a text sample so its newest event happened yesterday. Times of day and gaps are unchanged."""
+    text = raw.decode(); found = re.findall(r"20\d\d-\d\d-\d\d(?=T)", text)
+    if not found: return raw
+    shift = date.today() - timedelta(days=1) - date.fromisoformat(max(found))
+    return re.sub(r"20\d\d-\d\d-\d\d(?=T)", lambda m: (date.fromisoformat(m[0]) + shift).isoformat(), text).encode()
 
 
 async def seed_for_email(email: str) -> None:
@@ -85,7 +94,7 @@ async def seed(org: str, user: str) -> None:
 
         case = await add("cases", title="Finance mailbox investigation", description="Material collected for the unusual sign-in incident.", lead_name="Demonstration analyst", retention_until=d(365))
         for t, name, sample, note in [("Entra sign-in log export", "signins.json", "entra", "Exported from the tenant’s sign-in log."), ("Packet capture from FS-02", "fs02.pcap", "pcap", "Fifteen-minute capture taken from the switch mirror port.")]:
-            raw = build_sample(NAMES[sample]); fid = await upload(raw, name, "evidence"); digest = (await one(c, "select sha256 from files where id=%s", [fid]))["sha256"]
+            raw = build_sample(NAMES[sample]); raw = raw if sample == "pcap" else recent(raw); fid = await upload(raw, name, "evidence"); digest = (await one(c, "select sha256 from files where id=%s", [fid]))["sha256"]
             ev = await add("evidence", title=t, description=note, case_id=case, incident_id=inc, file_id=fid, sha256=digest, collected_by="Demonstration analyst", source_location="Harrow & Finch (fictional)", collected_at=now - timedelta(days=2))
             for a, to, r in [("collected", "Demonstration analyst", note), ("registered", "BLACKFORGE evidence store", "Hash recorded at upload")]: await c.execute("insert into custody_events (org_id, evidence_id, actor_id, action, to_party, reason, sha256) values (%s,%s,%s,%s,%s,%s,%s)", [org, ev, user, a, to, r, digest if a == "registered" else None])
 
@@ -101,7 +110,7 @@ async def seed(org: str, user: str) -> None:
         for n, v, ver in [("Windows Server", "Microsoft", "2022"), ("Exchange Server", "Microsoft", "SE"), ("FortiOS", "Fortinet", "7.4")]: await add("software_inventory", name=n, vendor=v, version=ver, notes="Demonstration inventory")
         t = synthetic_tenant(7, reference_time=now); await add("msft_snapshots", label=t.label, origin="synthetic", data=build_dashboard(t.reports, now=now, synthetic=True, label=t.label).model_dump(mode="json"))
         for label, key, name in [("Tenant sign-ins (sample)", "entra", "entra-signins.json"), ("FS-02 security log (sample)", "windows", "fs02-security.xml")]:
-            fid = await upload(build_sample(NAMES[key]), name, "log"); iid = await add("log_imports", name=label, file_id=fid); await enqueue(c, org, "import_logs", {"import_id": iid}, by=user)
+            fid = await upload(recent(build_sample(NAMES[key])), name, "log"); iid = await add("log_imports", name=label, file_id=fid); await enqueue(c, org, "import_logs", {"import_id": iid}, by=user)
         fid = await upload(build_sample(NAMES["pcap"]), "sample-traffic.pcap", "capture"); cid = await add("captures", name="FS-02 traffic (sample)", file_id=fid, description="Generated packets using reserved addresses."); await enqueue(c, org, "analyse_capture", {"capture_id": cid}, by=user)
 
 

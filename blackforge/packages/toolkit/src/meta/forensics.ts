@@ -1,0 +1,55 @@
+import type { ToolMeta } from "../types";
+import { SAMPLE_JPEG, SAMPLE_PCAP } from "./fixtures";
+import { area, file, maker, select, toggle } from "./shared";
+const t = maker("forensics");
+const b64 = (s: string) => btoa(s);
+const zoneField = { id: "zone", label: "Time zone for times without one", type: "text" as const, default: "UTC", maxLength: 64 };
+export const forensics: ToolMeta[] = [
+  t(41, "file-metadata", "File metadata viewer", "Identify a file from its contents and spot a misleading name.", "file magic bytes signature entropy hash metadata", {
+    live: false, timeoutMs: 60000, instructions: ["Choose a file.", "Run the tool. The file is read but never opened or run."],
+    limitations: ["Recognises about 60 common formats. Not recognised does not mean safe.", "This is not a malware scan.", "Browsers only provide the last modified time, not creation or access times.", "Up to 256 MiB."],
+    fields: [file({ label: "File", required: true }, 256)], example: { file: { name: "invoice.pdf", type: "application/pdf", base64: b64("MZ\x90\x00\x03\x00\x00\x00\x04\x00\x00\x00\xff\xff\x00\x00 synthetic sample, not a real program https://example.com/update") } } }),
+  t(42, "image-exif", "Image EXIF viewer", "Read hidden details in a photo, such as camera, date and location.", "exif gps photo metadata jpeg heic location", {
+    live: false, timeoutMs: 30000, instructions: ["Choose a JPEG, TIFF, HEIC, AVIF or PNG image.", "Run the tool."],
+    limitations: ["Metadata is easy to edit, so treat it as a lead and not as proof.", "Many apps and social networks remove metadata.", "Does not remove metadata from the image."],
+    fields: [file({ label: "Image", required: true, accept: "image/*" }, 50)], example: { file: { name: "sample.jpg", type: "image/jpeg", base64: SAMPLE_JPEG } } }),
+  t(43, "email-headers", "Email header analyser", "Trace the path of an email and flag sender mismatches.", "email header received phishing spoofing hops spf", {
+    instructions: ["Open the message source in your mail program.", "Paste the headers. The message body is ignored."],
+    limitations: ["Only the Received lines added by your own mail servers can be trusted. Earlier ones may be forged.", "Delays depend on each server's clock."],
+    fields: [area({ required: false, label: "Headers", rows: 12 }), file({ accept: ".eml,.txt" }, 25)],
+    example: { input: "Return-Path: <bounce@mailer.example.net>\nReceived: from mx.example.com (mx.example.com [192.0.2.25]) by inbox.example.com with ESMTPS id a1; Thu, 14 Mar 2024 09:30:12 +0000\nReceived: from relay.example.net (unknown [203.0.113.9]) by mx.example.com with ESMTP id b2; Thu, 14 Mar 2024 09:22:02 +0000\nReceived: from [10.0.0.5] by relay.example.net with ESMTPA id c3; Thu, 14 Mar 2024 09:21:58 +0000\nAuthentication-Results: mx.example.com; spf=fail smtp.mailfrom=mailer.example.net; dkim=none; dmarc=fail header.from=example.com\nFrom: \"IT Support helpdesk@example.com\" <alerts@example.org>\nReply-To: collect@example.net\nTo: alice@example.com\nSubject: =?UTF-8?B?VXJnZW50OiBwYXNzd29yZCBleHBpcnk=?=\nDate: Thu, 14 Mar 2024 09:21:50 +0000\nMessage-ID: <123@relay.example.net>" } }),
+  t(44, "email-auth", "Email authentication result viewer", "Explain SPF, DKIM, DMARC and ARC results in email headers.", "spf dkim dmarc arc authentication-results alignment", {
+    instructions: ["Paste the headers of a message you received.", "Check which server recorded each result."],
+    limitations: ["Shows what the receiving server recorded. It does not recheck signatures or DNS.", "Only trust results added by your own mail provider: a sender can insert false ones.", "The alignment check compares names simply and does not use the public suffix list."],
+    fields: [area({ label: "Headers", rows: 12 })],
+    example: { input: "Authentication-Results: mx.example.com;\n dkim=pass header.d=example.org header.s=s1;\n spf=softfail (domain of transitioning) smtp.mailfrom=bounce.example.net;\n dmarc=fail (p=NONE) header.from=example.com\nReceived-SPF: softfail (mx.example.com: 203.0.113.9 is not permitted) client-ip=203.0.113.9;\nDKIM-Signature: v=1; a=rsa-sha256; d=example.org; s=s1; h=from:to:subject; bh=c3ludGhldGlj; b=c3ludGhldGlj\nFrom: Billing <billing@example.com>" } }),
+  t(45, "log-viewer", "Log viewer", "Search a log, filter by severity and see activity over time.", "log syslog apache nginx filter severity json", {
+    timeoutMs: 20000, instructions: ["Paste a log or choose a file.", "Filter by severity or text."],
+    limitations: ["Severity is worked out from words, syslog codes or web status codes, so check important lines yourself.", "Reads up to 200,000 lines and shows 2,000.", "Syslog lines without a year use the current year."],
+    fields: [select("level", "Severity", [["all", "Everything"], ["error", "Errors only"], ["warning", "Warnings and errors"], ["info", "Information only"], ["debug", "Debug only"]]), { id: "contains", label: "Contains", type: "text", maxLength: 500 }, zoneField, area({ required: false, label: "Log", rows: 12, maxLength: 5_000_000 }), file({ accept: ".log,.txt,.json,.jsonl" }, 50)],
+    example: { level: "all", input: "2024-03-14T09:26:53Z INFO service started\n2024-03-14T09:27:10Z WARN slow response from db-01 1200ms\n2024-03-14T09:27:15Z ERROR connection refused to 192.0.2.20:5432\n192.0.2.44 - - [14/Mar/2024:09:28:00 +0000] \"GET /admin HTTP/1.1\" 403 153\n192.0.2.44 - - [14/Mar/2024:09:28:01 +0000] \"POST /login HTTP/1.1\" 500 98\n2024-03-14T09:29:00Z DEBUG cache hit" } }),
+  t(46, "windows-events", "Windows event log viewer", "Read events exported from Event Viewer and explain common security events.", "windows event log evtx xml security 4624 4625", {
+    timeoutMs: 20000, instructions: ["In Event Viewer, choose Save All Events As and pick XML or CSV.", "Choose the exported file here."],
+    limitations: ["Binary .evtx files are not read here. Use the import in the SOC section, which handles them on the server.", "CSV exports leave out most event details, so XML is better.", "Shows up to 2,000 events. CSV times are read as UTC unless they state otherwise."],
+    fields: [area({ required: false, label: "Exported events", rows: 10, maxLength: 5_000_000 }), file({ accept: ".xml,.csv,.txt,.evtx" }, 50)],
+    example: { input: "<Events><Event xmlns=\"http://schemas.microsoft.com/win/2004/08/events/event\"><System><Provider Name=\"Microsoft-Windows-Security-Auditing\"/><EventID>4625</EventID><Level>0</Level><TimeCreated SystemTime=\"2024-03-14T09:26:53.120Z\"/><EventRecordID>101</EventRecordID><Channel>Security</Channel><Computer>ws-01.example.com</Computer></System><EventData><Data Name=\"TargetUserName\">alice</Data><Data Name=\"LogonType\">10</Data><Data Name=\"IpAddress\">203.0.113.9</Data></EventData></Event><Event xmlns=\"http://schemas.microsoft.com/win/2004/08/events/event\"><System><Provider Name=\"Microsoft-Windows-Eventlog\"/><EventID>1102</EventID><Level>4</Level><TimeCreated SystemTime=\"2024-03-14T09:40:00Z\"/><EventRecordID>102</EventRecordID><Channel>Security</Channel><Computer>ws-01.example.com</Computer></System></Event></Events>" } }),
+  t(47, "ioc-extractor", "Indicator extractor", "Pull addresses, domains, hashes and other indicators out of a report.", "ioc indicator extract defang hash domain threat", {
+    timeoutMs: 15000, instructions: ["Paste a report, email or log. Defanged text such as hxxp and [.] is understood.", "Copy the list. Indicators are shown defanged so they cannot be clicked."],
+    limitations: ["Finds text that looks like an indicator. It does not say whether something is harmful.", "File names can look like domains; common file extensions are skipped.", "Lists up to 10,000 indicators."],
+    fields: [toggle("defang", "Defang the results", true), toggle("hidePrivate", "Leave out internal and reserved addresses"), area({ required: false, label: "Text", rows: 12 }), file({ accept: ".txt,.log,.csv,.eml,.json" }, 10)],
+    example: { defang: true, input: "The loader at hxxps://cdn[.]example[.]net/update.bin contacted 203[.]0[.]113[.]9 and 2001:db8::bad.\nSHA-256: ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad\nMD5: 900150983cd24fb0d6963f7d28e17f72\nSender: billing[at]example[.]org. Exploits CVE-2021-44228 (T1190), then sets HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\Updater" } }),
+  t(48, "pcap-stats", "Packet capture statistics", "Summarise a packet capture: who talked to whom, how and when.", "pcap pcapng wireshark packets dns network traffic", {
+    live: false, timeoutMs: 30000, instructions: ["Choose a .pcap or .pcapng file.", "Run the tool."],
+    limitations: ["Reads up to 200,000 packets.", "Does not rebuild streams, decrypt traffic or show payloads.", "Supports Ethernet, VLAN, raw IP, loopback and Linux cooked captures. DNS is only read on UDP port 53.", "Captures can contain passwords and private data. Handle them with care."],
+    fields: [file({ label: "Capture file", required: true, accept: ".pcap,.pcapng,.cap" }, 100)], example: { file: { name: "sample.pcap", type: "application/vnd.tcpdump.pcap", base64: SAMPLE_PCAP } } }),
+  t(49, "timeline", "Forensic timeline generator", "Merge events from different sources into one timeline in UTC.", "timeline forensic events utc normalise dfir", {
+    timeoutMs: 15000, instructions: ["Paste one event per line, or CSV with time, source and event columns.", "Say which time zone applies to times without one."],
+    limitations: ["Lines without a recognisable time are listed separately, not guessed.", "Clock drift between systems is not corrected.", "Times without a year use the year you enter.", "Up to 20,000 events; the timeline draws the first 1,000."],
+    fields: [zoneField, { id: "year", label: "Year for times without one", type: "number", default: 2024, min: 1970, max: 2100, step: 1 }, select("dates", "Dates such as 03/04/2024", [["dmy", "Day first"], ["mdy", "Month first"]]), area({ required: false, label: "Events", rows: 12 }), file({ accept: ".csv,.txt,.log" }, 10)],
+    example: { zone: "Europe/London", year: 2024, input: "2024-07-14T09:26:53Z firewall: blocked 203.0.113.9 to 192.0.2.10:3389\n14/07/2024 10:27:30 CCTV: visitor enters server room\nJul 14 10:28:01 web-01 sshd[811]: Accepted password for alice from 203.0.113.9\n1720949400 edr: new service installed on web-01\nanalyst note with no time" } }),
+  t(50, "qr-inspector", "QR content inspector", "See what a QR code contains before trusting it.", "qr code quishing barcode url wifi scan", {
+    live: false, sensitive: true, timeoutMs: 20000, instructions: ["Choose a photo or screenshot of a QR code, or paste its text.", "Run the tool. Links are never opened."],
+    limitations: ["Reads one QR code per image. Crop the image if there are several.", "Does not check whether a site is harmful."],
+    fields: [file({ label: "Image of a QR code", accept: "image/*" }, 20), area({ required: false, label: "Or the text from a QR code", rows: 3, maxLength: 10_000 })],
+    example: { input: "http://192.0.2.80/login?next=https%3A%2F%2Fexample.com" } }),
+];
