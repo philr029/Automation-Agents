@@ -1,6 +1,6 @@
 "use client";
-import { DndContext, KeyboardSensor, PointerSensor, closestCenter, useSensor, useSensors, type DragEndEvent } from "@dnd-kit/core";
-import { SortableContext, arrayMove, rectSortingStrategy, sortableKeyboardCoordinates, useSortable } from "@dnd-kit/sortable";
+import { DndContext, PointerSensor, closestCenter, useSensor, useSensors, type DragEndEvent } from "@dnd-kit/core";
+import { SortableContext, arrayMove, rectSortingStrategy, useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import { toolMeta } from "@blackforge/toolkit/meta";
 import { Check, GripVertical, LayoutDashboard, Plus, X } from "lucide-react";
@@ -57,12 +57,12 @@ const WIDGETS: W[] = [
 const byId = Object.fromEntries(WIDGETS.map((w) => [w.id, w]));
 const DEFAULT = ["findings_time", "attention", "incidents", "alerts", "severity", "remediation", "tasks", "posture", "traffic", "learning", "tools", "health", "intel", "activity"].map((id) => ({ id, size: byId[id].size }));
 
-function Cell({ w, size, editing, d, onRemove, onSize }: { w: W; size: Size; editing: boolean; d: D; onRemove: () => void; onSize: (s: Size) => void }) {
+function Cell({ w, size, editing, d, onRemove, onSize, onStep }: { w: W; size: Size; editing: boolean; d: D; onStep: (by: number) => void; onRemove: () => void; onSize: (s: Size) => void }) {
   const s = useSortable({ id: w.id, disabled: !editing });
   return (
     <section ref={s.setNodeRef} style={{ transform: CSS.Translate.toString(s.transform), transition: s.transition }} aria-label={w.title} className={cx("min-w-0 border-t border-line pb-6 md:col-span-1", size === "l" && "md:col-span-2", span[size], s.isDragging && "z-10 rounded-md bg-raised opacity-90", editing && "outline-1 -outline-offset-1 outline-dashed outline-line-strong")}>
       <header className={cx("flex min-h-12 items-center gap-2", editing && "px-2")}>
-        {editing && <button type="button" ref={s.setActivatorNodeRef} {...s.attributes} {...s.listeners} aria-label={`Move ${w.title}`} className="grid size-8 cursor-grab touch-none place-items-center rounded-md text-ink-3 hover:bg-hover pointer-coarse:size-11"><GripVertical size={16} /></button>}
+        {editing && <button type="button" ref={s.setActivatorNodeRef} {...s.attributes} {...s.listeners} onKeyDown={(e) => { const by = { ArrowUp: -1, ArrowLeft: -1, ArrowDown: 1, ArrowRight: 1 }[e.key]; if (by) { e.preventDefault(); onStep(by); } }} aria-label={`Move ${w.title}`} className="grid size-8 cursor-grab touch-none place-items-center rounded-md text-ink-3 hover:bg-hover pointer-coarse:size-11"><GripVertical size={16} /></button>}
         <h2 className="min-w-0 flex-1 truncate text-head">{w.title}</h2>
         {editing ? <><Select aria-label={`Width of ${w.title}`} value={size} onChange={(e) => onSize(e.target.value as Size)} options={[{ value: "s", label: "Third" }, { value: "m", label: "Half" }, { value: "l", label: "Full" }]} className="w-24" /><IconButton icon={X} label={`Remove ${w.title}`} onClick={onRemove} /></> : w.href && <Link href={w.href} aria-label={`Open ${w.title}`} className="inline-flex min-h-8 items-center px-1 text-label text-ink-3 hover:text-ink">Open</Link>}
       </header>
@@ -75,7 +75,9 @@ export function Dashboard() {
   const [days, setDays] = useState("90"); const q = useGet<D>(`/dashboard?days=${days}`, { refetchInterval: 60_000, placeholderData: (p: D | undefined) => p });
   const [editing, setEditing] = useState(false), [list, setList] = useState<{ id: string; size: Size }[]>(DEFAULT);
   const saved = q.data?.layout?.widgets; useEffect(() => { if (!editing) setList(saved ? saved.filter((w: D) => byId[w.id]) : DEFAULT); }, [saved, editing]);
-  const sensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 5 } }), useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }));
+  const [said, setSaid] = useState("");
+  const step = (id: string, by: number) => { const i = list.findIndex((l) => l.id === id), to = i + by; if (to < 0 || to >= list.length) return; setList(arrayMove(list, i, to)); setSaid(`${byId[id].title} is now ${to + 1} of ${list.length}`); requestAnimationFrame(() => document.querySelector<HTMLElement>(`[aria-label="Move ${byId[id].title}"]`)?.focus()); };
+  const sensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 5 } }));
   const move = (e: DragEndEvent) => { if (e.over && e.active.id !== e.over.id) setList((l) => arrayMove(l, l.findIndex((x) => x.id === e.active.id), l.findIndex((x) => x.id === e.over!.id))); };
   const save = async () => { try { await api("/dashboard/layout", { method: "PUT", body: { widgets: list } }); await refresh("/dashboard"); setEditing(false); toast("Layout saved"); } catch (e) { toast((e as Error).message, "crit"); } };
   const demo = useSend("DELETE", "/demo", { refresh: ["/"], onSuccess: () => toast("Demonstration data removed") }), load = useSend("POST", "/demo", { refresh: ["/"], onSuccess: () => toast("Demonstration data added. Sample logs are being processed.") });
@@ -96,7 +98,7 @@ export function Dashboard() {
           { label: "New alerts", value: d.figures.new_alerts, note: "Waiting for triage", href: "/soc" },
           { label: "Evidence held", value: d.figures.evidence, note: d.figures.evidence_mismatch ? `${d.figures.evidence_mismatch} failed verification` : "No integrity failures recorded", href: "/forensics?tab=evidence", tone: d.figures.evidence_mismatch ? "crit" : undefined },
         ]} /></div>
-        <DndContext id="dash" sensors={sensors} collisionDetection={closestCenter} onDragEnd={move}><SortableContext items={list.map((l) => l.id)} strategy={rectSortingStrategy}><div className="grid grid-cols-1 gap-x-8 gap-y-2 md:grid-cols-2 xl:grid-cols-12">{list.map((l) => <Cell key={l.id} w={byId[l.id]} size={l.size} editing={editing} d={d} onRemove={() => setList((x) => x.filter((y) => y.id !== l.id))} onSize={(size) => setList((x) => x.map((y) => (y.id === l.id ? { ...y, size } : y)))} />)}</div></SortableContext></DndContext>
+        <p role="status" className="sr-only">{said}</p><DndContext id="dash" sensors={sensors} collisionDetection={closestCenter} onDragEnd={move} accessibility={{ screenReaderInstructions: { draggable: "Use the arrow keys to move this one place earlier or later." } }}><SortableContext items={list.map((l) => l.id)} strategy={rectSortingStrategy}><div className="grid grid-cols-1 gap-x-8 gap-y-2 md:grid-cols-2 xl:grid-cols-12">{list.map((l) => <Cell key={l.id} onStep={(by) => step(l.id, by)} w={byId[l.id]} size={l.size} editing={editing} d={d} onRemove={() => setList((x) => x.filter((y) => y.id !== l.id))} onSize={(size) => setList((x) => x.map((y) => (y.id === l.id ? { ...y, size } : y)))} />)}</div></SortableContext></DndContext>
       </>}</Load>
     </Page>
   );
