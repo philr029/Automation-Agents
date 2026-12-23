@@ -24,11 +24,12 @@ export function Palette({ open, onClose, onTheme, onHelp }: { open: boolean; onC
       <K shouldFilter={false} loop label="Search and commands"><div className="flex items-center gap-3 border-b border-line px-4"><Search size={17} aria-hidden className="text-ink-3" /><K.Input value={q} onValueChange={setQ} placeholder="Search records, pages and tools" className="h-13 w-full bg-transparent py-3.5 text-[15px] outline-none placeholder:text-ink-3" /></div>
         <K.List className="max-h-[60dvh] overflow-y-auto pt-2">
           <K.Empty className="px-5 py-8 text-ink-2">{found.isFetching ? "Searching…" : `Nothing matches “${term}”.`}</K.Empty>
-          {records.length > 0 && <K.Group heading="Records" className={group}>{records.map((r) => <Row key={r.kind + r.id} v={`r-${r.kind}-${r.id}`} icon={CornerDownLeft} label={r.title} sub={r.kind} run={() => go(r.href)} />)}</K.Group>}
           {pages.length > 0 && <K.Group heading="Go to" className={group}>{pages.map((p) => <Row key={p.href} v={`p-${p.href}`} icon={p.icon} label={p.label} sub={p.keys} run={() => go(p.href)} />)}</K.Group>}
           {tools.length > 0 && <K.Group heading="Tools" className={group}>{tools.map((t) => <Row key={t.slug} v={`t-${t.slug}`} icon={Anvil} label={t.name} sub={categories.find((c) => c.id === t.category)?.label} run={() => go(`/toolkit/${t.slug}`)} />)}</K.Group>}
           {create.length > 0 && <K.Group heading="Create" className={group}>{create.map((c) => <Row key={c.href} v={`c-${c.href}`} icon={FilePlus2} label={c.label} run={() => go(c.href)} />)}</K.Group>}
           {has(term, "switch theme light dark keyboard shortcuts") && <K.Group heading="Preferences" className={group}><Row v="theme" icon={SunMoon} label="Switch theme" run={() => act(onTheme)} /><Row v="keys" icon={CornerDownLeft} label="Keyboard shortcuts" sub="?" run={() => act(onHelp)} /></K.Group>}
+          {/* Last, because records arrive after the rest and must not move what is already on screen. */}
+          {records.length > 0 && <K.Group heading="Records" className={group}>{records.map((r) => <Row key={r.kind + r.id} v={`r-${r.kind}-${r.id}`} icon={CornerDownLeft} label={r.title} sub={r.kind} run={() => go(r.href)} />)}</K.Group>}
         </K.List></K></D.Content></D.Portal></D.Root>
   );
 }

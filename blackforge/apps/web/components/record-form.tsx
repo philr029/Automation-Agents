@@ -1,5 +1,5 @@
 "use client";
-import { useState, type ReactNode } from "react";
+import { Fragment, useState, type ReactNode } from "react";
 import { ApiError, api, useRefresh, useSend } from "@/lib/api";
 import { today, words } from "@/lib/format";
 import { Button, Confirm, Dialog, Field, Input, Notice, Select, Textarea, Toggle, useToast } from "./ui";
@@ -36,8 +36,9 @@ function Inner({ onClose, title, description, path, fields, record, extra, refre
     } catch (e) { setError(e as ApiError); } finally { setBusy(false); }
   }
   const fieldError = (n: string) => error?.fields?.find((x) => x.field === n)?.message;
+  // The keys matter: without them React reuses the clicked button as the submit button, and the click then saves the form.
   return (
-    <Dialog open onClose={() => (dirty ? setAsking(true) : onClose())} title={title} description={description} wide={wide} footer={asking ? <><p role="alert" className="mr-auto self-center text-label">Discard what you typed?</p><Button autoFocus onClick={() => setAsking(false)}>Keep editing</Button><Button kind="danger" onClick={onClose}>Discard</Button></> : <><Button onClick={onClose}>Cancel</Button><Button kind="primary" busy={busy} type="submit" form="record-form">{submit ?? (record ? "Save changes" : "Add")}</Button></>}>
+    <Dialog open onClose={() => (dirty ? setAsking(true) : onClose())} title={title} description={description} wide={wide} footer={asking ? <Fragment key="ask"><p role="alert" className="mr-auto self-center text-label">Discard what you typed?</p><Button autoFocus onClick={() => setAsking(false)}>Keep editing</Button><Button kind="danger" onClick={onClose}>Discard</Button></Fragment> : <Fragment key="form"><Button onClick={onClose}>Cancel</Button><Button kind="primary" busy={busy} type="submit" form="record-form">{submit ?? (record ? "Save changes" : "Add")}</Button></Fragment>}>
       <form id="record-form" onSubmit={(e) => { e.preventDefault(); void save(); }} className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         {fields.map((f) => f.type === "toggle"
           ? <div key={f.name} className="sm:col-span-2"><Toggle label={f.label} help={f.help} checked={v[f.name]} onChange={(x) => set({ ...v, [f.name]: x })} /></div>

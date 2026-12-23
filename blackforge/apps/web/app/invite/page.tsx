@@ -9,7 +9,7 @@ export default function Invite() { return <Client><Form /></Client>; }
 function Form() {
   const [token, setToken] = useState<string | null>(null), [name, setName] = useState(""), [pw, setPw] = useState(""), [again, setAgain] = useState(""), [error, setError] = useState(""), [busy, setBusy] = useState(false), [email, setEmail] = useState("");
   // The token arrives in the fragment, which browsers never send to servers. It is then removed from history.
-  useEffect(() => { setToken(location.hash.slice(1)); history.replaceState(null, "", "/invite"); }, []);
+  useEffect(() => { const t = location.hash.slice(1); setToken((old) => old || t); history.replaceState(null, "", "/invite"); }, []);
   if (email) return <AuthFrame title="Account created" sub={`Sign in as ${email} to set up two-step sign-in.`}><LinkButton kind="primary" href="/login" className="h-11 w-full">Sign in</LinkButton></AuthFrame>;
   if (token === "") return <AuthFrame title="This invitation link is incomplete" sub="Open the full link you were sent, or ask for a new one."><LinkButton href="/login">Go to sign in</LinkButton></AuthFrame>;
   const mismatch = again.length > 0 && again !== pw;

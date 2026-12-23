@@ -96,6 +96,17 @@ async def test_audit_chain_detects_tampering(make_user):
     assert (await u.get("/audit/verify"))["first_bad_id"] == bad
 
 
+async def test_audit_chain_survives_simultaneous_writes(make_user):
+    import threading
+    u = await make_user()
+
+    def write() -> None:
+        with psycopg.connect(os.environ["BF_DATABASE_URL"], autocommit=True) as c:
+            for _ in range(40): c.execute("insert into audit_events (org_id, action, hash) values (%s,'load.test','')", [u.org])
+    ts = [threading.Thread(target=write) for _ in range(6)]; [t.start() for t in ts]; [t.join() for t in ts]
+    v = await u.get("/audit/verify"); assert v["intact"] and v["events"] >= 240
+
+
 async def test_validation_errors_do_not_echo_input(owner, caplog):
     r = await owner.http.post("/v1/public/invitations/accept", json={"token": "hunter2-secret", "password": "hunter2", "name": "x"}); assert r.status_code == 422 and "hunter2" not in r.text and "hunter2" not in caplog.text
     r = await owner.http.get("/v1/search?q=hunter2"); assert "hunter2" not in caplog.text and r.headers["cache-control"] == "no-store" and "default-src 'none'" in r.headers["content-security-policy"]

@@ -22,10 +22,10 @@ function NavList({ closed, onPick }: { closed?: boolean; onPick?: () => void }) 
 export function Shell({ children }: { children: ReactNode }) {
   const me = useMe(), router = useRouter(), path = usePathname(), qc = useQueryClient();
   const [closed, setClosed] = useState(false), [drawer, setDrawer] = useState(false), [palette, setPalette] = useState(false), [bell, setBell] = useState(false), [help, setHelp] = useState(false), [dark, setDark] = useState(true), [offline, setOffline] = useState(false);
-  useEffect(() => { setClosed(localStorage.getItem("bf-nav") === "closed"); setDark(document.documentElement.dataset.theme !== "light"); const on = () => setOffline(!navigator.onLine); on(); addEventListener("online", on); addEventListener("offline", on); return () => { removeEventListener("online", on); removeEventListener("offline", on); }; }, []);
+  useEffect(() => { setClosed(localStorage.getItem("bf-nav") === "closed"); const look = () => setDark(document.documentElement.dataset.theme !== "light"), os = matchMedia("(prefers-color-scheme: light)"), follow = () => { if (getTheme() === "system") setTheme("system"); }; look(); addEventListener("bf-theme", look); os.addEventListener("change", follow); const on = () => setOffline(!navigator.onLine); on(); addEventListener("online", on); addEventListener("offline", on); return () => { removeEventListener("bf-theme", look); os.removeEventListener("change", follow); removeEventListener("online", on); removeEventListener("offline", on); }; }, []);
   useEffect(() => { if ("serviceWorker" in navigator && process.env.NODE_ENV === "production") void navigator.serviceWorker.register("/sw.js").catch(() => {}); }, []);
   const toggleNav = useCallback(() => setClosed((c) => { localStorage.setItem("bf-nav", c ? "open" : "closed"); return !c; }), []);
-  const flip = useCallback(() => { const t = getTheme() === "light" || document.documentElement.dataset.theme === "light" ? "dark" : "light"; setTheme(t); setDark(t === "dark"); }, []);
+  const flip = useCallback(() => { const t = getTheme() === "light" || document.documentElement.dataset.theme === "light" ? "dark" : "light"; setTheme(t); }, []);
   const go = useRef(0);
   useEffect(() => {
     const key = (e: KeyboardEvent) => {

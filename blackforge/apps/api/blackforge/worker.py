@@ -14,7 +14,7 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import unquote, urlsplit
 
-from .automation import enqueue, next_run, notify, run_workflows
+from .automation import JOB_KINDS, enqueue, next_run, notify, run_workflows
 from .config import settings
 from .db import close_pool, many, one, open_pool, system_tx
 from .storage import new_key, storage
@@ -179,6 +179,7 @@ async def health_check(job: dict[str, Any]) -> dict[str, Any]:
     checks["email"] = ("configured", "SMTP is configured") if settings().smtp_url else ("not_configured", "In-app notifications only")
     checks["microsoft_graph"] = ("not_configured", "Imports and synthetic data only")
     async with system_tx() as c:
+        checks["database"] = ("healthy", "Database is reachable")
         for f in await many(c, "select source, last_success_at, last_error from intel_feeds"):
             checks[f"feed:{f['source']}"] = ("failing", f["last_error"]) if f["last_error"] else ("healthy", f"Last update {f['last_success_at']:%d %b %H:%M} UTC") if f["last_success_at"] else ("unknown", "Not fetched yet")
         for k, (status, detail) in checks.items():
@@ -238,7 +239,7 @@ async def run_once() -> bool:
                 from psycopg import sql
                 table, key = PARENT[job["kind"]]
                 await c.execute(sql.SQL("update public.{} set status='failed', error=%s where id=%s").format(sql.Identifier(table)), [error, job["payload"].get(key)])
-            await run_workflows(c, str(job["org_id"]), "job.failed", {"title": job["kind"], "kind": job["kind"]}, "/automation")
+            await run_workflows(c, str(job["org_id"]), "job.failed", {"title": JOB_KINDS.get(job["kind"], {}).get("name", job["kind"]), "kind": job["kind"]}, "/automation")
     log.info("job %s %s %s", job["kind"], job["id"], "ok" if error is None else "failed")
     return True
 

@@ -302,7 +302,7 @@ def normalise_report(source: bytes | BinaryIO, kind: ReportKind | None = None, *
         if kind is None:
             kind = detect_report_kind(record)
             if kind is None:
-                raise ParseFailure("The report type was not recognised. Choose the type and try again.")
+                raise ParseFailure("The report type was not recognised. Check that it is one of the listed reports and that its column names are unchanged.")
         row = _READERS[kind](Lookup(flatten(record)), notes)
         if row is None:
             skipped += 1

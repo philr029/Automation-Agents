@@ -1,5 +1,5 @@
 import "server-only";
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { NextResponse, type NextRequest } from "next/server";
 
 /**
@@ -44,10 +44,10 @@ export function claims(token: string): { exp: number; aal?: string; email?: stri
 
 // Refresh tokens rotate, so parallel requests must share one refresh.
 const inflight = new Map<string, Promise<Tokens | null>>();
-export function refresh(rt: string): Promise<Tokens | null> {
+export function refresh(rt: string, ua?: string | null): Promise<Tokens | null> {
   let p = inflight.get(rt);
   if (!p) {
-    p = gotrue<Tokens>("POST", "/token?grant_type=refresh_token", undefined, { refresh_token: rt }).then((r) => (r.status === 200 ? r.data : null));
+    p = gotrue<Tokens>("POST", "/token?grant_type=refresh_token", undefined, { refresh_token: rt }, ua).then((r) => (r.status === 200 ? r.data : null));
     inflight.set(rt, p);
     void p.finally(() => setTimeout(() => inflight.delete(rt), 10_000)).catch(() => {});
   }
@@ -68,7 +68,7 @@ export async function access(): Promise<{ token: string | null; renewed: Tokens 
   const at = jar.get(AT)?.value, rt = jar.get(RT)?.value;
   const c = at ? claims(at) : null;
   if (at && c && c.exp * 1000 > Date.now() + 20_000) return { token: at, renewed: null };
-  const t = rt ? await refresh(rt) : null;
+  const t = rt ? await refresh(rt, (await headers()).get("user-agent")) : null;
   return { token: t?.access_token ?? null, renewed: t };
 }
 

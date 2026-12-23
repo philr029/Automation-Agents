@@ -1,7 +1,7 @@
 /* Signs in through the real login form and keeps the session between runs. Used by the e2e suite and by hand. */
 const { chromium } = require("playwright-core"), crypto = require("crypto"), fs = require("fs"), path = require("path");
 const LOCAL = process.env.BF_LOCAL_DIR || path.resolve(__dirname, "../../../.local");
-const BASE = process.env.BF_E2E_URL || "http://127.0.0.1:3000";
+const BASE = process.env.BF_E2E_URL || "http://localhost:3000";
 const b32 = (s) => { let b = ""; for (const c of s.replace(/=+$/, "")) b += "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567".indexOf(c).toString(2).padStart(5, "0"); return Buffer.from(b.match(/.{8}/g).map((x) => parseInt(x, 2))); };
 function totp(secret, t = Date.now()) { const m = Buffer.alloc(8); m.writeBigUInt64BE(BigInt(Math.floor(t / 30000))); const h = crypto.createHmac("sha1", b32(secret)).update(m).digest(), o = h[19] & 15; return String((h.readUInt32BE(o) & 0x7fffffff) % 1e6).padStart(6, "0"); }
 async function signIn(page, email, password, secretFile) {

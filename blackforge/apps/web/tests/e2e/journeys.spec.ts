@@ -52,5 +52,20 @@ test("the dashboard layout can be changed and is remembered", async ({ page }) =
   const order = () => page.locator("main section h2").allInnerTexts(); const before = await order(); await handle.focus(); await page.keyboard.press("ArrowDown"); await expect(page.getByText("is now 2 of")).toBeAttached();
   await expect.poll(order).not.toEqual(before); const after = await order(); await page.getByRole("button", { name: "Save layout" }).click(); await page.waitForTimeout(800); await page.reload(); await expect(page.locator("main section h2").first()).toBeVisible(); await expect.poll(order).toEqual(after);
 });
+test("closing a form asks first, and never saves by accident", async ({ page }) => {
+  await page.goto("/findings"); const posts: string[] = []; page.on("request", (r) => r.method() === "POST" && posts.push(r.url()));
+  await page.getByRole("button", { name: "New finding" }).click(); const d = page.getByRole("dialog"); await d.getByLabel("Title").fill(name("Discarded")); await page.keyboard.press("Escape");
+  await d.getByRole("button", { name: "Keep editing" }).click(); await expect(d.getByLabel("Title")).toHaveValue(/Discarded/); await page.keyboard.press("Escape"); await d.getByRole("button", { name: "Discard" }).click(); await expect(d).toHaveCount(0); await page.waitForTimeout(400); expect(posts).toEqual([]);
+});
+test("a widget can be dragged with the mouse", async ({ page }) => {
+  await page.goto("/"); await page.getByRole("button", { name: "Edit layout" }).click(); const order = () => page.locator("main section h2").allInnerTexts(), before = await order(), h = page.getByRole("button", { name: /^Move / });
+  await h.nth(0).scrollIntoViewIfNeeded(); const a = (await h.nth(0).boundingBox())!, b = (await h.nth(1).boundingBox())!; await page.mouse.move(a.x + 8, a.y + 8); await page.mouse.down(); await page.mouse.move(a.x + 30, a.y + 14, { steps: 4 }); await page.mouse.move(b.x + 8, b.y + 20, { steps: 12 }); await page.mouse.up(); await expect.poll(order).not.toEqual(before);
+});
+test("an invited person can create an account from the link", async ({ page, browser }) => {
+  await page.goto("/toolkit"); const email = `e2e-${Date.now()}@blackforge.test`, i = await call(page, "/invitations", "POST", { email, role: "viewer" });
+  const guest = await browser.newContext({ storageState: { cookies: [], origins: [] } }), g = await guest.newPage(); await g.goto(i.url); await expect(g.getByRole("heading", { name: "Join BLACKFORGE" })).toBeVisible(); expect(g.url()).not.toContain("#");
+  await g.getByLabel("Your name").fill("Invited viewer"); await g.getByLabel("Password", { exact: true }).fill("correct horse battery staple 41"); await g.getByLabel("Password again").fill("correct horse battery staple 41"); await g.getByRole("button", { name: "Create account" }).click(); await expect(g.getByRole("heading", { name: "Account created" })).toBeVisible(); await guest.close();
+  const m = (await call(page, "/members")).items.find((x: { email: string }) => x.email === email); expect(m.role).toBe("viewer"); await call(page, `/members/${m.id}`, "DELETE");
+});
 test("theme choice is kept", async ({ page }) => { await page.goto("/toolkit"); const dark = () => page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--bf-canvas")); const a = await dark(); await page.getByRole("button", { name: /theme|light|dark/i }).first().click(); await expect.poll(dark).not.toBe(a); const b = await dark(); await page.reload(); expect(await dark()).toBe(b); });
 void session;
