@@ -31,6 +31,16 @@ async def test_logs_become_alerts_and_an_incident(owner, drain):
     assert len((await owner.get("/rules"))["items"]) >= 10 and (await owner.get("/entity-map"))["edges"]
 
 
+async def test_incident_rules_and_note_cleanup(owner, drain):
+    i = await owner.post("/incidents", {"title": "A"}); url = f"/incidents/{i['id']}"; assert i["resolved_at"] is None
+    first = (await owner.patch(url, {"status": "resolved"}))["resolved_at"]; assert first and (await owner.patch(url, {"status": "closed"}))["resolved_at"] == first
+    assert (await owner.patch(url, {"status": "investigating"}))["resolved_at"] is None; await owner.patch(url, {"detected_at": None}, 422)
+    other = await owner.post("/incidents", {"title": "B"})
+    for x in (i, other): await owner.post("/notes", {"entity_type": "incident", "entity_id": x["id"], "body": "note"})
+    await owner.delete(url); left = (await owner.get("/notes?entity_type=incident"))["items"]; assert [n["entity_id"] for n in left] == [other["id"]]
+    assert (await owner.get("/alerts?severity=high&confidence=low&rule_id=x"))["total"] == 0; await owner.get("/findings?rule_id=x", 422)
+
+
 async def test_bad_log_and_capture_fail_clearly(owner, drain):
     f = await owner.upload(b"ElfFile\x00garbage", "x.evtx", "log"); i = await owner.post("/log-imports", {"file_id": f["id"], "name": "bad", "format": "windows_evtx"}, 202)
     f = await owner.upload(b"not a capture at all, sorry", "x.pcap", "capture"); c_ = await owner.post("/captures", {"file_id": f["id"], "name": "bad"}, 202); await drain()

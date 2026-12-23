@@ -4,7 +4,7 @@ Each resource is a Pydantic model plus a few options. Column names only ever com
 the model, never from the request, and row-level security scopes every statement.
 """
 from dataclasses import dataclass, field
-from datetime import date, datetime
+from datetime import UTC, date, datetime
 from typing import Annotated, Any, Literal
 from uuid import UUID
 
@@ -161,6 +161,7 @@ class Resource:
     create: bool = True
     delete: bool = True
     hide: tuple[str, ...] = ()   # columns left out of lists
+    filters: tuple[str, ...] = ()  # read-only columns a list can be filtered by
     lookup: dict[str, tuple[str, str]] = field(default_factory=dict)  # alias -> (fk column, "table.column")
 
 
@@ -178,7 +179,7 @@ R = [
     Resource("incidents", "incidents", IncidentIn, search=("title", "description", "reference")),
     Resource("incident-events", "incident_events", IncidentEventIn, order="occurred_at, created_at"),
     Resource("tasks", "tasks", TaskIn, order="position, created_at desc"),
-    Resource("alerts", "alerts", AlertIn, search=("title", "summary"), create=False,
+    Resource("alerts", "alerts", AlertIn, search=("title", "summary"), create=False, filters=("severity", "rule_id", "confidence"),
              order="array_position(array['critical','high','medium','low','info'], severity::text), last_seen desc nulls last"),
     Resource("captures", "captures", CaptureIn, search=("name",), create=False, hide=("packets",)),
     Resource("cases", "cases", CaseIn, write="evidence.manage", search=("title", "reference", "description")),
@@ -221,6 +222,7 @@ def friendly(e: psycopg.errors.Error) -> HTTPException:
     if isinstance(e, psycopg.errors.UniqueViolation): return HTTPException(409, "That already exists")
     if isinstance(e, psycopg.errors.RestrictViolation): return HTTPException(409, e.diag.message_primary or "That record is protected")
     if isinstance(e, psycopg.errors.ForeignKeyViolation): return HTTPException(409, "A linked record is missing, or other records still depend on this one")
+    if isinstance(e, psycopg.errors.NotNullViolation): return HTTPException(422, f"{(e.diag.column_name or 'A required field').replace('_', ' ').capitalize()} cannot be empty")
     if isinstance(e, psycopg.errors.CheckViolation): return HTTPException(422, "Those values are not allowed together. Check dates and ranges.")
     raise e
 
@@ -236,8 +238,11 @@ async def before_write(ctx: C, res: Resource, values: dict[str, Any], current: d
     if res.table == "engagements" and values.get("status") == "active" and (current or {}).get("status") != "active":
         ok = current and await one(ctx.conn, "select 1 from authorisations where engagement_id=%s and current_date between valid_from and valid_to", [current["id"]])
         if not ok: raise HTTPException(409, "Record a written authorisation that is valid today before making this engagement active")
+    if res.table == "incidents" and "status" in values and "resolved_at" not in values:
+        done = values["status"] in ("resolved", "closed")
+        if not done: values["resolved_at"] = None
+        elif not (current or {}).get("resolved_at"): values["resolved_at"] = datetime.now(UTC)
     if res.table == "alerts" and "status" in values and values["status"] != "new":
-        from datetime import UTC
         values["triaged_at"] = datetime.now(UTC)
 
 
@@ -246,7 +251,7 @@ def router_for(res: Resource) -> APIRouter:
     fields = res.model.model_fields
     Patch = create_model(f"{res.model.__name__}Patch", __base__=In, **{k: (f.annotation | None if f.annotation else Any, None) for k, f in fields.items()})
     table = sql.Identifier(res.table)
-    filterable = {k for k, f in fields.items()} | {"is_demo", "import_id", "incident_id", "case_id", "file_id"}
+    filterable = {k for k, f in fields.items()} | {"is_demo", "import_id", "incident_id", "case_id", "file_id"} | set(res.filters)
 
     @router.get("", name=f"list_{res.table}")
     async def list_records(ctx: C, request: Request, q: str | None = Query(None, max_length=200), limit: int = Query(100, ge=1, le=500), offset: int = Query(0, ge=0, le=100_000)):

@@ -2,7 +2,7 @@
 import { AlertTriangle, Check, ChevronDown, Copy, X, type LucideIcon } from "lucide-react";
 import Link from "next/link";
 import { Dialog as D, DropdownMenu as M, Switch as S, Tabs as T, Tooltip as P } from "radix-ui";
-import { createContext, useCallback, useContext, useEffect, useId, useState, type ComponentProps, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useId, useLayoutEffect, useRef, useState, type ComponentProps, type ReactNode } from "react";
 import type { ApiError } from "@/lib/api";
 import { cx, words } from "@/lib/format";
 import { Mark } from "./logo";
@@ -136,10 +136,17 @@ export function Toggle({ checked, onChange, label, help, disabled }: { checked: 
 
 /* --- Overlays --- */
 export function Dialog({ open, onClose, title, description, children, footer, wide }: { open: boolean; onClose: () => void; title: string; description?: ReactNode; children: ReactNode; footer?: ReactNode; wide?: boolean }) {
+  // Dialogs open from state, not a Radix trigger, so remember what had focus and give it back.
+  const from = useRef<HTMLElement | null>(null);
+  useLayoutEffect(() => {
+    if (!open) return;
+    const el = document.activeElement as HTMLElement | null, menu = el?.closest('[role="menu"]')?.getAttribute("aria-labelledby");
+    from.current = menu ? document.getElementById(menu) : el; // a menu item is gone by the time the dialog closes
+  }, [open]);
   return (
     <D.Root open={open} onOpenChange={(o) => !o && onClose()}><D.Portal>
       <D.Overlay className="bf-fade fixed inset-0 z-50 bg-[var(--bf-scrim)]" />
-      <D.Content {...(description ? {} : { "aria-describedby": undefined })} className={cx("bf-in fixed z-50 flex max-h-[92dvh] flex-col border-line-strong bg-surface max-sm:inset-x-0 max-sm:bottom-0 max-sm:rounded-t-lg max-sm:border-t sm:inset-0 sm:m-auto sm:h-fit sm:max-h-[86dvh] sm:w-[calc(100%-32px)] sm:rounded-lg sm:border", wide ? "sm:max-w-3xl" : "sm:max-w-lg")}>
+      <D.Content onCloseAutoFocus={(e) => { e.preventDefault(); const el = from.current; if (el?.isConnected && el !== document.body) el.focus(); else document.getElementById("main")?.focus(); }} {...(description ? {} : { "aria-describedby": undefined })} className={cx("bf-in fixed z-50 flex max-h-[92dvh] flex-col border-line-strong bg-surface max-sm:inset-x-0 max-sm:bottom-0 max-sm:rounded-t-lg max-sm:border-t sm:inset-0 sm:m-auto sm:h-fit sm:max-h-[86dvh] sm:w-[calc(100%-32px)] sm:rounded-lg sm:border", wide ? "sm:max-w-3xl" : "sm:max-w-lg")}>
         <div className="flex items-start justify-between gap-4 border-b border-line px-5 py-4"><div><D.Title className="text-title">{title}</D.Title>{description && <D.Description className="mt-1 text-label text-ink-2">{description}</D.Description>}</div><D.Close asChild><button type="button" aria-label="Close" className="-m-1.5 grid size-9 place-items-center rounded-md text-ink-2 hover:bg-hover pointer-coarse:size-11"><X size={18} /></button></D.Close></div>
         <div className="min-h-0 flex-1 overflow-y-auto px-5 py-4">{children}</div>
         {footer && <div className="flex flex-wrap justify-end gap-2 border-t border-line px-5 py-3 max-sm:pb-[max(12px,env(safe-area-inset-bottom))]">{footer}</div>}
