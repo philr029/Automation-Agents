@@ -246,6 +246,18 @@ async def before_write(ctx: C, res: Resource, values: dict[str, Any], current: d
         values["triaged_at"] = datetime.now(UTC)
 
 
+# Uploads belong to the record they were added to. Files registered as evidence are always kept.
+ATTACHED = {"engagements": "engagement", "findings": "finding", "incidents": "incident", "cases": "case", "kb_articles": "kb_article", "captures": "capture", "log_imports": "log_import"}
+
+
+async def drop_files(ctx: C, table: str, id: UUID, file_id: UUID | None) -> None:
+    from .storage import storage
+    gone = await many(ctx.conn, """delete from files f where f.org_id=%s and ((f.entity_type=%s and f.entity_id=%s) or f.id=%s) and f.purpose <> 'evidence'
+        and not exists (select 1 from evidence e where e.file_id=f.id) and not exists (select 1 from captures c where c.file_id=f.id) and not exists (select 1 from log_imports l where l.file_id=f.id)
+        and not exists (select 1 from authorisations a where a.file_id=f.id) returning storage_key""", [ctx.org_id, ATTACHED[table], id, file_id])
+    for f in gone: await storage().delete(f["storage_key"])
+
+
 def router_for(res: Resource) -> APIRouter:
     router = APIRouter(prefix=f"/{res.path}", tags=[res.path])
     fields = res.model.model_fields
@@ -320,9 +332,10 @@ def router_for(res: Resource) -> APIRouter:
         @router.delete("/{id}", status_code=204, name=f"delete_{res.table}")
         async def delete_record(ctx: C, id: UUID):
             if not res.personal: ctx.require("records.delete"); ctx.require(res.write)
-            try: row = await one(ctx.conn, sql.SQL("delete from public.{} where id = %s{} returning id").format(table, sql.SQL("") if res.personal else sql.SQL(" and org_id = {}").format(sql.Literal(ctx.org_id))), [id])
+            try: row = await one(ctx.conn, sql.SQL("delete from public.{} where id = %s{} returning *").format(table, sql.SQL("") if res.personal else sql.SQL(" and org_id = {}").format(sql.Literal(ctx.org_id))), [id])
             except psycopg.errors.Error as e: raise friendly(e) from None
             if not row: raise HTTPException(404, "Not found")
+            if res.table in ATTACHED: await drop_files(ctx, res.table, id, row.get("file_id"))
             if not res.personal: await ctx.audit(f"{res.table}.deleted", res.table, id)
     return router
 

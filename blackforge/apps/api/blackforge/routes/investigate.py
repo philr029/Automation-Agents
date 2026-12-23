@@ -11,7 +11,7 @@ from ..auth import C, EvidenceManager, Reader, Writer
 from ..automation import enqueue
 from ..checklists import TEMPLATES
 from ..db import many, one
-from ..resources import FindingIn, In, Line, Long, Severity, Short, friendly
+from ..resources import FindingIn, In, Line, Long, Severity, Short, drop_files, friendly
 
 router = APIRouter(tags=["investigate"])
 
@@ -95,7 +95,9 @@ async def log_import(ctx: Reader, id: UUID):
 @router.delete("/log-imports/{id}", status_code=204)
 async def delete_import(ctx: Writer, id: UUID):
     ctx.require("records.delete")
-    if not await one(ctx.conn, "delete from log_imports where id=%s and org_id=%s returning id", [id, ctx.org_id]): raise HTTPException(404, "Import not found")
+    row = await one(ctx.conn, "delete from log_imports where id=%s and org_id=%s returning file_id", [id, ctx.org_id])
+    if not row: raise HTTPException(404, "Import not found")
+    await drop_files(ctx, "log_imports", id, row["file_id"])
     await ctx.audit("log.deleted", "log_imports", id)
 
 

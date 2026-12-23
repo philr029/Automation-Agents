@@ -75,8 +75,8 @@ export function Strip({ items }: { items: { label: string; value: ReactNode; not
   return (
     <dl className="grid grid-cols-2 border-y border-line sm:grid-cols-[repeat(auto-fit,minmax(150px,1fr))]">
       {items.map((i) => {
-        const inner = <><dt className="text-label text-ink-3">{i.label}</dt><dd className="figure mt-1.5 flex items-center gap-2.5">{i.tone && <span aria-hidden className={cx("h-6 w-[3px] rounded-full", bar[i.tone])} />}{i.value}</dd>{i.note && <dd className="mt-1 text-cap text-ink-3">{i.note}</dd>}</>;
-        return <div key={i.label} className="relative min-w-0 border-line py-4 pl-4 pr-3 [&:not(:nth-child(2n+1))]:border-l sm:[&:not(:first-child)]:border-l">{inner}{i.href && <Link href={i.href} aria-label={`${i.label}: open`} className="absolute inset-0 hover:bg-hover/40" />}</div>;
+        const inner = <><dt className="text-label text-ink-3">{i.label}{i.href && <Link href={i.href} aria-label={`${i.label}: open`} className="absolute inset-0 hover:bg-hover/40" />}</dt><dd className="figure mt-1.5 flex items-center gap-2.5">{i.tone && <span aria-hidden className={cx("h-6 w-[3px] rounded-full", bar[i.tone])} />}{i.value}</dd>{i.note && <dd className="mt-1 text-cap text-ink-3">{i.note}</dd>}</>;
+        return <div key={i.label} className="relative min-w-0 border-line py-4 pl-4 pr-3 [&:not(:nth-child(2n+1))]:border-l sm:[&:not(:first-child)]:border-l">{inner}</div>;
       })}
     </dl>
   );

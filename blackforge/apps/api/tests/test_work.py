@@ -67,9 +67,20 @@ async def test_reports_in_every_format(owner, drain):
 
 
 async def test_knowledge_base(owner):
-    a = await owner.post("/kb/articles", {"title": "Lockouts", "body": "See [[Kerberos basics]]"}); b = await owner.post("/kb/articles", {"title": "Kerberos basics", "body": "tickets", "tags": ["auth"]}); await owner.patch(f"/kb/articles/{a['id']}", {"body": "Now see [[kerberos basics]]."})
+    a = await owner.post("/kb/articles", {"title": "Lockouts", "body": "See [[Kerberos basics]]"}); b = await owner.post("/kb/articles", {"title": "Kerberos basics", "body": "tickets", "tags": ["auth"]}); back = f"/kb/articles/{b['id']}/context"; assert len((await owner.get(back))["backlinks"]) == 1
+    await owner.patch(f"/kb/articles/{b['id']}", {"title": "Renamed"}); assert not (await owner.get(back))["backlinks"]; await owner.patch(f"/kb/articles/{b['id']}", {"title": "Kerberos basics"}); await owner.patch(f"/kb/articles/{a['id']}", {"body": "Now see [[kerberos basics]]."})
     assert [x["title"] for x in (await owner.get(f"/kb/articles/{b['id']}/context"))["backlinks"]] == ["Lockouts"]; c_ = await owner.get(f"/kb/articles/{a['id']}/context"); assert c_["versions"][0]["version"] == 1 and (await owner.get(f"/kb/articles/{a['id']}/versions/1"))["body"].startswith("See")
     assert (await owner.get("/kb/search?q=tickets"))["items"][0]["title"] == "Kerberos basics" and (await owner.get("/kb/search?tag=auth"))["items"]
+
+
+async def test_deleting_a_record_removes_its_files_but_not_evidence(owner):
+    from blackforge.storage import storage
+    f = await owner.post("/findings", {"title": "A"}); up = []
+    for purpose in ("attachment", "evidence"):
+        t = await owner.post("/files/tickets", {"name": "a.txt", "size": 5, "purpose": purpose, "entity_type": "finding", "entity_id": f["id"]}); up.append((await owner.http.put("/v1/files/upload", content=b"hello", headers={"x-upload-ticket": t["token"], "authorization": ""})).json()["id"])
+    async with system_tx() as c: keys = [(await one(c, "select storage_key k from files where id=%s", [x]))["k"] for x in up]
+    await owner.delete(f"/findings/{f['id']}"); assert [x["id"] for x in (await owner.get(f"/files?entity_type=finding&entity_id={f['id']}"))["items"]] == [up[1]]
+    root = storage().root; assert not (root / keys[0]).exists() and (root / keys[1]).exists()
 
 
 async def test_learning(owner, stranger):
@@ -80,7 +91,7 @@ async def test_learning(owner, stranger):
         assert (await owner.post(f"/learn/questions/{q['id']}/answer", {"chosen": key[q["id"]]}, 200))["xp"] == 5; assert (await owner.post(f"/learn/questions/{q['id']}/answer", {"chosen": key[q["id"]]}, 200))["xp"] == 0
     done = await owner.post(f"{base}/complete", expect=200); assert done["xp"] and done["achievements"][0]["key"] == "first_lesson" and not (await owner.post(f"{base}/complete", expect=200))["xp"]
     card = (await owner.get("/learn/flashcards/due"))["items"][0]; assert (await owner.post(f"/learn/flashcards/{card['id']}/review", {"grade": 2}, 200))["interval_days"] == 1; assert card["id"] not in [x["id"] for x in (await owner.get("/learn/flashcards/due"))["items"]]
-    s = await owner.get("/learn/summary"); assert s["streak"] == 1 and s["xp"] > 0; assert (await stranger.get("/learn/summary"))["xp"] == 0
+    s = await owner.get("/learn/summary"); assert s["totals"]["cards_due"] == len((await owner.get("/learn/flashcards/due"))["items"]); assert s["streak"] == 1 and s["xp"] > 0; assert (await stranger.get("/learn/summary"))["xp"] == 0
 
 
 async def test_every_lab_can_be_passed_and_hides_answers(owner):
