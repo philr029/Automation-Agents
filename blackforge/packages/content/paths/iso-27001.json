@@ -1,0 +1,358 @@
+{
+  "slug": "iso-27001",
+  "title": "ISO/IEC 27001",
+  "summary": "Build and audit an information security management system that is driven by risk rather than by paperwork.",
+  "domain": "Governance",
+  "level": "intermediate",
+  "order": 18,
+  "certification": null,
+  "disclaimer": " This is independent study material. It is not affiliated with ISO, IEC or any certification body, and it paraphrases rather than reproduces the standard. Use a licensed copy of the current edition for exact requirements.",
+  "prerequisites": [
+    "governance-risk-compliance"
+  ],
+  "lessons": [
+    {
+      "slug": "isms-and-scope",
+      "title": "What an ISMS is, and where it ends",
+      "minutes": 13,
+      "xp": 45,
+      "objectives": [
+        "Distinguish the management system from the controls",
+        "Write a scope that a customer can rely on",
+        "Identify interested parties and their requirements"
+      ],
+      "body": "## The part people skip\n\nISO/IEC 27001 has two parts that work differently. **Clauses 4 to 10** describe the management system: context, leadership, planning, support, operation, evaluation and improvement. They are all mandatory. **Annex A** is a reference list of 93 controls in four themes: organisational, people, physical and technological. You select from it according to risk.\n\nBeginners go straight to Annex A and treat it as a checklist. They then fail on the clauses: no internal audit, no management review, no measurable objectives. An auditor can accept that a control is unnecessary, if you explain why. An auditor cannot accept a missing clause.\n\nISO/IEC 27002 is the companion guidance. It explains how each control might be implemented. You are certified against 27001, not 27002.\n\n## Scope decides what the certificate is worth\n\n```text\nWeak:   \"Information security at Harbour Software Ltd.\"\n\nBetter: \"Development, hosting and support of the Harbour Booking service,\n         by staff in Leeds and remote staff in the UK, using cloud\n         infrastructure from a third-party provider. Excludes the\n         consultancy division, which has separate systems and staff.\"\n```\n\nThe second tells a customer whether their data is covered. It also shows the **interfaces**: the cloud provider is outside the organisation, but your dependence on it must be managed. You cannot use scope to hide something that the service relies on. If the excluded team holds production passwords, the exclusion will not survive an audit.\n\n## Context and interested parties\n\nList who has requirements and which of them you will address through the ISMS.\n\n| Party | Requirement | How addressed |\n|---|---|---|\n| Customers | Breach notice within 48 hours | Incident procedure |\n| Regulator | Lawful processing of personal data | Privacy controls, records |\n| Staff | Clear rules for remote work | Policy, training |\n\nAn amendment published in 2024 also asks you to consider whether climate change is a relevant issue. A brief, reasoned answer is enough: flooding at a site may matter to you, or it may not.\n\nFinally, leadership has to be visible. An auditor will interview a director. If the director says \"you had better ask the IT manager\", that tells the auditor more than your policy does.",
+      "flashcards": [
+        {
+          "front": "Which parts of ISO/IEC 27001 are mandatory?",
+          "back": "Clauses 4 to 10. Annex A controls are selected according to risk, with justification."
+        },
+        {
+          "front": "How many controls are in Annex A of the 2022 edition?",
+          "back": "93, in four themes: organisational, people, physical and technological."
+        },
+        {
+          "front": "ISO/IEC 27001 versus 27002?",
+          "back": "27001 contains the requirements for certification. 27002 gives implementation guidance for the controls."
+        },
+        {
+          "front": "What makes a scope exclusion weak?",
+          "back": "The excluded part still supports, or has access to, the service in scope."
+        }
+      ],
+      "questions": [
+        {
+          "slug": "missing-clause",
+          "type": "single",
+          "prompt": "Which omission is hardest to justify to a certification auditor?",
+          "options": [
+            {
+              "id": "a",
+              "text": "No internal audit has been carried out"
+            },
+            {
+              "id": "b",
+              "text": "A physical control was excluded because there are no offices"
+            },
+            {
+              "id": "c",
+              "text": "Secure development was excluded because no software is written"
+            },
+            {
+              "id": "d",
+              "text": "One low risk was accepted by its owner"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation": "Internal audit is a clause requirement, so it cannot be excluded. Excluding controls looks more alarming to newcomers, but it is allowed with sound reasons."
+        },
+        {
+          "slug": "scope-gap",
+          "type": "scenario",
+          "prompt": "A company excludes its outsourced support team from the scope. You learn that the team resets customer passwords in the certified product. What is the problem?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Outsourced teams may never be excluded from any scope"
+            },
+            {
+              "id": "b",
+              "text": "The service in scope depends on people whose access is not managed"
+            },
+            {
+              "id": "c",
+              "text": "There is none, because the team has a different employer"
+            },
+            {
+              "id": "d",
+              "text": "The company must certify under ISO/IEC 27002 instead"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation": "The interface and its risks have to be controlled, whoever employs the team. \"Never\" goes too far: suppliers usually are outside the scope, but the relationship must be managed. No one certifies against 27002."
+        },
+        {
+          "slug": "management-system",
+          "type": "multi",
+          "prompt": "Which belong to the management system clauses rather than to Annex A?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Measurable security objectives"
+            },
+            {
+              "id": "b",
+              "text": "Malware protection"
+            },
+            {
+              "id": "c",
+              "text": "Clear desk rules"
+            },
+            {
+              "id": "d",
+              "text": "Management review"
+            }
+          ],
+          "answer": [
+            "a",
+            "d"
+          ],
+          "explanation": "Review and objectives are part of running the system. Malware protection and clear desks are controls. They are more familiar, which is why teams spend most of their time on them."
+        }
+      ]
+    },
+    {
+      "slug": "risk-and-soa",
+      "title": "Risk assessment and the Statement of Applicability",
+      "minutes": 14,
+      "xp": 50,
+      "objectives": [
+        "Define a repeatable risk method",
+        "Trace a control from risk to evidence",
+        "Write a useful Statement of Applicability"
+      ],
+      "body": "## The order matters\n\nRisk assessment comes first. You then decide how to treat each risk, determine the controls you need, and **compare them with Annex A** to make sure that nothing necessary was overlooked. The Statement of Applicability (SoA) records the result. Working backwards, by marking all 93 controls \"applicable\" and inventing risks to match, produces documents that nobody believes.\n\nYour method must give consistent results. Define the criteria for likelihood, impact and acceptance before you begin. If two teams score the same risk 4 and 16, correct the definitions and not the teams.\n\n## One line, end to end\n\n```text\nRisk R-07   Because developers share one deployment key, a leaver could\n            change production, leading to outage or data loss.\n            Likelihood 3 x Impact 5 = 15   (acceptance threshold: 8)\nTreatment   Individual access through the pipeline; key removed\nControls    A.5.15 Access control, A.5.18 Access rights,\n            A.8.4 Access to source code\nOwner       Head of Engineering      Due 2026-05-31\nResidual    1 x 5 = 5   accepted by owner 2026-06-03\nEvidence    Pipeline access list; quarterly review record; key revocation\n```\n\nAn auditor will take a thread like this and pull it. They ask to see the risk, then the decision, then the control in operation. A break anywhere on the line is a finding. The risk **owner** must approve the treatment plan and accept what remains.\n\n## What the SoA contains\n\nFor each control: whether it is needed, why, and whether it is implemented. For each excluded Annex A control: the reason.\n\n| Control | Needed | Reason | Status |\n|---|---|---|---|\n| A.8.13 Information backup | Yes | R-03, customer contracts | Implemented |\n| A.8.28 Secure coding | Yes | R-11 | In progress, due July |\n| A.7.2 Physical entry | No | No offices; provider's sites covered by supplier review | - |\n\n\"In progress\" is acceptable if it matches the treatment plan. \"Implemented\" when it is not will cost you credibility. \"Not applicable\" without a reason is an easy finding for the auditor.\n\nAnnex A is not complete either. Add your own controls if a risk demands them. The SoA carries a version number, and customers may ask for it, so do not put sensitive technical details in it.",
+      "flashcards": [
+        {
+          "front": "What is the correct order: SoA or risk assessment first?",
+          "back": "Risk assessment, then treatment, comparison with Annex A, and finally the SoA."
+        },
+        {
+          "front": "What does the SoA record?",
+          "back": "Necessary controls, why they are included, whether they are implemented, and reasons for excluding Annex A controls."
+        },
+        {
+          "front": "Who accepts residual risk?",
+          "back": "The risk owner."
+        },
+        {
+          "front": "Can you use controls that are not in Annex A?",
+          "back": "Yes. Annex A is a reference list, not a complete set."
+        }
+      ],
+      "questions": [
+        {
+          "slug": "soa-status",
+          "type": "single",
+          "prompt": "During an audit you realise that a control listed as \"implemented\" in the SoA is only half complete. What is the best action?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Say nothing unless that control is sampled"
+            },
+            {
+              "id": "b",
+              "text": "Mark the control as not applicable"
+            },
+            {
+              "id": "c",
+              "text": "Tell the auditor and correct the status and treatment plan"
+            },
+            {
+              "id": "d",
+              "text": "Finish it overnight and backdate the record"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation": "An open correction shows a working system. Staying silent is a gamble that people often take, but if the control is sampled, the auditor will question every other status too."
+        },
+        {
+          "slug": "copied-risks",
+          "type": "scenario",
+          "prompt": "A consultant provides a risk register with 120 entries copied from another client. All scores are 9, and the owner of every risk is \"IT\". What should worry you most?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The risks do not reflect your organisation and no accountable person has judged them"
+            },
+            {
+              "id": "b",
+              "text": "There are too few entries for certification"
+            },
+            {
+              "id": "c",
+              "text": "The scores should be written as percentages"
+            },
+            {
+              "id": "d",
+              "text": "The register should have been presented in alphabetical order"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation": "Identical scores and a generic owner show that no assessment took place. The length may look impressive, but the standard sets no minimum. Twenty risks that leaders recognise are worth more."
+        },
+        {
+          "slug": "thread-parts",
+          "type": "multi",
+          "prompt": "An auditor selects one risk. Which items should you be able to show?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The control operating in practice"
+            },
+            {
+              "id": "b",
+              "text": "The link to the control in the SoA"
+            },
+            {
+              "id": "c",
+              "text": "A certificate for each software product in use"
+            },
+            {
+              "id": "d",
+              "text": "The risk owner's approval of the treatment"
+            }
+          ],
+          "answer": [
+            "a",
+            "b",
+            "d"
+          ],
+          "explanation": "Decision, operation and traceability make up the thread. Product certificates can be useful in supplier review, but the standard does not require them for every tool."
+        }
+      ]
+    },
+    {
+      "slug": "audit-and-improve",
+      "title": "Internal audit, review and certification",
+      "minutes": 13,
+      "xp": 50,
+      "objectives": [
+        "Plan an impartial internal audit",
+        "Write a nonconformity that leads to correction",
+        "Explain the certification cycle"
+      ],
+      "body": "## Check yourself first\n\nInternal audit answers two questions: do we meet the standard, and do we do what we said? Auditors must be impartial. Nobody audits their own work. In a small company, exchange auditors between teams or bring in somebody from outside.\n\nAsk open questions, and follow evidence. \"Do you review access?\" produces \"yes\". \"Show me the last review, and one account that you removed because of it\" produces the truth.\n\n## Writing a nonconformity\n\n```text\nRequirement: Procedure AC-07 requires access rights to be reviewed quarterly.\nEvidence:    No review recorded for Q3 2026. Head of Support confirmed on\n             14 Oct that it was not done.\nFinding:     The Q3 2026 review of support system access was not performed.\nCorrection:  Review completed 21 Oct; 6 accounts removed.\nCause:       The reminder went to an employee who left in June.\nAction:      Reminders sent to a role mailbox; leavers checklist updated.\nVerified:    Q4 review done on time, checked 15 Jan by the audit lead.\n```\n\nRequirement, evidence and finding: with those three, nobody can argue about opinion. Note the difference between **correction** and **corrective action**. Doing the late review repairs the instance. Changing the reminder removes the cause. Auditors often meet organisations that repair every instance and never touch a cause.\n\n## Management review\n\nTop management must review the ISMS at planned intervals. Give them decisions to take, not forty slides. Cover changes, risk, audit results, incidents, objectives, feedback and resources. Record what was *decided*. Minutes that say \"the report was noted\" suggest that nobody was managing anything.\n\n## Certification\n\nAn accredited body audits in two stages. **Stage 1** looks at documents and readiness. **Stage 2** tests whether the system works in practice. You need an internal audit, a management review and some operating history before Stage 2. Surveillance audits follow, normally once a year, and full recertification takes place every three years.\n\nA **major** nonconformity, such as a missing element or a breakdown of the system, must be resolved before a certificate is issued. A **minor** one needs an agreed plan. Several minor findings in one area may add up to a major.\n\nCertification proves that you manage security in an organised way. It does not prove that you cannot be breached, so do not let sales staff claim that it does.",
+      "flashcards": [
+        {
+          "front": "Correction versus corrective action?",
+          "back": "Correction repairs the instance. Corrective action removes the cause so that it does not recur."
+        },
+        {
+          "front": "What are the three parts of a sound audit finding?",
+          "back": "The requirement, the objective evidence and a statement of the failure."
+        },
+        {
+          "front": "Stage 1 versus Stage 2 audit?",
+          "back": "Stage 1 reviews documents and readiness. Stage 2 tests implementation and effectiveness."
+        },
+        {
+          "front": "Who may carry out an internal audit?",
+          "back": "Anyone competent and impartial, who is not auditing their own work."
+        }
+      ],
+      "questions": [
+        {
+          "slug": "corrective-choice",
+          "type": "single",
+          "prompt": "Several laptops were found without encryption. They have now been encrypted. What would count as *corrective action*?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Encrypting the affected laptops"
+            },
+            {
+              "id": "b",
+              "text": "Changing the build process so that no laptop is issued unencrypted"
+            },
+            {
+              "id": "c",
+              "text": "Reminding IT staff that encryption is important"
+            },
+            {
+              "id": "d",
+              "text": "Recording the serial numbers of the laptops"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation": "Corrective action deals with the cause. Encrypting the laptops is needed and feels like the solution, but it is only the correction. A reminder relies on memory, which has already failed once."
+        },
+        {
+          "slug": "small-company-audit",
+          "type": "scenario",
+          "prompt": "A company has 12 employees. The ISMS manager wrote all the policies and plans to do the internal audit too, \"because nobody else understands it\". What do you suggest?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Accept this, because small companies are exempt"
+            },
+            {
+              "id": "b",
+              "text": "Skip the internal audit and rely on the certification audit"
+            },
+            {
+              "id": "c",
+              "text": "Let another person or an external auditor audit the manager's work"
+            },
+            {
+              "id": "d",
+              "text": "Ask the certification body to do the internal audit as well"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation": "Impartiality applies at any size. The certification body knows the standard, which makes the last option tempting, but it cannot audit work that it helped to carry out. Skipping the audit breaches a mandatory clause."
+        },
+        {
+          "slug": "review-output",
+          "type": "multi",
+          "prompt": "Which minutes show an effective management review?",
+          "options": [
+            {
+              "id": "a",
+              "text": "\"All present agreed that security is important\""
+            },
+            {
+              "id": "b",
+              "text": "\"Approved a second backup administrator; budget £9,000; owner: COO\""
+            },
+            {
+              "id": "c",
+              "text": "\"Objective 3 missed; target kept, and monitoring moved to weekly\""
+            },
+            {
+              "id": "d",
+              "text": "\"Security report noted\""
+            }
+          ],
+          "answer": [
+            "b",
+            "c"
+          ],
+          "explanation": "Decisions with owners and consequences show management at work. \"Noted\" is standard language for minutes and looks proper, but it shows only that a document was handed over."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,581 @@
+{
+  "slug": "suspicious-sign-ins",
+  "title": "Suspicious sign-ins",
+  "summary": "Separate a real sign-in threat from ordinary login noise in a cloud identity log.",
+  "topic": "Identity",
+  "level": "beginner",
+  "minutes": 25,
+  "xp": 100,
+  "order": 1,
+  "scenario": "You are the duty analyst at **Harrowgate Foods**, a 90-person manufacturer in Leeds. At 08:35 UTC an alert reports \"unusual failed sign-ins\" across several accounts.\n\nYou have this morning's sign-in log, a guide to the result codes and a short sheet of staff context from HR and IT. Some of the odd-looking activity is harmless. Decide what matters, and be clear about what the log can and cannot tell you.\n\nAll times are UTC. The people, addresses and organisation are invented.",
+  "objectives": [
+    "Recognise password spraying from its timing and spread across accounts",
+    "Use result codes to tell a wrong password from a correct one",
+    "Check unusual locations against business context before escalating",
+    "Choose proportionate first response steps"
+  ],
+  "evidence": [
+    {
+      "id": "signins",
+      "title": "Sign-in log, 10 March 2026",
+      "kind": "table",
+      "columns": [
+        "#",
+        "Time (UTC)",
+        "User",
+        "Application",
+        "IP address",
+        "Location",
+        "Client",
+        "MFA",
+        "Result"
+      ],
+      "rows": [
+        [
+          "1",
+          "2026-03-10 05:58:40",
+          "svc.scanner",
+          "Exchange Online",
+          "192.0.2.18",
+          "Leeds, GB",
+          "SMTP AUTH",
+          "Not required",
+          "Success"
+        ],
+        [
+          "2",
+          "2026-03-10 06:02:11",
+          "amelia.frost",
+          "Microsoft 365 Portal",
+          "203.0.113.77",
+          "Rotterdam, NL",
+          "Linux / Chrome",
+          "-",
+          "Failure 50126"
+        ],
+        [
+          "3",
+          "2026-03-10 06:02:58",
+          "ben.carrow",
+          "Microsoft 365 Portal",
+          "203.0.113.77",
+          "Rotterdam, NL",
+          "Linux / Chrome",
+          "-",
+          "Failure 50126"
+        ],
+        [
+          "4",
+          "2026-03-10 06:03:44",
+          "dan.okafor",
+          "Microsoft 365 Portal",
+          "203.0.113.77",
+          "Rotterdam, NL",
+          "Linux / Chrome",
+          "-",
+          "Failure 50126"
+        ],
+        [
+          "5",
+          "2026-03-10 06:04:31",
+          "grace.lowe",
+          "Microsoft 365 Portal",
+          "203.0.113.77",
+          "Rotterdam, NL",
+          "Linux / Chrome",
+          "-",
+          "Failure 50126"
+        ],
+        [
+          "6",
+          "2026-03-10 06:05:17",
+          "hannah.birch",
+          "Microsoft 365 Portal",
+          "203.0.113.77",
+          "Rotterdam, NL",
+          "Linux / Chrome",
+          "-",
+          "Failure 50126"
+        ],
+        [
+          "7",
+          "2026-03-10 06:06:05",
+          "priya.nair",
+          "Microsoft 365 Portal",
+          "203.0.113.77",
+          "Rotterdam, NL",
+          "Linux / Chrome",
+          "-",
+          "Failure 50126"
+        ],
+        [
+          "8",
+          "2026-03-10 06:06:52",
+          "tom.ellery",
+          "Microsoft 365 Portal",
+          "203.0.113.77",
+          "Rotterdam, NL",
+          "Linux / Chrome",
+          "Not completed",
+          "Failure 50074"
+        ],
+        [
+          "9",
+          "2026-03-10 06:07:39",
+          "victor.hale",
+          "Microsoft 365 Portal",
+          "203.0.113.77",
+          "Rotterdam, NL",
+          "Linux / Chrome",
+          "-",
+          "Failure 50126"
+        ],
+        [
+          "10",
+          "2026-03-10 06:31:20",
+          "grace.lowe",
+          "Outlook Mobile",
+          "198.51.100.140",
+          "Lisbon, PT",
+          "iOS / Outlook",
+          "Satisfied by token",
+          "Success"
+        ],
+        [
+          "11",
+          "2026-03-10 06:41:03",
+          "tom.ellery",
+          "Microsoft 365 Portal",
+          "203.0.113.77",
+          "Rotterdam, NL",
+          "Linux / Chrome",
+          "Push denied by user",
+          "Failure 500121"
+        ],
+        [
+          "12",
+          "2026-03-10 06:41:49",
+          "tom.ellery",
+          "Microsoft 365 Portal",
+          "203.0.113.77",
+          "Rotterdam, NL",
+          "Linux / Chrome",
+          "Push timed out",
+          "Failure 500121"
+        ],
+        [
+          "13",
+          "2026-03-10 06:42:36",
+          "tom.ellery",
+          "Microsoft 365 Portal",
+          "203.0.113.77",
+          "Rotterdam, NL",
+          "Linux / Chrome",
+          "Push approved",
+          "Success"
+        ],
+        [
+          "14",
+          "2026-03-10 06:44:10",
+          "tom.ellery",
+          "Exchange Online",
+          "203.0.113.77",
+          "Rotterdam, NL",
+          "Linux / Chrome",
+          "Satisfied by token",
+          "Success"
+        ],
+        [
+          "15",
+          "2026-03-10 06:47:55",
+          "tom.ellery",
+          "SharePoint Online",
+          "203.0.113.77",
+          "Rotterdam, NL",
+          "Linux / Chrome",
+          "Satisfied by token",
+          "Success"
+        ],
+        [
+          "16",
+          "2026-03-10 07:12:26",
+          "priya.nair",
+          "Outlook Desktop",
+          "192.0.2.201",
+          "Sheffield, GB",
+          "Windows / Edge",
+          "Satisfied by token",
+          "Success"
+        ],
+        [
+          "17",
+          "2026-03-10 07:48:02",
+          "hannah.birch",
+          "Microsoft Teams",
+          "192.0.2.18",
+          "Leeds, GB",
+          "Windows / Edge",
+          "Satisfied by token",
+          "Success"
+        ],
+        [
+          "18",
+          "2026-03-10 07:55:12",
+          "dan.okafor",
+          "Windows Sign-in",
+          "192.0.2.18",
+          "Leeds, GB",
+          "Windows / Edge",
+          "-",
+          "Failure 50126"
+        ],
+        [
+          "19",
+          "2026-03-10 07:55:31",
+          "dan.okafor",
+          "Windows Sign-in",
+          "192.0.2.18",
+          "Leeds, GB",
+          "Windows / Edge",
+          "-",
+          "Failure 50126"
+        ],
+        [
+          "20",
+          "2026-03-10 07:55:58",
+          "dan.okafor",
+          "Windows Sign-in",
+          "192.0.2.18",
+          "Leeds, GB",
+          "Windows / Edge",
+          "-",
+          "Failure 50126"
+        ],
+        [
+          "21",
+          "2026-03-10 07:57:20",
+          "dan.okafor",
+          "Windows Sign-in",
+          "192.0.2.18",
+          "Leeds, GB",
+          "Windows / Edge",
+          "Satisfied by token",
+          "Success"
+        ],
+        [
+          "22",
+          "2026-03-10 08:03:45",
+          "tom.ellery",
+          "Outlook Desktop",
+          "192.0.2.18",
+          "Leeds, GB",
+          "Windows / Edge",
+          "Satisfied by token",
+          "Success"
+        ],
+        [
+          "23",
+          "2026-03-10 08:10:19",
+          "amelia.frost",
+          "Outlook Desktop",
+          "192.0.2.18",
+          "Leeds, GB",
+          "Windows / Edge",
+          "Satisfied by token",
+          "Success"
+        ],
+        [
+          "24",
+          "2026-03-10 08:14:33",
+          "victor.hale",
+          "SharePoint Online",
+          "192.0.2.18",
+          "Leeds, GB",
+          "Windows / Edge",
+          "Satisfied by token",
+          "Success"
+        ],
+        [
+          "25",
+          "2026-03-10 08:22:07",
+          "grace.lowe",
+          "Microsoft 365 Portal",
+          "198.51.100.140",
+          "Lisbon, PT",
+          "iOS / Safari",
+          "Push approved",
+          "Success"
+        ],
+        [
+          "26",
+          "2026-03-10 08:30:00",
+          "svc.scanner",
+          "Exchange Online",
+          "192.0.2.18",
+          "Leeds, GB",
+          "SMTP AUTH",
+          "Not required",
+          "Success"
+        ]
+      ]
+    },
+    {
+      "id": "codes",
+      "title": "Result code guide",
+      "kind": "table",
+      "columns": [
+        "Code",
+        "Meaning",
+        "Was the password correct?"
+      ],
+      "rows": [
+        [
+          "Success",
+          "Sign-in completed",
+          "Yes, or an existing token was accepted"
+        ],
+        [
+          "50126",
+          "Invalid username or password",
+          "No"
+        ],
+        [
+          "50074",
+          "Strong authentication required but not completed",
+          "Yes"
+        ],
+        [
+          "500121",
+          "Strong authentication was requested and failed",
+          "Yes"
+        ],
+        [
+          "50053",
+          "Account locked after repeated failures",
+          "Unknown"
+        ],
+        [
+          "50057",
+          "Account disabled",
+          "Unknown"
+        ]
+      ]
+    },
+    {
+      "id": "context",
+      "title": "Staff and network context",
+      "kind": "text",
+      "language": "text",
+      "content": "HARROWGATE FOODS - CONTEXT SHEET (updated 9 March 2026)\n\n192.0.2.18       Leeds office, all outbound staff traffic\n192.0.2.201      Home broadband registered by priya.nair (IT ticket 3381)\n198.51.100.140   Hotel Wi-Fi, Lisbon. Listed on grace.lowe's travel request\n\nTravel      grace.lowe      Lisbon supplier visit, 8-12 March, approved\nTravel      (no other travel on record)\nLeave       ben.carrow      Annual leave 6-13 March\nRole        tom.ellery      Purchasing manager, Leeds. Normal hours 08:00-16:30\nPassword    dan.okafor      Expired password changed at 17:10 on 9 March\nService     svc.scanner     Office scan-to-email device, sends from Leeds only"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "prompt": "Which IP address was used to try many different accounts in quick succession?",
+      "type": "text",
+      "accept": [
+        "203.0.113.77"
+      ],
+      "points": 10,
+      "hint": "Look for one source that keeps appearing while the username changes.",
+      "explanation": "Rows 2 to 9 show 203.0.113.77 trying eight different accounts between 06:02:11 and 06:07:39. An IP address identifies a connection point, not a person: this does not tell us who was behind it, or that they were physically in Rotterdam."
+    },
+    {
+      "id": "t2",
+      "prompt": "What best describes the activity in rows 2 to 9?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Password spraying: one or very few guesses against many accounts"
+        },
+        {
+          "id": "b",
+          "text": "A misconfigured service account retrying an old password every few seconds"
+        },
+        {
+          "id": "c",
+          "text": "Brute force: many passwords tried against one account"
+        },
+        {
+          "id": "d",
+          "text": "Impossible travel by a single member of staff"
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "points": 10,
+      "hint": "Count the attempts per account, then count the accounts.",
+      "explanation": "Each of the eight accounts gets exactly one attempt, roughly 47 seconds apart. That low-and-wide pattern is typical of password spraying, which tries to avoid lockouts. Brute force would show many guesses against one account. The log does not record which passwords were tried, so 'the same password each time' is an inference."
+    },
+    {
+      "id": "t3",
+      "prompt": "Which user account completed a sign-in from the suspicious address? Enter the username.",
+      "type": "text",
+      "accept": [
+        "tom.ellery",
+        "tom ellery",
+        "tom.ellery@harrowgate.example"
+      ],
+      "points": 10,
+      "hint": "Filter to that one IP address and look for a different value in the Result column.",
+      "explanation": "Row 13 shows tom.ellery signing in successfully from 203.0.113.77 at 06:42:36, followed by Exchange Online (row 14) and SharePoint Online (row 15) from the same address."
+    },
+    {
+      "id": "t4",
+      "prompt": "Which rows show that the source had the **correct password** for tom.ellery *before* the first successful sign-in? Select all that apply.",
+      "type": "multi",
+      "options": [
+        {
+          "id": "a",
+          "text": "Row 2"
+        },
+        {
+          "id": "b",
+          "text": "Row 8"
+        },
+        {
+          "id": "c",
+          "text": "Row 18"
+        },
+        {
+          "id": "d",
+          "text": "Row 11"
+        },
+        {
+          "id": "e",
+          "text": "Row 12"
+        },
+        {
+          "id": "f",
+          "text": "Row 9"
+        }
+      ],
+      "answer": [
+        "b",
+        "d",
+        "e"
+      ],
+      "points": 10,
+      "hint": "Compare each result code with the guide. Some failures happen after the password has been accepted.",
+      "explanation": "Row 8 is code 50074 and rows 11 and 12 are code 500121. The guide says both mean the password was right and the second factor was not completed. Rows 2, 18 and 9 are 50126, a wrong password. The log does not show how the password became known: it could have been guessed, reused or stolen earlier."
+    },
+    {
+      "id": "t5",
+      "prompt": "How should you treat grace.lowe's Lisbon sign-ins (rows 10 and 25)?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Disable the account at once, because a sign-in from outside Leeds is always hostile"
+        },
+        {
+          "id": "b",
+          "text": "Treat them as part of the 203.0.113.77 activity"
+        },
+        {
+          "id": "c",
+          "text": "Record as consistent with approved travel; no urgent action on this evidence"
+        },
+        {
+          "id": "d",
+          "text": "Ignore every event for this user, including the 06:04 failure"
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "points": 10,
+      "hint": "Check the address against the context sheet as well as the city.",
+      "explanation": "The context sheet lists both the trip (8-12 March) and the exact hotel address, 198.51.100.140. That makes the activity expected, though it is not absolute proof that Grace was holding the phone. Her account was still one of those sprayed at 06:04:31, so that event belongs in the incident notes."
+    },
+    {
+      "id": "t6",
+      "prompt": "Which first steps are proportionate for tom.ellery's account? Select all that apply.",
+      "type": "multi",
+      "options": [
+        {
+          "id": "a",
+          "text": "Revoke active sessions and reset the password"
+        },
+        {
+          "id": "b",
+          "text": "Reply to the alert as 'false positive' because MFA was approved"
+        },
+        {
+          "id": "c",
+          "text": "Permanently delete the accounts of all eight targeted users"
+        },
+        {
+          "id": "d",
+          "text": "Contact Tom using a known phone number and ask about the 06:41-06:42 prompts"
+        },
+        {
+          "id": "e",
+          "text": "Wipe the office laptop before anyone examines it"
+        },
+        {
+          "id": "f",
+          "text": "Review mailbox rules, sent mail and file access since 06:42"
+        }
+      ],
+      "answer": [
+        "a",
+        "d",
+        "f"
+      ],
+      "points": 10,
+      "hint": "Think about stopping current access, establishing the facts, then checking what was reached.",
+      "explanation": "Rows 13 to 15 justify cutting off sessions, confirming with the user through a trusted channel and checking what was reached. Wiping the laptop would destroy evidence and nothing in the log points to that device. MFA approval is not reassurance here: a denial (row 11) and a timeout (row 12) came just before it."
+    },
+    {
+      "id": "t7",
+      "prompt": "Which statement is fully supported by the evidence?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Tom deliberately approved the prompt at 06:42:36 in order to give an outside party access to purchasing files"
+        },
+        {
+          "id": "b",
+          "text": "Purchasing files were copied from SharePoint at 06:47:55"
+        },
+        {
+          "id": "c",
+          "text": "The attacker is based in the Netherlands and works alone"
+        },
+        {
+          "id": "d",
+          "text": "A session for Tom's account was opened from an unrecognised address after a spray and repeated MFA prompts"
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "points": 10,
+      "hint": "Remove any option that needs you to know intent, identity or what was downloaded.",
+      "explanation": "Rows 8 to 13 support that sequence directly. The log does not show who approved the prompt or why, and row 15 shows only that SharePoint was opened, not that files were taken. 'Probable account compromise, pending confirmation from the user' is a fair way to put it."
+    }
+  ],
+  "feedback": {
+    "pass": "Well done. You found the one sign-in that mattered, explained the harmless noise and kept your conclusions inside the evidence.",
+    "retry": "Go back to the result code guide and filter the log one IP address at a time. The key is the difference between 'wrong password' and 'right password, MFA not completed'."
+  },
+  "further": [
+    {
+      "path": "microsoft-entra-id",
+      "label": "Sign-in logs, MFA and Conditional Access"
+    },
+    {
+      "path": "soc-analysis",
+      "label": "Triage and alert handling"
+    },
+    {
+      "path": "security-plus",
+      "label": "Password attacks and authentication factors"
+    }
+  ]
+}

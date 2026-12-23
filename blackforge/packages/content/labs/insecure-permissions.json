@@ -1,0 +1,269 @@
+{
+  "slug": "insecure-permissions",
+  "title": "Insecure file permissions",
+  "summary": "Read Linux and Windows permission listings against an access policy and choose the least-privilege fix.",
+  "topic": "Endpoint",
+  "level": "beginner",
+  "minutes": 25,
+  "xp": 110,
+  "order": 5,
+  "scenario": "**Northmere Housing** wants a quick permissions check on one Linux web server (`web02`) and one Windows file server. A junior administrator has collected the listings for you.\n\nSome entries look alarming but are normal. Others look ordinary and break the access policy. Compare each listing with the policy before making up your mind.\n\nThe listings are synthetic. The reviewer removed the values from the configuration file before sharing it, which is good practice.",
+  "objectives": [
+    "Read Linux owner, group and other permissions",
+    "Explain why a writable script run by root is a serious weakness",
+    "Read inherited and direct Windows permissions",
+    "Recommend the smallest change that meets the policy"
+  ],
+  "evidence": [
+    {
+      "id": "linux",
+      "title": "Listings from web02",
+      "kind": "text",
+      "language": "text",
+      "content": "$ hostname; id webapp; id deploy\nweb02\nuid=1001(webapp) gid=1001(webapp) groups=1001(webapp)\nuid=1002(deploy) gid=1002(deploy) groups=1002(deploy),1001(webapp)\n\n$ ls -l /srv/app/config\n-rw-r-----  1 root   webapp   1184 Jun 02 09:14 app.yaml\n-rw-r--r--  1 root   webapp    412 Jun 02 09:14 db.env\n-rw-r--r--  1 root   root      655 May 11 10:02 theme.json\n\n$ ls -ld /srv/app/uploads /srv/app/releases /tmp\ndrwxr-xr-x  6 deploy deploy   4096 Jun 09 16:40 /srv/app/releases\ndrwxrwx---  2 webapp webapp  12288 Jun 11 08:55 /srv/app/uploads\ndrwxrwxrwt 14 root   root     4096 Jun 11 09:01 /tmp\n\n$ ls -l /opt/scripts\n-rwxr-xr-x  1 root   root      902 Mar 03 11:20 cleanup.sh\n-rwxr-x---  1 root   deploy   2210 Apr 17 15:06 publish.sh\n-rwxrwxrwx  1 root   root     1377 May 28 17:48 report.sh\n\n$ ls -l /home/deploy/.ssh\n-rw-------  1 deploy deploy    742 Feb 10 12:31 authorized_keys\n-rw-------  1 deploy deploy    411 Feb 10 12:30 id_ed25519\n-rw-r--r--  1 deploy deploy     96 Feb 10 12:30 id_ed25519.pub\n\n$ ls -l /usr/bin/passwd /etc/shadow\n-rw-r-----  1 root   shadow   1530 Jun 01 08:00 /etc/shadow\n-rwsr-xr-x  1 root   root    59976 Feb 06 12:54 /usr/bin/passwd\n\n$ cat /etc/cron.d/nightly\n15 1 * * *  root    /opt/scripts/report.sh\n40 1 * * *  root    /opt/scripts/cleanup.sh\n\n$ sed 's/=.*/=[removed by reviewer]/' /srv/app/config/db.env\nDB_HOST=[removed by reviewer]\nDB_USER=[removed by reviewer]\nDB_PASSWORD=[removed by reviewer]"
+    },
+    {
+      "id": "windows",
+      "title": "icacls output from the file server",
+      "kind": "text",
+      "language": "powershell",
+      "content": "C:\\> icacls D:\\Shares\nD:\\Shares            BUILTIN\\Administrators:(OI)(CI)(F)\n                     NT AUTHORITY\\SYSTEM:(OI)(CI)(F)\n                     NORTHMERE\\Domain Users:(OI)(CI)(RX)\n\nC:\\> icacls D:\\Shares\\Payroll\nD:\\Shares\\Payroll    NORTHMERE\\Payroll-Team:(OI)(CI)(M)\n                     BUILTIN\\Administrators:(I)(OI)(CI)(F)\n                     NT AUTHORITY\\SYSTEM:(I)(OI)(CI)(F)\n                     NORTHMERE\\Domain Users:(I)(OI)(CI)(RX)\n\nC:\\> icacls D:\\Shares\\Templates\nD:\\Shares\\Templates  NORTHMERE\\Comms-Team:(OI)(CI)(M)\n                     NORTHMERE\\Domain Users:(OI)(CI)(M)\n                     BUILTIN\\Administrators:(I)(OI)(CI)(F)\n                     NT AUTHORITY\\SYSTEM:(I)(OI)(CI)(F)\n                     NORTHMERE\\Domain Users:(I)(OI)(CI)(RX)\n\nC:\\> icacls D:\\Shares\\Notices\nD:\\Shares\\Notices    NORTHMERE\\Comms-Team:(OI)(CI)(M)\n                     BUILTIN\\Administrators:(I)(OI)(CI)(F)\n                     NT AUTHORITY\\SYSTEM:(I)(OI)(CI)(F)\n                     NORTHMERE\\Domain Users:(I)(OI)(CI)(RX)\n\nKey: F full control, M modify, RX read and execute,\n     I inherited from parent, OI and CI apply to files and subfolders"
+    },
+    {
+      "id": "policy",
+      "title": "Access policy extract",
+      "kind": "table",
+      "columns": [
+        "Ref",
+        "Item",
+        "Who may read",
+        "Who may change"
+      ],
+      "rows": [
+        [
+          "P1",
+          "/srv/app/config/app.yaml",
+          "root, webapp group",
+          "root"
+        ],
+        [
+          "P2",
+          "/srv/app/config/db.env (credentials)",
+          "root, webapp group",
+          "root"
+        ],
+        [
+          "P3",
+          "/srv/app/config/theme.json (public styling)",
+          "Anyone",
+          "root"
+        ],
+        [
+          "P4",
+          "/srv/app/uploads",
+          "webapp",
+          "webapp"
+        ],
+        [
+          "P5",
+          "/opt/scripts, jobs run by root",
+          "Any local user",
+          "root"
+        ],
+        [
+          "P6",
+          "/opt/scripts/publish.sh",
+          "root, deploy group",
+          "root"
+        ],
+        [
+          "P7",
+          "SSH private keys",
+          "Key owner only",
+          "Key owner only"
+        ],
+        [
+          "P8",
+          "SSH public keys",
+          "Anyone",
+          "Key owner only"
+        ],
+        [
+          "P9",
+          "/tmp",
+          "Any local user",
+          "Any local user, own files only"
+        ],
+        [
+          "P10",
+          "D:\\Shares\\Payroll",
+          "Payroll-Team, administrators",
+          "Payroll-Team, administrators"
+        ],
+        [
+          "P11",
+          "D:\\Shares\\Templates",
+          "Domain Users",
+          "Comms-Team, administrators"
+        ],
+        [
+          "P12",
+          "D:\\Shares\\Notices",
+          "Domain Users",
+          "Comms-Team, administrators"
+        ]
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "prompt": "Which file containing credentials on web02 can be read by every local user? Give the file name.",
+      "type": "text",
+      "accept": [
+        "db.env",
+        "/srv/app/config/db.env"
+      ],
+      "points": 10,
+      "hint": "The last three characters of the mode apply to everyone else.",
+      "explanation": "`-rw-r--r-- 1 root webapp ... db.env` ends in `r--`, so all local users can read it, and the final command shows it has a DB_PASSWORD entry. Policy P2 limits reading to root and the webapp group. The listing does not show whether anyone has actually read it."
+    },
+    {
+      "id": "t2",
+      "prompt": "Why is `/opt/scripts/report.sh` the most serious Linux finding?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "It is larger than cleanup.sh"
+        },
+        {
+          "id": "b",
+          "text": "Its owner is root"
+        },
+        {
+          "id": "c",
+          "text": "Any local user can read it, and policy says scripts must be secret"
+        },
+        {
+          "id": "d",
+          "text": "Any local user can change it, and cron runs it as root"
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "points": 10,
+      "hint": "Put the listing next to the cron file.",
+      "explanation": "`-rwxrwxrwx ... report.sh` lets anyone write to it, and `/etc/cron.d/nightly` runs it as root at 01:15 each day. A low-privilege user could therefore have commands run as root. Root ownership and read access are both allowed by P5. The modification date of 28 May is worth checking but does not prove tampering."
+    },
+    {
+      "id": "t3",
+      "prompt": "What octal mode should `db.env` have so that root can read and write, the webapp group can read, and others have no access?",
+      "type": "text",
+      "accept": [
+        "640",
+        "0640",
+        "chmod 640"
+      ],
+      "points": 10,
+      "hint": "Read is 4, write is 2, execute is 1. Work out one digit each for owner, group and others.",
+      "explanation": "Owner rw is 6, group r is 4 and others none is 0, giving 640. That matches `app.yaml`, which already shows `-rw-r-----` with the same owner and group. As the password was exposed to local users, changing it as well is sensible."
+    },
+    {
+      "id": "t4",
+      "prompt": "Which entries look unusual but are acceptable under the policy or normal system design? Select all that apply.",
+      "type": "multi",
+      "options": [
+        {
+          "id": "a",
+          "text": "`/tmp` with mode drwxrwxrwt"
+        },
+        {
+          "id": "b",
+          "text": "`report.sh` with mode -rwxrwxrwx"
+        },
+        {
+          "id": "c",
+          "text": "`/usr/bin/passwd` with mode -rwsr-xr-x"
+        },
+        {
+          "id": "d",
+          "text": "`id_ed25519.pub` with mode -rw-r--r--"
+        },
+        {
+          "id": "e",
+          "text": "`db.env` with mode -rw-r--r--"
+        }
+      ],
+      "answer": [
+        "a",
+        "c",
+        "d"
+      ],
+      "points": 10,
+      "hint": "Look closely at the letters `t` and `s`, and at the file extension.",
+      "explanation": "The `t` on /tmp is the sticky bit, so users can remove only their own files (P9). The `s` on passwd is needed so that users can change their own password. A `.pub` file is a public key (P8); the private key next to it is correctly `-rw-------`."
+    },
+    {
+      "id": "t5",
+      "prompt": "Which Windows folder can be **changed** by every domain user, against policy? Give the folder name.",
+      "type": "text",
+      "accept": [
+        "Templates",
+        "D:\\Shares\\Templates",
+        "\\Shares\\Templates"
+      ],
+      "points": 10,
+      "hint": "Search for the group that contains everybody, then look for M rather than RX.",
+      "explanation": "`NORTHMERE\\Domain Users:(OI)(CI)(M)` appears on D:\\Shares\\Templates. P11 allows Domain Users to read but only Comms-Team and administrators to change. That entry has no `(I)`, so it was set directly on this folder; the inherited RX entry below it does not reduce it."
+    },
+    {
+      "id": "t6",
+      "prompt": "Domain Users can read the Payroll folder. Where does that permission come from, and what is the best fix?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "It is set directly on Payroll; delete the Payroll folder and recreate it"
+        },
+        {
+          "id": "b",
+          "text": "It comes from the Payroll-Team entry; remove that group and give each payroll employee their own direct entry"
+        },
+        {
+          "id": "c",
+          "text": "It is inherited from D:\\Shares; stop inheritance on Payroll and keep only the groups in P10"
+        },
+        {
+          "id": "d",
+          "text": "It is inherited from D:\\Shares; remove Domain Users from D:\\Shares altogether"
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "points": 10,
+      "hint": "Find the letter that marks an inherited entry, then check who else relies on the parent folder.",
+      "explanation": "The Payroll entry reads `Domain Users:(I)(OI)(CI)(RX)`, and `(I)` means inherited from D:\\Shares. Removing the group from the parent would also stop staff reading Notices, which needs that inherited access under P12. Keep SYSTEM and administrator access when you break inheritance. The output shows NTFS permissions only: share permissions could be tighter, so check those too."
+    }
+  ],
+  "feedback": {
+    "pass": "Well done. You used the policy as the test, not how alarming an entry looked.",
+    "retry": "Split each Linux mode into owner, group and others. For Windows, circle each `(I)` and ask where it was inherited from."
+  },
+  "further": [
+    {
+      "path": "linux-administration",
+      "label": "File ownership and modes"
+    },
+    {
+      "path": "windows-administration",
+      "label": "NTFS permissions and inheritance"
+    },
+    {
+      "path": "security-plus",
+      "label": "Least privilege"
+    }
+  ]
+}

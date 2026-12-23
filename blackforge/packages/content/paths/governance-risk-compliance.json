@@ -1,0 +1,355 @@
+{
+  "slug": "governance-risk-compliance",
+  "title": "Governance, Risk and Compliance",
+  "summary": "Write risks people act on, policies people can follow and evidence that satisfies an auditor without theatre.",
+  "domain": "Governance",
+  "level": "beginner",
+  "order": 16,
+  "certification": null,
+  "disclaimer": null,
+  "prerequisites": [],
+  "lessons": [
+    {
+      "slug": "risk-statements",
+      "title": "Risk statements and registers",
+      "minutes": 13,
+      "xp": 40,
+      "objectives": [
+        "Write a risk with cause, event and consequence",
+        "Score consistently and admit uncertainty",
+        "Record a valid risk acceptance"
+      ],
+      "body": "## \"Phishing\" is not a risk\n\nIt is a threat. A useful risk tells the reader what could happen, why and what it would cost. Use a fixed pattern: **because of** a cause, **an event may occur**, **leading to** a consequence.\n\n> Because finance staff can change supplier bank details by email alone, a fraudster may redirect a payment, leading to a loss of up to one month's supplier spend (about £180,000).\n\nNotice how the cause points straight at the treatment: confirm changes by calling a known number. A vague risk has no obvious remedy, so it stays in the register for years.\n\n## A register that is used\n\n```text\nID    R-014\nRisk  (statement above)\nOwner Finance Director          <- can approve spending on it\nNow   Likelihood 4  Impact 4  = 16\nPlan  Call-back to number on file for every change; 2 approvers over £5,000\nDue   2026-06-30\nAfter Likelihood 2  Impact 4  = 8   <- impact barely changes\nCheck 10 random changes sampled each quarter\n```\n\nThe owner is a business leader, not the security team. Security advises. The person who gains from the activity and controls the budget must own the consequences.\n\nCompare the scores before and after. Call-backs make the fraud less likely, but do not make it cheaper. If every treatment in your register reduces both figures, somebody is filling in numbers.\n\n## What the numbers mean\n\nA 5×5 grid gives an ordering, not a measurement. A 16 is not twice as bad as an 8, and adding scores together means nothing. Define each level in words, such as \"Likelihood 4: expected within the next year\", or two people will score the same risk differently. For large decisions, estimate a range in pounds instead.\n\n## Acceptance\n\nAccepting a risk is legitimate. It must be a decision by somebody with authority, recorded with a reason and a review date. \"Accepted, no budget\" written by an administrator is not acceptance; it is an unanswered question. Circumstances change, so when the date comes, decide again instead of copying the entry forward.",
+      "flashcards": [
+        {
+          "front": "What are the three parts of a good risk statement?",
+          "back": "Cause, event and consequence."
+        },
+        {
+          "front": "Who should own a risk?",
+          "back": "The business leader with authority over the activity and the budget, not the security team by default."
+        },
+        {
+          "front": "Can you add risk scores from a 5×5 grid together?",
+          "back": "No. They give an order, not a quantity."
+        },
+        {
+          "front": "What makes a risk acceptance valid?",
+          "back": "A decision by an authorised person, with a reason and a review date."
+        }
+      ],
+      "questions": [
+        {
+          "slug": "best-statement",
+          "type": "single",
+          "prompt": "Which is the most useful risk statement?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Hackers may attack us at any time, with very serious effects on the business"
+            },
+            {
+              "id": "b",
+              "text": "Because leavers' accounts stay active, a former employee may copy client files, leading to a breach of contract"
+            },
+            {
+              "id": "c",
+              "text": "We do not have a leavers process"
+            },
+            {
+              "id": "d",
+              "text": "Risk of data loss: high"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation": "It gives cause, event and consequence. \"We do not have a leavers process\" is true and tempting, but it is only the cause: it does not say what might happen or why anyone should pay to fix it."
+        },
+        {
+          "slug": "acceptance-authority",
+          "type": "scenario",
+          "prompt": "A system administrator marks a high risk as \"accepted\" because the fix would delay a project. The system belongs to the Sales Director. What should you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Leave it, because the risk now has a status"
+            },
+            {
+              "id": "b",
+              "text": "Reject the acceptance and stop the project yourself"
+            },
+            {
+              "id": "c",
+              "text": "Take the risk to the Sales Director for a recorded decision"
+            },
+            {
+              "id": "d",
+              "text": "Lower the score so that acceptance is allowed"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation": "Only the owner can accept consequences for the business. Security should not veto by itself either; its task is to make sure the right person decides with full information. Altering the score hides the problem."
+        },
+        {
+          "slug": "residual-thinking",
+          "type": "multi",
+          "prompt": "You introduce daily offline backups to treat a ransomware risk. Which statements are reasonable?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The likelihood of infection is roughly unchanged"
+            },
+            {
+              "id": "b",
+              "text": "The risk is now zero"
+            },
+            {
+              "id": "c",
+              "text": "The impact falls, because you can recover"
+            },
+            {
+              "id": "d",
+              "text": "The likelihood of infection falls greatly"
+            }
+          ],
+          "answer": [
+            "a",
+            "c"
+          ],
+          "explanation": "Backups help you after the event and do nothing to stop it. Reducing both numbers looks like progress, but misstates what the control does. Theft of data before encryption also remains."
+        }
+      ]
+    },
+    {
+      "slug": "policies-and-controls",
+      "title": "Policies, standards and exceptions",
+      "minutes": 13,
+      "xp": 45,
+      "objectives": [
+        "Place a requirement at the right document level",
+        "Write requirements that can be tested",
+        "Manage exceptions instead of ignoring them"
+      ],
+      "body": "## Four levels\n\n| Level | Answers | Changes | Example |\n|---|---|---|---|\n| Policy | What and why | Rarely | Access must be protected according to risk |\n| Standard | How much, exactly | Sometimes | MFA is required for all remote access |\n| Procedure | How, step by step | Often | How to register a new phone |\n| Guideline | Advice | Any time | Tips for choosing a passphrase |\n\nProblems start when levels are mixed. If a board-approved policy names a product version, every upgrade needs the board. If a procedure contains the only statement that MFA is mandatory, a helpdesk technician can remove it with an edit.\n\n## Can you test it?\n\nCompare these two sentences:\n\n```text\nBefore: Systems should be patched regularly wherever possible.\nAfter:  Internet-facing systems must have critical security updates\n        installed within 14 days of release. Exceptions follow section 7.\nTest:   Monthly vulnerability scan report, filtered by release date > 14 days\n```\n\nThe first cannot fail, so it cannot be enforced. \"Regularly\", \"appropriate\" and \"where possible\" are warning signs. Use **must** for obligations and **should** for real recommendations, and do not mix them for variety.\n\nAlso ask whether you can meet the rule today. A strict standard that you break every day is worse than a modest one that you keep. In a dispute, somebody will read your own policy back to you.\n\n## Exceptions are information\n\nThere will be a machine that cannot meet the standard. Without a formal route, people simply do not tell you. An exception record needs the asset, the reason, compensating measures, the person who approved it and an **expiry date**.\n\nReview them together twice a year. One exception is a special case. Twenty for the same rule tell you that the rule, or the budget behind it, is wrong.\n\n## Mapping, once\n\nIf you must satisfy several frameworks, write one control and map it to each. \"Quarterly access review\" may serve ISO 27001, a customer contract and a regulator. Teams that keep a separate spreadsheet for each framework collect the same evidence three times, and eventually give three different answers.",
+      "flashcards": [
+        {
+          "front": "Policy versus standard?",
+          "back": "A policy states intent and principles. A standard sets specific, measurable requirements."
+        },
+        {
+          "front": "How do you know a requirement is testable?",
+          "back": "You can name the evidence that would show it has not been met."
+        },
+        {
+          "front": "What must every exception have?",
+          "back": "An asset, a reason, compensating measures, an approver and an expiry date."
+        },
+        {
+          "front": "What do many exceptions to one rule suggest?",
+          "back": "The rule is unrealistic, or lacks the resources needed to meet it."
+        }
+      ],
+      "questions": [
+        {
+          "slug": "right-level",
+          "type": "single",
+          "prompt": "Where does \"Passwords must contain at least 12 characters\" belong?",
+          "options": [
+            {
+              "id": "a",
+              "text": "In the board's security policy"
+            },
+            {
+              "id": "b",
+              "text": "In a guideline"
+            },
+            {
+              "id": "c",
+              "text": "In a job description"
+            },
+            {
+              "id": "d",
+              "text": "In a standard"
+            }
+          ],
+          "answer": [
+            "d"
+          ],
+          "explanation": "It is a precise, mandatory requirement. The policy is tempting because it carries the most authority, but then each technical adjustment would need board approval. A guideline is optional."
+        },
+        {
+          "slug": "hidden-exceptions",
+          "type": "scenario",
+          "prompt": "An audit finds 14 servers without the required endpoint agent. The team says \"everyone knows those cannot run it\". No exceptions are recorded. What is the best response?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Remove the endpoint requirement from the standard"
+            },
+            {
+              "id": "b",
+              "text": "Record exceptions with compensating measures and expiry dates"
+            },
+            {
+              "id": "c",
+              "text": "Install the agent immediately on all 14 servers"
+            },
+            {
+              "id": "d",
+              "text": "Ask the auditor to leave them out of the report"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation": "Recording makes the risk visible, owned and temporary. Deleting the rule for 14 servers weakens the other several hundred. Forced installation may break systems that really cannot support it."
+        },
+        {
+          "slug": "testable-rules",
+          "type": "multi",
+          "prompt": "Which requirements could an auditor test?",
+          "options": [
+            {
+              "id": "a",
+              "text": "\"Leavers' accounts must be disabled on the last working day\""
+            },
+            {
+              "id": "b",
+              "text": "\"Staff should take appropriate care of information\""
+            },
+            {
+              "id": "c",
+              "text": "\"Backups must be restored in a test at least every six months\""
+            },
+            {
+              "id": "d",
+              "text": "\"Security must be a priority\""
+            }
+          ],
+          "answer": [
+            "a",
+            "c"
+          ],
+          "explanation": "The first two name an action and a limit, so evidence can show failure. The others express good values, but no observation could prove that they were breached."
+        }
+      ]
+    },
+    {
+      "slug": "evidence-and-suppliers",
+      "title": "Evidence, audits and suppliers",
+      "minutes": 13,
+      "xp": 45,
+      "objectives": [
+        "Tell design effectiveness from operating effectiveness",
+        "Sample and preserve evidence",
+        "Assess a supplier in proportion to risk"
+      ],
+      "body": "## Two different questions\n\nAn auditor asks whether a control is **designed** well, and whether it **operated** throughout the period. A signed procedure answers the first only. For the second you need examples over time.\n\n```text\nControl:   Managers review system access every quarter\nDesign:    Procedure AC-07, approved 2026-01\nOperation: Q1 review, 412 accounts, 9 removals, completed 2026-04-08\n           Removal tickets 5511-5519, closed 2026-04-09\nWeak spot: 9 of 412 removed, reviewer spent 4 minutes  <- did anyone look?\n```\n\nThat last line matters. A review completed in four minutes is a signature, not a control. Evidence that shows *consequences*, such as removed accounts and corrected settings, is far stronger than a tick.\n\n## Good evidence\n\n- It comes from the system, not from a document typed for the auditor.\n- It shows the date, the source and the query or filter that was used.\n- The population is complete. If you sample 25 leavers, prove that the list of leavers is complete by comparing it with HR's records, not with IT's list. The missing accounts are the ones IT was never told about.\n\nCollect as you go. Screenshots taken in the week before the audit prove one week.\n\nNever create or backdate evidence. If a review was missed, say so, explain it and show the correction. An auditor can work with an honest gap. A false record turns a small finding into a question about everything else that you supplied.\n\n## Suppliers in proportion\n\n| Supplier | Access | Reasonable check |\n|---|---|---|\n| Payroll provider | Personal and bank data | Independent report, contract terms, breach notice period |\n| IT support company | Administrator rights | As above, plus MFA, named accounts and logs |\n| Window cleaner | None | Escort and sign-in |\n\nDo not send all three the same 200 questions. When you receive a certificate or an assurance report, read the **scope**. A certificate that covers a data centre in one city says nothing about the service you are buying. Look at the exceptions noted, and the date.\n\nDecide how the relationship ends before it begins: how data is returned or deleted, and how access is closed.",
+      "flashcards": [
+        {
+          "front": "Design versus operating effectiveness?",
+          "back": "Design: would the control work if followed? Operation: was it followed throughout the period?"
+        },
+        {
+          "front": "How do you check that a population is complete?",
+          "back": "Reconcile it with an independent source, such as HR records for leavers."
+        },
+        {
+          "front": "What should you read first on a supplier's certificate?",
+          "back": "The scope, then the dates and any exceptions."
+        },
+        {
+          "front": "What should you do if a control was missed?",
+          "back": "Disclose it, explain the cause and show the correction. Never backdate."
+        }
+      ],
+      "questions": [
+        {
+          "slug": "operating-proof",
+          "type": "single",
+          "prompt": "Which best shows that quarterly access reviews operated during the year?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The approved access review procedure"
+            },
+            {
+              "id": "b",
+              "text": "A manager's statement that reviews take place"
+            },
+            {
+              "id": "c",
+              "text": "Dated records of all four reviews, with tickets for removed access"
+            },
+            {
+              "id": "d",
+              "text": "A screenshot of today's user list"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation": "Operation needs evidence across the period. The approved procedure is what teams usually offer first, but it only shows intent. Today's list says nothing about past reviews."
+        },
+        {
+          "slug": "missed-review",
+          "type": "scenario",
+          "prompt": "The day before an audit, you find that the third-quarter review never happened. A manager offers to sign the form with a September date. What do you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Accept, because the access list has hardly changed"
+            },
+            {
+              "id": "b",
+              "text": "Ask the auditor not to sample the third quarter"
+            },
+            {
+              "id": "c",
+              "text": "Remove the control from the procedure tonight"
+            },
+            {
+              "id": "d",
+              "text": "Refuse, record the gap and carry out a review now"
+            }
+          ],
+          "answer": [
+            "d"
+          ],
+          "explanation": "A late review and an honest explanation lead to a manageable finding. Backdating looks harmless when little has changed, but it is falsification, and it damages trust in all your other evidence."
+        },
+        {
+          "slug": "supplier-cert",
+          "type": "multi",
+          "prompt": "A cloud supplier sends a security certificate. Which points must you check before you rely on it?",
+          "options": [
+            {
+              "id": "a",
+              "text": "That the scope covers the service you will use"
+            },
+            {
+              "id": "b",
+              "text": "That the supplier has more than 500 employees"
+            },
+            {
+              "id": "c",
+              "text": "That the logo is of high quality"
+            },
+            {
+              "id": "d",
+              "text": "That it is still valid"
+            }
+          ],
+          "answer": [
+            "a",
+            "d"
+          ],
+          "explanation": "Scope and validity decide whether the certificate has any relevance. Company size gives an impression of maturity, but it neither confirms nor replaces assurance over your particular service."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,355 @@
+{
+  "slug": "microsoft-sc-900",
+  "title": "SC-900 Study Companion",
+  "summary": "Learn what each Microsoft security, identity and compliance service is for, and how to choose between those that sound alike.",
+  "domain": "Certification",
+  "level": "beginner",
+  "order": 8,
+  "certification": "Exam SC-900: Microsoft Security, Compliance, and Identity Fundamentals",
+  "disclaimer": "This is independent, original study material. It is not affiliated with, endorsed by or approved by Microsoft, and it contains no real exam questions. Objectives, versions and availability change, so check Microsoft's current published exam objectives before you book or plan your revision.",
+  "prerequisites": [],
+  "lessons": [
+    {
+      "slug": "concepts-and-identity",
+      "title": "Shared responsibility, Zero Trust and identity",
+      "minutes": 13,
+      "xp": 40,
+      "objectives": [
+        "State who is responsible for what in each cloud model",
+        "Explain the three Zero Trust principles in practical terms",
+        "Separate authentication from authorisation"
+      ],
+      "body": "## Who fixes what\n\n| Area | On-premises | IaaS | PaaS | SaaS |\n|---|---|---|---|---|\n| Data, accounts and devices | You | You | You | You |\n| Operating system | You | You | Provider | Provider |\n| Physical hosts | You | Provider | Provider | Provider |\n\nThe first row never changes. If a user shares a confidential file with the wrong person, the cloud provider has not failed. If your virtual machine is missing patches, that is also yours to fix. Several rows between these, such as network controls and applications, are shared and vary by service.\n\n## Zero Trust without slogans\n\nThere are three principles. **Verify explicitly**: decide using every available signal, not only network location. **Use least privilege**: give enough access, for long enough. **Assume breach**: design so that one stolen account does not expose everything.\n\nIt is an approach rather than a product. A firewall still has its place; it simply stops being the reason you trust somebody.\n\n## Authentication and authorisation\n\nAuthentication asks \"who are you?\" and authorisation asks \"what may you do?\" Compare two failures:\n\n```text\nHTTP/1.1 401 Unauthorized   -> not authenticated: sign in\nHTTP/1.1 403 Forbidden      -> authenticated, but not allowed\n```\n\nThe wording of 401 is historically misleading, so learn the meaning rather than the label.\n\nMicrosoft Entra ID is the identity provider for Microsoft 365 and Azure. It is not Active Directory in the cloud. It has no organisational units or Group Policy, and it uses protocols such as OpenID Connect, OAuth 2.0 and SAML instead of Kerberos and LDAP. In a hybrid setup, users are synchronised from Active Directory so that each person has one identity.\n\n**Federation** goes a step further. Your organisation trusts another identity provider to authenticate people, and you still decide what they can reach.\n\nIdentities are not only people. An application that runs unattended has a workload identity. In Azure, a *managed identity* lets a service sign in without anyone storing a password, which is the simplest way to stop secrets appearing in code.",
+      "flashcards": [
+        {
+          "front": "Which responsibilities always stay with the customer?",
+          "back": "Data, accounts and access, and the devices people use."
+        },
+        {
+          "front": "What are the three Zero Trust principles?",
+          "back": "Verify explicitly, use least privilege access, assume breach."
+        },
+        {
+          "front": "Is Entra ID the same as Active Directory Domain Services?",
+          "back": "No. Entra ID uses web protocols and has no OUs or Group Policy."
+        },
+        {
+          "front": "What problem does a managed identity solve?",
+          "back": "Azure services can authenticate without anyone storing or rotating a secret."
+        }
+      ],
+      "questions": [
+        {
+          "slug": "paas-patching",
+          "type": "single",
+          "prompt": "Your company runs a web application on a platform-as-a-service offering. Who patches the underlying operating system?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Your company's IT team"
+            },
+            {
+              "id": "b",
+              "text": "The cloud provider"
+            },
+            {
+              "id": "c",
+              "text": "Whoever wrote the application"
+            },
+            {
+              "id": "d",
+              "text": "Both parties, taking turns"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation": "With PaaS the provider maintains the operating system. \"Your IT team\" would be right for IaaS virtual machines, which is the usual mix-up. You still look after the application and its data."
+        },
+        {
+          "slug": "zero-trust-choice",
+          "type": "scenario",
+          "prompt": "A director proposes: \"Staff in the office are already trusted, so only ask for extra checks from home.\" Which reply best reflects Zero Trust?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Agree, because the office network is protected by a firewall"
+            },
+            {
+              "id": "b",
+              "text": "Block all access from home"
+            },
+            {
+              "id": "c",
+              "text": "Check identity, device and risk wherever the person is"
+            },
+            {
+              "id": "d",
+              "text": "Trust managed laptops without any further checks"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation": "Location is one signal, not a reason to trust. Relying on the firewall is the older perimeter view, which fails once an intruder is inside. A managed laptop is a good signal too, but still only one."
+        },
+        {
+          "slug": "identity-facts",
+          "type": "multi",
+          "prompt": "Which statements about Microsoft Entra ID are correct?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It replaces the need for authorisation decisions"
+            },
+            {
+              "id": "b",
+              "text": "It applies Group Policy to cloud users"
+            },
+            {
+              "id": "c",
+              "text": "It supports SAML and OpenID Connect"
+            },
+            {
+              "id": "d",
+              "text": "It can hold identities synchronised from Active Directory"
+            }
+          ],
+          "answer": [
+            "c",
+            "d"
+          ],
+          "explanation": "Entra ID speaks modern protocols and supports hybrid identity. Group Policy belongs to Active Directory; cloud devices are managed with tools such as Intune. Signing in never settles what a person may do."
+        }
+      ]
+    },
+    {
+      "slug": "security-services",
+      "title": "Choosing between the Defender services and Sentinel",
+      "minutes": 13,
+      "xp": 45,
+      "objectives": [
+        "Match each Defender service to what it protects",
+        "Distinguish SIEM, SOAR and XDR",
+        "Separate posture management from workload protection"
+      ],
+      "body": "## Match the service to the thing at risk\n\nThe names are similar, so tie each to an object.\n\n| You want to protect or watch | Service |\n|---|---|\n| Laptops, servers, phones | Defender for Endpoint |\n| Email, links, attachments, Teams messages | Defender for Office 365 |\n| On-premises Active Directory | Defender for Identity |\n| Use of SaaS applications | Defender for Cloud Apps |\n| Azure and other cloud resources | Defender for Cloud |\n| Cloud identities at sign-in | Entra ID Protection |\n\nThe most common confusion is Defender for **Cloud** and Defender for **Cloud Apps**. The first looks at infrastructure you build, such as virtual machines and storage accounts. The second looks at applications your staff use, including those that nobody approved.\n\nA second trap is Defender for Identity, which watches domain controllers for signs such as unusual directory queries. Risky sign-ins to the cloud belong to Entra ID Protection.\n\n## XDR, SIEM and SOAR\n\n**Defender XDR** correlates signals from the Microsoft Defender family into one incident. **Microsoft Sentinel** is a SIEM: it collects logs from almost anywhere, including firewalls and other clouds, and it is also a SOAR platform because it can run automated responses. You work with both in the Defender portal.\n\nA single attack shows why correlation helps:\n\n```text\n09:02 Defender for Office 365   phishing link delivered to j.marsh\n09:06 Entra ID Protection       unfamiliar sign-in, j.marsh\n09:11 Defender for Cloud Apps   mass download by j.marsh\n=> one incident, not three unrelated alerts\n```\n\n## Posture and protection\n\nDefender for Cloud does two jobs. **Posture management** (CSPM) finds weak configuration before anyone uses it, and expresses progress as a secure score. **Workload protection** raises alerts when something hostile happens to a running resource. An open storage account is a posture finding; malware uploaded to it is a protection alert.\n\nA higher score is not proof of safety. It measures the recommendations that Microsoft can see. Treat it as an ordered to-do list, not a grade.",
+      "flashcards": [
+        {
+          "front": "Defender for Cloud versus Defender for Cloud Apps?",
+          "back": "The former protects cloud infrastructure and workloads. The latter governs the SaaS applications people use."
+        },
+        {
+          "front": "What does Defender for Identity monitor?",
+          "back": "Signals from on-premises Active Directory, collected mainly from domain controllers."
+        },
+        {
+          "front": "What do SIEM and SOAR add to each other?",
+          "back": "SIEM collects and analyses logs; SOAR automates and coordinates the response."
+        },
+        {
+          "front": "What is CSPM?",
+          "back": "Cloud security posture management: finding and correcting weak configuration."
+        }
+      ],
+      "questions": [
+        {
+          "slug": "shadow-it",
+          "type": "single",
+          "prompt": "You want to know which unapproved file-sharing sites employees use. Which service is designed for this?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Defender for Cloud"
+            },
+            {
+              "id": "b",
+              "text": "Defender for Identity"
+            },
+            {
+              "id": "c",
+              "text": "Azure Firewall"
+            },
+            {
+              "id": "d",
+              "text": "Defender for Cloud Apps"
+            }
+          ],
+          "answer": [
+            "d"
+          ],
+          "explanation": "Discovering SaaS use is a Cloud Apps task. Defender for Cloud is the near-namesake that catches people, but it assesses infrastructure. A firewall can block sites, yet does not rate or catalogue applications."
+        },
+        {
+          "slug": "siem-need",
+          "type": "scenario",
+          "prompt": "A company wants to combine logs from its Microsoft 365 tenant, a third-party firewall and another cloud provider, then detect patterns across all of them. What should it use?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Defender for Office 365"
+            },
+            {
+              "id": "b",
+              "text": "Microsoft Sentinel"
+            },
+            {
+              "id": "c",
+              "text": "Microsoft Purview Compliance Manager"
+            },
+            {
+              "id": "d",
+              "text": "Entra ID Protection"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation": "Broad collection and cross-source detection describe a SIEM. The other tools each cover one area. Compliance Manager tracks progress against requirements, not threats in logs."
+        },
+        {
+          "slug": "posture-items",
+          "type": "multi",
+          "prompt": "Which findings are examples of posture management rather than threat detection?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A subscription owner has no multifactor authentication"
+            },
+            {
+              "id": "b",
+              "text": "Malware was found in an uploaded file"
+            },
+            {
+              "id": "c",
+              "text": "A storage account allows public access"
+            },
+            {
+              "id": "d",
+              "text": "A virtual machine is contacting a known malicious address"
+            }
+          ],
+          "answer": [
+            "a",
+            "c"
+          ],
+          "explanation": "Posture concerns weaknesses that exist whether or not anyone exploits them. The other two are active threats. All four can appear in the same product, which is why they are easily mixed."
+        }
+      ]
+    },
+    {
+      "slug": "compliance-services",
+      "title": "Purview: classify, protect, retain and investigate",
+      "minutes": 13,
+      "xp": 50,
+      "objectives": [
+        "Distinguish sensitivity labels, retention and DLP",
+        "Interpret a compliance score sensibly",
+        "Choose the right tool for an investigation"
+      ],
+      "body": "## Three tools that sound alike\n\nA payroll spreadsheet needs three separate decisions.\n\n| Question | Tool |\n|---|---|\n| How sensitive is it, and who may open it? | Sensitivity label |\n| Is somebody about to share it wrongly? | Data loss prevention (DLP) |\n| How long must we keep it, and when do we delete it? | Retention label or policy |\n\nA sensitivity label can encrypt a file, and that protection travels with the file even when it leaves your organisation. DLP acts at the moment of a risky action, such as emailing card numbers. Retention concerns time and does nothing to stop a person reading the file.\n\nThey work together: a DLP rule can use a sensitivity label as its condition.\n\n```text\nDLP rule: \"Block external sharing of payroll\"\n  IF   content has sensitivity label = Confidential\\Payroll\n  AND  shared with people outside the organisation\n  THEN block, show policy tip, alert the data protection team\n```\n\nBegin DLP rules in simulation mode. An over-eager rule that blocks invoices will be switched off by lunchtime, and trust in the next one goes with it.\n\n## Knowing what you have\n\nContent explorer shows *where* sensitive or labelled items are. Activity explorer shows *what people did* with them, such as removing a label. Start with these before you write any policy.\n\n## Compliance Manager\n\nCompliance Manager turns regulations into assessments and improvement actions, and gives you a score. Some actions are Microsoft's responsibility and some are yours. The score measures progress on recommended actions. It does **not** certify that you comply with a law, and no regulator will accept it as a defence. Microsoft's own audit reports are in the Service Trust Portal, which is a different thing: evidence about *their* cloud, not about your use of it.\n\n## When something has happened\n\n**Audit** answers \"who did what, and when?\" **eDiscovery** finds and preserves content for a legal matter. **Insider risk management** looks for patterns of risky behaviour, with user names hidden by default to protect privacy. If you need to know who deleted a file, start with Audit rather than eDiscovery.",
+      "flashcards": [
+        {
+          "front": "What does a sensitivity label do that retention does not?",
+          "back": "It classifies and can protect content, for example with encryption. Retention controls how long it is kept."
+        },
+        {
+          "front": "Content explorer versus Activity explorer?",
+          "back": "Content explorer shows where sensitive items are; Activity explorer shows what was done with them."
+        },
+        {
+          "front": "Does a high compliance score mean legal compliance?",
+          "back": "No. It measures progress on improvement actions and certifies nothing."
+        },
+        {
+          "front": "Where do you find Microsoft's own audit reports?",
+          "back": "In the Service Trust Portal."
+        }
+      ],
+      "questions": [
+        {
+          "slug": "keep-seven-years",
+          "type": "single",
+          "prompt": "A regulation requires that contracts are kept for seven years, even if a user deletes them. Which feature meets this need?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A sensitivity label with encryption"
+            },
+            {
+              "id": "b",
+              "text": "A data loss prevention rule"
+            },
+            {
+              "id": "c",
+              "text": "A retention policy or label"
+            },
+            {
+              "id": "d",
+              "text": "A Conditional Access policy"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation": "Retention preserves content for a period. DLP is tempting because its name mentions loss, but it prevents improper sharing, not deletion. Encryption limits readers and says nothing about time."
+        },
+        {
+          "slug": "who-deleted",
+          "type": "scenario",
+          "prompt": "A manager reports that a project file vanished from SharePoint yesterday, and wants to know who removed it. Where do you look first?",
+          "options": [
+            {
+              "id": "a",
+              "text": "An eDiscovery case with a legal hold"
+            },
+            {
+              "id": "b",
+              "text": "Compliance Manager"
+            },
+            {
+              "id": "c",
+              "text": "The Service Trust Portal"
+            },
+            {
+              "id": "d",
+              "text": "Microsoft Purview Audit"
+            }
+          ],
+          "answer": [
+            "d"
+          ],
+          "explanation": "Audit records user actions such as deletion. eDiscovery finds and preserves content, so it could help to recover a copy, but it is the slower route to the question \"who\". The other two hold no user activity."
+        },
+        {
+          "slug": "dlp-rollout",
+          "type": "multi",
+          "prompt": "Which steps make a new DLP rule more likely to succeed?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Block every email that contains a number"
+            },
+            {
+              "id": "b",
+              "text": "Explain the block to users with a policy tip"
+            },
+            {
+              "id": "c",
+              "text": "Tell nobody, so that users cannot avoid it"
+            },
+            {
+              "id": "d",
+              "text": "Run it in simulation mode and review the matches"
+            }
+          ],
+          "answer": [
+            "b",
+            "d"
+          ],
+          "explanation": "Simulation shows false positives, and policy tips teach people at the right moment. Secrecy sounds more secure, but turns ordinary mistakes into help-desk calls and workarounds."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,356 @@
+{
+  "slug": "microsoft-entra-id",
+  "title": "Microsoft Entra ID",
+  "summary": "Administer Entra ID so that sign-ins are controlled, privileges are temporary and application access is understood.",
+  "domain": "Cloud",
+  "level": "intermediate",
+  "order": 9,
+  "certification": null,
+  "disclaimer": null,
+  "prerequisites": [],
+  "lessons": [
+    {
+      "slug": "conditional-access",
+      "title": "Conditional Access that fails safely",
+      "minutes": 14,
+      "xp": 45,
+      "objectives": [
+        "Predict the outcome when several policies apply",
+        "Introduce a policy without locking people out",
+        "Protect emergency access accounts"
+      ],
+      "body": "## All policies count\n\nThere is no priority order in Conditional Access. **Every** policy whose assignments match a sign-in applies, and all their requirements must be met. If any matching policy says Block, the sign-in is blocked. Policies are enforced after first-factor authentication, so they do not stop somebody from guessing passwords.\n\n| Policy | Matches | Control |\n|---|---|---|\n| CA01 | All users, all resources | Require MFA |\n| CA02 | Finance group, payroll app | Require compliant device |\n| CA03 | All users, legacy authentication clients | Block |\n\nA finance user opening payroll needs MFA **and** a compliant device. Within one policy you can choose \"require one of the selected controls\", which is an OR. Across policies it is always AND. To make an exception, you exclude a group from the strict policy; adding a more lenient policy achieves nothing.\n\n## Rolling out\n\n1. Create and test two emergency access accounts.\n2. Set the policy to **report-only**.\n3. Review the results for at least a week, including month-end if finance is affected.\n4. Use the What If tool for awkward cases.\n5. Enable for a pilot group, and then widen.\n\n```kusto\nSigninLogs\n| where TimeGenerated > ago(7d)\n| mv-expand p = ConditionalAccessPolicies\n| where tostring(p.displayName) == \"CA02 Payroll compliant device\"\n| summarize Users = dcount(UserPrincipalName) by tostring(p.result)\n```\n\n`reportOnlyFailure` counts people whom the policy would have blocked. `reportOnlyInterrupted` means that they would have been prompted, for example for MFA. Look at who is in the first group before you switch it on.\n\n## Emergency access\n\nKeep at least two cloud-only accounts, not federated and not tied to a person. Exclude them from policies that could lock out everybody, and raise an alert on any use. Excluding them from Conditional Access does not exempt them from Microsoft's own mandatory MFA for administration portals, so give them a phishing-resistant method such as a FIDO2 key. Test them on a schedule. An untested break-glass account is a hope, not a control.\n\nWatch exclusion groups closely. They begin with one name and grow. An attacker who can add members to an exclusion group has bypassed your policy without touching it, so restrict and audit who can change them.",
+      "flashcards": [
+        {
+          "front": "How are several matching Conditional Access policies combined?",
+          "back": "All must be satisfied, and any Block wins. There is no priority order."
+        },
+        {
+          "front": "What does report-only mode do?",
+          "back": "It evaluates the policy at sign-in and logs what would have happened, without enforcing it."
+        },
+        {
+          "front": "How many emergency access accounts should you keep?",
+          "back": "At least two, cloud-only, monitored and tested."
+        },
+        {
+          "front": "When is Conditional Access enforced?",
+          "back": "After the first authentication factor is completed."
+        }
+      ],
+      "questions": [
+        {
+          "slug": "two-policies",
+          "type": "single",
+          "prompt": "Policy A requires MFA for all users. Policy B requires a compliant device for the same user and application. The user completes MFA on an unmanaged PC. What happens?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Access is refused"
+            },
+            {
+              "id": "b",
+              "text": "Access is granted, because one policy was satisfied"
+            },
+            {
+              "id": "c",
+              "text": "Access is granted, because MFA is the stronger control"
+            },
+            {
+              "id": "d",
+              "text": "The policy that was created first decides"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation": "Requirements from all matching policies are combined with AND. The idea that one is enough comes from the \"require one of the selected controls\" option, which works only inside a single policy."
+        },
+        {
+          "slug": "legacy-exception",
+          "type": "scenario",
+          "prompt": "A scanner in one office must keep using an older protocol for a month, but a tenant-wide policy blocks it. A colleague suggests a second policy that grants access to the scanner's account. What will work?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Create the grant policy and place it above the block"
+            },
+            {
+              "id": "b",
+              "text": "Create the grant policy and set it to report-only"
+            },
+            {
+              "id": "c",
+              "text": "Exclude that account from the blocking policy, with an end date"
+            },
+            {
+              "id": "d",
+              "text": "Turn off the blocking policy for a month"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation": "A Block cannot be outweighed, and policies have no order, so the grant policy does nothing. Turning the block off works, but exposes every account to protect one device. Restrict the excluded account by other means as well."
+        },
+        {
+          "slug": "break-glass",
+          "type": "multi",
+          "prompt": "Which are good practices for emergency access accounts?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Register a phishing-resistant method such as a FIDO2 key"
+            },
+            {
+              "id": "b",
+              "text": "Federate them with the on-premises identity provider"
+            },
+            {
+              "id": "c",
+              "text": "Assign one to each administrator by name"
+            },
+            {
+              "id": "d",
+              "text": "Alert on every sign-in"
+            }
+          ],
+          "answer": [
+            "a",
+            "d"
+          ],
+          "explanation": "A strong method and alerting keep them usable and visible. Federation is a trap: the account would fail in exactly the outage for which it exists. Personal assignment turns an emergency account into an everyday one."
+        }
+      ]
+    },
+    {
+      "slug": "privileged-roles",
+      "title": "Roles, PIM and least privilege",
+      "minutes": 13,
+      "xp": 45,
+      "objectives": [
+        "Pick the least privileged role for a task",
+        "Explain eligible and active assignments",
+        "Avoid indirect routes to privilege"
+      ],
+      "body": "## Global Administrator is seldom the answer\n\nMost daily tasks have a smaller role. Before you grant one, look it up in Microsoft's list of least privileged roles by task.\n\n| Task | Suitable role |\n|---|---|\n| Reset passwords for ordinary users | Helpdesk Administrator |\n| Manage Conditional Access policies | Conditional Access Administrator |\n| Read sign-in and audit logs | Reports Reader |\n| Reset an administrator's MFA methods | Privileged Authentication Administrator |\n\nMicrosoft Entra roles and Azure roles are different systems. A Global Administrator has no automatic access to Azure subscriptions, but **can elevate** to gain it. Treat that person as able to reach everything.\n\n## Eligible, not permanent\n\nPrivileged Identity Management separates two states. An **active** assignment works all the time. An **eligible** assignment gives no rights until the person activates it, for a limited period, with whatever conditions you set: MFA, a reason, a ticket number or approval.\n\n```text\nRole: Exchange Administrator\nAssignment: Eligible, expires after 6 months\nActivation: maximum 4 hours, require MFA, require justification\nNotify: security-alerts@example.com on activation\n```\n\nThe benefit is not that an attacker cannot activate the role. Somebody with a stolen session may be able to. The benefit is that most stolen accounts are worthless at the moment of theft, and activation leaves a visible event. Require approval for the most powerful roles, but make sure that an approver is awake during your support hours. If activation is painful, people keep roles active all day, and the control becomes theatre.\n\n## Back doors to a role\n\n- Someone who can edit an **application** with powerful permissions can add a credential and act as that application. Count Application Administrators as privileged.\n- If roles are assigned to a group, whoever manages the group controls the role. Role-assignable groups exist to restrict this.\n- A synchronised administrator account inherits every weakness of your on-premises directory. Use cloud-only accounts for administration.\n\nRun access reviews on roles at least quarterly. Ask the reviewer to justify each person who stays, not each person who goes.",
+      "flashcards": [
+        {
+          "front": "Eligible versus active assignment in PIM?",
+          "back": "Eligible gives no rights until activated for a limited time. Active gives the rights continuously."
+        },
+        {
+          "front": "Do Entra roles grant access to Azure resources?",
+          "back": "Not directly, but a Global Administrator can elevate their own access to Azure subscriptions."
+        },
+        {
+          "front": "Why are Application Administrators privileged?",
+          "back": "They can add credentials to applications and then use those applications' permissions."
+        },
+        {
+          "front": "Why use cloud-only administrator accounts?",
+          "back": "Compromise of on-premises Active Directory then does not lead directly to cloud control."
+        }
+      ],
+      "questions": [
+        {
+          "slug": "smallest-role",
+          "type": "single",
+          "prompt": "A new colleague must read sign-in logs to help users, and nothing else. Which role fits?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Global Reader"
+            },
+            {
+              "id": "b",
+              "text": "Security Administrator"
+            },
+            {
+              "id": "c",
+              "text": "Helpdesk Administrator"
+            },
+            {
+              "id": "d",
+              "text": "Reports Reader"
+            }
+          ],
+          "answer": [
+            "d"
+          ],
+          "explanation": "Reports Reader covers sign-in and audit logs. Global Reader changes nothing either, which makes it feel harmless, but it exposes configuration across the whole tenant. The others can make changes."
+        },
+        {
+          "slug": "pim-friction",
+          "type": "scenario",
+          "prompt": "You require approval for every activation of every role. After a month, half of the administrators have been given permanent assignments \"because approvals took hours\". What is the best correction?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Keep approval for the most powerful roles and let others self-activate with MFA"
+            },
+            {
+              "id": "b",
+              "text": "Accept the permanent assignments, as people need to work"
+            },
+            {
+              "id": "c",
+              "text": "Remove PIM and rely on strong passwords"
+            },
+            {
+              "id": "d",
+              "text": "Lengthen every activation to thirty days"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation": "Match friction to risk. Self-activation with MFA and a reason still removes standing access. Very long activations look like a compromise, but are permanent access under another name."
+        },
+        {
+          "slug": "hidden-privilege",
+          "type": "multi",
+          "prompt": "Which give a person indirect control over highly privileged access?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Changing the exclusion group of a tenant-wide MFA policy"
+            },
+            {
+              "id": "b",
+              "text": "Adding credentials to an application with powerful Graph permissions"
+            },
+            {
+              "id": "c",
+              "text": "Reading the list of enterprise applications"
+            },
+            {
+              "id": "d",
+              "text": "Managing the members of a group that holds an administrator role"
+            }
+          ],
+          "answer": [
+            "a",
+            "b",
+            "d"
+          ],
+          "explanation": "The first two let someone act with another identity's rights, and the third removes protection from any account. Listing applications reveals names, but gives no control."
+        }
+      ]
+    },
+    {
+      "slug": "apps-and-consent",
+      "title": "Applications, consent and token theft",
+      "minutes": 14,
+      "xp": 50,
+      "objectives": [
+        "Distinguish delegated and application permissions",
+        "Investigate a suspicious consent grant",
+        "Contain a compromised account fully"
+      ],
+      "body": "## Two objects, two kinds of permission\n\nAn **app registration** is the definition of an application in its home tenant. An **enterprise application** (service principal) is its presence in *your* tenant. A third-party app has only the second in your directory, so that is where you remove its access.\n\n- **Delegated** permission: the app acts for a signed-in user and can do no more than that user can.\n- **Application** permission: the app acts as itself, with no user. `Mail.Read` as an application permission covers every mailbox, unless you restrict it.\n\nThat single difference changes a request from ordinary to serious.\n\n## Consent phishing\n\nAn attacker need not steal a password. A user receives a link to a genuine Microsoft consent page for an app called \"Document Viewer\", and approves access to mail. The attacker now holds tokens. **Resetting the password does not remove the grant.**\n\n```powershell\nConnect-MgGraph -Scopes 'Directory.Read.All'\nGet-MgOauth2PermissionGrant -All |\n  Where-Object { $_.Scope -match 'Mail\\.|Files\\.|offline_access' } |\n  Select-Object ClientId, ConsentType, PrincipalId, Scope\n```\n\n`ConsentType` of `AllPrincipals` means consent for the whole organisation. `offline_access` allows refresh tokens, so access continues long after the browser is closed. Reduce the risk by restricting user consent to verified publishers and low-risk permissions, with an admin consent workflow for the rest. If you block everything and offer no way to ask, people move to personal accounts.\n\n## Containing an account properly\n\nWork through all of these, not only the first:\n\n1. Disable the account, or reset the password.\n2. Revoke sessions: `Revoke-MgUserSignInSession -UserId <id>`.\n3. Remove authentication methods that the user does not recognise.\n4. Review and remove application consents.\n5. Check for inbox forwarding rules and newly registered devices.\n\nRevoking sessions invalidates refresh tokens. Access tokens that have already been issued can remain valid until they expire, commonly around an hour, unless the service supports continuous access evaluation. Allow for that window in your timeline: an attacker's action ten minutes after the revocation does not necessarily mean that you missed something.",
+      "flashcards": [
+        {
+          "front": "Delegated versus application permission?",
+          "back": "Delegated acts on behalf of a signed-in user within that user's rights. Application acts as itself, often across the tenant."
+        },
+        {
+          "front": "Does a password reset undo OAuth consent?",
+          "back": "No. The permission grant must be removed from the enterprise application."
+        },
+        {
+          "front": "What does offline_access allow?",
+          "back": "The app can receive refresh tokens and keep access without the user present."
+        },
+        {
+          "front": "Why might access continue shortly after revoking sessions?",
+          "back": "Existing access tokens stay valid until they expire, unless continuous access evaluation applies."
+        }
+      ],
+      "questions": [
+        {
+          "slug": "app-permission",
+          "type": "single",
+          "prompt": "An integration needs to read one shared mailbox. It asks for the **application** permission `Mail.Read`. What is the main concern?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It will stop working whenever the user signs out"
+            },
+            {
+              "id": "b",
+              "text": "Without further restriction it can read every mailbox"
+            },
+            {
+              "id": "c",
+              "text": "It can read only the mailbox of the administrator who consented"
+            },
+            {
+              "id": "d",
+              "text": "It allows the app to send mail as any user"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation": "Application permissions are tenant-wide by default. The belief that they follow the consenting administrator is common, but that describes delegated access. Sending requires a different permission."
+        },
+        {
+          "slug": "persistent-access",
+          "type": "scenario",
+          "prompt": "A user's password was reset and MFA re-registered after a phishing attack. Two days later, logs show an app named \"PDF Tools Pro\" reading her mail through Graph. What was missed?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Making the new password longer"
+            },
+            {
+              "id": "b",
+              "text": "Deleting the user's browser history"
+            },
+            {
+              "id": "c",
+              "text": "Waiting for her access token to expire"
+            },
+            {
+              "id": "d",
+              "text": "Removing the consent granted to the application"
+            }
+          ],
+          "answer": [
+            "d"
+          ],
+          "explanation": "The app uses its own grant and refresh token, which the clean-up left in place. Token expiry is a tempting explanation, but an access token does not last two days; the grant keeps producing new ones."
+        },
+        {
+          "slug": "consent-policy",
+          "type": "multi",
+          "prompt": "Which settings reduce consent phishing without pushing staff to unofficial tools?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Rely on users to judge each permission list"
+            },
+            {
+              "id": "b",
+              "text": "Block all consent and publish no alternative"
+            },
+            {
+              "id": "c",
+              "text": "Provide an admin consent request workflow"
+            },
+            {
+              "id": "d",
+              "text": "Allow user consent only for verified publishers and low-risk permissions"
+            }
+          ],
+          "answer": [
+            "c",
+            "d"
+          ],
+          "explanation": "A limited allowance with a clear route for requests balances safety and work. A total block looks strongest, but with no way to ask, people take company data to services that you cannot see."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,355 @@
+{
+  "slug": "google-cybersecurity-certificate",
+  "title": "Google Cybersecurity Certificate Companion",
+  "summary": "Practise the entry-level analyst skills behind the certificate: framework thinking, SQL queries and a well-kept investigation record.",
+  "domain": "Certification",
+  "level": "beginner",
+  "order": 7,
+  "certification": "Google Cybersecurity Professional Certificate",
+  "disclaimer": "This is independent, original study material. It is not affiliated with, endorsed by or approved by Google, and it contains no real exam questions. Objectives, versions and availability change, so check Google's current published exam objectives before you book or plan your revision. The certificate is a course programme with its own assessments. This path supports your practice and does not replace the course.",
+  "prerequisites": [],
+  "lessons": [
+    {
+      "slug": "frameworks-to-decisions",
+      "title": "From frameworks to decisions",
+      "minutes": 13,
+      "xp": 40,
+      "objectives": [
+        "Use the CIA triad to describe impact precisely",
+        "Map activities to the NIST CSF 2.0 functions",
+        "Apply least privilege to a request"
+      ],
+      "body": "## Say what was harmed\n\nConfidentiality, integrity and availability are useful because they force precision. \"We had a breach\" tells a manager little. \"A supplier could read customer addresses for six days; nothing was altered and the service stayed up\" tells them what to do next.\n\n| Event | C | I | A |\n|---|---|---|---|\n| Ransomware on a file server | Often, if data was copied first | Yes | Yes |\n| Public storage container found by a researcher | Yes | No, if read-only | No |\n| Wrong price loaded by an employee | No | Yes | No |\n\nNote the third row. A security event does not need an attacker.\n\n## CSF 2.0 in one working day\n\nThe NIST Cybersecurity Framework groups outcomes into six functions: Govern, Identify, Protect, Detect, Respond and Recover. Version 2.0 added **Govern**, placing strategy, roles and supplier oversight around the other five. Here is one phishing case mapped to them:\n\n```text\nGovern    Policy says who may disable an executive's account\nIdentify  Asset list shows which mailboxes hold payment data\nProtect   Multifactor authentication limits a stolen password\nDetect    Alert on a new inbox forwarding rule\nRespond   Sessions revoked, rule removed, message purged\nRecover   Affected payments checked; user returned to work\n```\n\nThe functions are not steps in order. You govern and identify continuously, not only when something breaks. The framework also tells you *what* outcomes to seek, not which product to buy. If someone says \"we are CSF certified\", ask what they mean, because NIST does not certify organisations against it.\n\n## A small decision\n\nA marketing assistant asks for administrator rights \"to update the website\". Least privilege is not a refusal. Ask what the task is, and grant an editor role on that one site. Set an end date if the work is temporary. Then write it down.\n\nThe usual failure is not the grant itself but its survival. People change roles and keep old access, a problem known as privilege creep. Regular reviews find it, provided that the reviewer is somebody who knows the work and does not simply approve the whole list.",
+      "flashcards": [
+        {
+          "front": "What did CSF 2.0 add?",
+          "back": "A sixth function, Govern, covering strategy, roles, policy and supply-chain oversight."
+        },
+        {
+          "front": "Which part of the CIA triad does an unauthorised change affect?",
+          "back": "Integrity."
+        },
+        {
+          "front": "What is privilege creep?",
+          "back": "Access that accumulates as people change roles without old rights being removed."
+        },
+        {
+          "front": "Does NIST certify organisations against the CSF?",
+          "back": "No. The framework is voluntary guidance and offers no NIST certification."
+        }
+      ],
+      "questions": [
+        {
+          "slug": "cia-pick",
+          "type": "single",
+          "prompt": "A misconfigured job changes delivery addresses for 300 orders. Nobody outside the company saw any data, and the system stayed online. What was mainly affected?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Confidentiality"
+            },
+            {
+              "id": "b",
+              "text": "Integrity"
+            },
+            {
+              "id": "c",
+              "text": "Availability"
+            },
+            {
+              "id": "d",
+              "text": "Non-repudiation"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation": "The data became wrong, so integrity failed. Confidentiality is tempting because addresses are personal data, but there was no disclosure. The service never stopped."
+        },
+        {
+          "slug": "access-request",
+          "type": "scenario",
+          "prompt": "A contractor needs to upload product photographs to one shared folder for three weeks. A manager suggests \"just give him the same access as the last contractor\". What should you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Copy the previous contractor's access and review it in a year"
+            },
+            {
+              "id": "b",
+              "text": "Give him full access for three weeks, then remove it"
+            },
+            {
+              "id": "c",
+              "text": "Refuse, because contractors should not have accounts"
+            },
+            {
+              "id": "d",
+              "text": "Grant upload rights to that folder with an expiry date"
+            }
+          ],
+          "answer": [
+            "d"
+          ],
+          "explanation": "Scope and duration should both match the task. Copying an existing user is quick and is the main way that excess access spreads. A time limit on its own does not correct access that is too broad."
+        },
+        {
+          "slug": "csf-functions",
+          "type": "multi",
+          "prompt": "Which activities belong mainly to the Protect function?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Reviewing SIEM alerts each morning"
+            },
+            {
+              "id": "b",
+              "text": "Training staff to recognise fraud"
+            },
+            {
+              "id": "c",
+              "text": "Requiring multifactor authentication"
+            },
+            {
+              "id": "d",
+              "text": "Choosing who may accept risk"
+            }
+          ],
+          "answer": [
+            "b",
+            "c"
+          ],
+          "explanation": "Protect covers safeguards, including training. Alert review is Detect. Deciding who may accept risk is Govern, which people familiar with the older version often forget."
+        }
+      ]
+    },
+    {
+      "slug": "sql-for-investigation",
+      "title": "SQL for investigations",
+      "minutes": 14,
+      "xp": 45,
+      "objectives": [
+        "Filter and join tables to answer an investigation question",
+        "Handle NULL and date ranges correctly",
+        "Check a result before relying on it"
+      ],
+      "body": "## A question in three parts\n\nYou are asked: \"Who failed to log in from outside our office range last night, and which department are they in?\" That is a filter, a time range and a join.\n\n```sql\nSELECT e.department,\n       l.username,\n       COUNT(*)          AS failures,\n       MIN(l.login_time) AS first_seen\nFROM   login_attempts AS l\nLEFT JOIN employees AS e\n       ON e.username = l.username\nWHERE  l.success = 0\n  AND  l.login_time >= '2026-03-04 18:00:00'\n  AND  l.login_time <  '2026-03-05 08:00:00'\n  AND  l.ip_address NOT LIKE '10.8.%'\nGROUP BY e.department, l.username\nORDER BY failures DESC;\n```\n\n## Why each choice matters\n\n**LEFT JOIN**, not INNER JOIN. An inner join drops attempts for names that are not in the employee table. Those may be the interesting ones: guessed names, or a leaver whose account still exists. With a left join they appear with an empty department.\n\n**Half-open time range.** `>=` the start and `<` the end avoids gaps and double counting between shifts. `BETWEEN` includes both ends, and with a date alone it can stop at midnight, losing nearly the whole final day.\n\n**Time zone.** Is `login_time` stored in UTC or local time? If you do not know, find an event you can verify, such as your own login, and compare.\n\n## NULL is not a value\n\n`WHERE department != 'Finance'` does not return rows whose department is NULL. A comparison with NULL is *unknown*, and unknown rows are excluded. Ask explicitly:\n\n```sql\nWHERE department <> 'Finance' OR department IS NULL\n```\n\n## Check before you report\n\nRun a simple count over the same period with no filter. If the total is zero, the log source was down and \"no failures\" means nothing. Spot-check two rows against the original log. Work with a read-only account; investigators should not be able to change evidence, and you will one day type `DELETE` where you meant `SELECT`.\n\nFinally, `LIKE '10.8.%'` works for ranges that end at a dot. It cannot express a /20 correctly. Use the database's network functions for that.",
+      "flashcards": [
+        {
+          "front": "Why prefer LEFT JOIN when enriching login data?",
+          "back": "It keeps attempts for names missing from the staff table, which may be the suspicious ones."
+        },
+        {
+          "front": "Does `col != 'x'` return rows where col is NULL?",
+          "back": "No. Add `OR col IS NULL`."
+        },
+        {
+          "front": "What is a half-open time range?",
+          "back": "Start included and end excluded, so adjacent periods neither overlap nor leave gaps."
+        },
+        {
+          "front": "Why count all rows before reporting \"nothing found\"?",
+          "back": "To prove that the log source was recording during that period."
+        }
+      ],
+      "questions": [
+        {
+          "slug": "null-trap",
+          "type": "single",
+          "prompt": "You run `SELECT * FROM devices WHERE owner != 'IT'` to list devices outside IT. Unassigned devices, where owner is NULL, are missing. Why?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Comparing anything with NULL gives unknown, not true"
+            },
+            {
+              "id": "b",
+              "text": "NULL is treated as equal to every string"
+            },
+            {
+              "id": "c",
+              "text": "The table needs an index on the owner column"
+            },
+            {
+              "id": "d",
+              "text": "`SELECT *` leaves out columns that contain NULL"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation": "WHERE keeps only rows that evaluate to true. The idea that NULL \"matches everything\" fits the symptom, but is wrong: `owner = 'IT'` would not return those rows either."
+        },
+        {
+          "slug": "lost-day",
+          "type": "scenario",
+          "prompt": "A report uses `WHERE event_date BETWEEN '2026-05-01' AND '2026-05-31'` on a date-and-time column. A colleague notices that no events from the afternoon of 31 May appear. What should you change?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Use `BETWEEN '2026-05-01' AND '2026-05-32'`"
+            },
+            {
+              "id": "b",
+              "text": "Use `>= '2026-05-01'` and `< '2026-06-01'`"
+            },
+            {
+              "id": "c",
+              "text": "Add `ORDER BY event_date` to the query"
+            },
+            {
+              "id": "d",
+              "text": "Convert the join to a LEFT JOIN"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation": "A bare date means midnight at the start of the day, so the last day is cut off. The half-open range fixes this without needing to know the last possible second. Sorting never adds missing rows."
+        },
+        {
+          "slug": "trust-result",
+          "type": "multi",
+          "prompt": "Before you report \"no failed logins overnight\", which checks are worthwhile?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Confirm the time zone of the time column"
+            },
+            {
+              "id": "b",
+              "text": "Confirm that the table has any records for that period"
+            },
+            {
+              "id": "c",
+              "text": "Delete duplicate rows so that the count is tidy"
+            },
+            {
+              "id": "d",
+              "text": "Run the same query again to be sure"
+            }
+          ],
+          "answer": [
+            "a",
+            "b"
+          ],
+          "explanation": "An empty log and a quiet night look the same, and a time zone error moves the window. Repeating an identical query feels like verification, but repeats the same mistake. Never alter evidence to tidy it."
+        }
+      ]
+    },
+    {
+      "slug": "alerts-and-journal",
+      "title": "Working an alert and keeping a record",
+      "minutes": 13,
+      "xp": 50,
+      "objectives": [
+        "Triage an alert with a repeatable set of questions",
+        "Write journal entries that another analyst can use",
+        "Escalate with facts rather than conclusions"
+      ],
+      "body": "## Six questions\n\nFor every alert ask: what fired, which asset and user, when, is it expected, what else happened nearby, and what is the worst reasonable explanation? You are not trying to solve the case in five minutes. You are deciding whether to close it, watch it or escalate it.\n\n```text\n2026-04-12T07:42:11Z host=LAP-219 user=d.osei\n  proc=powershell.exe parent=winword.exe\n  cmd=\"powershell -w hidden -enc SQBFAFgA...\"\n2026-04-12T07:42:14Z host=LAP-219 dst=198.51.100.77:443 bytes_out=1840\n2026-04-12T07:44:50Z host=LAP-219 dst=198.51.100.77:443 bytes_out=1838\n```\n\nPowerShell itself is normal. What stands out is the **parent**: Word rarely has a reason to start it. Add a hidden window, an encoded command and repeated connections to the same address, and the story leans strongly one way. No single item is proof. Together they justify escalation.\n\n## The journal\n\n```text\nDate/time (UTC): 2026-04-12 07:58      Entry: 3\nWhat I did:      Searched proxy logs for 198.51.100.77, last 7 days\nWhat I found:    Only LAP-219, first seen 07:42:14 today\nWhat it means:   No other hosts seen contacting it through the proxy\nNot checked:     Direct connections that bypass the proxy\nNext:            Ask network team for firewall logs\n```\n\nKeep facts and interpretation on separate lines. \"Not checked\" is the most valuable field, because it stops the next analyst assuming that you covered it. Use UTC throughout and write as you go; notes reconstructed after lunch are fiction with timestamps.\n\n## Escalate well\n\nSay what you saw, what you did, what you need and by when. \"LAP-219 looks compromised: Word launched encoded PowerShell at 07:42 UTC, and it has contacted one external address twice. The laptop is still online. I need approval to isolate it now.\" That message can be acted on from a phone.\n\nAvoid \"hacked\" and avoid blaming the user. Be open about uncertainty. And do not start tidying up: deleting the document or rebooting the laptop may destroy evidence that the response team needs.",
+      "flashcards": [
+        {
+          "front": "Why is Word starting PowerShell suspicious?",
+          "back": "Office programs rarely need to launch a shell; it is a common sign of a malicious document."
+        },
+        {
+          "front": "What should \"Not checked\" record in a journal?",
+          "back": "Gaps in your investigation, so that nobody assumes they were covered."
+        },
+        {
+          "front": "Why use UTC in notes?",
+          "back": "It lets events from different systems and sites be ordered without confusion."
+        },
+        {
+          "front": "What belongs in an escalation message?",
+          "back": "What you saw, what you have done, what you need, and how urgent it is."
+        }
+      ],
+      "questions": [
+        {
+          "slug": "strongest-signal",
+          "type": "single",
+          "prompt": "Which single observation in an endpoint alert deserves the most attention?",
+          "options": [
+            {
+              "id": "a",
+              "text": "PowerShell was run by a member of the server team"
+            },
+            {
+              "id": "b",
+              "text": "A browser connected to an unfamiliar website"
+            },
+            {
+              "id": "c",
+              "text": "Excel started a command shell with encoded arguments"
+            },
+            {
+              "id": "d",
+              "text": "A laptop connected to the network at 07:00"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation": "An unusual parent and concealment together are hard to explain innocently. PowerShell in the hands of an administrator is routine, although the program's name attracts attention. New websites are visited constantly."
+        },
+        {
+          "slug": "first-action",
+          "type": "scenario",
+          "prompt": "You are a new analyst. A finance laptop shows the pattern above, and your playbook says that only the response lead can isolate machines. What do you do now?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Escalate with the facts and ask for approval to isolate"
+            },
+            {
+              "id": "b",
+              "text": "Ask the user to restart the laptop and run a scan"
+            },
+            {
+              "id": "c",
+              "text": "Keep investigating until you are certain"
+            },
+            {
+              "id": "d",
+              "text": "Isolate the laptop yourself, because time matters"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation": "Prompt, factual escalation respects the process and the urgency. Waiting for certainty is tempting for a newcomer who fears a false alarm, but gives the intruder time. A restart may destroy memory evidence."
+        },
+        {
+          "slug": "good-notes",
+          "type": "multi",
+          "prompt": "Which entries would help another analyst most?",
+          "options": [
+            {
+              "id": "a",
+              "text": "\"User clicked on something dodgy again\""
+            },
+            {
+              "id": "b",
+              "text": "\"Searched mail logs 1 to 7 April UTC; no other recipients\""
+            },
+            {
+              "id": "c",
+              "text": "\"Did not check mobile devices\""
+            },
+            {
+              "id": "d",
+              "text": "\"Everything looks fine now\""
+            }
+          ],
+          "answer": [
+            "b",
+            "c"
+          ],
+          "explanation": "Useful notes state scope, result and gaps. \"Looks fine\" is comforting, but says neither what was examined nor how. Remarks about the user add blame and no evidence."
+        }
+      ]
+    }
+  ]
+}

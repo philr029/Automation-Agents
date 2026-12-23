@@ -1,0 +1,360 @@
+{
+  "slug": "microsoft-sc-200",
+  "title": "SC-200 Study Companion",
+  "summary": "Hunt with KQL, build dependable Sentinel analytics rules and investigate incidents across Defender XDR.",
+  "domain": "Certification",
+  "level": "intermediate",
+  "order": 13,
+  "certification": "Exam SC-200: Microsoft Security Operations Analyst",
+  "disclaimer": "This is independent, original study material. It is not affiliated with, endorsed by or approved by Microsoft, and it contains no real exam questions. Objectives, versions and availability change, so check Microsoft's current published exam objectives before you book or plan your revision.",
+  "prerequisites": [
+    "soc-analysis",
+    "microsoft-entra-id"
+  ],
+  "lessons": [
+    {
+      "slug": "kql-for-signins",
+      "title": "KQL: from question to finding",
+      "minutes": 15,
+      "xp": 50,
+      "objectives": [
+        "Build a KQL query step by step",
+        "Read sign-in result codes correctly",
+        "Avoid the default join trap"
+      ],
+      "body": "## Password spray, one line at a time\n\nYou want source addresses that failed against many accounts and then succeeded.\n\n```kusto\nlet window = 1h;\nlet sprayers =\n    SigninLogs\n    | where TimeGenerated > ago(window)\n    | where ResultType in (\"50126\", \"50053\")\n    | summarize Accounts = dcount(UserPrincipalName), Tries = count()\n        by IPAddress\n    | where Accounts >= 15;\nSigninLogs\n| where TimeGenerated > ago(window)\n| where ResultType !in (\"50126\", \"50053\")\n| join kind=inner sprayers on IPAddress\n| project TimeGenerated, UserPrincipalName, IPAddress, ResultType,\n          AppDisplayName, Accounts\n```\n\nFilter on time first, then narrow, then summarise. That order reduces the data that later steps must handle.\n\n## The codes tell a story\n\n| ResultType | Meaning | Password correct? |\n|---|---|---|\n| 0 | Success | Yes |\n| 50126 | Wrong user name or password | No |\n| 50053 | Locked out, or blocked for a malicious address | Unknown |\n| 50074 / 50076 | MFA required | Yes |\n| 53003 | Blocked by Conditional Access | Yes |\n\nThis is the point that many queries miss. A failure with code 53003 looks like a win for the defender, but the first factor had already succeeded. That user's password is known to the attacker and must be changed. It is why the second half of the query looks for anything *other than* bad-password codes, instead of only `\"0\"`.\n\n`ResultType` is a string in `SigninLogs`, so quote your values.\n\n## Two traps\n\n**Join.** The default kind is `innerunique`, which keeps only one left-hand row for each key. If you expect every match, write `kind=inner`. Leaving it out raises no error; rows simply go missing.\n\n**Table.** `SigninLogs` holds interactive sign-ins only. A stolen token used by a background client appears in `AADNonInteractiveUserSignInLogs`. If a hunt for token abuse finds nothing, check that you searched the right table. Some columns there have different types, so `union` may need a conversion.\n\nUse `has` rather than `contains` for whole words, because it uses the term index and is far quicker. Use `contains` when you need part of a word.",
+      "flashcards": [
+        {
+          "front": "What is the default join kind in KQL?",
+          "back": "`innerunique`, which removes duplicate keys from the left side. Use `kind=inner` for every match."
+        },
+        {
+          "front": "What does sign-in code 53003 imply about the password?",
+          "back": "It was correct. Conditional Access blocked the sign-in after the first factor."
+        },
+        {
+          "front": "Which table holds background token-based user sign-ins?",
+          "back": "AADNonInteractiveUserSignInLogs"
+        },
+        {
+          "front": "has versus contains?",
+          "back": "`has` matches whole terms and uses the index. `contains` matches any substring and is slower."
+        }
+      ],
+      "questions": [
+        {
+          "slug": "missing-rows",
+          "type": "single",
+          "prompt": "A query uses `| join (OtherTable) on DeviceId`. The left side has six events for one device, but only one appears in the output. Why?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The two tables use different time zones"
+            },
+            {
+              "id": "b",
+              "text": "Results are limited to one row for each device"
+            },
+            {
+              "id": "c",
+              "text": "The default join removes duplicate keys on the left"
+            },
+            {
+              "id": "d",
+              "text": "The join kept only the latest event on purpose"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation": "`innerunique` keeps one left row per key. It is tempting to think that the row was chosen as the latest, but no such guarantee exists. State `kind=inner` when you need them all."
+        },
+        {
+          "slug": "ca-blocked",
+          "type": "scenario",
+          "prompt": "During a spray from `203.0.113.44`, 300 accounts returned 50126 and one returned 53003. A colleague says that nobody was compromised, because Conditional Access did its job. What is your view?",
+          "options": [
+            {
+              "id": "a",
+              "text": "That account's password is known and must be reset"
+            },
+            {
+              "id": "b",
+              "text": "Agree; a block means that the password was wrong"
+            },
+            {
+              "id": "c",
+              "text": "All 301 accounts were compromised"
+            },
+            {
+              "id": "d",
+              "text": "The 53003 entry is a logging fault"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation": "Conditional Access is enforced after the first factor, so the password was right. The block prevented access, which makes it natural to relax, but the credential may work elsewhere or under other conditions."
+        },
+        {
+          "slug": "kql-speed",
+          "type": "multi",
+          "prompt": "Which changes usually make a KQL query quicker?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Replace `summarize` with `project *`"
+            },
+            {
+              "id": "b",
+              "text": "Filter on time at the start"
+            },
+            {
+              "id": "c",
+              "text": "Use `has` in place of `contains` for whole words"
+            },
+            {
+              "id": "d",
+              "text": "Sort the full table before you filter it"
+            }
+          ],
+          "answer": [
+            "b",
+            "c"
+          ],
+          "explanation": "Early time filters and term-indexed operators reduce the work. Sorting first processes every row, although it makes the output look neat; sort at the end instead."
+        }
+      ]
+    },
+    {
+      "slug": "sentinel-rules",
+      "title": "Analytics rules that neither miss nor flood",
+      "minutes": 14,
+      "xp": 50,
+      "objectives": [
+        "Set frequency and lookback for late data",
+        "Map entities so that incidents correlate",
+        "Choose between automation rules and playbooks"
+      ],
+      "body": "## The gap between event and arrival\n\nA scheduled rule runs every *n* minutes and looks back over a period. Sentinel adds a built-in delay of five minutes to each scheduled run, which covers ordinary lag. Some sources are slower. With both settings at five minutes, an event at 10:04 that arrives at 10:20 is missed: the run covering 10:00 to 10:05 has already finished, and every later window starts after 10:04.\n\nExtend the lookback, and use ingestion time to prevent duplicates:\n\n```kusto\nlet frequency = 5m;\nAuditLogs\n| where TimeGenerated > ago(30m)               // tolerate late arrival\n| where ingestion_time() > ago(frequency)      // process each record once\n| where OperationName == \"Consent to application\"\n| extend Actor = tostring(InitiatedBy.user.userPrincipalName),\n         App   = tostring(TargetResources[0].displayName)\n| project TimeGenerated, Actor, App, CorrelationId\n```\n\nSet the rule's query period to at least 30 minutes, or the wider filter has no effect. Measure your actual delay before choosing the number:\n\n```kusto\nAuditLogs\n| where TimeGenerated > ago(1d)\n| extend Delay = ingestion_time() - TimeGenerated\n| summarize percentiles(Delay, 50, 95, 99)\n```\n\n## Entities are not decoration\n\nMap `Actor` to an Account entity. Without mapping, the incident is a row of text: nothing links it to other alerts for the same person, and response actions have no target. Add custom details for the fields an analyst always needs. (Microsoft now recommends Defender XDR *custom detections* for new rules; the same reasoning applies to those.)\n\n## Group with care\n\nCreating one alert per result suits rare, serious events. Grouping suits noisy ones. If you group everything over a day into one incident, a new victim at 16:00 may vanish inside a case that somebody triaged at 09:00.\n\n## Two kinds of automation\n\nAn **automation rule** performs simple steps on incidents: assign, tag, change severity, close or start a playbook. A **playbook** is a Logic Apps workflow for work that reaches other systems. Use the simplest one that does the job, and give a playbook's identity only the rights it needs. A playbook that can disable any account is itself a target. Put human approval in front of disruptive actions until the rule has earned trust.",
+      "flashcards": [
+        {
+          "front": "Why should lookback exceed frequency when logs arrive late?",
+          "back": "An event that arrives after one run may already be too old for the next run's window."
+        },
+        {
+          "front": "What does ingestion_time() return?",
+          "back": "When the record arrived in the workspace, as opposed to when the event happened."
+        },
+        {
+          "front": "What does entity mapping enable?",
+          "back": "Correlation between alerts, and response actions aimed at an account, host or address."
+        },
+        {
+          "front": "Automation rule versus playbook?",
+          "back": "Automation rules handle simple incident steps. Playbooks are Logic Apps workflows that can act on other systems."
+        }
+      ],
+      "questions": [
+        {
+          "slug": "late-logs",
+          "type": "single",
+          "prompt": "A scheduled rule runs every 5 minutes with a 5-minute lookback on `TimeGenerated`. One source always delivers its logs 20 minutes late. What happens to its events?",
+          "options": [
+            {
+              "id": "a",
+              "text": "They are detected, but about 20 minutes late"
+            },
+            {
+              "id": "b",
+              "text": "They are never detected"
+            },
+            {
+              "id": "c",
+              "text": "They are detected twice"
+            },
+            {
+              "id": "d",
+              "text": "They cause the rule to disable itself"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation": "The platform's five-minute delay is not enough here. When the record arrives, its event time is already outside every future window. \"Late but detected\" is the intuitive answer, but the window follows event time, not arrival. Duplicates would come from an overlapping lookback."
+        },
+        {
+          "slug": "hidden-victim",
+          "type": "scenario",
+          "prompt": "A phishing rule groups all alerts from 24 hours into one incident. At 09:00 an analyst handles one victim and leaves the incident open. At 15:30 a second person falls for it, and no one reacts. What is the best improvement?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Extend grouping to seven days, to reduce noise"
+            },
+            {
+              "id": "b",
+              "text": "Run the rule once a day so that all victims appear together"
+            },
+            {
+              "id": "c",
+              "text": "Group by account, so that each new victim creates an incident"
+            },
+            {
+              "id": "d",
+              "text": "Remove the account entity from the rule"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation": "Grouping by the entity that matters keeps repeated alerts for one person together and separates new victims. Longer grouping does reduce the queue, but makes this very failure more likely."
+        },
+        {
+          "slug": "safe-automation",
+          "type": "multi",
+          "prompt": "Which are sensible limits for a playbook that disables accounts?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Let it run with Global Administrator to avoid errors"
+            },
+            {
+              "id": "b",
+              "text": "Require approval until the rule has proved accurate"
+            },
+            {
+              "id": "c",
+              "text": "Give its identity only the permissions it needs"
+            },
+            {
+              "id": "d",
+              "text": "Exclude emergency access accounts"
+            }
+          ],
+          "answer": [
+            "b",
+            "c",
+            "d"
+          ],
+          "explanation": "Approval, exclusions and least privilege limit the harm from a false positive or a hijacked workflow. Broad rights do prevent permission errors, at the price of a very attractive target."
+        }
+      ]
+    },
+    {
+      "slug": "investigate-and-respond",
+      "title": "Investigating an incident across Defender XDR",
+      "minutes": 14,
+      "xp": 55,
+      "objectives": [
+        "Pivot from email to identity to device",
+        "Choose response actions in a sensible order",
+        "Turn a finding into a hunt and a detection"
+      ],
+      "body": "## Follow the evidence, not the alert list\n\nAn incident contains 14 alerts. Do not read them from top to bottom. Find the earliest event, then ask what it made possible. Here, a user opened an attachment, and a shell followed:\n\n```kusto\nDeviceProcessEvents\n| where Timestamp between (datetime(2026-05-06 08:00) .. datetime(2026-05-06 12:00))\n| where DeviceName == \"lap-311.corp.example.com\"\n| where InitiatingProcessFileName in~ (\"winword.exe\", \"excel.exe\", \"outlook.exe\")\n| where FileName in~ (\"powershell.exe\", \"cmd.exe\", \"wscript.exe\", \"mshta.exe\")\n| project Timestamp, AccountName, FileName, ProcessCommandLine,\n          InitiatingProcessCommandLine\n```\n\n`in~` ignores case, which matters because file names appear in every form. Next, pivot: which addresses did that process contact (`DeviceNetworkEvents`), who else received the attachment (`EmailAttachmentInfo`, by SHA256), and where did the account sign in afterwards?\n\n## Respond in the right order\n\n| Action | Effect | Note |\n|---|---|---|\n| Isolate device | Cuts the network, keeps the Defender connection | Memory is preserved |\n| Contain user / disable account | Stops use of the identity | Sessions may outlive it |\n| Collect investigation package | Gathers process, network and autorun data | Quick, and works during isolation |\n| Run antivirus scan | May remove files | Changes evidence, so not first |\n| Reimage | Returns to a known state | Only when evidence is safe |\n\nIsolate, collect, contain the identity, and then clean. If you restart first, you lose what was in memory. If you clean the laptop but leave the account alone, the attacker simply signs in from elsewhere.\n\nAutomatic attack disruption may already have contained a device or user. Check the Action center before you act, and before you undo what looks like a fault.\n\n## Do not stop at one machine\n\nSearch all devices for the same file hash, parent-child pair and destination. Choose the behaviour rather than the hash when you want to find variants. If the query is quiet over 30 days of normal activity, save it as a custom detection. Then every incident leaves you better prepared than you were before.\n\nClose with a classification and a short summary. \"True positive, malicious user activity\" is a label; the next analyst needs the reasoning.",
+      "flashcards": [
+        {
+          "front": "What does device isolation keep working?",
+          "back": "The connection to the Defender service, so that you can still investigate and respond."
+        },
+        {
+          "front": "What does `in~` do in KQL?",
+          "back": "It tests membership in a list without regard to case."
+        },
+        {
+          "front": "Why not run an antivirus scan first?",
+          "back": "It may remove or change files that you need as evidence."
+        },
+        {
+          "front": "How do you find other recipients of a malicious attachment?",
+          "back": "Search EmailAttachmentInfo by SHA256."
+        }
+      ],
+      "questions": [
+        {
+          "slug": "order-of-response",
+          "type": "single",
+          "prompt": "Malware is active on a laptop. Which action comes first?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Restart the laptop to stop the process"
+            },
+            {
+              "id": "b",
+              "text": "Reimage the laptop"
+            },
+            {
+              "id": "c",
+              "text": "Run a full antivirus scan"
+            },
+            {
+              "id": "d",
+              "text": "Isolate the device from the network"
+            }
+          ],
+          "answer": [
+            "d"
+          ],
+          "explanation": "Isolation stops spread and communication while preserving memory. A restart does stop the process, which is why it appeals, but destroys volatile evidence, and the malware may start again."
+        },
+        {
+          "slug": "clean-but-back",
+          "type": "scenario",
+          "prompt": "A laptop was isolated, cleaned and returned to its user. The next day, the same user's mailbox sends phishing messages from an unfamiliar country. What did the response overlook?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The laptop should have been isolated for longer"
+            },
+            {
+              "id": "b",
+              "text": "The attacker also held the user's credentials or session"
+            },
+            {
+              "id": "c",
+              "text": "The antivirus signatures were out of date"
+            },
+            {
+              "id": "d",
+              "text": "The mail filter should have blocked the unfamiliar country"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation": "The device was handled and the identity was not. Blaming the antivirus keeps attention on the laptop, but the new activity comes from another place. Reset credentials, revoke sessions and check inbox rules and consents."
+        },
+        {
+          "slug": "widen-hunt",
+          "type": "multi",
+          "prompt": "You have confirmed malicious behaviour on one device. Which searches help to establish the scope?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Connections from any device to the same destination"
+            },
+            {
+              "id": "b",
+              "text": "The same parent and child process pair on all devices"
+            },
+            {
+              "id": "c",
+              "text": "All alerts ever raised for the user's department"
+            },
+            {
+              "id": "d",
+              "text": "Other recipients of the same attachment"
+            }
+          ],
+          "answer": [
+            "a",
+            "b",
+            "d"
+          ],
+          "explanation": "The first three follow the attack's own traits. A department's full alert history is large and feels thorough, but is mostly unrelated and slows you down when time matters."
+        }
+      ]
+    }
+  ]
+}

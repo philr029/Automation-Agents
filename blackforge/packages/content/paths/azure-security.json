@@ -1,0 +1,358 @@
+{
+  "slug": "azure-security",
+  "title": "Azure Security",
+  "summary": "Secure Azure by understanding role scope, network paths and the logs that you must switch on yourself.",
+  "domain": "Cloud",
+  "level": "intermediate",
+  "order": 11,
+  "certification": null,
+  "disclaimer": null,
+  "prerequisites": [
+    "microsoft-entra-id",
+    "networking-fundamentals"
+  ],
+  "lessons": [
+    {
+      "slug": "rbac-and-scope",
+      "title": "Role-based access and scope",
+      "minutes": 13,
+      "xp": 45,
+      "objectives": [
+        "Predict access from role, scope and inheritance",
+        "Separate control plane from data plane rights",
+        "Replace secrets with managed identities"
+      ],
+      "body": "## Three parts to every assignment\n\nAn Azure role assignment is a principal, a role and a **scope**. Scopes nest: management group, subscription, resource group, resource. Assignments are inherited downwards and add up. You cannot remove an inherited right with a smaller role lower down, because Azure takes the sum of everything granted.\n\n```bash\naz role assignment list --assignee dev-team@example.com --all -o table\n\nPrincipal             Role         Scope\n--------------------  -----------  --------------------------------\ndev-team@example.com  Reader       /subscriptions/<sub-id>\ndev-team@example.com  Contributor  /subscriptions/<sub-id>/resourceGroups/rg-web-test\n```\n\nThis team can see the whole subscription, and change only the test group.\n\n## Control plane and data plane\n\nManaging a storage account is one thing; reading the blobs in it is another. **Contributor** has no data-plane permission to read blobs with an Entra identity. For that you grant **Storage Blob Data Reader**.\n\nNow the catch. Contributor *can* list the account's access keys, and a key opens all the data. So the separation is real only when shared key access is disabled:\n\n```bash\naz storage account update -n stpayrollprod -g rg-payroll \\\n  --allow-shared-key-access false\n```\n\nCheck first that no application still depends on a key. SAS tokens signed with an account key will stop working too.\n\n**Owner** and **User Access Administrator** can grant roles, including to themselves. Contributor cannot. When a pipeline needs to assign roles, use a condition that limits *which* roles it can give.\n\n## No secrets at all\n\nThe best secret is one that does not exist. Give a virtual machine or function app a managed identity, then assign that identity a narrow role. A **system-assigned** identity is deleted with its resource. A **user-assigned** identity can be shared by several resources and must be tidied up separately.\n\nThis moves the risk rather than removing it. Anyone who can run code on that machine can use its identity. An identity with Contributor on the subscription, attached to an internet-facing server, turns one web flaw into a subscription-wide problem. Scope it to the one vault or container it needs.",
+      "flashcards": [
+        {
+          "front": "What three parts make a role assignment?",
+          "back": "Principal, role and scope."
+        },
+        {
+          "front": "Can a Reader role on a resource group reduce inherited Contributor?",
+          "back": "No. Assignments are additive and inherited downwards."
+        },
+        {
+          "front": "Why can Contributor often reach blob data indirectly?",
+          "back": "It can list the account keys, unless shared key access is disabled."
+        },
+        {
+          "front": "System-assigned versus user-assigned identity?",
+          "back": "System-assigned lives and dies with its resource. User-assigned is separate and can be shared."
+        }
+      ],
+      "questions": [
+        {
+          "slug": "inherit-sum",
+          "type": "single",
+          "prompt": "A user is Contributor on a subscription. You assign Reader on one sensitive resource group to restrict her there. What is the effect?",
+          "options": [
+            {
+              "id": "a",
+              "text": "She can only read resources in that group"
+            },
+            {
+              "id": "b",
+              "text": "She loses access to that group entirely"
+            },
+            {
+              "id": "c",
+              "text": "The later assignment replaces the earlier one"
+            },
+            {
+              "id": "d",
+              "text": "None; she can still change resources in that group"
+            }
+          ],
+          "answer": [
+            "d"
+          ],
+          "explanation": "Rights add up, so Reader contributes nothing new. The notion that a more specific assignment wins comes from routing tables and file permissions. Grant Contributor at a narrower scope instead."
+        },
+        {
+          "slug": "key-bypass",
+          "type": "scenario",
+          "prompt": "An auditor asks you to prove that platform engineers, who are Contributors, cannot read payroll blobs. None of them has a blob data role. What is the honest answer?",
+          "options": [
+            {
+              "id": "a",
+              "text": "They cannot, because Contributor has no data-plane actions"
+            },
+            {
+              "id": "b",
+              "text": "They could, by listing the account keys; disabling shared key access closes this"
+            },
+            {
+              "id": "c",
+              "text": "They cannot, because blobs are encrypted at rest"
+            },
+            {
+              "id": "d",
+              "text": "They could, but only from inside the virtual network"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation": "The second answer is right about data actions and is why the gap is so often missed: listing keys is a control-plane action. Encryption at rest is transparent to anyone with a valid key."
+        },
+        {
+          "slug": "identity-choices",
+          "type": "multi",
+          "prompt": "Which practices reduce the damage if a web server is compromised?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Share one user-assigned identity across all environments"
+            },
+            {
+              "id": "b",
+              "text": "Remove stored connection strings in favour of the identity"
+            },
+            {
+              "id": "c",
+              "text": "Give the identity Contributor so that deployments never fail"
+            },
+            {
+              "id": "d",
+              "text": "Scope its managed identity to one Key Vault"
+            }
+          ],
+          "answer": [
+            "b",
+            "d"
+          ],
+          "explanation": "Narrow scope limits what a hijacked identity can do. Sharing one identity is convenient, but a flaw in test would then reach production."
+        }
+      ]
+    },
+    {
+      "slug": "network-controls",
+      "title": "Network security groups and private access",
+      "minutes": 14,
+      "xp": 45,
+      "objectives": [
+        "Evaluate NSG rules in the right order",
+        "Plan explicit outbound connectivity",
+        "Decide between service endpoints and private endpoints"
+      ],
+      "body": "## How an NSG decides\n\nRules are processed by priority, lowest number first, and the first match ends the search. An NSG can sit on the subnet, on the network interface, or both. When there are two, inbound traffic must be allowed by the subnet's NSG **and** the interface's.\n\n| Priority | Name | Source | Port | Action |\n|---|---|---|---|---|\n| 200 | Allow-Web | Internet | 443 | Allow |\n| 300 | Allow-Admin | 10.4.0.0/24 | 22 | Allow |\n| 65000 | AllowVnetInBound | VirtualNetwork | Any | Allow |\n| 65500 | DenyAllInBound | Any | Any | Deny |\n\nThe rule at 65000 is built in and surprises people. By default, every machine in the virtual network can reach every other on all ports, and the `VirtualNetwork` tag includes peered networks and connected on-premises ranges. To segment tiers, add your own deny rule above it.\n\nNSGs are stateful, so replies need no rule. A new deny rule may not end connections that are already open, so do not judge it by an old session. Ask Azure rather than guessing:\n\n```bash\naz network watcher test-ip-flow -g rg-web --vm vm-web-01 \\\n  --direction Inbound --protocol TCP \\\n  --local 10.4.1.10:22 --remote 203.0.113.50:50000\n```\n\nThe output names the rule that decided.\n\n## Outbound access is changing\n\nAzure used to give virtual machines an unannounced public address for outbound traffic. With newer API versions, subnets in new virtual networks are private by default, so you must supply an explicit route out, such as a NAT gateway or a firewall. Existing networks are not changed automatically. If a new machine cannot download updates while an old one can, check this first.\n\n## Reaching platform services privately\n\nA **service endpoint** keeps the service's public address but identifies your subnet to its firewall. A **private endpoint** places the service on a private address in your network. It works from on-premises, and it points to one specific resource, which limits data theft to somebody else's account.\n\nPrivate endpoints depend on DNS. If the name still resolves to a public address, the private DNS zone is missing or is not linked to your network. Creating an endpoint does not close the public door either: disable public network access separately.",
+      "flashcards": [
+        {
+          "front": "In which order are NSG rules evaluated?",
+          "back": "Lowest priority number first, stopping at the first match."
+        },
+        {
+          "front": "What does the VirtualNetwork tag include?",
+          "back": "The virtual network, peered networks and connected on-premises address ranges."
+        },
+        {
+          "front": "Service endpoint versus private endpoint?",
+          "back": "A service endpoint keeps the public address but identifies your subnet. A private endpoint gives the resource a private address in your network."
+        },
+        {
+          "front": "Does creating a private endpoint block public access?",
+          "back": "No. You must disable public network access separately."
+        }
+      ],
+      "questions": [
+        {
+          "slug": "default-rule",
+          "type": "single",
+          "prompt": "You add no rules to a new NSG and attach it to a database subnet. Can a web server in another subnet of the same virtual network reach the database port?",
+          "options": [
+            {
+              "id": "a",
+              "text": "No, because an empty NSG denies everything"
+            },
+            {
+              "id": "b",
+              "text": "No, because subnets are isolated from each other by default"
+            },
+            {
+              "id": "c",
+              "text": "Yes, the default rules allow traffic within the virtual network"
+            },
+            {
+              "id": "d",
+              "text": "Yes, but only if the two subnets are peered"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation": "AllowVnetInBound permits it. \"Default deny\" applies to traffic from the internet, which leads people to believe that internal traffic is covered. Peering joins virtual networks, not subnets."
+        },
+        {
+          "slug": "private-dns",
+          "type": "scenario",
+          "prompt": "You create a private endpoint for a storage account. From a virtual machine in the network, the account's name still resolves to a public address. What do you check?",
+          "options": [
+            {
+              "id": "a",
+              "text": "That the NSG allows outbound traffic on port 443"
+            },
+            {
+              "id": "b",
+              "text": "That the storage account uses the premium tier"
+            },
+            {
+              "id": "c",
+              "text": "That the machine has a public IP address"
+            },
+            {
+              "id": "d",
+              "text": "That the private DNS zone exists and is linked to the network"
+            }
+          ],
+          "answer": [
+            "d"
+          ],
+          "explanation": "Resolution to a public address is a DNS problem. The NSG is a natural suspect for connection trouble, but no security rule changes what a name resolves to."
+        },
+        {
+          "slug": "outbound-explicit",
+          "type": "multi",
+          "prompt": "A new virtual machine in a private subnet has no internet access. Which are valid explicit ways to provide it?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Add an inbound NSG rule that allows the internet"
+            },
+            {
+              "id": "b",
+              "text": "Wait for Azure to assign a default outbound address"
+            },
+            {
+              "id": "c",
+              "text": "Route traffic through a firewall that performs outbound NAT"
+            },
+            {
+              "id": "d",
+              "text": "Associate a NAT gateway with the subnet"
+            }
+          ],
+          "answer": [
+            "c",
+            "d"
+          ],
+          "explanation": "Private subnets need an explicit outbound method. An inbound rule would increase exposure and do nothing for connections that start inside. Default outbound addresses are not provided in private subnets."
+        }
+      ]
+    },
+    {
+      "slug": "logging-and-posture",
+      "title": "Logs, posture and the first hour of an incident",
+      "minutes": 13,
+      "xp": 50,
+      "objectives": [
+        "Enable the logs that are off by default",
+        "Use Defender for Cloud recommendations sensibly",
+        "Investigate a suspicious role assignment"
+      ],
+      "body": "## What you have, and what you only think you have\n\n| Log | Records | On by default? |\n|---|---|---|\n| Activity log | Control plane: created, deleted, role assigned | Yes, kept for 90 days |\n| Resource logs | Data plane: blob read, secret retrieved | **No** |\n| Entra sign-in logs | Who signed in, and from where | Yes, for a limited period |\n\nIf someone reads every secret in a Key Vault and you never made a diagnostic setting, nothing you hold will show it. Turn these on before you need them, and enforce it with Azure Policy so that new resources are covered:\n\n```bash\naz monitor diagnostic-settings create --name to-law \\\n  --resource \"$VAULT_ID\" --workspace \"$LAW_ID\" \\\n  --logs '[{\"categoryGroup\":\"audit\",\"enabled\":true}]'\n```\n\nNot everything deserves collection. Verbose logs cost money every day. Start with identity, Key Vault, firewalls and public-facing storage.\n\n## A suspicious role assignment\n\nAn alert says that a new Owner was added at 02:14.\n\n```kusto\nAzureActivity\n| where TimeGenerated > ago(1d)\n| where OperationNameValue =~ \"Microsoft.Authorization/roleAssignments/write\"\n| where ActivityStatusValue == \"Success\"\n| project TimeGenerated, Caller, CallerIpAddress, ResourceGroup, CorrelationId\n```\n\nTake the caller and look at their sign-ins just before that time. Then search for everything else the caller did *afterwards*: new virtual machines, changed diagnostic settings, new credentials on applications. An attacker who gains Owner often adds a second route in, so removing the first assignment alone is not enough. If diagnostic settings were deleted, treat that as a strong signal. Few innocent changes begin by turning off the lights.\n\n## Posture without chasing points\n\nDefender for Cloud lists recommendations. Sort them by exposure and value, not by how many points each adds. Public management ports on production come before a missing tag on a test resource. When a recommendation does not apply, create an **exemption** with a reason and an expiry date. Ignoring it leaves the next person to investigate it again.\n\nPrefer prevention to repair. A policy that *denies* public storage accounts removes a whole class of finding. Begin with the audit effect, review what would have been blocked, and then switch to deny.",
+      "flashcards": [
+        {
+          "front": "Are Azure resource logs collected automatically?",
+          "back": "No. You must create a diagnostic setting that sends them somewhere."
+        },
+        {
+          "front": "How long is the platform activity log kept by default?",
+          "back": "90 days. Export it to keep it longer."
+        },
+        {
+          "front": "Which operation records a new role assignment?",
+          "back": "Microsoft.Authorization/roleAssignments/write"
+        },
+        {
+          "front": "Why start an Azure Policy with the audit effect?",
+          "back": "To see what a deny effect would have blocked before you enforce it."
+        }
+      ],
+      "questions": [
+        {
+          "slug": "vault-reads",
+          "type": "single",
+          "prompt": "You need to know who read a Key Vault secret last Tuesday. No diagnostic setting was ever configured. What can you find?",
+          "options": [
+            {
+              "id": "a",
+              "text": "No record of individual secret reads"
+            },
+            {
+              "id": "b",
+              "text": "The full list, in the activity log"
+            },
+            {
+              "id": "c",
+              "text": "The full list, in Defender for Cloud"
+            },
+            {
+              "id": "d",
+              "text": "The names only, in the vault's access policy"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation": "Secret reads are data-plane events and are lost without a diagnostic setting. The activity log is the tempting answer, but it covers management operations such as creating the vault."
+        },
+        {
+          "slug": "owner-added",
+          "type": "scenario",
+          "prompt": "You confirm that a stolen account made an unknown user Owner of a subscription. You remove that assignment. What must you do before you close the incident?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Raise the subscription's secure score"
+            },
+            {
+              "id": "b",
+              "text": "Move the subscription to a new tenant"
+            },
+            {
+              "id": "c",
+              "text": "Search for other changes made with either identity"
+            },
+            {
+              "id": "d",
+              "text": "Delete the activity log to protect privacy"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation": "Attackers commonly leave a second foothold, such as an application credential or a new machine. Removing the visible change feels complete, and that is what makes this mistake common. The original account must be contained as well."
+        },
+        {
+          "slug": "log-priority",
+          "type": "multi",
+          "prompt": "With a limited logging budget, which sources should come first?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Debug output from a development web app"
+            },
+            {
+              "id": "b",
+              "text": "Entra sign-in and audit logs"
+            },
+            {
+              "id": "c",
+              "text": "Key Vault audit logs"
+            },
+            {
+              "id": "d",
+              "text": "Verbose performance metrics from test machines"
+            }
+          ],
+          "answer": [
+            "b",
+            "c"
+          ],
+          "explanation": "Identity and secrets are where serious incidents show themselves. Debug output is plentiful and looks informative, but costs more and answers few security questions."
+        }
+      ]
+    }
+  ]
+}

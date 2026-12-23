@@ -1,0 +1,360 @@
+{
+  "slug": "powershell-administration",
+  "title": "PowerShell Administration",
+  "summary": "Use the PowerShell pipeline, remoting and error handling to administer at scale without causing incidents at scale.",
+  "domain": "Administration",
+  "level": "intermediate",
+  "order": 5,
+  "certification": null,
+  "disclaimer": null,
+  "prerequisites": [
+    "windows-administration"
+  ],
+  "lessons": [
+    {
+      "slug": "objects-and-pipeline",
+      "title": "Objects, the pipeline and filtering early",
+      "minutes": 13,
+      "xp": 40,
+      "objectives": [
+        "Explore unfamiliar output with Get-Member",
+        "Filter at the source rather than the end",
+        "Avoid destroying objects with formatting commands"
+      ],
+      "body": "## Objects, not text\n\nPowerShell passes objects along the pipeline. What you see on screen is only a default view, and useful properties are often hidden. Ask for them:\n\n```powershell\nGet-Service Spooler | Get-Member -MemberType Property\nGet-Service Spooler | Select-Object *\n```\n\nThis explains a common puzzle. A column heading may differ from the property name behind it. `Get-Process` shows `CPU(s)`, but the property is `CPU`; filtering on the heading finds nothing and raises no error. When a filter returns nothing, check the property name before you doubt the data.\n\n## Filter left, format right\n\n```powershell\n# Slow: fetches every user, then discards most of them\nGet-ADUser -Filter * -Properties LastLogonDate |\n  Where-Object { $_.LastLogonDate -lt (Get-Date).AddDays(-90) }\n\n# Better: the domain controller does the work\n$cutoff = (Get-Date).AddDays(-90)\nGet-ADUser -Filter 'Enabled -eq $true -and LastLogonDate -lt $cutoff' `\n  -Properties LastLogonDate |\n  Select-Object SamAccountName, LastLogonDate |\n  Export-Csv .\\stale.csv -NoTypeInformation\n```\n\nThere is a trap in the data too. `LastLogonDate` comes from an attribute that is replicated only occasionally, so it can be up to about two weeks behind. It is fine for a 90-day review and useless for \"did she sign in yesterday?\". Accounts that have never signed in have no value at all, so handle them separately rather than assuming the filter catches them.\n\n`Format-Table` and `Format-List` turn objects into display instructions. Use them last and only for the screen. Piping `Format-Table` to `Export-Csv` produces a file full of formatting data with columns such as `ClassId2e4f51ef`. Everyone does this once.\n\n## Comparisons that surprise\n\n`-eq` ignores case; use `-ceq` when case matters. When the left side is a collection, `-eq` *filters* instead of returning true or false. So put `$null` on the left:\n\n```powershell\nif ($null -eq $results) { 'nothing found' }\n```\n\n`$results -eq $null` can return an empty collection and give a misleading answer.",
+      "flashcards": [
+        {
+          "front": "What does Get-Member show?",
+          "back": "The type, properties and methods of the objects in the pipeline."
+        },
+        {
+          "front": "Why not pipe Format-Table to Export-Csv?",
+          "back": "Format cmdlets output display instructions, not the original objects."
+        },
+        {
+          "front": "Why write $null -eq $x?",
+          "back": "If $x is a collection, `$x -eq $null` filters it instead of returning a Boolean."
+        },
+        {
+          "front": "How current is LastLogonDate in Active Directory?",
+          "back": "Approximate: it replicates infrequently and may lag by up to about two weeks."
+        }
+      ],
+      "questions": [
+        {
+          "slug": "bad-csv",
+          "type": "single",
+          "prompt": "A CSV export contains columns such as `ClassId2e4f51ef` and no user data. What caused this?",
+          "options": [
+            {
+              "id": "a",
+              "text": "`-NoTypeInformation` was missing from the command"
+            },
+            {
+              "id": "b",
+              "text": "The file was opened with the wrong encoding"
+            },
+            {
+              "id": "c",
+              "text": "Output went through `Format-Table` before `Export-Csv`"
+            },
+            {
+              "id": "d",
+              "text": "The account lacked permission to read the properties"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation": "Formatting cmdlets replace objects with layout records. Leaving out `-NoTypeInformation` merely adds a type line at the top in older versions. An encoding problem would garble characters, not invent columns."
+        },
+        {
+          "slug": "empty-filter",
+          "type": "scenario",
+          "prompt": "`Get-Process | Where-Object { $_.'CPU(s)' -gt 100 }` returns nothing, although the default display clearly shows busy processes. What is going on?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The real property is named `CPU`"
+            },
+            {
+              "id": "b",
+              "text": "The command must run elevated to read CPU time"
+            },
+            {
+              "id": "c",
+              "text": "Where-Object cannot compare numbers"
+            },
+            {
+              "id": "d",
+              "text": "The processes finished before the filter ran"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation": "`CPU(s)` is only a display heading, and a missing property evaluates to null without an error. Elevation is a tempting theory, since some process details need it, but the values were already on your screen."
+        },
+        {
+          "slug": "efficient-ad",
+          "type": "multi",
+          "prompt": "Which changes speed up a script that queries a large directory?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Request only the extra properties you need"
+            },
+            {
+              "id": "b",
+              "text": "Limit the search with `-SearchBase`"
+            },
+            {
+              "id": "c",
+              "text": "Pipe the results through Format-Table first"
+            },
+            {
+              "id": "d",
+              "text": "Use the `-Filter` parameter instead of Where-Object"
+            }
+          ],
+          "answer": [
+            "a",
+            "b",
+            "d"
+          ],
+          "explanation": "The first three reduce what the domain controller sends. Formatting early does not reduce the query at all, and it ruins the objects for later commands."
+        }
+      ]
+    },
+    {
+      "slug": "errors-and-safety",
+      "title": "Error handling and scripts that cannot run away",
+      "minutes": 13,
+      "xp": 45,
+      "objectives": [
+        "Distinguish terminating and non-terminating errors",
+        "Support -WhatIf in your own functions",
+        "Check native command failures explicitly"
+      ],
+      "body": "## Why catch did not catch\n\nMost cmdlets write *non-terminating* errors: they report a problem and continue. A `try` block does not react to those unless you ask it to.\n\n```powershell\nfunction Disable-StaleAccount {\n    [CmdletBinding(SupportsShouldProcess, ConfirmImpact = 'High')]\n    param(\n        [Parameter(Mandatory, ValueFromPipeline)]\n        [string]$Identity\n    )\n    process {\n        try {\n            $u = Get-ADUser $Identity -Properties Description -ErrorAction Stop\n            if ($PSCmdlet.ShouldProcess($u.SamAccountName, 'Disable account')) {\n                Disable-ADAccount $u -ErrorAction Stop\n                [pscustomobject]@{ User = $u.SamAccountName; Result = 'Disabled' }\n            }\n        }\n        catch {\n            [pscustomobject]@{ User = $Identity; Result = \"$($_.Exception.Message)\" }\n        }\n    }\n}\n\nImport-Csv .\\stale.csv | ForEach-Object SamAccountName |\n  Disable-StaleAccount -WhatIf\n```\n\n`-ErrorAction Stop` makes the error terminating, so `catch` runs. `SupportsShouldProcess` gives you `-WhatIf` and `-Confirm`, but only where you call `ShouldProcess`. Declaring support without calling it means `-WhatIf` may pass straight over your changes. Test this rather than trusting it.\n\nEach input yields one result object. After a run over 800 accounts you can export the results and see exactly which 11 failed.\n\n## Native programs are different\n\n`robocopy`, `icacls` and other executables do not raise PowerShell errors on failure. By default you must check `$LASTEXITCODE`:\n\n```powershell\nrobocopy D:\\Data E:\\Data /E /R:2 /W:5\nif ($LASTEXITCODE -ge 8) { throw \"robocopy failed: $LASTEXITCODE\" }\n```\n\nRobocopy returns values below 8 for various kinds of success, so treating every non-zero code as failure is wrong too.\n\n## Guard against an empty variable\n\nThe worst scripts fail like this: a lookup returns nothing, and the next line runs `Remove-Item \"$path\\*\" -Recurse`. With `$path` empty, that targets the root of the current drive. Start with `Set-StrictMode -Version Latest`, use `[ValidateNotNullOrEmpty()]` on parameters, and refuse to proceed when a count looks implausible. If you expected about 40 accounts and have 4,000, stop.",
+      "flashcards": [
+        {
+          "front": "Why might try/catch ignore a cmdlet error?",
+          "back": "The error is non-terminating. Add `-ErrorAction Stop`."
+        },
+        {
+          "front": "What does SupportsShouldProcess provide?",
+          "back": "The -WhatIf and -Confirm parameters, effective only where you call ShouldProcess."
+        },
+        {
+          "front": "How do you detect failure of a native program?",
+          "back": "Check `$LASTEXITCODE` against that program's documented codes."
+        },
+        {
+          "front": "From which exit code does robocopy report failure?",
+          "back": "8 and above. Lower values indicate success or differences."
+        }
+      ],
+      "questions": [
+        {
+          "slug": "catch-miss",
+          "type": "single",
+          "prompt": "A script runs several cmdlets inside `try`. One of them prints an error in red, but `catch` never runs. What is the usual fix?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Add a `finally` block after `catch`"
+            },
+            {
+              "id": "b",
+              "text": "Add `-ErrorAction Stop` to that cmdlet"
+            },
+            {
+              "id": "c",
+              "text": "Set `$ErrorActionPreference = 'SilentlyContinue'`"
+            },
+            {
+              "id": "d",
+              "text": "Run the script in an elevated session"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation": "Non-terminating errors must be made terminating before catch sees them. SilentlyContinue removes the red text, which feels like progress, but conceals the failure altogether. A finally block runs regardless and handles nothing."
+        },
+        {
+          "slug": "whatif-lie",
+          "type": "scenario",
+          "prompt": "You run a colleague's cleanup function with `-WhatIf`. It prints no \"What if\" messages, and files are deleted by a .NET call inside it. The function declares `SupportsShouldProcess`. What went wrong?",
+          "options": [
+            {
+              "id": "a",
+              "text": "`-WhatIf` works only when the session is elevated"
+            },
+            {
+              "id": "b",
+              "text": "`-WhatIf` must be placed before the other parameters"
+            },
+            {
+              "id": "c",
+              "text": "The deletion is not wrapped in a `ShouldProcess` check"
+            },
+            {
+              "id": "d",
+              "text": "The execution policy ignored the parameter"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation": "Declaring support only adds the parameter. Many cmdlets inherit the preference, but a direct .NET method knows nothing about it, so the author must test ShouldProcess. The position of a named parameter does not matter."
+        },
+        {
+          "slug": "runaway-guards",
+          "type": "multi",
+          "prompt": "Which measures reduce the harm that a faulty bulk script can do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Reject empty parameters with validation attributes"
+            },
+            {
+              "id": "b",
+              "text": "Stop if the number of targets is implausibly high"
+            },
+            {
+              "id": "c",
+              "text": "Suppress errors so that the run always completes"
+            },
+            {
+              "id": "d",
+              "text": "Record a result object for each item"
+            }
+          ],
+          "answer": [
+            "a",
+            "b",
+            "d"
+          ],
+          "explanation": "Limits and validation prevent damage, and per-item results make recovery possible. A script that always completes sounds reliable, but suppressing errors only means you learn about them from users."
+        }
+      ]
+    },
+    {
+      "slug": "remoting-and-logging",
+      "title": "Remoting, least privilege and logging",
+      "minutes": 13,
+      "xp": 50,
+      "objectives": [
+        "Run commands on many machines and read the results",
+        "Explain the second-hop problem",
+        "Use script block logging and understand execution policy"
+      ],
+      "body": "## One to many\n\n```powershell\n$servers = Get-Content .\\servers.txt\n$r = Invoke-Command -ComputerName $servers -ThrottleLimit 20 -ScriptBlock {\n    [pscustomobject]@{\n        LastBoot = (Get-CimInstance Win32_OperatingSystem).LastBootUpTime\n        FreeGB   = [math]::Round((Get-PSDrive C).Free / 1GB, 1)\n    }\n} -ErrorAction SilentlyContinue -ErrorVariable failed\n$r | Sort-Object FreeGB | Select-Object PSComputerName, LastBoot, FreeGB\n$failed | ForEach-Object { $_.TargetObject }\n```\n\nEach result carries `PSComputerName`. The final line lists machines that did not answer. Without it, a report on 200 servers quietly becomes a report on 187.\n\nLocal variables do not exist in the remote block. Use `$using:name` to pass them. Returned objects are copies without working methods, so call methods *inside* the script block.\n\n## The second hop\n\nYou connect from A to B, and from there try to open a share on C. Access is denied, although your account has permission. With ordinary Kerberos remoting, B holds no credentials that it can pass on. That is a protection: a compromised B cannot reuse your identity. Avoid CredSSP as a fix, because it delivers your credentials to B. Copy the file from A instead, or configure resource-based constrained delegation.\n\n## Give out tasks, not admin rights\n\nJust Enough Administration publishes an endpoint that offers only chosen commands and runs them under a virtual account. A help desk can restart the print spooler without being administrators of the server.\n\n## Execution policy is not a barrier\n\n`Set-ExecutionPolicy` prevents accidents. Anyone can bypass it with a command-line parameter, so do not list it as a security control. Application control, with PowerShell in constrained language mode, is the real boundary.\n\nWhat you do need is visibility. Turn on script block logging by Group Policy. PowerShell then records code as it runs, after most obfuscation has been unwrapped:\n\n```text\nLog: Microsoft-Windows-PowerShell/Operational\nEvent ID: 4104   Creating Scriptblock text (1 of 1):\nGet-ADGroupMember 'Domain Admins' | Select-Object Name\n```\n\nThese logs may capture passwords that people typed in scripts, so restrict who can read them.",
+      "flashcards": [
+        {
+          "front": "How do you use a local variable in a remote script block?",
+          "back": "Prefix it with `$using:`, for example `$using:cutoff`."
+        },
+        {
+          "front": "What is the second-hop problem?",
+          "back": "A remote session cannot pass your credentials on to a third machine by default."
+        },
+        {
+          "front": "Is execution policy a security boundary?",
+          "back": "No. It prevents accidents and is trivially bypassed."
+        },
+        {
+          "front": "Which event records script block text?",
+          "back": "Event 4104 in Microsoft-Windows-PowerShell/Operational."
+        }
+      ],
+      "questions": [
+        {
+          "slug": "missing-servers",
+          "type": "single",
+          "prompt": "Your remoting report covers 187 of 200 servers and showed no errors, because you set `-ErrorAction SilentlyContinue`. What should you add?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A higher `-ThrottleLimit`, so that all servers are reached"
+            },
+            {
+              "id": "b",
+              "text": "`Format-Table -AutoSize`, so that no rows are hidden"
+            },
+            {
+              "id": "c",
+              "text": "`Set-ExecutionPolicy Bypass` on every server"
+            },
+            {
+              "id": "d",
+              "text": "`-ErrorVariable`, and then list the failed targets"
+            }
+          ],
+          "answer": [
+            "d"
+          ],
+          "explanation": "ErrorVariable collects failures even when they are not displayed. A higher throttle runs more sessions at once, but all targets are attempted at any setting. Formatting affects only how rows appear."
+        },
+        {
+          "slug": "second-hop",
+          "type": "scenario",
+          "prompt": "From your workstation you use `Invoke-Command` on SRV-B to copy an installer from a share on SRV-C. You get \"Access is denied\", though you can open the share from your workstation. What is the most sensible approach?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Enable CredSSP on all servers"
+            },
+            {
+              "id": "b",
+              "text": "Copy the file to SRV-B from your workstation"
+            },
+            {
+              "id": "c",
+              "text": "Give Everyone read access to the share"
+            },
+            {
+              "id": "d",
+              "text": "Add your account to Domain Admins"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation": "This is the second-hop restriction, so avoid the hop. CredSSP does make the command work, which is why it is widely suggested, but it places your credentials on SRV-B. More rights would not help, since the identity never reaches SRV-C."
+        },
+        {
+          "slug": "real-controls",
+          "type": "multi",
+          "prompt": "Which of these offer genuine security value for PowerShell?",
+          "options": [
+            {
+              "id": "a",
+              "text": "An AllSigned execution policy on its own"
+            },
+            {
+              "id": "b",
+              "text": "JEA endpoints for delegated tasks"
+            },
+            {
+              "id": "c",
+              "text": "Script block logging sent to a central system"
+            },
+            {
+              "id": "d",
+              "text": "Application control that enforces constrained language mode"
+            }
+          ],
+          "answer": [
+            "b",
+            "c",
+            "d"
+          ],
+          "explanation": "Logging, application control and JEA all limit or reveal misuse. AllSigned sounds strict, but `-ExecutionPolicy Bypass`, or simply pasting the code, avoids it. It is useful for consistency, not as a barrier."
+        }
+      ]
+    }
+  ]
+}

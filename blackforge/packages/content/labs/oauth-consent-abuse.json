@@ -1,0 +1,496 @@
+{
+  "slug": "oauth-consent-abuse",
+  "title": "OAuth consent abuse",
+  "summary": "Investigate an app that kept reading a mailbox after the user's password had been reset.",
+  "topic": "Identity",
+  "level": "advanced",
+  "minutes": 45,
+  "xp": 230,
+  "order": 13,
+  "scenario": "On 12 August 2026 a designer at **Thornbury Studio** reported an email called \"Shared drawing needs review\". The helpdesk reset one colleague's password and closed the ticket. An administrator later noticed that something was still reading that colleague's mail.\n\nYou have directory audit events, API activity by application, the app's registration details and the approved app list. Two other apps in the logs are part of normal business.\n\nAll times are UTC. The tenant, people and apps are synthetic.",
+  "objectives": [
+    "Explain how delegated consent gives an app access",
+    "Judge an app by publisher, age, permissions and behaviour together",
+    "Explain why resetting a password is not enough",
+    "Separate what was permitted from what was used"
+  ],
+  "evidence": [
+    {
+      "id": "audit",
+      "title": "Directory audit events",
+      "kind": "table",
+      "columns": [
+        "#",
+        "Time (UTC)",
+        "Activity",
+        "User",
+        "Application",
+        "Detail"
+      ],
+      "rows": [
+        [
+          "1",
+          "2026-08-12 08:05:14",
+          "Consent to application",
+          "r.ingham",
+          "TimeTally",
+          "User consent: User.Read"
+        ],
+        [
+          "2",
+          "2026-08-12 08:31:20",
+          "Sign-in",
+          "l.fenwick",
+          "Outlook",
+          "Success, office"
+        ],
+        [
+          "3",
+          "2026-08-12 08:58:02",
+          "Consent to application",
+          "l.fenwick",
+          "PaperTrail Viewer",
+          "User consent: User.Read, Mail.Read, Contacts.Read, Files.Read.All, offline_access"
+        ],
+        [
+          "4",
+          "2026-08-12 09:02:40",
+          "Consent to application",
+          "s.adair",
+          "PaperTrail Viewer",
+          "User consent: User.Read, Mail.Read, Contacts.Read, Files.Read.All, offline_access"
+        ],
+        [
+          "5",
+          "2026-08-12 09:04:11",
+          "Consent prompt",
+          "m.holt",
+          "PaperTrail Viewer",
+          "Cancelled by user"
+        ],
+        [
+          "6",
+          "2026-08-12 09:15:00",
+          "Sign-in",
+          "admin.quince",
+          "Admin portal",
+          "Success, office, MFA"
+        ],
+        [
+          "7",
+          "2026-08-12 09:18:26",
+          "Consent to application",
+          "admin.quince",
+          "Calendar Bridge",
+          "Admin consent: Calendars.Read, User.Read"
+        ],
+        [
+          "8",
+          "2026-08-12 09:50:33",
+          "User report",
+          "m.holt",
+          "-",
+          "Reported email 'Shared drawing needs review'"
+        ],
+        [
+          "9",
+          "2026-08-12 10:05:12",
+          "Password reset",
+          "l.fenwick",
+          "-",
+          "By helpdesk"
+        ],
+        [
+          "10",
+          "2026-08-12 10:06:48",
+          "Sign-in",
+          "l.fenwick",
+          "Outlook",
+          "Success, office, new password, MFA"
+        ],
+        [
+          "11",
+          "2026-08-12 11:20:05",
+          "Disable service principal",
+          "admin.quince",
+          "PaperTrail Viewer",
+          "Sign-in disabled"
+        ],
+        [
+          "12",
+          "2026-08-12 11:21:30",
+          "Remove delegated grant",
+          "admin.quince",
+          "PaperTrail Viewer",
+          "l.fenwick, s.adair"
+        ],
+        [
+          "13",
+          "2026-08-12 11:40:00",
+          "Update consent policy",
+          "admin.quince",
+          "-",
+          "User consent: verified publishers, low-risk permissions only"
+        ]
+      ]
+    },
+    {
+      "id": "api",
+      "title": "API activity by application",
+      "kind": "table",
+      "columns": [
+        "#",
+        "Time (UTC)",
+        "Application",
+        "On behalf of",
+        "Source IP",
+        "Request",
+        "Count",
+        "Result"
+      ],
+      "rows": [
+        [
+          "1",
+          "2026-08-12 08:05:20",
+          "TimeTally",
+          "r.ingham",
+          "192.0.2.155",
+          "Read profile",
+          "1",
+          "200"
+        ],
+        [
+          "2",
+          "2026-08-12 08:58:09",
+          "PaperTrail Viewer",
+          "l.fenwick",
+          "203.0.113.145",
+          "Read profile",
+          "1",
+          "200"
+        ],
+        [
+          "3",
+          "2026-08-12 08:58:31",
+          "PaperTrail Viewer",
+          "l.fenwick",
+          "203.0.113.145",
+          "List messages",
+          "12",
+          "200"
+        ],
+        [
+          "4",
+          "2026-08-12 08:59:47",
+          "PaperTrail Viewer",
+          "l.fenwick",
+          "203.0.113.145",
+          "Read message",
+          "96",
+          "200"
+        ],
+        [
+          "5",
+          "2026-08-12 09:10:02",
+          "Calendar Bridge",
+          "t.moss",
+          "192.0.2.180",
+          "Read calendar",
+          "0",
+          "403 not consented"
+        ],
+        [
+          "6",
+          "2026-08-12 09:19:00",
+          "Calendar Bridge",
+          "t.moss",
+          "192.0.2.180",
+          "Read calendar",
+          "14",
+          "200"
+        ],
+        [
+          "7",
+          "2026-08-12 09:36:15",
+          "PaperTrail Viewer",
+          "l.fenwick",
+          "203.0.113.145",
+          "Read message",
+          "74",
+          "200"
+        ],
+        [
+          "8",
+          "2026-08-12 09:37:20",
+          "PaperTrail Viewer",
+          "l.fenwick",
+          "203.0.113.145",
+          "List contacts",
+          "3",
+          "200"
+        ],
+        [
+          "9",
+          "2026-08-12 10:15:00",
+          "TimeTally",
+          "r.ingham",
+          "192.0.2.155",
+          "Read profile",
+          "1",
+          "200"
+        ],
+        [
+          "10",
+          "2026-08-12 10:48:27",
+          "PaperTrail Viewer",
+          "l.fenwick",
+          "203.0.113.145",
+          "Read message",
+          "44",
+          "200"
+        ],
+        [
+          "11",
+          "2026-08-12 11:00:00",
+          "Calendar Bridge",
+          "t.moss",
+          "192.0.2.180",
+          "Read calendar",
+          "9",
+          "200"
+        ],
+        [
+          "12",
+          "2026-08-12 11:22:03",
+          "PaperTrail Viewer",
+          "l.fenwick",
+          "203.0.113.145",
+          "List messages",
+          "1",
+          "401 application disabled"
+        ]
+      ]
+    },
+    {
+      "id": "app",
+      "title": "Registration details for one application",
+      "kind": "text",
+      "language": "json",
+      "content": "{\n  \"displayName\": \"PaperTrail Viewer\",\n  \"appId\": \"00000000-0000-4000-8000-0000000de300\",\n  \"publisherName\": \"PaperTrail\",\n  \"verifiedPublisher\": null,\n  \"appOwnerTenant\": \"External\",\n  \"createdDateTime\": \"2026-08-09T21:14:06Z\",\n  \"replyUrls\": [\n    \"https://auth.papertrail-viewer.example/callback\"\n  ],\n  \"delegatedPermissions\": {\n    \"User.Read\": \"Read the signed-in user's profile\",\n    \"Mail.Read\": \"Read the user's email\",\n    \"Contacts.Read\": \"Read the user's contacts\",\n    \"Files.Read.All\": \"Read all files the user can open\",\n    \"offline_access\": \"Keep access when the user is not present\"\n  },\n  \"applicationPermissions\": []\n}"
+    },
+    {
+      "id": "approved",
+      "title": "Approved applications and helpdesk note",
+      "kind": "text",
+      "language": "text",
+      "content": "APPROVED APPS (July 2026)\n  TimeTally         Verified publisher. Timesheets. User.Read\n  Calendar Bridge   Verified publisher. Room booking screens.\n                    Calendars.Read, User.Read. Rollout 12 August, CHG-0911\n\nHELPDESK TICKET 7718\n  09:50  m.holt reports email asking her to open a drawing in a viewer\n         app. She closed the permission window without accepting.\n  10:01  l.fenwick says he opened the same email and \"pressed Accept\".\n  10:05  Password reset for l.fenwick. Ticket closed."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "prompt": "Which application should be investigated? Enter its display name.",
+      "type": "text",
+      "accept": [
+        "PaperTrail Viewer",
+        "PaperTrail",
+        "Paper Trail Viewer"
+      ],
+      "points": 10,
+      "hint": "Find the app that is missing from the approved list, then see who accepted it.",
+      "explanation": "PaperTrail Viewer was accepted in audit rows 3 and 4 and is not on the approved list. Calendar Bridge (row 7) was approved by an administrator under CHG-0911, and TimeTally has only User.Read."
+    },
+    {
+      "id": "t2",
+      "prompt": "Which facts *together* make the app suspicious? Select all that apply.",
+      "type": "multi",
+      "options": [
+        {
+          "id": "a",
+          "text": "It was registered three days before the emails"
+        },
+        {
+          "id": "b",
+          "text": "It asks for mail, contacts and all files, which is far more than a drawing viewer needs"
+        },
+        {
+          "id": "c",
+          "text": "It has no verified publisher"
+        },
+        {
+          "id": "d",
+          "text": "It has application permissions across the whole tenant"
+        },
+        {
+          "id": "e",
+          "text": "It uses OAuth, which is unsafe"
+        }
+      ],
+      "answer": [
+        "a",
+        "b",
+        "c"
+      ],
+      "points": 10,
+      "hint": "Read the registration line by line. One option contradicts it.",
+      "explanation": "`verifiedPublisher` is null, `createdDateTime` is 2026-08-09, and the scopes go well beyond viewing one file. `applicationPermissions` is empty, so access is limited to the people who accepted. No single fact is proof: small genuine developers may also be unverified and new."
+    },
+    {
+      "id": "t3",
+      "prompt": "Why did API calls continue at 10:48:27 after the password reset at 10:05:12?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "The helpdesk reset the wrong account"
+        },
+        {
+          "id": "b",
+          "text": "m.holt accepted the app later"
+        },
+        {
+          "id": "c",
+          "text": "The attacker guessed the new password and signed in again as l.fenwick from the same outside address"
+        },
+        {
+          "id": "d",
+          "text": "The app's consent and its own tokens were still in place; it did not need the user's password"
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "points": 10,
+      "hint": "Look at who the calls come from, and at the permission described as 'when the user is not present'.",
+      "explanation": "API row 10 shows 44 messages read by the app, 43 minutes after the reset in audit row 9. `offline_access` lets an app obtain new tokens without the user. Some password changes do cancel some tokens, but that varies and never removes the grant itself. There is no sign-in from 203.0.113.145 in the extract that would suggest a guessed password."
+    },
+    {
+      "id": "t4",
+      "prompt": "Which user accepted the app but has **no** recorded API activity from it?",
+      "type": "text",
+      "accept": [
+        "s.adair",
+        "s adair",
+        "adair"
+      ],
+      "points": 10,
+      "hint": "List the users in the consent events, then look for each one in the API table.",
+      "explanation": "s.adair accepted at 09:02:40 (audit row 4) but never appears in the API table with this app. m.holt cancelled the prompt (row 5). The access was available even though no use is recorded, so s.adair still needs the same response and a wider log check."
+    },
+    {
+      "id": "t5",
+      "prompt": "What does the evidence support about l.fenwick's data?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "214 successful message reads and some contact listing by the app; no file requests recorded"
+        },
+        {
+          "id": "b",
+          "text": "Every file he can open was downloaded by the app, because he accepted the Files.Read.All permission"
+        },
+        {
+          "id": "c",
+          "text": "Nothing was accessed, because he changed his password"
+        },
+        {
+          "id": "d",
+          "text": "214 different emails were published online"
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "points": 10,
+      "hint": "Add up the successful 'Read message' rows and look for any file requests.",
+      "explanation": "API rows 4, 7 and 10 total 96 + 74 + 44 = 214, and row 8 shows contacts. Files.Read.All was granted, but no file request appears. The 214 are requests, so some could be repeat reads of the same message. What was done with the content afterwards is not shown."
+    },
+    {
+      "id": "t6",
+      "prompt": "Which actions deal with the cause and the remaining risk? Select all that apply.",
+      "type": "multi",
+      "options": [
+        {
+          "id": "a",
+          "text": "Disable the app and remove its grants for both users"
+        },
+        {
+          "id": "b",
+          "text": "Reset l.fenwick's password a second time and close the ticket"
+        },
+        {
+          "id": "c",
+          "text": "Search for the 'Shared drawing needs review' email and remove it from every mailbox"
+        },
+        {
+          "id": "d",
+          "text": "Limit user consent to verified publishers and low-risk permissions"
+        },
+        {
+          "id": "e",
+          "text": "Delete every third-party app in the tenant"
+        }
+      ],
+      "answer": [
+        "a",
+        "c",
+        "d"
+      ],
+      "points": 10,
+      "hint": "Think about the app, the way it arrived and the policy that allowed it.",
+      "explanation": "Audit rows 11 and 12 dealt with the app and both grants, and the API row at 11:22:03 shows the next call refused with 401. Row 13 tightens the consent policy. The email is how it spread, so find all recipients. Removing every app would break approved services. Revoking both users' sessions is a sensible extra."
+    },
+    {
+      "id": "t7",
+      "prompt": "Which conclusion belongs in the incident record?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "The tenant's administrator account was compromised"
+        },
+        {
+          "id": "b",
+          "text": "l.fenwick is responsible for a deliberate leak"
+        },
+        {
+          "id": "c",
+          "text": "PaperTrail's developers have been identified as criminals who targeted the studio and took mail and files from both of the users"
+        },
+        {
+          "id": "d",
+          "text": "Two users granted an unapproved app access after a deceptive email; mail was read for one of them; the operator is unknown"
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "points": 10,
+      "hint": "Choose the option in which every part can be tied to a row.",
+      "explanation": "The two consents are audit rows 3 and 4, the email is ticket 7718 and the reads are in the API table. The administrator's events in rows 7 and 11 are explained by approved work and by the response. The link between the email and s.adair's consent is likely from the timing, but should be confirmed with s.adair."
+    }
+  ],
+  "feedback": {
+    "pass": "Excellent. You followed the consent, not just the password, and separated permission granted from permission used.",
+    "retry": "Put the audit and API tables side by side. For each app, note who consented, what was allowed and what was requested."
+  },
+  "further": [
+    {
+      "path": "microsoft-entra-id",
+      "label": "Enterprise apps and consent settings"
+    },
+    {
+      "path": "microsoft-ms-102",
+      "label": "Tenant administration and app governance"
+    },
+    {
+      "path": "microsoft-sc-200",
+      "label": "Investigating app-based attacks"
+    },
+    {
+      "path": "incident-response",
+      "label": "Removing access completely"
+    }
+  ]
+}

@@ -1,0 +1,393 @@
+{
+  "slug": "incident-response-tabletop",
+  "title": "Incident response tabletop: the membership export",
+  "summary": "Make the key decisions in a data breach in the order they arrive, with imperfect information.",
+  "topic": "Response",
+  "level": "advanced",
+  "minutes": 45,
+  "xp": 220,
+  "order": 11,
+  "scenario": "You are the incident lead at **Calder Vale Leisure Trust**, a UK charity that runs pools and gyms. It is **Thursday 14 May 2026**.\n\nTreat the exercise as a tabletop: read the injects in time order and answer each decision using **only what was known by that time**. Later injects may change the picture. The plan extract tells you who can decide what.\n\nAll times are UK local time (BST). This is a training exercise about UK data protection practice, not legal advice, and the organisation and people are invented.",
+  "objectives": [
+    "Declare and organise an incident before every fact is known",
+    "Balance quick containment against preserving evidence",
+    "Work out a notification deadline and communicate in stages",
+    "Set conditions for a safe return to service"
+  ],
+  "evidence": [
+    {
+      "id": "injects",
+      "title": "Exercise injects, 14 May 2026",
+      "kind": "table",
+      "columns": [
+        "#",
+        "Time (BST)",
+        "From",
+        "Inject"
+      ],
+      "rows": [
+        [
+          "1",
+          "10:05",
+          "Reception",
+          "A member has received a password reset email that she did not request."
+        ],
+        [
+          "2",
+          "10:12",
+          "Service desk",
+          "Three more members report the same thing. All four use the membership portal."
+        ],
+        [
+          "3",
+          "10:20",
+          "IT lead",
+          "Confirmed: admin account web.admin2 exported 1,240 member records at 09:41 from 203.0.113.61. No member of staff or supplier recognises the session."
+        ],
+        [
+          "4",
+          "10:25",
+          "IT lead",
+          "Suggests wiping and rebuilding the portal server at once. The session from 203.0.113.61 is still active."
+        ],
+        [
+          "5",
+          "10:34",
+          "Membership manager",
+          "The export contains name, email, date of birth and emergency contact."
+        ],
+        [
+          "6",
+          "10:40",
+          "IT lead",
+          "Containment decision carried out."
+        ],
+        [
+          "7",
+          "10:52",
+          "Pool manager",
+          "Chlorine sensor alarm at the Eastgate pool. Engineer attending, sensor fault suspected."
+        ],
+        [
+          "8",
+          "11:10",
+          "Communications",
+          "A local journalist asks, 'Has every member's bank account been hacked?' and wants a reply by noon."
+        ],
+        [
+          "9",
+          "11:30",
+          "Payment provider",
+          "Card details are held only by the provider. The portal stores a token and no bank details."
+        ],
+        [
+          "10",
+          "11:45",
+          "IT lead",
+          "web.admin2 was created for a supplier in 2024. It had no MFA and was not in the last access review."
+        ],
+        [
+          "11",
+          "12:30",
+          "IT lead",
+          "Portal logs show one export. Logs are kept for 14 days, so nothing before 30 April can be checked."
+        ],
+        [
+          "12",
+          "13:00",
+          "Chief executive",
+          "Asks whether to hold off telling the regulator until the investigation has finished, perhaps in two weeks."
+        ],
+        [
+          "13",
+          "14:15",
+          "Membership manager",
+          "Correction: 37 of the exported records include free-text health notes, such as asthma or epilepsy."
+        ],
+        [
+          "14",
+          "16:30",
+          "IT lead",
+          "Portal is patched and ready. Asks for permission to go live. Two other supplier accounts have not been checked."
+        ]
+      ]
+    },
+    {
+      "id": "plan",
+      "title": "Incident response plan extract",
+      "kind": "text",
+      "language": "text",
+      "content": "SEVERITY\n  SEV1  Confirmed exposure of personal data, or loss of a critical service\n  SEV2  Credible sign of compromise affecting more than one person\n  SEV3  Single user or device, no sign of spread\n\nRULES\n  4.1  The incident lead may declare any severity. Declare on credible\n       signs; do not wait for proof. Severity may be lowered later.\n  4.3  Capture volatile evidence and a disk snapshot before rebuilding,\n       unless there is immediate danger to people.\n  5.1  The data protection lead assesses regulator notification. Where it\n       is required, notify without undue delay and, where feasible, within\n       72 hours of becoming aware. Record 'aware' as the time that\n       exposure of personal data was confirmed.\n  5.2  Information may be sent to the regulator in phases.\n  5.3  Tell affected people without undue delay when the risk to them is\n       likely to be high. Use plain language.\n  6.1  Only Communications speaks to the media. State confirmed facts.\n  7.2  Return to service needs: cause addressed, related access reviewed,\n       monitoring in place, and sign-off by the incident lead."
+    },
+    {
+      "id": "roles",
+      "title": "Role cards",
+      "kind": "table",
+      "columns": [
+        "Role",
+        "Person",
+        "Decides or does"
+      ],
+      "rows": [
+        [
+          "Incident lead",
+          "You",
+          "Severity, priorities, return to service"
+        ],
+        [
+          "IT lead",
+          "Farah Dunmore",
+          "Technical containment and evidence"
+        ],
+        [
+          "Data protection lead",
+          "Colm Astley",
+          "Regulator assessment and content"
+        ],
+        [
+          "Communications",
+          "Bea Tranter",
+          "Media and member messages"
+        ],
+        [
+          "Chief executive",
+          "Ruth Hollis",
+          "Informed; approves spending"
+        ],
+        [
+          "Membership manager",
+          "Imran Vale",
+          "Member data and enquiries"
+        ]
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "prompt": "**Decision 1, 10:12.** Four members have reported unexpected reset emails. What do you do?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Declare SEV2, open a log and ask IT to check portal activity"
+        },
+        {
+          "id": "b",
+          "text": "Declare SEV1 and send every member an announcement of a data breach"
+        },
+        {
+          "id": "c",
+          "text": "Wait for proof that data has been taken"
+        },
+        {
+          "id": "d",
+          "text": "Log four separate SEV3 tickets"
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "points": 10,
+      "hint": "Match the facts known at 10:12 with the severity wording and rule 4.1.",
+      "explanation": "Injects 1 and 2 are a credible sign affecting more than one person, which is SEV2. Rule 4.1 says to declare without waiting for proof. SEV1 needs confirmed exposure, which does not arrive until inject 3. Reset emails alone could have an innocent cause, such as a system fault."
+    },
+    {
+      "id": "t2",
+      "prompt": "**Decision 2, 10:25.** IT wants to wipe the server and the unknown session is still active. What do you approve?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Wipe and rebuild now; speed matters most"
+        },
+        {
+          "id": "b",
+          "text": "End the session, disable web.admin2, capture memory and a snapshot, then plan the rebuild"
+        },
+        {
+          "id": "c",
+          "text": "Leave the session and web.admin2 active for the rest of the day, so that IT can watch what the intruder does"
+        },
+        {
+          "id": "d",
+          "text": "Restore last night's backup over the live server"
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "points": 10,
+      "hint": "You need to stop the access and still be able to explain it later.",
+      "explanation": "Inject 4 says the session is live, so access must end now. Rule 4.3 requires volatile evidence and a snapshot before rebuilding, and there is no danger to people. Wiping or restoring over the server could destroy the only record of how web.admin2 was used."
+    },
+    {
+      "id": "t3",
+      "prompt": "**Decision 3.** Using the plan's definition of 'aware', what is the latest date and time (BST) for regulator notification, if it is required? Use the form `17 May 2026 09:00`.",
+      "type": "text",
+      "accept": [
+        "17 May 2026 10:20",
+        "17 May 2026, 10:20",
+        "17 May 2026 at 10:20",
+        "10:20 17 May 2026",
+        "10:20 on 17 May 2026",
+        "17 May 10:20",
+        "Sunday 17 May 2026 10:20",
+        "17/05/2026 10:20",
+        "2026-05-17 10:20",
+        "17 May 2026 10:20 BST",
+        "17 May 2026 10.20",
+        "17 May 2026 10:20am"
+      ],
+      "points": 10,
+      "hint": "Find the inject that confirmed personal data was exposed and add three full days. Weekends count.",
+      "explanation": "Inject 3 confirmed the exposure at 10:20 on Thursday 14 May. Rule 5.1 starts the clock there, so 72 hours ends at 10:20 on Sunday 17 May. The export itself was at 09:41, but the plan counts from awareness. This is an outer limit; the duty is to act without undue delay."
+    },
+    {
+      "id": "t4",
+      "prompt": "**Decision 4, 11:10.** What should Communications tell the journalist?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "No comment, and please do not call again"
+        },
+        {
+          "id": "b",
+          "text": "Members' bank details are definitely safe, the problem has been completely fixed, and there is no need for anybody to take any action"
+        },
+        {
+          "id": "c",
+          "text": "We are investigating unauthorised access to our membership portal, have contained it, and will update members directly"
+        },
+        {
+          "id": "d",
+          "text": "Every member has been affected, as a precaution"
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "points": 10,
+      "hint": "Use only what is confirmed by 11:10. Check when the payment provider replied.",
+      "explanation": "By 11:10, injects 3 and 6 support 'unauthorised access' and 'contained'. The payment provider's confirmation is inject 9, at 11:30, so a promise about bank details would be premature even though it proves right later. Nothing says every member was affected."
+    },
+    {
+      "id": "t5",
+      "prompt": "**Decision 5, 13:00.** How do you answer the chief executive?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Agree: a complete report in two weeks is more useful"
+        },
+        {
+          "id": "b",
+          "text": "Say that only the police need to know"
+        },
+        {
+          "id": "c",
+          "text": "Say that no notification is needed, because the payment provider has confirmed that no card or bank details were taken"
+        },
+        {
+          "id": "d",
+          "text": "Advise that the data protection lead should send an initial notification in time and add details in phases"
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "points": 10,
+      "hint": "Look at two rules in section 5 of the plan, and at who owns the assessment.",
+      "explanation": "Rule 5.1 sets the 72-hour limit and rule 5.2 allows information in phases. Two weeks is far beyond that. Inject 9 reduces the financial risk, but 1,240 people's dates of birth and emergency contacts were still exported (inject 5). Colm Astley makes the assessment, and you make sure it happens in time."
+    },
+    {
+      "id": "t6",
+      "prompt": "**Decision 6, 14:15.** The health notes come to light. Which actions follow? Select all that apply.",
+      "type": "multi",
+      "options": [
+        {
+          "id": "a",
+          "text": "Prepare direct, plain-language messages for affected members, starting with the 37"
+        },
+        {
+          "id": "b",
+          "text": "Ask the data protection lead to reassess the risk, as health information is more sensitive"
+        },
+        {
+          "id": "c",
+          "text": "Record the correction and the time it was received in the incident log"
+        },
+        {
+          "id": "d",
+          "text": "Say in the message that members' health notes have been published online"
+        },
+        {
+          "id": "e",
+          "text": "Leave the regulator's information unchanged, as it is only 37 records"
+        }
+      ],
+      "answer": [
+        "a",
+        "b",
+        "c"
+      ],
+      "points": 10,
+      "hint": "Consider risk, honesty and record keeping. One option states something that nobody has shown.",
+      "explanation": "Inject 13 raises the likely risk for 37 people, which engages rule 5.3, and it is exactly the sort of update that rule 5.2 allows for. Logging the correction explains why earlier statements differed. The evidence shows an export, not publication or misuse."
+    },
+    {
+      "id": "t7",
+      "prompt": "**Decision 7, 16:30.** Which conditions remain before the portal can return to service? Select all that apply.",
+      "type": "multi",
+      "options": [
+        {
+          "id": "a",
+          "text": "The chlorine sensor at Eastgate must be replaced"
+        },
+        {
+          "id": "b",
+          "text": "Monitoring for unusual admin sign-ins and exports must be in place"
+        },
+        {
+          "id": "c",
+          "text": "You must give sign-off after confirming that the access weakness has been fixed"
+        },
+        {
+          "id": "d",
+          "text": "The two unchecked supplier accounts must be reviewed"
+        },
+        {
+          "id": "e",
+          "text": "The person behind 203.0.113.61 must be identified"
+        }
+      ],
+      "answer": [
+        "b",
+        "c",
+        "d"
+      ],
+      "points": 10,
+      "hint": "Compare inject 14 with every part of rule 7.2. One inject in the day is unrelated.",
+      "explanation": "Rule 7.2 requires cause addressed, related access reviewed, monitoring and sign-off. Inject 14 says only that patching is complete, while inject 10 points to an account without MFA, so a patch may not address the cause at all. Attribution is not a condition, and inject 7 is a separate safety matter."
+    }
+  ],
+  "feedback": {
+    "pass": "Well led. You acted on credible signs, protected the evidence and kept every statement within what was known at the time.",
+    "retry": "Replay the injects and stop the clock at each decision. Ask what you knew then, which rule applies and who owns the decision."
+  },
+  "further": [
+    {
+      "path": "incident-response",
+      "label": "Roles, severity and decision logs"
+    },
+    {
+      "path": "governance-risk-compliance",
+      "label": "Breach notification and accountability"
+    },
+    {
+      "path": "iso-27001",
+      "label": "Incident management controls"
+    }
+  ]
+}

@@ -1,0 +1,637 @@
+{
+  "slug": "dns-beaconing",
+  "title": "DNS beaconing",
+  "summary": "Hunt for a quiet, regular signal hidden in ordinary DNS traffic and judge what it could mean.",
+  "topic": "Network",
+  "level": "advanced",
+  "minutes": 45,
+  "xp": 230,
+  "order": 14,
+  "scenario": "A threat hunter at **Tidewell Marine Insurance** wants to know whether any workstation is using DNS to keep in touch with an outside system. No alert has fired.\n\nYou have one hour of resolver queries from 28 October 2026, a 24-hour summary by domain and process details for one workstation. Regular traffic is common: updates, mail checks and time services all repeat.\n\nUse several features together before calling something suspicious. All times are UTC and all names are synthetic.",
+  "objectives": [
+    "Measure interval and jitter in repeated queries",
+    "Use label length, uniqueness and record type as evidence",
+    "Rule out regular but benign DNS activity",
+    "Recommend a proportionate investigation"
+  ],
+  "evidence": [
+    {
+      "id": "queries",
+      "title": "Resolver log, 02:00 to 03:00 on 28 October 2026",
+      "kind": "table",
+      "columns": [
+        "#",
+        "Time (UTC)",
+        "Client",
+        "Type",
+        "Query name",
+        "Response",
+        "Bytes"
+      ],
+      "rows": [
+        [
+          "1",
+          "2026-10-28 02:00:17",
+          "10.50.7.41",
+          "TXT",
+          "gprqse4t5zzhqouwqxjkrkaehvbfrnyz4ghxlg7mr4n7.sync-metrics.example",
+          "NOERROR",
+          "201"
+        ],
+        [
+          "2",
+          "2026-10-28 02:01:44",
+          "10.50.1.25",
+          "A",
+          "10.113.0.203.list.mailrep.example",
+          "NXDOMAIN",
+          "96"
+        ],
+        [
+          "3",
+          "2026-10-28 02:01:45",
+          "10.50.1.25",
+          "TXT",
+          "_dmarc.tradepaper.example",
+          "NOERROR",
+          "118"
+        ],
+        [
+          "4",
+          "2026-10-28 02:03:00",
+          "10.50.7.41",
+          "A",
+          "updates.northlight-av.example",
+          "NOERROR",
+          "62"
+        ],
+        [
+          "5",
+          "2026-10-28 02:05:15",
+          "10.50.7.41",
+          "TXT",
+          "sqghfrrhbk2hf36ky5t7532gq6zp47ej7r4bz3bwx6qw.sync-metrics.example",
+          "NOERROR",
+          "185"
+        ],
+        [
+          "6",
+          "2026-10-28 02:07:12",
+          "10.50.7.18",
+          "A",
+          "d3f8a1c9e7b24460.media.videocdn.example",
+          "NOERROR",
+          "88"
+        ],
+        [
+          "7",
+          "2026-10-28 02:10:26",
+          "10.50.7.41",
+          "TXT",
+          "mc6qgygcmtbaswqhcjmaoqqlpnvsxckmx7ypyu7cp36v.sync-metrics.example",
+          "NOERROR",
+          "178"
+        ],
+        [
+          "8",
+          "2026-10-28 02:13:00",
+          "10.50.7.41",
+          "A",
+          "updates.northlight-av.example",
+          "NOERROR",
+          "62"
+        ],
+        [
+          "9",
+          "2026-10-28 02:15:13",
+          "10.50.7.41",
+          "TXT",
+          "qgimdjnq74iydgqx32i4ofjljbowc25r6uexdge3hdke.sync-metrics.example",
+          "NOERROR",
+          "176"
+        ],
+        [
+          "10",
+          "2026-10-28 02:16:30",
+          "10.50.7.63",
+          "A",
+          "wpad.tidewell.example",
+          "NXDOMAIN",
+          "70"
+        ],
+        [
+          "11",
+          "2026-10-28 02:20:18",
+          "10.50.7.41",
+          "TXT",
+          "tciyja457bsfrpsapawhhzy4swvbqistn4be4vy3q2mb.sync-metrics.example",
+          "NOERROR",
+          "188"
+        ],
+        [
+          "12",
+          "2026-10-28 02:22:58",
+          "10.50.1.25",
+          "A",
+          "10.100.51.198.list.mailrep.example",
+          "NOERROR",
+          "84"
+        ],
+        [
+          "13",
+          "2026-10-28 02:23:00",
+          "10.50.7.41",
+          "A",
+          "updates.northlight-av.example",
+          "NOERROR",
+          "62"
+        ],
+        [
+          "14",
+          "2026-10-28 02:25:12",
+          "10.50.7.41",
+          "TXT",
+          "6pyhopmqepf5dbms35oeelx5mygx6nwv7tdl5ir6tdjd.sync-metrics.example",
+          "NOERROR",
+          "192"
+        ],
+        [
+          "15",
+          "2026-10-28 02:29:05",
+          "10.50.7.41",
+          "A",
+          "login.tidewell.example",
+          "NOERROR",
+          "60"
+        ],
+        [
+          "16",
+          "2026-10-28 02:30:24",
+          "10.50.7.41",
+          "TXT",
+          "bt7xsxlibneiotz6wlwpwv3hactrktmmhoys4hyh4epd.sync-metrics.example",
+          "NOERROR",
+          "194"
+        ],
+        [
+          "17",
+          "2026-10-28 02:33:00",
+          "10.50.7.41",
+          "A",
+          "updates.northlight-av.example",
+          "NOERROR",
+          "62"
+        ],
+        [
+          "18",
+          "2026-10-28 02:34:41",
+          "10.50.7.18",
+          "AAAA",
+          "www.example.org",
+          "NOERROR",
+          "74"
+        ],
+        [
+          "19",
+          "2026-10-28 02:35:25",
+          "10.50.7.41",
+          "TXT",
+          "nymfix6hffoogi66uyexhvrk56gwc4uadympgwkr3dle.sync-metrics.example",
+          "NOERROR",
+          "189"
+        ],
+        [
+          "20",
+          "2026-10-28 02:40:14",
+          "10.50.7.41",
+          "TXT",
+          "v6m3j2tpsnkhqpdnjnzqhooamtcrpoviodrla2r74pd7.sync-metrics.example",
+          "NOERROR",
+          "204"
+        ],
+        [
+          "21",
+          "2026-10-28 02:41:09",
+          "10.50.7.63",
+          "A",
+          "printer-3f.tidewell.example",
+          "NXDOMAIN",
+          "76"
+        ],
+        [
+          "22",
+          "2026-10-28 02:43:00",
+          "10.50.7.41",
+          "A",
+          "updates.northlight-av.example",
+          "NOERROR",
+          "62"
+        ],
+        [
+          "23",
+          "2026-10-28 02:45:17",
+          "10.50.7.41",
+          "TXT",
+          "j5nqmth7zb6u3usueavepkm4q47yyazpesfn625vxy6q.sync-metrics.example",
+          "NOERROR",
+          "188"
+        ],
+        [
+          "24",
+          "2026-10-28 02:47:33",
+          "10.50.1.25",
+          "TXT",
+          "mail._domainkey.tradepaper.example",
+          "NOERROR",
+          "310"
+        ],
+        [
+          "25",
+          "2026-10-28 02:50:13",
+          "10.50.7.41",
+          "TXT",
+          "rxlbish77do6bdi2lmlycnsicuuenbgfao2jdvv22b6b.sync-metrics.example",
+          "NOERROR",
+          "204"
+        ],
+        [
+          "26",
+          "2026-10-28 02:52:20",
+          "10.50.7.18",
+          "A",
+          "d3f8a1c9e7b24460.media.videocdn.example",
+          "NOERROR",
+          "88"
+        ],
+        [
+          "27",
+          "2026-10-28 02:53:00",
+          "10.50.7.41",
+          "A",
+          "updates.northlight-av.example",
+          "NOERROR",
+          "62"
+        ],
+        [
+          "28",
+          "2026-10-28 02:55:17",
+          "10.50.7.41",
+          "TXT",
+          "dbg3maigtubcm5ulpsr62m7nl7or6kcfyv7ll3us3vad.sync-metrics.example",
+          "NOERROR",
+          "187"
+        ]
+      ]
+    },
+    {
+      "id": "summary",
+      "title": "24-hour summary by domain, all clients",
+      "kind": "table",
+      "columns": [
+        "#",
+        "Domain",
+        "Clients",
+        "Queries",
+        "Unique names",
+        "Avg length of first label",
+        "Record types",
+        "NXDOMAIN rate",
+        "First seen on network"
+      ],
+      "rows": [
+        [
+          "1",
+          "sync-metrics.example",
+          "1",
+          "288",
+          "288",
+          "44",
+          "TXT",
+          "0%",
+          "5 October 2026"
+        ],
+        [
+          "2",
+          "northlight-av.example",
+          "212",
+          "30,528",
+          "1",
+          "7",
+          "A",
+          "0%",
+          "March 2021"
+        ],
+        [
+          "3",
+          "mailrep.example",
+          "1",
+          "4,410",
+          "3,962",
+          "17",
+          "A",
+          "91%",
+          "June 2020"
+        ],
+        [
+          "4",
+          "videocdn.example",
+          "96",
+          "11,204",
+          "640",
+          "22",
+          "A, AAAA",
+          "0%",
+          "January 2022"
+        ],
+        [
+          "5",
+          "tidewell.example",
+          "231",
+          "88,140",
+          "312",
+          "9",
+          "A, AAAA",
+          "6%",
+          "Internal domain"
+        ],
+        [
+          "6",
+          "tradepaper.example",
+          "18",
+          "240",
+          "6",
+          "11",
+          "A, TXT",
+          "0%",
+          "April 2019"
+        ],
+        [
+          "7",
+          "example.org",
+          "44",
+          "610",
+          "3",
+          "3",
+          "A, AAAA",
+          "0%",
+          "Before 2019"
+        ],
+        [
+          "8",
+          "cloudoffice.example",
+          "228",
+          "64,020",
+          "85",
+          "12",
+          "A, AAAA",
+          "0%",
+          "February 2020"
+        ],
+        [
+          "9",
+          "timeserver.example",
+          "231",
+          "5,544",
+          "2",
+          "4",
+          "A",
+          "0%",
+          "May 2019"
+        ],
+        [
+          "10",
+          "travelbook.example",
+          "7",
+          "92",
+          "5",
+          "6",
+          "A",
+          "0%",
+          "August 2023"
+        ],
+        [
+          "11",
+          "fontlibrary.example",
+          "120",
+          "2,210",
+          "2",
+          "5",
+          "A",
+          "0%",
+          "July 2021"
+        ],
+        [
+          "12",
+          "parcels.example",
+          "15",
+          "130",
+          "4",
+          "5",
+          "A",
+          "1%",
+          "October 2020"
+        ]
+      ]
+    },
+    {
+      "id": "process",
+      "title": "Endpoint DNS attribution for 10.50.7.41",
+      "kind": "text",
+      "language": "text",
+      "content": "HOST        ACT-WS-19 (10.50.7.41)   user p.lindgren   last logon 27 Oct 08:52\nUSER STATE  Session locked since 27 Oct 17:31\n\nprocess            path                                             signed   domains contacted\nnlagent.exe        C:\\Program Files\\Northlight\\nlagent.exe          yes      updates.northlight-av.example\nmsedge.exe         (not running during the period)                  -        -\nlsass.exe          C:\\Windows\\System32\\lsass.exe                    yes      login.tidewell.example\nmetricsvc.exe      C:\\Users\\p.lindgren\\AppData\\Roaming\\metricsvc.exe  NO    sync-metrics.example\n\nmetricsvc.exe      first written 5 Oct 2026 16:20, starts at user logon\nSoftware register  no entry for \"metricsvc\" or \"sync-metrics\"\nHash lookup        not known (neither good nor bad)"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "prompt": "Which client IP address sends the unusual long TXT queries?",
+      "type": "text",
+      "accept": [
+        "10.50.7.41",
+        "ACT-WS-19"
+      ],
+      "points": 10,
+      "hint": "Filter by record type first. Two clients send TXT queries, and one of them is a mail server.",
+      "explanation": "Every query to sync-metrics.example, starting at row 1, comes from 10.50.7.41 (ACT-WS-19). The TXT queries in rows 3 and 24 come from 10.50.1.25 and are standard DMARC and DKIM lookups."
+    },
+    {
+      "id": "t2",
+      "prompt": "What is the average interval between those queries, to the nearest minute? Give the number of minutes.",
+      "type": "text",
+      "accept": [
+        "5",
+        "five",
+        "5 minutes",
+        "5 mins",
+        "5 min",
+        "300 seconds"
+      ],
+      "points": 10,
+      "hint": "Subtract the first time from the last, then divide by the number of gaps rather than the number of queries.",
+      "explanation": "There are 12 queries from 02:00:17 (row 1) to 02:55:17 (row 28). That is 3,300 seconds over 11 gaps, or 300 seconds each. Individual gaps range from 287 to 312 seconds, a small variation often called jitter. The daily total of 288 also equals one every five minutes."
+    },
+    {
+      "id": "t3",
+      "prompt": "Which features, taken together, set this traffic apart from normal lookups? Select all that apply.",
+      "type": "multi",
+      "options": [
+        {
+          "id": "a",
+          "text": "It repeats at a regular interval, which benign software never does"
+        },
+        {
+          "id": "b",
+          "text": "Only one client on the network contacts the domain"
+        },
+        {
+          "id": "c",
+          "text": "It returned a high rate of NXDOMAIN errors"
+        },
+        {
+          "id": "d",
+          "text": "Every one of the 288 names was unique"
+        },
+        {
+          "id": "e",
+          "text": "The first label averages 44 characters of random-looking text"
+        }
+      ],
+      "answer": [
+        "b",
+        "d",
+        "e"
+      ],
+      "points": 10,
+      "hint": "Compare the first summary row with the others. Two options are false statements.",
+      "explanation": "Summary row 1 shows 1 client, 288 queries, 288 unique names and an average label of 44. Its NXDOMAIN rate is 0%; the 91% belongs to mailrep.example. Regular timing on its own is weak evidence, because rows 4 and 8 show the security agent asking exactly every ten minutes."
+    },
+    {
+      "id": "t4",
+      "prompt": "Why can `updates.northlight-av.example` be set aside?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "One fixed name, 212 clients, and a signed agent in its expected folder"
+        },
+        {
+          "id": "b",
+          "text": "It uses A records, which cannot carry data"
+        },
+        {
+          "id": "c",
+          "text": "It was only queried once"
+        },
+        {
+          "id": "d",
+          "text": "It belongs to a security product, and those never need checking during a hunt"
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "points": 10,
+      "hint": "Use all three evidence items, and be wary of any option containing 'never' or 'cannot'.",
+      "explanation": "The summary shows 212 clients and a single unique name, and the endpoint record ties it to the signed nlagent.exe under Program Files. A records can also be misused to signal, so record type alone would not clear it. This is a reasonable judgement, not a guarantee."
+    },
+    {
+      "id": "t5",
+      "prompt": "Which process on the workstation is responsible for the suspicious domain?",
+      "type": "text",
+      "accept": [
+        "metricsvc.exe",
+        "metricsvc",
+        "C:\\Users\\p.lindgren\\AppData\\Roaming\\metricsvc.exe"
+      ],
+      "points": 10,
+      "hint": "Match the domain to the final column of the endpoint record.",
+      "explanation": "metricsvc.exe is unsigned, runs from the user's AppData\\Roaming folder and is not in the software register. It was first written on 5 October, the day the domain was first seen. The queries continued while the session was locked. An unknown hash means no verdict, not a bad one."
+    },
+    {
+      "id": "t6",
+      "prompt": "Each 44-character label could carry at most about 27 bytes. What does that suggest for the 24 hours shown?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Many gigabytes could have left through these queries, because long random labels are always stolen files"
+        },
+        {
+          "id": "b",
+          "text": "Nothing can be sent through DNS names"
+        },
+        {
+          "id": "c",
+          "text": "At most about 8 KB could have left in the names, which suits check-ins better than bulk theft"
+        },
+        {
+          "id": "d",
+          "text": "Exactly 8 KB of customer data was stolen"
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "points": 10,
+      "hint": "Multiply the bytes per name by the number of queries in the day.",
+      "explanation": "27 bytes x 288 queries is about 7,800 bytes, so roughly 8 KB as an upper limit for these names. That fits a small check-in signal. It does not rule out other channels or busier days since 5 October, and the content has not been decoded. TXT replies (176 to 204 bytes) could also carry instructions inwards."
+    },
+    {
+      "id": "t7",
+      "prompt": "Which next steps are proportionate? Select all that apply.",
+      "type": "multi",
+      "options": [
+        {
+          "id": "a",
+          "text": "Isolate ACT-WS-19 on the network and capture memory and the metricsvc.exe file"
+        },
+        {
+          "id": "b",
+          "text": "Block all TXT records across the network"
+        },
+        {
+          "id": "c",
+          "text": "Ask p.lindgren and the software team whether they recognise the program"
+        },
+        {
+          "id": "d",
+          "text": "Publicly name the domain's owner as an attacker"
+        },
+        {
+          "id": "e",
+          "text": "Search DNS history since 5 October for the domain on every client"
+        }
+      ],
+      "answer": [
+        "a",
+        "c",
+        "e"
+      ],
+      "points": 10,
+      "hint": "Confirm, scope and contain, without breaking mail or claiming too much.",
+      "explanation": "Command-and-control is a strong hypothesis from summary row 1 and the endpoint record, but an unregistered telemetry tool is still possible. Memory, the file and the user's account of events can settle it. Blocking all TXT would break the mail checks in rows 3 and 24. Blocking this one domain is reasonable once evidence has been captured."
+    }
+  ],
+  "feedback": {
+    "pass": "Superb hunting. You combined timing, naming, prevalence and process evidence, and still called it a hypothesis.",
+    "retry": "Filter the log to one client and one record type. Write down the gaps between times, then compare the domain with others in the summary."
+  },
+  "further": [
+    {
+      "path": "networking-fundamentals",
+      "label": "How DNS works"
+    },
+    {
+      "path": "soc-analysis",
+      "label": "Hypothesis-led threat hunting"
+    },
+    {
+      "path": "python-for-cybersecurity",
+      "label": "Scripting interval analysis"
+    },
+    {
+      "path": "digital-forensics",
+      "label": "Capturing memory and files"
+    }
+  ]
+}

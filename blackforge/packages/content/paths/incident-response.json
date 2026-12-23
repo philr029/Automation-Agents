@@ -1,0 +1,358 @@
+{
+  "slug": "incident-response",
+  "title": "Incident Response",
+  "summary": "Prepare for, contain and recover from security incidents, with decisions made at the right level and evidence kept intact.",
+  "domain": "Defence",
+  "level": "intermediate",
+  "order": 14,
+  "certification": null,
+  "disclaimer": null,
+  "prerequisites": [
+    "soc-analysis"
+  ],
+  "lessons": [
+    {
+      "slug": "preparation",
+      "title": "Preparation: decisions made before the bad day",
+      "minutes": 13,
+      "xp": 45,
+      "objectives": [
+        "Define severity levels that lead to action",
+        "Write a playbook that works under pressure",
+        "Find gaps with a tabletop exercise"
+      ],
+      "body": "## Severity must change behaviour\n\nA severity scale is useful only if each level sets something in motion. \"High: serious impact\" tells no one what to do.\n\n| Level | Trigger | Who is told | Within |\n|---|---|---|---|\n| 1 | Business stopped, or personal data confirmed stolen | Executive lead, legal, communications | 30 minutes |\n| 2 | Attacker active on one system or account | IT manager, response lead | 1 hour |\n| 3 | Contained malware, no spread | Response lead | Same day |\n\nSet the level from what you know *now* and revise it openly. Starting at Level 2 and coming down costs little. Starting at Level 3 and climbing costs hours.\n\n## Decide who may say yes\n\nMost delay in an incident is not technical. Somebody waits for permission. Settle these points in advance:\n\n- Who may take the website offline outside office hours?\n- Who may isolate the finance server at month-end?\n- Who speaks to customers, the insurer, the police and the regulator?\n\nName a deputy for each. Check the insurance policy as well: some insurers require you to call them, or to use their approved responders, before you hire your own.\n\n## A playbook a tired person can follow\n\n```text\nPLAYBOOK: Mailbox compromise            Owner: J. Bell    Tested: 2026-02\n1. Record time, reporter and evidence in the case file (UTC)\n2. Export sign-ins, inbox rules and consents BEFORE changing them\n3. Revoke sessions, reset password, check MFA methods\n4. Remove malicious rules and consents\n5. Search: who received mail from this account since first bad sign-in?\n6. Was personal data viewed? -> call data protection lead NOW\nEscalate to Level 2 if more than one account is affected\n```\n\nKeep a copy that you can read when the network is down. A plan stored only on the encrypted file server is a familiar and painful mistake. The same applies to phone numbers.\n\n## Practise\n\nA tabletop exercise takes 90 minutes and a story. Halfway through, remove something: \"email is unavailable\" or \"the response lead is on a flight\". The value lies in the actions afterwards, so finish with named owners and dates.",
+      "flashcards": [
+        {
+          "front": "What makes a severity level useful?",
+          "back": "It triggers defined actions, people and time limits."
+        },
+        {
+          "front": "Why keep an offline copy of the response plan?",
+          "back": "The incident may take away the systems on which it is stored."
+        },
+        {
+          "front": "Why check the cyber insurance policy in advance?",
+          "back": "Insurers may require early notice or the use of approved responders."
+        },
+        {
+          "front": "What is the main output of a tabletop exercise?",
+          "back": "Improvement actions with owners and dates."
+        }
+      ],
+      "questions": [
+        {
+          "slug": "plan-location",
+          "type": "single",
+          "prompt": "Which weakness would do most harm during a ransomware incident?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The plan has not been professionally designed"
+            },
+            {
+              "id": "b",
+              "text": "The plan is only four pages long"
+            },
+            {
+              "id": "c",
+              "text": "The only copy of the plan is on the file server"
+            },
+            {
+              "id": "d",
+              "text": "The plan names deputies as well as leads"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation": "If the server is encrypted, the plan has gone too. A short plan can look inadequate, but under pressure it is easier to use than a long one."
+        },
+        {
+          "slug": "level-choice",
+          "type": "scenario",
+          "prompt": "At 21:00 you find that an attacker is logged on to one server. You do not know whether data was taken. Your scale has \"attacker active on one system\" at Level 2 and \"personal data confirmed stolen\" at Level 1. What do you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Declare Level 1, because data might have been taken"
+            },
+            {
+              "id": "b",
+              "text": "Declare Level 3 until the facts are clear"
+            },
+            {
+              "id": "c",
+              "text": "Wait until morning to choose the level with your manager"
+            },
+            {
+              "id": "d",
+              "text": "Declare Level 2 and say what would raise it to Level 1"
+            }
+          ],
+          "answer": [
+            "d"
+          ],
+          "explanation": "Use the known facts and state the trigger for change. Level 1 seems cautious, but routine over-declaration teaches executives to ignore the call. Waiting gives the attacker the night."
+        },
+        {
+          "slug": "before-incident",
+          "type": "multi",
+          "prompt": "Which should be agreed before an incident occurs?",
+          "options": [
+            {
+              "id": "a",
+              "text": "How the team will communicate if email is not trusted"
+            },
+            {
+              "id": "b",
+              "text": "Which member of staff will be held responsible"
+            },
+            {
+              "id": "c",
+              "text": "Who can authorise shutting down a revenue system"
+            },
+            {
+              "id": "d",
+              "text": "The exact root cause to be recorded in the report"
+            }
+          ],
+          "answer": [
+            "a",
+            "c"
+          ],
+          "explanation": "Authority and alternative communications cannot wait. Naming someone to blame in advance sounds like accountability, but encourages people to hide mistakes when you most need them to speak up."
+        }
+      ]
+    },
+    {
+      "slug": "containment",
+      "title": "Containment without tipping your hand or losing evidence",
+      "minutes": 14,
+      "xp": 50,
+      "objectives": [
+        "Choose short-term and long-term containment",
+        "Decide when to act at once and when to scope first",
+        "Preserve evidence while containing"
+      ],
+      "body": "## Two failures\n\nIf you contain too slowly, the attacker spreads. If you contain only what you can see, they learn that you are watching and use the access that you missed. Good containment balances these risks and does so on purpose.\n\n| Situation | Approach |\n|---|---|\n| Ransomware is encrypting now | Isolate at once. Perfect knowledge is worth less than the files |\n| Data is leaving now | Block at once, and record the destination |\n| Quiet intruder, present for weeks | Scope first, for hours rather than days, then remove all access together |\n\nThe third case takes discipline. If you find one backdoor and delete it, you may be starting a game that you lose. Prepare a coordinated action: accounts, devices, remote access and network blocks in the same window.\n\n## Capture first, if it is quick\n\n```powershell\n$case = 'E:\\case-0417'\nGet-Date -Format o | Out-File \"$case\\started.txt\"\nGet-CimInstance Win32_Process |\n  Select-Object ProcessId, ParentProcessId, Name, CommandLine, CreationDate |\n  Export-Csv \"$case\\processes.csv\" -NoTypeInformation\nGet-NetTCPConnection -State Established |\n  Export-Csv \"$case\\connections.csv\" -NoTypeInformation\nGet-ChildItem $case | Get-FileHash -Algorithm SHA256 |\n  Export-Csv \"E:\\case-0417-hashes.csv\" -NoTypeInformation\n```\n\nThis takes less than a minute and writes to external storage, not to the suspect disk. It does alter the machine slightly, so note what you ran and when. If you have a memory capture tool that you have rehearsed, use it before anything else.\n\nIsolate from the **network** rather than switching off. Power-off destroys memory, which may hold keys, injected code and connections. The exception is active encryption that you cannot stop in another way: then pulling the power may save data.\n\n## Talk somewhere safe\n\nIf the attacker has a mailbox, they may be reading your incident emails. Use a separate channel, and do not name the case in shared calendars.\n\n## Identity is part of containment\n\nReset passwords, but also revoke sessions, tokens, API keys and remote access certificates. Service accounts are often forgotten because changing them is awkward. If a domain controller was compromised, plan for the `krbtgt` password to be reset twice, with time for replication between the two resets.",
+      "flashcards": [
+        {
+          "front": "When should you scope before containing?",
+          "back": "When a quiet intruder has several footholds and no urgent damage is occurring; then remove all access together."
+        },
+        {
+          "front": "Why isolate rather than power off?",
+          "back": "Power-off destroys memory contents. Network isolation stops spread and preserves them."
+        },
+        {
+          "front": "Why avoid normal email during an incident?",
+          "back": "The attacker may be reading it."
+        },
+        {
+          "front": "Why reset krbtgt twice?",
+          "back": "The domain accepts the previous password too, so one reset leaves old tickets usable."
+        }
+      ],
+      "questions": [
+        {
+          "slug": "active-encryption",
+          "type": "single",
+          "prompt": "Files on a shared drive are being encrypted at this moment by one workstation. What takes priority?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Cutting that workstation off from the network"
+            },
+            {
+              "id": "b",
+              "text": "Taking a forensic image of its disk"
+            },
+            {
+              "id": "c",
+              "text": "Finding out how the malware arrived"
+            },
+            {
+              "id": "d",
+              "text": "Informing the regulator"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation": "Stop the loss first. Imaging and root cause both matter, and trained responders feel drawn to them, but every minute costs files. Notification follows once you know what was affected."
+        },
+        {
+          "slug": "whack-a-mole",
+          "type": "scenario",
+          "prompt": "You find an unknown remote access tool on a server. Logs suggest that the intruder has been present for five weeks, and nothing is being destroyed. A colleague wants to delete the tool immediately. What do you advise?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Delete the tool now and monitor for its return"
+            },
+            {
+              "id": "b",
+              "text": "Leave the intruder alone for a month to gather intelligence"
+            },
+            {
+              "id": "c",
+              "text": "Spend a few hours finding other footholds, then remove everything together"
+            },
+            {
+              "id": "d",
+              "text": "Rebuild that one server and close the case"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation": "Quick deletion feels decisive but warns the intruder, who probably has other access after five weeks. Watching for a month goes too far the other way: the risk grows each day. Set a limit and act at once if damage starts."
+        },
+        {
+          "slug": "identity-containment",
+          "type": "multi",
+          "prompt": "An administrator's account was compromised. Which actions belong in containment?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Delete the account so that its history disappears"
+            },
+            {
+              "id": "b",
+              "text": "Revoke active sessions and refresh tokens"
+            },
+            {
+              "id": "c",
+              "text": "Replace API keys and secrets that the account could read"
+            },
+            {
+              "id": "d",
+              "text": "Check for new accounts created by it"
+            }
+          ],
+          "answer": [
+            "b",
+            "c",
+            "d"
+          ],
+          "explanation": "Access extends beyond the password. Deleting the account looks thorough, but may remove evidence and break services. Disable it instead."
+        }
+      ]
+    },
+    {
+      "slug": "recovery-and-learning",
+      "title": "Recovery, notification and honest lessons",
+      "minutes": 14,
+      "xp": 50,
+      "objectives": [
+        "Restore in the right order from trusted backups",
+        "Recognise when notification duties begin",
+        "Run a review that changes something"
+      ],
+      "body": "## Restoring is not recovering\n\nBefore you restore, answer three questions. When did the attacker first get in? Which backup predates that? How will you stop the same entry working again? If the intruder arrived on the 3rd and you restore from the 10th, you have restored the intruder.\n\n```text\nRESTORE ORDER - agreed with the business, not chosen by IT alone\n1. Network and firewall configuration, verified against a known-good copy\n2. Identity: domain controllers, Entra Connect, MFA\n3. Backup server itself (checked for tampering)\n4. Order processing + its database        (max tolerable outage: 24 h)\n5. File shares, finance first              (48 h)\n6. Everything else\nGate for each: patched, scanned, new credentials, logging confirmed\n```\n\nIdentity comes early, since nothing else works without it. Watch restored systems closely for several weeks: attackers return, often through the same door.\n\n## Notification clocks\n\nUnder the UK GDPR, a personal data breach must be reported to the ICO without undue delay and, where feasible, within **72 hours of becoming aware**, unless it is unlikely to result in a risk to people. If the risk is high, you must also tell the people affected. Encryption by ransomware counts even if nothing was copied, because loss of availability is a breach too.\n\nTwo mistakes are common. Teams wait until they are certain, but the clock starts with awareness, and you may report in stages. Others decide not to report and write nothing down. You must record every personal data breach, including your reasons for not notifying. Contracts, insurers and sector regulators may set shorter limits. This is general information, not legal advice, so involve your data protection lead early.\n\n## A review that changes something\n\nHold it within two weeks, while memories are fresh. Ask what happened, what helped, what slowed you down and what you will change. \"User clicked a link\" is not a root cause. Why did one click lead to a domain administrator?\n\nLimit yourself to a few actions, each with an owner, a date and a test of completion. Ten vague intentions produce nothing. Check them after 90 days. An action that is still open at the next incident is the most uncomfortable line in the next report.",
+      "flashcards": [
+        {
+          "front": "Which three questions come before a restore?",
+          "back": "When did they get in, which backup predates that, and is the entry route closed?"
+        },
+        {
+          "front": "When does the UK GDPR 72-hour period start?",
+          "back": "When the organisation becomes aware of the personal data breach."
+        },
+        {
+          "front": "Must unreported breaches be documented?",
+          "back": "Yes. Keep a record of the facts, the effects and the reason for not notifying."
+        },
+        {
+          "front": "Is ransomware without data theft a personal data breach?",
+          "back": "It can be, because loss of availability is included."
+        }
+      ],
+      "questions": [
+        {
+          "slug": "restore-point",
+          "type": "single",
+          "prompt": "Logs show the first intrusion on 3 May. Encryption happened on 12 May. Which system backup is the best starting point?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The backup from 11 May, as it loses least data"
+            },
+            {
+              "id": "b",
+              "text": "Any backup, provided that antivirus finds nothing"
+            },
+            {
+              "id": "c",
+              "text": "The most recent backup held off-site"
+            },
+            {
+              "id": "d",
+              "text": "The last verified backup before 3 May"
+            }
+          ],
+          "answer": [
+            "d"
+          ],
+          "explanation": "A backup from 11 May probably contains the intruder's access. It is tempting because it saves eight days of work; you may still take *data* from it, once checked, while building systems from the earlier copy. A clean scan does not prove absence."
+        },
+        {
+          "slug": "notify-clock",
+          "type": "scenario",
+          "prompt": "On Monday at 10:00 you confirm that a laptop with unencrypted customer records was stolen. By Wednesday you still do not know how many customers are affected. What should happen?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Notify the regulator with what you know and add details later"
+            },
+            {
+              "id": "b",
+              "text": "Wait until the number is known, so that the report is accurate"
+            },
+            {
+              "id": "c",
+              "text": "Notify only if a customer complains"
+            },
+            {
+              "id": "d",
+              "text": "Do nothing, because theft is not a security incident"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation": "Awareness began on Monday, and reporting in stages is allowed. Accuracy is a fair instinct, but it does not stop the clock. Theft of unencrypted personal data is a breach."
+        },
+        {
+          "slug": "useful-actions",
+          "type": "multi",
+          "prompt": "Which actions from a post-incident review are well formed?",
+          "options": [
+            {
+              "id": "a",
+              "text": "\"Remove local administrator rights from finance laptops by 15 July; owner: desktop lead\""
+            },
+            {
+              "id": "b",
+              "text": "\"Staff should be more careful with email\""
+            },
+            {
+              "id": "c",
+              "text": "\"Improve security monitoring\""
+            },
+            {
+              "id": "d",
+              "text": "\"Enable MFA on the VPN by 30 June; owner: network lead; test: sign-in without MFA fails\""
+            }
+          ],
+          "answer": [
+            "a",
+            "d"
+          ],
+          "explanation": "Good actions name a change, an owner and a date. \"Improve monitoring\" is hard to disagree with, which is why it survives meetings, but nobody can tell when it is complete."
+        }
+      ]
+    }
+  ]
+}
