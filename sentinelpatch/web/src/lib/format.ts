@@ -8,3 +8,5 @@ export const findingStatus: Record<string, string> = { open: "Open", in_progress
 export const tomorrow = () => new Date(Date.now() + 86400_000).toISOString().slice(0, 10);
 /** "7-Zip 24.08 (x64)" with version 24.08 becomes "7-Zip", so one product is one row and its version is not repeated. */
 export const productName = (name: string, version: string) => { const n = (/\d/.test(version) ? name.split(version).join(" ") : name).replace(/\((x64|x86|arm64|64-bit|32-bit)[^)]*\)/gi, " ").replace(/\s+/g, " ").replace(/[\s,-]+$/, "").trim(); return n || name; };
+/** Some systems put the version in the name, so it is not said twice. */
+export const osLabel = (name: string | null, build: string | null) => !name ? "System not reported" : !build || name.includes(build) ? name : `${name} ${build}`;

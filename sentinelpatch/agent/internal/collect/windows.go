@@ -66,7 +66,7 @@ func platform(ctx context.Context, i *inventory.Inventory) {
 	i.Software = installed()
 	hardware(i)
 	posture(i)
-	updates(i)
+	updates(ctx, i)
 }
 
 func installed() []inventory.Software {
@@ -272,16 +272,23 @@ func com(f func() error) error {
 	return f()
 }
 
-// explain adds the Windows error number, which the COM library leaves out when Windows gives no description.
+// winError keeps the Windows error number, which the COM library leaves out when Windows gives no description.
+type winError uint32
+
+func (e winError) Error() string { return fmt.Sprintf("Windows error 0x%08X", uint32(e)) }
 func explain(err error) error {
 	var e *ole.OleError
 	if errors.As(err, &e) {
 		if x, ok := e.SubError().(ole.EXCEPINFO); ok && x.SCODE() != 0 {
-			return fmt.Errorf("Windows error 0x%08X", x.SCODE())
+			return winError(x.SCODE())
 		}
-		return fmt.Errorf("Windows error 0x%08X", uint32(e.Code()))
+		return winError(uint32(e.Code()))
 	}
 	return err
+}
+func isDenied(err error) bool {
+	var e winError
+	return errors.As(err, &e) && e == 0x80070005
 }
 func create(name string) (*ole.IDispatch, error) {
 	u, err := oleutil.CreateObject(name)
@@ -353,7 +360,7 @@ func shellProtection(drive string) (n int, err error) {
 	return
 }
 
-func updates(i *inventory.Inventory) {
+func updates(ctx context.Context, i *inventory.Inventory) {
 	seen := map[string]bool{}
 	var q []win32QuickFixEngineering
 	i.Note("Installed updates", wmi.Query("SELECT HotFixID, Description, InstalledOn FROM Win32_QuickFixEngineering", &q))
@@ -368,7 +375,22 @@ func updates(i *inventory.Inventory) {
 		}
 		i.InstalledUpdates = append(i.InstalledUpdates, inventory.Update{Key: "kb:" + h.HotFixID, Title: strings.TrimSpace(h.Description + " " + h.HotFixID), KB: h.HotFixID, Security: strings.Contains(h.Description, "Security"), InstalledOn: day})
 	}
-	// Asks the computer's own update service, so policies set by the organisation (such as WSUS) are respected. Nothing is downloaded or installed.
+	found, err := searchUpdates()
+	detail := "From the Windows Update service on this computer."
+	if isDenied(err) { // Windows only answers administrators, so the separate update check service asks and leaves the answer in the registry.
+		found, detail, err = savedCheck(ctx)
+	}
+	i.MissingUpdates = append(i.MissingUpdates, found...)
+	i.UpdateScan = inventory.Scan{OK: err == nil, Detail: detail}
+	if err != nil {
+		i.UpdateScan.Detail = "Windows Update could not complete the check."
+		i.Note("Update check", err)
+	}
+}
+
+// searchUpdates asks the computer's own update service, so policies set by the organisation (such as WSUS) are respected. Nothing is downloaded or installed.
+func searchUpdates() ([]inventory.Update, error) {
+	out := []inventory.Update{}
 	err := com(func() error {
 		s, err := create("Microsoft.Update.Session")
 		if err != nil {
@@ -397,17 +419,15 @@ func updates(i *inventory.Inventory) {
 			if err != nil {
 				return err
 			}
-			i.MissingUpdates = append(i.MissingUpdates, readUpdate(u))
+			out = append(out, readUpdate(u))
 			u.Release()
 		}
 		return nil
 	})
-	i.UpdateScan = inventory.Scan{OK: err == nil, Detail: "From the Windows Update service on this computer."}
 	if err != nil {
-		i.MissingUpdates = []inventory.Update{}
-		i.UpdateScan.Detail = "Windows Update could not complete the check."
-		i.Note("Update check", explain(err))
+		return nil, explain(err)
 	}
+	return out, nil
 }
 func list(u *ole.IDispatch, name string, each func(any)) {
 	c, err := child(u, false, name)

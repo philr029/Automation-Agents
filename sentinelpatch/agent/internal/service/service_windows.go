@@ -5,14 +5,13 @@ package service
 
 import (
 	"context"
+	"io"
 	"log"
 	"os"
 	"os/signal"
 
 	"golang.org/x/sys/windows/svc"
 )
-
-const Name = "SentinelPatchAgent"
 
 type handler struct{ loop func(context.Context) }
 
@@ -39,10 +38,16 @@ func (h handler) Execute(_ []string, req <-chan svc.ChangeRequest, status chan<-
 		}
 	}
 }
-func Run(logFile string, loop func(context.Context)) error {
+
+// Run keeps the loop going as the named service, or in the foreground when a person starts it. Without a log file, a service writes no log.
+func Run(name, logFile string, loop func(context.Context)) error {
 	if is, err := svc.IsWindowsService(); err != nil {
 		return err
 	} else if is {
+		if logFile == "" {
+			log.SetOutput(io.Discard)
+			return svc.Run(name, handler{loop})
+		}
 		if i, err := os.Stat(logFile); err == nil && i.Size() > 1<<20 {
 			_ = os.Remove(logFile)
 		}
@@ -50,7 +55,7 @@ func Run(logFile string, loop func(context.Context)) error {
 			defer f.Close()
 			log.SetOutput(f)
 		}
-		return svc.Run(Name, handler{loop})
+		return svc.Run(name, handler{loop})
 	}
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt)
 	defer stop()

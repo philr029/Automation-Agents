@@ -103,7 +103,9 @@ func command(cmd, dir, server, codeFile string, check bool) error {
 	case "report":
 		return report(ctx, dir)
 	case "run":
-		return service.Run(filepath.Join(dir, state.LogName), func(c context.Context) { loop(c, dir) })
+		return service.Run("SentinelPatchAgent", filepath.Join(dir, state.LogName), func(c context.Context) { loop(c, dir) })
+	case "check-updates": // the separate Windows service that may ask Windows Update. It takes no input and makes no network connections of its own.
+		return service.Run("SentinelPatchUpdateCheck", "", collect.KeepUpdateCheck)
 	case "prepare": // used by the Windows installer
 		return state.Prepare(dir)
 	case "rotate":
@@ -118,7 +120,10 @@ func command(cmd, dir, server, codeFile string, check bool) error {
 		return s.Save(dir)
 	case "update":
 		return update(ctx, dir, check)
-	case "unenrol", "unenroll":
+	case "unenrol", "unenroll", "uninstall": // uninstall is used by the Windows installer
+		if cmd == "uninstall" {
+			collect.ForgetUpdateCheck()
+		}
 		if exe, err := os.Executable(); err == nil {
 			_ = os.Remove(exe + ".old") // the copy kept by the last update
 		}

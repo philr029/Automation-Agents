@@ -12,6 +12,8 @@
           <Component Id="Agent" Guid="B7F1D0C4-52E4-4B5F-8E0A-3A2B9B1E6C20" Win64="yes">
             <File Id="AgentExe" Name="sentinelpatch-agent.exe" Source="$(var.Exe)" KeyPath="yes" />
             <ServiceInstall Id="AgentService" Name="SentinelPatchAgent" DisplayName="SentinelPatch Agent" Description="Reads this computer's security state and reports it to your organisation. It cannot run commands from the server." Type="ownProcess" Start="auto" ErrorControl="normal" Account="NT AUTHORITY\LocalService" Arguments="run" />
+            <ServiceInstall Id="CheckService" Name="SentinelPatchUpdateCheck" DisplayName="SentinelPatch Update Check" Description="Asks Windows Update which updates are missing and saves the list for the SentinelPatch Agent. It makes no network connections of its own, takes no instructions and installs nothing." Type="ownProcess" Start="auto" ErrorControl="normal" Account="LocalSystem" Arguments="check-updates" />
+            <ServiceControl Id="CheckControl" Name="SentinelPatchUpdateCheck" Start="install" Stop="both" Remove="uninstall" Wait="yes" />
             <ServiceControl Id="AgentControl" Name="SentinelPatchAgent" Start="install" Stop="both" Remove="uninstall" Wait="yes" />
           </Component>
         </Directory>
@@ -19,7 +21,7 @@
     </Directory>
     <Feature Id="Main" Title="SentinelPatch Agent" Level="1"><ComponentRef Id="Agent" /></Feature>
     <CustomAction Id="Prepare" FileKey="AgentExe" ExeCommand="prepare" Execute="deferred" Impersonate="no" Return="check" />
-    <CustomAction Id="Unenrol" FileKey="AgentExe" ExeCommand="unenrol" Execute="deferred" Impersonate="no" Return="ignore" />
+    <CustomAction Id="Unenrol" FileKey="AgentExe" ExeCommand="uninstall" Execute="deferred" Impersonate="no" Return="ignore" />
     <InstallExecuteSequence>
       <Custom Action="Prepare" After="InstallFiles">NOT REMOVE</Custom>
       <Custom Action="Unenrol" After="StopServices">REMOVE="ALL" AND NOT UPGRADINGPRODUCTCODE</Custom>
