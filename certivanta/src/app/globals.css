@@ -22,7 +22,7 @@
   h2 { font-size: clamp(1.5rem, 1.25rem + 1.1vw, 2.25rem); line-height: 1.12; letter-spacing: -0.025em; }
   h3 { font-size: 1.25rem; line-height: 1.3; letter-spacing: -0.012em; }
   .app h1 { font-size: clamp(1.6rem, 1.4rem + 0.8vw, 2.1rem); } .app h2 { font-size: 1.2rem; line-height: 1.3; letter-spacing: -0.012em; } .app h3 { font-size: 1rem; letter-spacing: 0; }
-  p { text-wrap: pretty; } fieldset { min-width: 0; }
+  p { text-wrap: pretty; } fieldset, .grid > * { min-width: 0; }
   :focus-visible { outline: 3px solid light-dark(#2563eb, #8db4ff); outline-offset: 2px; border-radius: 4px; }
   ::selection { background: #2563eb; color: #fff; }
   button, [type="submit"], select, summary, label[for] { cursor: pointer; } :disabled { cursor: not-allowed; }

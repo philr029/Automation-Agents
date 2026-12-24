@@ -20,7 +20,11 @@
     "jobs": "tsx --conditions=react-server scripts/run-jobs.ts",
     "outbox": "tsx --conditions=react-server scripts/outbox.ts",
     "test": "vitest run",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test --trace off",
+    "db:backup": "bash scripts/backup.sh",
+    "db:restore-test": "bash scripts/restore-test.sh",
+    "brand": "node scripts/brand-assets.js",
+    "check": "npm run typecheck && npm run lint && npm run content:check && npm test"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.25.0",
@@ -64,5 +68,9 @@
     "firefox >= 120",
     "safari >= 17.5",
     "ios_saf >= 17.5"
-  ]
+  ],
+  "overrides": {
+    "unzipper": "^0.12.5",
+    "uuid": "^11.1.1"
+  }
 }

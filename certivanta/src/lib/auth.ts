@@ -45,7 +45,7 @@ export async function endSession() {
   jar.delete(cookieName());
 }
 /** Privileged people must use MFA. Shared demo logins are the only exception, and only in demo mode. */
-export const needsMfaSetup = (s: Session) => !s.mfaEnabled && !demoMode() && (!!s.platformRole || s.org?.role === "org_admin" || !!s.org?.requireMfa);
+export const needsMfaSetup = (s: Session) => !s.mfaEnabled && !(demoMode() && (s.org ? s.org.isDemo : s.email.endsWith(".example") && !!s.platformRole)) && (!!s.platformRole || s.org?.role === "org_admin" || !!s.org?.requireMfa);
 
 export async function requireUser(): Promise<Session> {
   const s = await getSession();

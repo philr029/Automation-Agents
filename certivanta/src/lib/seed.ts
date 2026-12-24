@@ -5,7 +5,7 @@ import { asService, type Query } from "./db";
 import { addDays, addMonths, fillTemplate, today } from "./format";
 import { eraseOrganisations } from "./erase";
 import { nextId } from "./ids";
-import { cacheResult, loadAssessment, saveVersion } from "./assessments";
+import { cacheResult, saveVersion } from "./assessments";
 import { buildReport, saveReport } from "./reports/data";
 import { certificateCode } from "./academy";
 import { score, visibleQuestions, type Answers, type AnswerValue } from "./scoring";
@@ -131,7 +131,7 @@ export async function seedDemo(q: Query) {
   for (const [slug, status, review] of [["information-security-policy", "published", 130], ["acceptable-use-policy", "published", 95], ["password-policy", "published", -15], ["remote-working-policy", "published", -41], ["ai-acceptable-use-policy", "published", 160], ["incident-response-plan", "published", 20], ["supplier-security-policy", "in_review", 200], ["business-continuity-plan", "draft", 300]] as const) {
     const tp = policyTemplates().find((p) => p.slug === slug)!, body = fillTemplate(tp.body, vars), live = status === "published";
     const id = await ins("policies", "PO", { title: tp.title, category: tp.category, template: slug, body, status, review_date: addDays(t, review), requires_ack: tp.requiresAcknowledgement, owner_id: P[1], approved_by: live ? admin : null, approved_at: live ? new Date() : null, published_at: live ? new Date(addMonths(t, -10)) : null });
-    await q("insert into policy_versions (org_id, policy_id, version, title, body, change_note, approved_by, created_by) values ($1,$2,1,$3,$4,'First version',$5,$6)", [org, id, tp.title, body, live ? admin : null, tom]);
+    if (live) await q("insert into policy_versions (org_id, policy_id, version, title, body, change_note, approved_by, created_by) values ($1,$2,1,$3,$4,'First version',$5,$6)", [org, id, tp.title, body, live ? admin : null, tom]);
     if (live && tp.requiresAcknowledgement) for (const [i, a] of demoAccounts.filter((a) => a.role && a.email !== "employee@harbourline.example" && a.role !== "consultant").entries()) if (i < 4) await q("insert into policy_acks (org_id, policy_id, version, person_id, user_id) values ($1,$2,1,$3,$4)", [org, id, P[first.indexOf(a.name.split(" ")[0]!)], users[a.email]]);
   }
   // Audits
