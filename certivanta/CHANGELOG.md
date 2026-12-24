@@ -16,6 +16,7 @@ First complete build. Not deployed.
 - Tests, encrypted backups, restore drill, CI
 
 ### Fixed during testing
+- Backups made with PostgreSQL tools newer than the server could not be restored to it. The scripts now say so
 - Hero and price rows were wider than small screens
 - A deletion promise had no code behind it. The scheduled job now erases organisations after 30 days
 - Demo mode skipped two-step setup for every administrator. It now applies to demo accounts only

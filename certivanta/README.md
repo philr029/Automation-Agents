@@ -24,7 +24,7 @@ Sign in at `/login`. With `DEMO_MODE=true` each role has an "Open as" button. Th
 |---|---|
 | `npm run check` | Types, lint, content rules, unit and integration tests |
 | `npm run build && npm run test:e2e` | Browser tests against a separate database |
-| `npm run db:backup`, `npm run db:restore-test -- <file>` | Encrypted backup, and proof that it restores |
+| `npm run db:backup`, `npm run db:restore-test -- <file>` | Encrypted backup, and proof that it restores. The PostgreSQL client tools must match the server's major version |
 | `npm run jobs` | Reminders, workflows, retention and queued email |
 | `npm run outbox` | Emails that would have been sent |
 | `npm run docs` | Refreshes the generated tables in two documents |

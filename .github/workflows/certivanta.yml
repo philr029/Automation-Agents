@@ -20,7 +20,7 @@ jobs:
       - run: npm run content:check
       - run: npm audit --audit-level=high
   test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04 # its PostgreSQL tools are version 16, matching the server below
     timeout-minutes: 20
     services:
       postgres:

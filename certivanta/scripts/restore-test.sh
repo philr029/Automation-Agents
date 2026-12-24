@@ -2,6 +2,7 @@
 # Restores a backup into a scratch database, compares row counts with the source, then drops the scratch database.
 set -euo pipefail
 FILE=${1:?Give the backup file}; : "${DATABASE_SERVICE_URL:?}" "${BACKUP_PASSPHRASE:?}"
+. "$(dirname "$0")/pg-version.sh"; if newer_than_server pg_restore "$DATABASE_SERVICE_URL"; then exit 1; fi
 (cd "$(dirname "$FILE")" && sha256sum -c "$(basename "$FILE").sha256" >/dev/null)
 TMP=$(mktemp -d); DB="certivanta_restore_$$"; ADMIN="${DATABASE_SERVICE_URL%/*}/postgres"; TARGET="${DATABASE_SERVICE_URL%/*}/$DB"
 trap 'psql -q "$ADMIN" -c "drop database if exists $DB" ; rm -rf "$TMP"' EXIT
