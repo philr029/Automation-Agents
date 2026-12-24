@@ -1,0 +1,7 @@
+import Link from "next/link";
+import { Head } from "@/components/ui";
+import { requireOrg } from "@/lib/auth";
+import { reportTypes } from "@/lib/reports";
+export const metadata = { title: "Reports" };
+const about: Record<string, string> = { executive: "One page for managers: totals, main risks, what to update first and change over time.", vulnerabilities: "Every open finding with device, installed version, fixed version and due date.", devices: "Each device, its owner and the checks it does not pass.", updates: "Security updates each computer still needs, oldest first.", readiness: "Answers, checks and open actions for the five control themes. Not a certificate." };
+export default async function Reports() { const s = await requireOrg(); return <><Head title="Reports" intro={`Built from the latest checks for ${s.org.name}. Read online, or download as PDF or CSV.`} /><ul className="card divide-y divide-line">{Object.entries(reportTypes).map(([k, l]) => <li key={k} className="flex flex-wrap items-center justify-between gap-4 px-5 py-4"><div className="min-w-0 flex-1 basis-72"><Link className="link font-medium" href={`/app/reports/${k}`}>{l}</Link><p className="small">{about[k]}</p></div><div className="flex gap-2"><a className="btn btn-secondary" href={`/api/reports/${k}.pdf`} aria-label={`${l}, PDF`}>PDF</a><a className="btn btn-secondary" href={`/api/reports/${k}.csv`} aria-label={`${l}, CSV`}>CSV</a></div></li>)}</ul></>; }

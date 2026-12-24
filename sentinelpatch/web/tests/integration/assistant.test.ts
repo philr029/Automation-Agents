@@ -1,0 +1,15 @@
+import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
+import { resetDemo } from "@/lib/demo";
+import { svc } from "./helpers";
+const create = vi.fn(); vi.mock("@anthropic-ai/sdk", () => ({ default: class { beta = { messages: { create } }; } }));
+let s: any;
+beforeAll(async () => { await resetDemo(); const [r] = await svc("select o.id org, o.name, u.id u from organisations o join memberships m on m.org_id = o.id join users u on u.id = m.user_id where o.slug = 'larkfield-engineering' and m.role = 'org_admin'"); s = { userId: r.u, name: "Priya Nair", email: "x", org: { id: r.org, name: r.name, aiEnabled: true, role: "org_admin" } }; }, 60_000);
+afterEach(() => { delete process.env.ANTHROPIC_API_KEY; create.mockReset(); });
+const { answer, jobs, needsCve } = await import("@/lib/assistant");
+describe("assistant", () => {
+  it("answers every request from records when no AI is connected", async () => { for (const j of Object.keys(jobs) as (keyof typeof jobs)[]) { const a = await answer(s, j, needsCve(j) ? "CVE-2025-0411" : undefined); expect(a.engine).toBe("built-in"); expect(a.text.length, j).toBeGreaterThan(60); expect(a.text).not.toMatch(/undefined|NaN|null/); } expect(create).not.toHaveBeenCalled(); });
+  it("never contacts the AI service unless the organisation allows it", async () => { process.env.ANTHROPIC_API_KEY = "test"; expect((await answer({ ...s, org: { ...s.org, aiEnabled: false } }, "posture")).engine).toBe("built-in"); expect(create).not.toHaveBeenCalled(); });
+  it("removes names before sending and restores them after", async () => { process.env.ANTHROPIC_API_KEY = "test"; create.mockImplementation(async (r: any) => { const label = r.messages[0].content.match(/\[DEVICE-\d+\]/)[0]; return { stop_reason: "end_turn", content: [{ type: "text", text: `## Ticket\n\nUpdate ${label} for CVE-2025-0411.` }], usage: { input_tokens: 5, output_tokens: 5 } }; }); const a = await answer(s, "ticket", "CVE-2025-0411"), sent = JSON.stringify(create.mock.calls[0]![0]); expect(a.engine).toBe("claude"); expect(a.text).toMatch(/Update LARK-/); for (const x of ["LARK-", "Priya", "Larkfield"]) expect(sent).not.toContain(x); });
+  it("throws away answers that invent a CVE or a link, and handles refusals and failures", async () => { process.env.ANTHROPIC_API_KEY = "test"; for (const r of [{ content: [{ type: "text", text: "Also fix CVE-2031-99999." }], stop_reason: "end_turn" }, { content: [{ type: "text", text: "See https://evil.example/patch" }], stop_reason: "end_turn" }, { content: [], stop_reason: "refusal" }]) { create.mockResolvedValueOnce({ ...r, usage: {} }); const a = await answer(s, "posture"); expect(a.engine).toBe("built-in"); expect(a.warnings).toHaveLength(1); } create.mockRejectedValueOnce(new Error("down")); expect((await answer(s, "posture")).warnings[0]).toContain("could not be reached"); });
+  it("does not explain a CVE that is not in the library", async () => { await expect(answer(s, "explain", "CVE-2031-99999")).rejects.toThrow("not in the advisory library"); });
+});
