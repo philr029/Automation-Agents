@@ -30,7 +30,7 @@ The scheduled job must run for these deletions to happen.
 
 ## Certificate checks
 
-The public page shows a shortened name, the course, the date and whether the certificate is valid. It does not show the employer or email.
+The public page shows initials, the course, the date and whether the certificate is valid. It does not show the employer or email.
 
 ## Assistant
 

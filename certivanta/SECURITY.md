@@ -4,7 +4,7 @@
 
 | Area | Control |
 |---|---|
-| Isolation | Row-level security on every table, organisation-aware foreign keys, a restricted database role |
+| Isolation | Row-level security on every application table, organisation-aware foreign keys, a restricted database role |
 | Sign-in | scrypt passwords, email confirmation, lockout and rate limits, same answer for unknown emails |
 | Two-step sign-in | Authenticator app and one-use recovery codes. Required for staff and organisation administrators |
 | External sign-in | Microsoft and Google, matched on the provider's permanent ID, never on email |
