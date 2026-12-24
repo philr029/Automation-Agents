@@ -4,7 +4,7 @@ import "testing"
 
 func TestParsers(t *testing.T) {
 	d := parseDpkg("ii \topenssl\t3.0.13-0ubuntu3\tUbuntu Developers <x@example.com>\tamd64\nrc \told\t1\tx\tamd64\nbroken\n")
-	if len(d) != 1 || d[0].Name != "openssl" || d[0].Source != "dpkg" {
+	if len(d) != 1 || d[0].Name != "openssl" || d[0].Source != "dpkg" || d[0].Publisher != "Ubuntu Developers" {
 		t.Fatal(d)
 	}
 	a := parseApt("Inst openssl [3.0.13-0ubuntu3] (3.0.13-0ubuntu3.4 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [amd64])\nInst vim [2:9.1] (2:9.2 Ubuntu:24.04/noble-updates [amd64])\nInst newdep (1.0 Ubuntu:24.04/noble [amd64])\nConf openssl (3 x [amd64])\n")

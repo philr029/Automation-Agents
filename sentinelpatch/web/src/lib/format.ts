@@ -6,3 +6,5 @@ export const uuid = (v: unknown): v is string => typeof v === "string" && /^[0-9
 export const platformName: Record<string, string> = { windows: "Windows", macos: "macOS", linux: "Linux" };
 export const findingStatus: Record<string, string> = { open: "Open", in_progress: "In progress", accepted: "Risk accepted", false_positive: "Not applicable", resolved: "Resolved" };
 export const tomorrow = () => new Date(Date.now() + 86400_000).toISOString().slice(0, 10);
+/** "7-Zip 24.08 (x64)" with version 24.08 becomes "7-Zip", so one product is one row and its version is not repeated. */
+export const productName = (name: string, version: string) => { const n = (/\d/.test(version) ? name.split(version).join(" ") : name).replace(/\((x64|x86|arm64|64-bit|32-bit)[^)]*\)/gi, " ").replace(/\s+/g, " ").replace(/[\s,-]+$/, "").trim(); return n || name; };

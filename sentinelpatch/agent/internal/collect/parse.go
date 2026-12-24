@@ -20,12 +20,15 @@ func keyValues(s, sep string) map[string]string {
 	return m
 }
 
+// email matches a maintainer's address. It is personal and not needed, so it is never sent.
+var email = regexp.MustCompile(`\s*<[^>]*>`)
+
 // parseDpkg reads dpkg-query lines: status, name, version, maintainer, architecture separated by tabs.
 func parseDpkg(s string) []inventory.Software {
 	out := []inventory.Software{}
 	for _, l := range strings.Split(s, "\n") {
 		if f := strings.Split(l, "\t"); len(f) == 5 && strings.HasPrefix(f[0], "ii") {
-			out = append(out, inventory.Software{Name: f[1], Version: f[2], Publisher: f[3], Arch: f[4], Source: "dpkg"})
+			out = append(out, inventory.Software{Name: f[1], Version: f[2], Publisher: strings.TrimSpace(email.ReplaceAllString(f[3], "")), Arch: f[4], Source: "dpkg"})
 		}
 	}
 	return out

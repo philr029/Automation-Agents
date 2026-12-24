@@ -2,7 +2,7 @@
 # CI only. Installs the real package on this computer, lets the service check in to a local server, removes it, and checks that nothing is left.
 # Usage: scripts/ci-installed.sh FOLDER_WITH_RELEASE
 set -euo pipefail
-cd "$(dirname "$0")/.."; D=$(cd "$1" && pwd)
+cd "$(dirname "$0")/.."; D=$(cd "$1" && pwd); command -v cygpath >/dev/null && D=$(cygpath -m "$D")
 bash scripts/ci-db.sh; npm run -s setup; npm run -s db:migrate; mkdir -p public/downloads; cp "$D"/* public/downloads/; npm run build >build.log 2>&1 || { tail -50 build.log; exit 1; }
 bash scripts/serve.sh 3000 >serve.log 2>&1 & trap 'cat serve.log' ERR
 for _ in $(seq 60); do curl -sf http://localhost:3000/api/health && break; sleep 1; done; echo
