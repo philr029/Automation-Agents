@@ -10,3 +10,4 @@ playwright-report/
 backups/
 public/downloads/*
 !public/downloads/.gitkeep
+dist/

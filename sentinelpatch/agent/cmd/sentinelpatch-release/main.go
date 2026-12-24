@@ -19,7 +19,7 @@ import (
 	"github.com/philr029/automation-agents/sentinelpatch/agent/internal/release"
 )
 
-var name = regexp.MustCompile(`^sentinelpatch-agent[-_].*?[-_](windows|linux|darwin)[-_](amd64|arm64)(\.[a-z.]+)?$`)
+var name = regexp.MustCompile(`^sentinelpatch-agent-(windows|linux|darwin)-(amd64|arm64)(\.[a-z.]+)?$`)
 
 func main() {
 	log.SetFlags(0)

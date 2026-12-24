@@ -103,7 +103,9 @@ func command(cmd, dir, server, codeFile string, check bool) error {
 	case "report":
 		return report(ctx, dir)
 	case "run":
-		return service.Run(func(c context.Context) { loop(c, dir) })
+		return service.Run(filepath.Join(dir, state.LogName), func(c context.Context) { loop(c, dir) })
+	case "prepare": // used by the Windows installer
+		return state.Prepare(dir)
 	case "rotate":
 		s, err := state.Load(dir)
 		if err != nil {
@@ -117,6 +119,9 @@ func command(cmd, dir, server, codeFile string, check bool) error {
 	case "update":
 		return update(ctx, dir, check)
 	case "unenrol", "unenroll":
+		if exe, err := os.Executable(); err == nil {
+			_ = os.Remove(exe + ".old") // the copy kept by the last update
+		}
 		s, err := state.Load(dir)
 		if errors.Is(err, state.ErrNotEnrolled) {
 			fmt.Println("This computer is not enrolled.")

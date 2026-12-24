@@ -5,6 +5,7 @@ package service
 
 import (
 	"context"
+	"log"
 	"os"
 	"os/signal"
 
@@ -38,10 +39,17 @@ func (h handler) Execute(_ []string, req <-chan svc.ChangeRequest, status chan<-
 		}
 	}
 }
-func Run(loop func(context.Context)) error {
+func Run(logFile string, loop func(context.Context)) error {
 	if is, err := svc.IsWindowsService(); err != nil {
 		return err
 	} else if is {
+		if i, err := os.Stat(logFile); err == nil && i.Size() > 1<<20 {
+			_ = os.Remove(logFile)
+		}
+		if f, err := os.OpenFile(logFile, os.O_CREATE|os.O_APPEND|os.O_WRONLY, 0o600); err == nil {
+			defer f.Close()
+			log.SetOutput(f)
+		}
 		return svc.Run(Name, handler{loop})
 	}
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt)

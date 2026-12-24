@@ -27,6 +27,9 @@ type State struct {
 	LastCheckIn     time.Time `json:"lastCheckIn"`
 }
 
+// LogName is the service log on Windows. Linux and macOS use the system log or a file set by the installer.
+const LogName = "agent.log"
+
 var ErrNotEnrolled = errors.New("this computer is not enrolled")
 
 func file(dir string) string { return filepath.Join(dir, "device.json") }
@@ -71,6 +74,7 @@ func Remove(dir string) error {
 	if err := os.Remove(file(dir)); err != nil && !errors.Is(err, os.ErrNotExist) {
 		return err
 	}
+	removeDir(dir)
 	return nil
 }
 

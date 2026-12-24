@@ -21,6 +21,11 @@ func secureDir(dir string) error {
 	return os.Chmod(dir, 0o700)
 }
 
+func Prepare(dir string) error { return secureDir(dir) }
+
+// removeDir keeps the folder, because the installer made it for the service account. The uninstaller deletes it.
+func removeDir(string) {}
+
 // keepOwner lets an administrator enrol the computer while the service account that owns the folder can still read the result.
 func keepOwner(dir, f string) error {
 	i, err := os.Stat(dir)

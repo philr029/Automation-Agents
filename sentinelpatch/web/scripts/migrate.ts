@@ -2,7 +2,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import pg from "pg";
 import { loadEnv } from "./env";
 export async function migrate(url: string) {
-  const c = new pg.Client({ connectionString: url });
+  const c = new pg.Client({ connectionString: url, ssl: /sslmode=require/.test(url) ? { rejectUnauthorized: true } : undefined });
   await c.connect();
   try {
     await c.query("select pg_advisory_lock(727002)");
@@ -21,6 +21,9 @@ export async function migrate(url: string) {
         throw new Error(`${f}: ${(e as Error).message}`, { cause: e });
       }
     }
+    // Hosted databases need a password for the restricted account. It is taken from DATABASE_URL, so rotating it means changing that value and running this again.
+    const app = process.env.DATABASE_URL ? new URL(process.env.DATABASE_URL) : null;
+    if (app?.password && app.username === "sentinelpatch_app") await c.query(`alter role sentinelpatch_app login password ${pg.escapeLiteral(decodeURIComponent(app.password))}`);
   } finally { await c.end(); }
 }
-if (process.argv[1]?.endsWith("migrate.ts")) { loadEnv(); await migrate(process.env.DATABASE_SERVICE_URL!); }
+if (/migrate\.(ts|mjs)$/.test(process.argv[1] ?? "")) { loadEnv(); await migrate(process.env.DATABASE_SERVICE_URL!); }

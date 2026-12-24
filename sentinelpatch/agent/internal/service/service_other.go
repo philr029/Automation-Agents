@@ -10,7 +10,7 @@ import (
 	"syscall"
 )
 
-func Run(loop func(context.Context)) error {
+func Run(_ string, loop func(context.Context)) error {
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
 	loop(ctx)

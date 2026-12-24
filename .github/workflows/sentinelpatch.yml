@@ -1,0 +1,74 @@
+name: sentinelpatch
+on:
+  push: { branches: [main], paths: ["sentinelpatch/**", ".github/workflows/sentinelpatch.yml"] }
+  pull_request: { paths: ["sentinelpatch/**", ".github/workflows/sentinelpatch.yml"] }
+permissions: { contents: read }
+concurrency: { group: "sentinelpatch-${{ github.ref }}", cancel-in-progress: true }
+env: { NEXT_TELEMETRY_DISABLED: "1" }
+jobs:
+  web:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults: { run: { working-directory: sentinelpatch/web } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: sentinelpatch/web/package-lock.json }
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm audit --audit-level=high
+      - run: bash scripts/ci-db.sh
+      - run: npm run setup
+      - run: npm test
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+  agent:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults: { run: { working-directory: sentinelpatch/agent } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with: { go-version-file: sentinelpatch/agent/go.mod, cache-dependency-path: sentinelpatch/agent/go.sum }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq wixl rpm
+      - run: test -z "$(gofmt -l .)" && go test ./... && for o in linux windows darwin; do GOOS=$o go vet ./...; done
+      - run: go run golang.org/x/vuln/cmd/govulncheck@latest ./...
+      - name: Build and sign a test release with a key made for this run
+        run: |
+          go run ./cmd/sentinelpatch-release keygen "$RUNNER_TEMP/release.key" > "$RUNNER_TEMP/release.key.pub"
+          build/release.sh 0.1.0 "$RUNNER_TEMP/release.key" dist
+      - uses: actions/upload-artifact@v4
+        with: { name: test-release, path: sentinelpatch/agent/dist, retention-days: 3 }
+  installed:
+    needs: agent
+    strategy: { fail-fast: false, matrix: { os: [windows-latest, macos-latest, ubuntu-24.04] } }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    defaults: { run: { shell: bash, working-directory: sentinelpatch/web } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: sentinelpatch/web/package-lock.json }
+      - uses: actions/download-artifact@v4
+        with: { name: test-release, path: release }
+      - run: npm ci
+      - if: runner.os == 'macOS'
+        run: |
+          brew install -q postgresql@16
+          ../agent/build/macos/package.sh "$GITHUB_WORKSPACE/release/sentinelpatch-agent-darwin-arm64" arm64 0.1.0 "$GITHUB_WORKSPACE/release"
+      - run: bash scripts/ci-installed.sh "$GITHUB_WORKSPACE/release"
+  infrastructure:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: az bicep build --file sentinelpatch/infra/azure/main.bicep --stdout > /dev/null
+      - name: Start the Docker environment and sign in
+        working-directory: sentinelpatch
+        run: |
+          docker compose up -d --build --wait --wait-timeout 420 || { docker compose logs; exit 1; }
+          curl -sf http://localhost:3000/api/health
+          curl -sf http://localhost:3000/login | grep -q "Try the demonstration"
+          docker compose exec -T web id -u | grep -qv '^0$'

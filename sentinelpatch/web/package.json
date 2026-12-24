@@ -22,7 +22,10 @@
     "jobs": "tsx --conditions=react-server scripts/jobs.ts",
     "test": "vitest run",
     "test:e2e": "playwright test --trace off",
-    "check": "npm run typecheck && npm run lint && npm test"
+    "check": "npm run typecheck && npm run lint && npm test",
+    "installed": "tsx --conditions=react-server scripts/installed.ts",
+    "sample": "tsx --conditions=react-server scripts/sample.ts",
+    "bundle": "esbuild scripts/setup.ts scripts/migrate.ts scripts/seed.ts scripts/jobs.ts scripts/create-org.ts --bundle --platform=node --format=esm --target=node22 --conditions=react-server --out-extension:.js=.mjs --external:pg-native --banner:js=\"import{createRequire as __r}from'node:module';const require=__r(import.meta.url);\" --outdir=dist --log-level=warning"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.25.0",
@@ -51,6 +54,7 @@
     "@types/qrcode": "^1.5.6",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
+    "esbuild": "^0.28.2",
     "eslint": "^9.39.5",
     "eslint-config-next": "^16.5.3",
     "tailwindcss": "^4.3.5",
