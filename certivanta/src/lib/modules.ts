@@ -30,6 +30,7 @@ export const modules: Module[] = [
       { name: "collected_on", label: "Collected", type: "date" },
       { name: "expires_on", label: "Expires", type: "date", list: true, help: "You will be reminded before this date." },
       { name: "status", label: "Status", type: "select", list: true, filter: true, default: "current", options: o("current|in_review|superseded", { current: "good", superseded: "neutral", in_review: "info" }) },
+      { name: "classification", label: "Classification", type: "select", filter: true, default: "internal", help: "Public: anyone. Internal: staff. Confidential: named teams. Restricted: named people only.", options: o("public|internal|confidential|restricted", { restricted: "bad", confidential: "warn" }) },
       { name: "question_ids", label: "Requirements supported", type: "questions" }] },
   { key: "controls", table: "controls", title: "Controls", singular: "control", prefix: "C", scope: "org", write: managers, titleField: "title",
     intro: "The safeguards you run, who owns each one and when it was last checked.", empty: "Add a control, then link the requirements it satisfies.",
@@ -77,7 +78,7 @@ export const modules: Module[] = [
   { key: "assets", table: "assets", title: "Assets", singular: "asset", prefix: "AS", scope: "org", write: contributors, titleField: "name",
     intro: "Devices, software, cloud services and admin accounts in scope.", empty: "Add your devices and cloud services. Unsupported software is flagged automatically.",
     fields: [
-      { name: "name", label: "Name", type: "text", required: true, list: true }, { name: "type", label: "Type", type: "select", list: true, filter: true, default: "laptop", options: o("laptop|desktop|mobile:Phone or tablet|server|firewall:Firewall or router|software|cloud_service|admin_account:Administrator account|information:Information set") },
+      { name: "name", label: "Name", type: "text", required: true, list: true }, { name: "classification", label: "Classification", type: "select", filter: true, default: "internal", help: "Public: anyone. Internal: staff. Confidential: named teams. Restricted: named people only.", options: o("public|internal|confidential|restricted", { restricted: "bad", confidential: "warn" }) }, { name: "type", label: "Type", type: "select", list: true, filter: true, default: "laptop", options: o("laptop|desktop|mobile:Phone or tablet|server|firewall:Firewall or router|software|cloud_service|admin_account:Administrator account|information:Information set") },
       { name: "quantity", label: "Quantity", type: "number", min: 1, default: 1, list: true }, { name: "vendor", label: "Vendor or make", type: "text" }, { name: "version", label: "Operating system or version", type: "text", list: true },
       { name: "department", label: "Department", type: "select", filter: true, options: o(departments) }, { name: "location", label: "Location", type: "text" }, { name: "in_scope", label: "In scope", type: "bool", default: true },
       { name: "supported_until", label: "Vendor support ends", type: "date", list: true, group: "Security state" }, { name: "last_patched", label: "Last updated", type: "date", group: "Security state" },

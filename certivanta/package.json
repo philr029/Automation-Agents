@@ -24,7 +24,8 @@
     "db:backup": "bash scripts/backup.sh",
     "db:restore-test": "bash scripts/restore-test.sh",
     "brand": "node scripts/brand-assets.js",
-    "check": "npm run typecheck && npm run lint && npm run content:check && npm test"
+    "check": "npm run typecheck && npm run lint && npm run content:check && npm test",
+    "docs": "node scripts/registers.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.25.0",

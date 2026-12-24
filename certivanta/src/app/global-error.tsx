@@ -1,0 +1,3 @@
+"use client";
+/** Shown only when the root layout itself fails, so it carries its own styles. */
+export default function GlobalError({ reset }: { reset: () => void }) { return <html lang="en-GB"><body style={{ font: "17px/1.6 system-ui, sans-serif", maxWidth: 560, margin: "15vh auto", padding: 24, color: "#081426", background: "#F8FAFC" }}><h1>Certivanta did not load</h1><p>Your data is safe. Try again in a moment.</p><button onClick={reset} style={{ minHeight: 44, padding: "0 20px", border: 0, borderRadius: 6, background: "#2563EB", color: "#fff", font: "inherit" }}>Try again</button></body></html>; }

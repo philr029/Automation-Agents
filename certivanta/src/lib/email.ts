@@ -2,7 +2,11 @@ import "server-only";
 import { brand } from "./brand";
 import { asService } from "./db";
 /** Every message goes to the outbox first. Nothing leaves the system unless EMAIL_API_KEY and EMAIL_FROM are both set. */
-export const queueEmail = (to: string, subject: string, body: string, orgId: string | null = null) => asService((q) => q("insert into outbox (org_id, recipient, subject, body) values ($1,$2,$3,$4)", [orgId, to, subject, body]));
+export async function queueEmail(to: string, subject: string, body: string, orgId: string | null = null) {
+  await asService((q) => q("insert into outbox (org_id, recipient, subject, body) values ($1,$2,$3,$4)", [orgId, to, subject, body]));
+  // Send after the response, so timing never reveals whether an address exists. The scheduled job retries anything missed.
+  if (emailLive()) try { const { after } = await import("next/server"); after(() => deliverOutbox().catch(() => null)); } catch { /* outside a request */ }
+}
 export const emailLive = () => !!(process.env.EMAIL_API_KEY && process.env.EMAIL_FROM);
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
 /** Plain, table-based HTML that survives email clients. */

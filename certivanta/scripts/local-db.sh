@@ -9,5 +9,5 @@ if [ ! -f "$DATA/PG_VERSION" ]; then
 fi
 run "$BIN/pg_ctl -D $DATA status >/dev/null" || run "$BIN/pg_ctl -D $DATA -w -o '-p $PORT -k /tmp -c listen_addresses=127.0.0.1' -l $DATA/log start >/dev/null"
 psql -qh 127.0.0.1 -p "$PORT" -U certivanta_owner postgres -c "do \$\$ begin if not exists (select 1 from pg_roles where rolname='certivanta_app') then create role certivanta_app login nosuperuser nobypassrls nocreatedb nocreaterole; end if; end \$\$"
-for db in certivanta certivanta_test; do psql -Atqh 127.0.0.1 -p "$PORT" -U certivanta_owner postgres -c "select 1 from pg_database where datname='$db'" | grep -q 1 || psql -qh 127.0.0.1 -p "$PORT" -U certivanta_owner postgres -c "create database $db"; done
-echo "PostgreSQL ready on 127.0.0.1:$PORT (databases: certivanta, certivanta_test)"
+for db in certivanta certivanta_test certivanta_e2e; do psql -Atqh 127.0.0.1 -p "$PORT" -U certivanta_owner postgres -c "select 1 from pg_database where datname='$db'" | grep -q 1 || psql -qh 127.0.0.1 -p "$PORT" -U certivanta_owner postgres -c "create database $db"; done
+echo "PostgreSQL ready on 127.0.0.1:$PORT (databases: certivanta, certivanta_test, certivanta_e2e)"
