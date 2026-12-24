@@ -36,7 +36,10 @@ export async function startAssessment(q: Query, orgId: string, userId: string, c
 }
 /** Every query names the organisation, because jobs run these with the owner role, where RLS does not apply.
  * Latest assessment per framework, scored live. */
+type Loaded = NonNullable<Awaited<ReturnType<typeof loadAssessment>>>;
 export async function latestAssessments(q: Query, orgId: string) {
   const ids = await q<{ id: string }>("select distinct on (framework) id from assessments where org_id = $1 and archived_at is null order by framework, created_at desc", [orgId]);
-  return (await Promise.all(ids.map((r) => loadAssessment(q, r.id)))).filter((x) => x !== null);
+  const out: Loaded[] = [];
+  for (const r of ids) { const l = await loadAssessment(q, r.id); if (l) out.push(l); } // One at a time: a transaction shares one connection.
+  return out;
 }
