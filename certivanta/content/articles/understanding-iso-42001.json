@@ -1,0 +1,73 @@
+{
+  "slug": "understanding-iso-42001",
+  "title": "Understanding ISO 42001: managing AI as a system",
+  "description": "ISO/IEC 42001 sets requirements for an AI management system. Who it suits, what it involves, how it links to ISO 27001 and where the law differs.",
+  "category": "AI governance",
+  "published": "2026-12-24",
+  "reviewBy": "2027-06-24",
+  "readMinutes": 4,
+  "body": "ISO/IEC 42001:2023 is a certifiable standard for managing how your organisation develops, provides or uses artificial intelligence. It asks you to set an AI policy, assign responsibility, assess risks and impacts, control the AI life cycle and keep improving, much as ISO 27001 does for information security.\n\nIt does not certify that a particular model or product is safe, fair or lawful. It shows that an organisation has a working system for making and checking decisions about AI. Certification is awarded by certification bodies; BSI announced in November 2025 that it had become the first certification body accredited by UKAS for this standard. Certivanta helps organisations prepare.\n\n## It is for users of AI as well as builders\n\nYou do not need to train models to be in scope. A recruitment agency using AI to rank applications, a clinic using a transcription tool and a software firm adding a chatbot all make choices that affect people. Your role changes what you control: a user of a bought tool cannot retrain it, but can decide what it is used for, what data goes in, who reviews outputs and when to stop.\n\n## What the management system covers\n\nIn our own words, expect to deal with:\n\n| Area | The question you need to answer |\n|---|---|\n| Context and scope | Which AI activities are covered, and who is affected by them? |\n| Leadership | Who is accountable, and what will the organisation not do with AI? |\n| Risk and impact | What could go wrong for the business, and separately for individuals and society? |\n| Data | Where does data come from, and is it suitable and lawful to use? |\n| Life cycle | How are systems chosen, tested, released, monitored and retired? |\n| Transparency | What are users and affected people told? |\n| Suppliers | What do you rely on others for, and how do you check it? |\n| Improvement | How are incidents, complaints and audit findings acted on? |\n\nThe attention to impact on people is what most distinguishes it from a purely security view. A system can be secure and still treat applicants unfairly.\n\n## A worked example: an AI inventory entry\n\nMost organisations should start with an inventory. Cedar Row Recruitment is a fictional agency with 25 staff.\n\n| Field | Entry |\n|---|---|\n| Use | Shortlisting support for warehouse roles |\n| Tool | Feature inside the applicant tracking system |\n| Data | CVs and application answers, including personal data |\n| People affected | Job applicants |\n| Possible harm | Suitable candidates screened out unfairly |\n| Human role | Consultant reviews every ranking and can override it |\n| Checks | Monthly sample of rejected applications |\n| Owner | Operations manager |\n| Legal review | Data protection impact assessment completed; automated decision rules considered |\n\nThe inventory quickly shows where governance effort belongs. A tool that drafts internal meeting notes needs far less attention than one influencing who gets a job.\n\n## Certification does not equal legal compliance\n\nIn the UK, data protection law applies to AI that uses personal data. The ICO expects a data protection impact assessment where processing is likely to be high risk, which covers many AI uses. The Data (Use and Access) Act 2025 changed the rules on solely automated decisions with significant effects: they are permitted more widely, with safeguards such as telling people and letting them challenge the decision and obtain human involvement. Special category data remains more tightly restricted.\n\nIf you place AI systems on the EU market, or their outputs are used in the EU, the EU AI Act may also apply. A 2026 amending regulation, (EU) 2026/1744, moved the main high-risk obligations to 2 December 2027 for stand-alone systems and 2 August 2028 for systems built into products. Transparency obligations were largely not delayed and have applied since August 2026. Take legal advice on your own position.\n\n## Deciding whether to certify\n\nCertification is worth considering if customers or tenders ask about AI governance, you sell AI-enabled products, or your AI use affects people significantly. If you only use general office assistants, adopting an [acceptable use policy](/blog/developing-an-ai-acceptable-use-policy), an inventory and a review routine may be enough for now. You can borrow the structure of the standard without seeking a certificate.\n\nIf you already run [ISO 27001](/iso/iso-27001), you can extend the same internal audit, management review, corrective action and document control arrangements. The risk and impact thinking is new work; the machinery is not.\n\n## Impact assessment is the part to practise\n\nFor each significant use, gather the people who understand the task and those affected by it, then work through a few plain questions. Who could be harmed, and how? Would some groups be affected more than others? Can a person find out that AI was involved and challenge the result? What happens when the system is wrong, and how would you know? Could you switch it off and still do the job?\n\nWrite down the answers, the decision taken and when it will be reviewed. Revisit it if the model, data, supplier or purpose changes. A tool approved to summarise applications has not been approved to rank them.\n\n## Ask suppliers better questions\n\nMuch of your AI risk arrives through bought software. Ask what the system is intended and not intended to do, what is known about its accuracy and limits, whether your data is used for training, where it is processed, how you are told about model changes and how to report a fault. A supplier that cannot answer these is telling you something useful.\n\n## Your next steps\n\n1. List every AI use, including features switched on inside software you already pay for.\n2. Name an accountable senior person.\n3. Write down what you will not use AI for.\n4. Assess the two or three highest-impact uses properly, including impact on individuals.\n5. Read the standard itself before planning a certification project.\n6. Decide whether certification, or alignment without certification, serves your customers.\n\nSee our [ISO 42001](/iso/iso-42001) and [AI governance](/ai-governance) services for support.",
+  "faqs": [
+    {
+      "q": "Is ISO 42001 mandatory in the UK?",
+      "a": "No. It is a voluntary standard. Customers or contracts may ask for it, but it does not replace legal duties such as those under UK data protection law."
+    },
+    {
+      "q": "Do we need ISO 27001 first?",
+      "a": "No. They can be implemented separately. Organisations that already hold ISO 27001 usually find the management system parts easier, because audit, review and corrective action processes exist already."
+    },
+    {
+      "q": "Does certification mean our AI is safe?",
+      "a": "No. It shows that a management system for AI operates within the certified scope. Individual systems can still fail, which is why monitoring, human review and incident handling matter."
+    }
+  ],
+  "relatedServices": [
+    "iso",
+    "ai-governance",
+    "ai-consultancy"
+  ],
+  "sources": [
+    {
+      "title": "ISO/IEC 42001 explained",
+      "publisher": "ISO",
+      "url": "https://www.iso.org/insights/iso-42001-explained",
+      "version": "ISO/IEC 42001:2023",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "BSI becomes the first certification body accredited by UKAS and RvA to deliver certification for ISO/IEC 42001",
+      "publisher": "BSI",
+      "url": "https://www.bsigroup.com/en-GB/insights-and-media/media-centre/press-releases/2025/november/bsi-becomes-the-first-certification-body-accredited-by-ukas-and-rva-to-deliver-certification-for-isoiec-42001/",
+      "version": "17 November 2025",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "When do we need to do a DPIA?",
+      "publisher": "ICO",
+      "url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/accountability-and-governance/data-protection-impact-assessments-dpias/when-do-we-need-to-do-a-dpia/",
+      "version": "not stated",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "The Data (Use and Access) Act 2025: what does it mean for organisations?",
+      "publisher": "ICO",
+      "url": "https://ico.org.uk/about-the-ico/what-we-do/legislation-we-cover/data-use-and-access-act-2025/the-data-use-and-access-act-2025-what-does-it-mean-for-organisations",
+      "version": "not stated",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Digital Omnibus on AI (legislative file)",
+      "publisher": "European Parliament",
+      "url": "https://www.europarl.europa.eu/legislative-train/spotlight-JD26/file-digital-omnibus-on-ai",
+      "version": "Regulation (EU) 2026/1744",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Not Delayed, Not Deferred: EU AI Act Transparency Obligations Are Now in Force",
+      "publisher": "Goodwin",
+      "url": "https://www.goodwinlaw.com/en/insights/publications/2026/08/alerts-technology-dpc-eu-ai-act-transparency-obligations-now-in-force",
+      "version": "August 2026",
+      "accessed": "2026-12-24"
+    }
+  ]
+}

@@ -1,0 +1,285 @@
+{
+  "slug": "microsoft-365-security-awareness",
+  "title": "Microsoft 365 Security Awareness",
+  "category": "Cybersecurity",
+  "level": "Intermediate",
+  "flagship": false,
+  "summary": "Use Outlook, Teams, OneDrive and SharePoint safely: sign-in protection, reporting, controlled sharing and handling sensitive files.",
+  "audience": "Anyone using Microsoft 365 at work, and the person who looks after the tenant in a small organisation.",
+  "minutes": 26,
+  "priceGBP": 34.99,
+  "passMark": 80,
+  "refresherMonths": 12,
+  "reviewedOn": "2026-12-24",
+  "objectives": [
+    "Protect Microsoft 365 sign-ins and spot risky prompts and consent requests",
+    "Share files and use Teams with appropriate limits",
+    "Report suspicious messages and understand key admin safeguards"
+  ],
+  "lessons": [
+    {
+      "slug": "signin",
+      "title": "Signing in safely",
+      "minutes": 9,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Your Microsoft 365 account opens email, files, chats and often other business applications. Treat its sign-in page with care.\n\nMicrosoft 365 for business organisations have **security defaults** available, which require multi-factor authentication. Organisations with Business Premium can use **Conditional Access** for more detailed rules. Where enabled, passkeys or the Authenticator app give stronger protection than text codes.\n\nWatch for two tricks. First, **unexpected prompts**: deny and report them. Second, **app consent requests**. A message may lead to a screen asking you to let an unfamiliar application \"read your mail\" and \"access your files\". No password is stolen, yet the app gains access. If you did not expect it and IT has not approved it, select cancel.\n\nAlso avoid entering a device sign-in code that somebody else sends you. It can sign **their** device into **your** account.\n\nA charity treasurer asked to \"approve a PDF viewer to open the grant letter\" should close the page and report it. A real document does not need permission to read her mailbox."
+        },
+        {
+          "type": "demo",
+          "title": "Reviewing a consent screen",
+          "steps": [
+            {
+              "title": "Read the app name and publisher",
+              "detail": "Unfamiliar or oddly spelled names are a warning."
+            },
+            {
+              "title": "Read the permissions",
+              "detail": "Access to mail, files or offline access is significant."
+            },
+            {
+              "title": "Ask why it is needed",
+              "detail": "If the task does not need it, do not accept."
+            },
+            {
+              "title": "Cancel and report",
+              "detail": "Ask IT to check and to review whether others accepted it."
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "quiz": {
+            "question": "A page asks you to let an unknown app read your email. What should you do?",
+            "options": [
+              "Cancel and report it to IT",
+              "Accept, since no password is asked",
+              "Accept and remove it next month",
+              "Forward the link to a colleague to try"
+            ],
+            "answer": 0,
+            "explanation": "Consent can grant lasting access without your password, so only approved apps should receive it."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "sharing",
+      "title": "Sharing files and using Teams",
+      "minutes": 9,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "OneDrive is for your working files; **SharePoint and Teams sites** hold team files that should outlast any one person.\n\nWhen sharing, check the link type:\n\n- **Specific people**: best for sensitive or external sharing\n- **People in your organisation**: convenient, but everyone internal with the link may open it\n- **Anyone with the link**: can be forwarded to anybody; avoid for personal or confidential data\n\nChoose **view** unless editing is needed, and set an expiry where available. Microsoft recommends tightening the default sharing settings in the SharePoint admin centre, so do not assume the defaults suit you.\n\nIn Teams, check who is a **guest** before posting, because guests see the files and history in teams they join. Do not post passwords or full personal records in chat. In meetings, use the lobby for external people and check before recording.\n\nIf your organisation uses **sensitivity labels**, apply the right one. Labels can mark a file and, depending on setup, restrict who can open it."
+        },
+        {
+          "type": "scenario",
+          "title": "The accountant needs the payroll",
+          "setup": "You need to send this month's payroll workbook from SharePoint to an external accountant.",
+          "choices": [
+            {
+              "text": "Share a view link with that named person and set an expiry date",
+              "outcome": "Only the intended person can open it and access ends automatically.",
+              "best": true
+            },
+            {
+              "text": "Create an 'anyone with the link' share so there are no sign-in issues",
+              "outcome": "Whoever obtains the link can open salaries and bank details.",
+              "best": false
+            },
+            {
+              "text": "Add the accountant as a member of the whole finance team site",
+              "outcome": "This exposes far more than the single file they need.",
+              "best": false
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "title": "Review access",
+          "md": "Every quarter, team owners should check members, guests and shared links and remove what is no longer needed."
+        }
+      ]
+    },
+    {
+      "slug": "report-admin",
+      "title": "Reporting and admin safeguards",
+      "minutes": 8,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Use the **Report** button in Outlook for suspicious messages. It sends the message for review according to your organisation's settings, which helps protect others. If the button is missing, follow your internal procedure, and you can still forward to report@phishing.gov.uk.\n\nCheck your mailbox occasionally for **rules or forwarding** you did not create. Attackers use them to hide replies or copy mail outside.\n\nIf you look after the tenant for a small business, the priorities are:\n\n- Keep MFA required for every user and administrator\n- Use **separate administrator accounts**, not the ones used for daily email\n- Remove leavers promptly and review licences and guests\n- Restrict who can consent to third-party apps\n- Review the preset email security policies and sharing settings\n- Understand what is **not** backed up in the way you assume, and test recovery of deleted files\n\nA ten-person recruitment firm can complete an access review in under an hour if it keeps a simple list of users, admins and guests."
+        },
+        {
+          "type": "callout",
+          "title": "Ask before adding",
+          "md": "New apps, add-ins and guests change who can reach your data. Agree who approves them before the need becomes urgent."
+        },
+        {
+          "type": "check",
+          "quiz": {
+            "question": "Why keep administrator accounts separate from daily email accounts?",
+            "options": [
+              "It makes the mailbox hold considerably more messages",
+              "It means administrators no longer need to use MFA",
+              "A phished daily account then cannot change the whole tenant",
+              "It hides all administrator activity from the organisation's audit records"
+            ],
+            "answer": 2,
+            "explanation": "Separating privilege limits what an attacker gains from an everyday compromise."
+          }
+        }
+      ]
+    }
+  ],
+  "assessment": [
+    {
+      "question": "Which sharing option suits a confidential external file?",
+      "options": [
+        "Anyone with the link",
+        "Specific people",
+        "A public website",
+        "A personal email copy"
+      ],
+      "answer": 1,
+      "explanation": "It restricts access to named recipients who can be removed."
+    },
+    {
+      "question": "What do guests in a Teams team usually see?",
+      "options": [
+        "Every user mailbox in the whole organisation",
+        "Only messages addressed to them",
+        "Content of the team they are added to",
+        "Nothing until they buy a licence"
+      ],
+      "answer": 2,
+      "explanation": "Check membership before posting sensitive material."
+    },
+    {
+      "question": "What is an illicit consent request?",
+      "options": [
+        "An app seeking access to your data by approval",
+        "A request to update the installed office software",
+        "An invitation to a training session",
+        "A reminder to book annual leave"
+      ],
+      "answer": 0,
+      "explanation": "The user grants the app permission, so it gets access even though no password was stolen."
+    },
+    {
+      "question": "What should you do with a suspicious email in Outlook?",
+      "options": [
+        "Reply asking the sender to stop",
+        "Forward it to all staff as a warning",
+        "Use the Report button or your procedure",
+        "Move it to a folder and forget it"
+      ],
+      "answer": 2,
+      "explanation": "Reporting lets the message be analysed, blocked and removed from other people's mailboxes."
+    },
+    {
+      "question": "Why check mailbox rules?",
+      "options": [
+        "Rules slow down the calendar heavily",
+        "Rules remove MFA from the account",
+        "Rules are never created by users",
+        "Attackers may hide or forward messages"
+      ],
+      "answer": 3,
+      "explanation": "Intruders add rules to hide warnings or copy mail, so an unknown rule needs investigating."
+    },
+    {
+      "question": "Where should a team's lasting documents live?",
+      "options": [
+        "In one person's personal OneDrive only",
+        "On a USB stick kept in a drawer",
+        "In attachments spread across inboxes",
+        "In the team's SharePoint or Teams site"
+      ],
+      "answer": 3,
+      "explanation": "Team storage survives staff changes and controls access by role."
+    },
+    {
+      "question": "Someone sends you a code and asks you to enter it on a Microsoft sign-in page. What is the risk?",
+      "options": [
+        "It may sign their device into your account",
+        "It may change your screen brightness",
+        "It may delete only that single message",
+        "It has no effect on your account at all"
+      ],
+      "answer": 0,
+      "explanation": "Device code phishing abuses a legitimate sign-in flow."
+    },
+    {
+      "question": "Which permission is safest if someone only needs to read?",
+      "options": [
+        "Edit",
+        "View",
+        "Owner",
+        "Full control"
+      ],
+      "answer": 1,
+      "explanation": "View access allows reading without changing or deleting, which is all this person needs."
+    },
+    {
+      "question": "What should happen when an employee leaves?",
+      "options": [
+        "Block sign-in promptly and transfer needed files",
+        "Keep the account fully active in case they ever return",
+        "Give their password to the replacement",
+        "Wait until the next licence renewal date"
+      ],
+      "answer": 0,
+      "explanation": "Prompt removal closes access, while business files are preserved."
+    },
+    {
+      "question": "What should a small firm not assume?",
+      "options": [
+        "That MFA can be required for every user and administrator",
+        "That every deletion can be recovered indefinitely",
+        "That sharing settings can be changed",
+        "That guests can be removed from teams"
+      ],
+      "answer": 1,
+      "explanation": "Retention and recovery have limits, so understand and test them."
+    }
+  ],
+  "resources": [
+    {
+      "slug": "m365-checklist",
+      "title": "Microsoft 365 quick review",
+      "md": "## Microsoft 365 quick review\n\n- [ ] MFA required for all users and administrators\n- [ ] Separate administrator accounts, at least two named\n- [ ] Leavers blocked; unused licences removed\n- [ ] Default sharing link set to specific people and view\n- [ ] Guests reviewed with team owners\n- [ ] Third-party app consent restricted and existing apps reviewed\n- [ ] Report button enabled and staff told how to use it\n- [ ] Mailbox forwarding reviewed\n- [ ] File recovery tested"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Microsoft 365 for business security best practices",
+      "publisher": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/microsoft-365/admin/security-and-compliance/m365b-security-best-practices",
+      "version": "not stated",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Email and collaboration security in Microsoft 365 for business",
+      "publisher": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/microsoft-365/admin/security-and-compliance/m365b-email-collaboration-security",
+      "version": "not stated",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Multi-factor authentication for your corporate online services",
+      "publisher": "National Cyber Security Centre",
+      "url": "https://www.ncsc.gov.uk/collection/mfa-for-your-corporate-online-services/recommended-types-of-mfa",
+      "version": "2.0, reviewed 26 September 2024",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Report a scam email",
+      "publisher": "National Cyber Security Centre",
+      "url": "https://www.ncsc.gov.uk/report-scam-email",
+      "version": "not stated",
+      "accessed": "2026-12-24"
+    }
+  ]
+}

@@ -1,0 +1,605 @@
+{
+  "code": "cyber-essentials-plus",
+  "name": "Cyber Essentials Plus Audit Preparation",
+  "shortName": "Cyber Essentials Plus",
+  "kind": "cyber-essentials",
+  "version": "Requirements for IT Infrastructure v3.3, Plus Test Specification v3.2",
+  "effectiveDate": "2026-04-27",
+  "verifiedOn": "2026-12-24",
+  "summary": "A preparation check for the hands-on technical audit behind Cyber Essentials Plus. It helps you get devices, updates, accounts, MFA demonstrations and scans ready before an assessor tests them.",
+  "who": "Organisations that hold or are completing Cyber Essentials and want to prepare for the independent technical audit, often because a customer or contract asks for it.",
+  "stages": [
+    {
+      "title": "Confirm eligibility",
+      "detail": "Check the date and scope of your Cyber Essentials certificate and mark the 3-month limit for the audit."
+    },
+    {
+      "title": "Prepare the whole fleet",
+      "detail": "Bring every device up to standard, since you cannot predict which ones will be sampled."
+    },
+    {
+      "title": "Rehearse the tests",
+      "detail": "Practise the scans, harmless malware tests, account checks and MFA prompts, and fix what you find."
+    },
+    {
+      "title": "Complete the audit",
+      "detail": "An assessor from a certification body tests sampled devices, user accounts, cloud services and public addresses."
+    },
+    {
+      "title": "Repair and retest if needed",
+      "detail": "Fix any problems across the full scope within the time allowed, then complete the retest."
+    }
+  ],
+  "disclaimer": "This is an internal readiness indicator produced from your own answers. It is not a certification result and does not predict one. Cyber Essentials certification is carried out by certification bodies licensed by IASME, and only they can decide whether you meet the scheme requirements.",
+  "keyFacts": [
+    {
+      "label": "Audit deadline",
+      "value": "The Plus audit must be completed within 3 months of your last Cyber Essentials certification."
+    },
+    {
+      "label": "Self-assessment is locked",
+      "value": "The self-assessment must be final before Plus testing begins and cannot be changed in response to the results."
+    },
+    {
+      "label": "Sampling",
+      "value": "The assessor chooses a random, representative sample covering each type of operating system, typically around 10 per cent of systems according to IASME. The exact number depends on your setup."
+    },
+    {
+      "label": "MFA testing",
+      "value": "At least one ordinary user and one administrator are tested for every cloud service used."
+    },
+    {
+      "label": "Update retest",
+      "value": "If the first sample fails, the retest covers the original devices and a new random sample."
+    },
+    {
+      "label": "Time to repair",
+      "value": "IASME guidance gives 30 days to fix problems found. Confirm how it applies to you with your certification body."
+    },
+    {
+      "label": "Second failure",
+      "value": "A second failure on update management leads to the verified self-assessment certificate being revoked."
+    },
+    {
+      "label": "Passing",
+      "value": "Every required test must be passed. One failed test means the overall assessment fails."
+    },
+    {
+      "label": "Price",
+      "value": "Plus is quoted separately by certification bodies and depends on the size and complexity of your network."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Cyber Essentials Plus Test Specification",
+      "publisher": "NCSC",
+      "url": "https://www.ncsc.gov.uk/files/cyber-essentials-plus-test-specification-v3-2.pdf",
+      "version": "v3.2, April 2025",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "How to certify to Cyber Essentials Plus",
+      "publisher": "IASME",
+      "url": "https://ce-knowledge-hub.iasme.co.uk/space/CEKH/4412801084/How+to+certify+to+Cyber+Essentials+Plus",
+      "version": "not stated",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Danzell Update: New CE+ Internal Vulnerability and Remediation Process",
+      "publisher": "IASME",
+      "url": "https://ce-knowledge-hub.iasme.co.uk/space/CEKH/4245947085/Danzell+Update+-+New+CE++Internal+Vulnerability+&+Remediation+Process",
+      "version": "not stated",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Cyber Essentials Plus Prerequisites and Success Criteria",
+      "publisher": "IASME",
+      "url": "https://ce-knowledge-hub.iasme.co.uk/space/CEKH/4246372697/Cyber+Essentials+Plus+Prerequisites+And+Success+Criteria",
+      "version": "not stated",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Important Update: Changes to Cyber Essentials for April 2026",
+      "publisher": "IASME",
+      "url": "https://iasme.co.uk/articles/important-update-changes-to-cyber-essentials-for-april-2026/",
+      "version": "February 2026",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Cyber Essentials: Requirements for IT Infrastructure",
+      "publisher": "NCSC",
+      "url": "https://www.ncsc.gov.uk/files/cyber-essentials-requirements-for-it-infrastructure-v3-3.pdf",
+      "version": "v3.3, April 2026",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Cyber Essentials Frequently Asked Questions",
+      "publisher": "IASME",
+      "url": "https://iasme.co.uk/cyber-essentials/frequently-asked-questions/",
+      "version": "not stated",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "questions": [
+    {
+      "id": "CEP-ET-01",
+      "section": "Eligibility and timing",
+      "text": "Do you hold a current Cyber Essentials certificate, or have a plan to complete it before the technical audit?",
+      "help": "The Plus audit must be completed within 3 months of your most recent Cyber Essentials certification. Plan both together so the window does not close.",
+      "reference": "Scope",
+      "evidence": [
+        "Certificate with issue date",
+        "Audit plan with the 3-month deadline marked"
+      ],
+      "weight": 5,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Plan both stages together",
+        "detail": "Find the issue date of your certificate, mark the 3-month limit and book the audit early enough to leave time for repairs and a retest.",
+        "priority": "critical",
+        "effortDays": 0.5
+      }
+    },
+    {
+      "id": "CEP-ET-02",
+      "section": "Eligibility and timing",
+      "text": "Were your self-assessment answers final and fully accurate before any Plus testing was booked to start?",
+      "help": "You cannot change the self-assessment in response to what the Plus testing finds. Treat it as finished and correct before the audit begins.",
+      "reference": "Scope",
+      "evidence": [
+        "Final submitted self-assessment",
+        "Record of accuracy review"
+      ],
+      "weight": 4,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Finalise the self-assessment first",
+        "detail": "Check each answer against live systems and correct any problem before submission. Do not start Plus testing until the assessment is complete.",
+        "priority": "critical",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "CEP-ET-03",
+      "section": "Eligibility and timing",
+      "text": "Does the scope for the Plus audit match the scope on your Cyber Essentials certificate?",
+      "help": "The assessor builds the sample from what you declared. Late changes such as a new office or an acquisition should be raised early.",
+      "reference": "Scope",
+      "evidence": [
+        "Scope statement",
+        "Current network diagram"
+      ],
+      "weight": 4,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Align the two scopes",
+        "detail": "Compare the certificate scope with your current devices, sites and cloud services. Discuss any difference with your certification body before testing.",
+        "priority": "high",
+        "effortDays": 0.5
+      }
+    },
+    {
+      "id": "CEP-DS-01",
+      "section": "Device sampling",
+      "text": "Can you give the assessor a complete device list, grouped by type and exact operating system version?",
+      "help": "The assessor needs this to choose a sample covering each type of operating system. Different feature versions of the same system may be treated as separate groups.",
+      "reference": "Scope",
+      "evidence": [
+        "Device register with full version and edition",
+        "Count of devices per group"
+      ],
+      "weight": 5,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Prepare a sampling-ready register",
+        "detail": "Export device type, operating system edition and exact version, then group and count them. Reconcile the list with sign-in records.",
+        "priority": "critical",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "CEP-DS-02",
+      "section": "Device sampling",
+      "text": "Would any device in your organisation pass, rather than only those you expect to be tested?",
+      "help": "If the first sample fails on updates, the retest covers that sample again plus a new random one. Fixing only the tested devices is not enough.",
+      "reference": "Security update management",
+      "evidence": [
+        "Fleet-wide compliance report",
+        "Exceptions list with owners"
+      ],
+      "weight": 5,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Prepare the whole fleet",
+        "detail": "Report on every device for updates, protection and settings. Clear the exceptions across the fleet and remove devices no longer used.",
+        "priority": "high",
+        "effortDays": 3
+      }
+    },
+    {
+      "id": "CEP-DS-03",
+      "section": "Device sampling",
+      "text": "Can sampled devices and their users be available on the audit day, including remote staff?",
+      "help": "A missing laptop or absent user can delay the audit. Agree with the assessor how remote devices will be tested.",
+      "reference": "Scope",
+      "evidence": [
+        "Audit day schedule",
+        "Contact list for likely users"
+      ],
+      "weight": 3,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Arrange availability",
+        "detail": "Tell staff the audit dates, name stand-ins for each device group and test the remote session tool in advance.",
+        "priority": "medium",
+        "effortDays": 0.5
+      }
+    },
+    {
+      "id": "CEP-PE-01",
+      "section": "Patch evidence",
+      "text": "Can you show that critical and high risk updates reached every device within 14 days of release?",
+      "help": "Reports should show release date as well as install date. Include operating systems, applications and network equipment.",
+      "reference": "Security update management",
+      "evidence": [
+        "Patch report with release and install dates",
+        "Router and firewall firmware record"
+      ],
+      "weight": 5,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Produce dated patch evidence",
+        "detail": "Set up a report comparing release and install dates for each device. Investigate every late item and correct the cause, not only the device.",
+        "priority": "critical",
+        "effortDays": 2
+      }
+    },
+    {
+      "id": "CEP-PE-02",
+      "section": "Patch evidence",
+      "text": "Have you confirmed there is no unsupported software on any device or server in scope?",
+      "help": "Look for old browsers, runtimes, database versions and leftover copies of software that was upgraded side by side.",
+      "reference": "Security update management",
+      "evidence": [
+        "Software inventory with support status",
+        "Removal records"
+      ],
+      "weight": 5,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Remove unsupported software",
+        "detail": "Run a full software inventory, compare it with support dates and uninstall old versions. Restart and scan again to confirm removal.",
+        "priority": "critical",
+        "effortDays": 3
+      }
+    },
+    {
+      "id": "CEP-EP-01",
+      "section": "Endpoint protection evidence",
+      "text": "Can you show that malware protection is active, current and healthy on every device?",
+      "help": "A central report is ideal. Look for devices that have not checked in recently as well as those showing warnings.",
+      "reference": "Malware protection",
+      "evidence": [
+        "Endpoint protection health report",
+        "List of unhealthy devices and actions"
+      ],
+      "weight": 5,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Fix protection gaps",
+        "detail": "Export the health report, repair devices with errors or old definitions and add any missing from the device register.",
+        "priority": "critical",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "CEP-EP-02",
+      "section": "Endpoint protection evidence",
+      "text": "Have you tested how your devices handle harmless test files arriving by email and web download?",
+      "help": "The audit includes safe test files sent by email and opened through a browser. Try recognised harmless test files yourself first, never real malware.",
+      "reference": "Malware protection",
+      "evidence": [
+        "Internal test record with screenshots",
+        "Email filter and browser settings"
+      ],
+      "weight": 4,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Rehearse the malware tests",
+        "detail": "Using a recognised harmless test file, check each browser and mail client on every device type. Record the results and correct any that run without being stopped or challenged.",
+        "priority": "high",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "CEP-EP-03",
+      "section": "Endpoint protection evidence",
+      "text": "If you rely on approved-app control, can you show that an unapproved app is blocked?",
+      "help": "Choose not applicable if you use anti-malware software on every device. Phones and tablets often rely on this approach.",
+      "reference": "Malware protection",
+      "evidence": [
+        "Approved application list",
+        "Screenshot of a blocked app"
+      ],
+      "weight": 4,
+      "mandatory": true,
+      "allowNa": true,
+      "remediation": {
+        "title": "Prove application control works",
+        "detail": "Try to install or run an unapproved app on each device type and save the result. Tighten the policy where it is allowed.",
+        "priority": "high",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "CEP-CR-01",
+      "section": "Configuration records",
+      "text": "Do your documented device build settings match what is actually on the devices?",
+      "help": "Settings drift over time. Compare a few devices with your standard rather than relying on the document.",
+      "reference": "Secure configuration",
+      "evidence": [
+        "Build standard",
+        "Comparison results for a device sample"
+      ],
+      "weight": 3,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Check for configuration drift",
+        "detail": "Pick devices from each group, compare them with your build standard and correct differences. Use device management to keep settings in place.",
+        "priority": "medium",
+        "effortDays": 1.5
+      }
+    },
+    {
+      "id": "CEP-CR-02",
+      "section": "Configuration records",
+      "text": "Do you have a confirmed list of your public internet addresses and what is exposed on each one?",
+      "help": "The external scan covers your public addresses. Include offices, hosted servers and cloud-hosted infrastructure.",
+      "reference": "Firewalls",
+      "evidence": [
+        "Public address list confirmed by your provider",
+        "Firewall rule register"
+      ],
+      "weight": 4,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Confirm your public addresses",
+        "detail": "Ask your internet and hosting providers for your addresses. Record each exposed service with its owner and reason, and close any that are not needed.",
+        "priority": "high",
+        "effortDays": 0.5
+      }
+    },
+    {
+      "id": "CEP-AS-01",
+      "section": "Account separation",
+      "text": "Can you show that an everyday user account cannot carry out administrator tasks?",
+      "help": "The assessor checks this on sampled devices. The usual test is trying an action that should need separate administrator details.",
+      "reference": "User access control",
+      "evidence": [
+        "Local administrator group report",
+        "Test screenshot from a standard account"
+      ],
+      "weight": 5,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Remove everyday admin rights",
+        "detail": "Export local administrators from every device, remove everyday accounts and test a task that needs elevation on each device type.",
+        "priority": "critical",
+        "effortDays": 1.5
+      }
+    },
+    {
+      "id": "CEP-AS-02",
+      "section": "Account separation",
+      "text": "Can each administrator show their separate admin account and explain when they use it?",
+      "help": "People should be able to describe the routine naturally: everyday account for email and browsing, admin account only for admin work.",
+      "reference": "User access control",
+      "evidence": [
+        "Admin account register",
+        "Sign-in records for admin accounts"
+      ],
+      "weight": 4,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Check admin habits",
+        "detail": "Speak to each administrator, confirm they have two accounts and review sign-in records for email or web use from admin accounts.",
+        "priority": "high",
+        "effortDays": 0.5
+      }
+    },
+    {
+      "id": "CEP-MF-01",
+      "section": "MFA demonstration",
+      "text": "Can you demonstrate an MFA prompt for an ordinary user and an administrator on every cloud service?",
+      "help": "The test uses at least one of each for every cloud service. Remembered devices can hide the prompt, so practise in a private browser window.",
+      "reference": "User access control",
+      "evidence": [
+        "Cloud service list with test users",
+        "Screenshots of MFA prompts"
+      ],
+      "weight": 5,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Rehearse the MFA demonstration",
+        "detail": "For each cloud service, name an ordinary user and an administrator. Sign in from a fresh private window and correct any service that does not prompt.",
+        "priority": "critical",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "CEP-MF-02",
+      "section": "MFA demonstration",
+      "text": "Have you checked that no user or sign-in method is exempt from MFA?",
+      "help": "Look for policy exceptions, trusted locations, older mail protocols and test accounts. One forgotten exemption can cause a failure.",
+      "reference": "User access control",
+      "evidence": [
+        "MFA policy export with exclusions",
+        "Sign-in log review"
+      ],
+      "weight": 5,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Close MFA exceptions",
+        "detail": "Export MFA policies, review each exclusion and remove those without a sound reason. Block older sign-in methods that cannot use MFA.",
+        "priority": "critical",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "CEP-VS-01",
+      "section": "Vulnerability scan preparation",
+      "text": "Have you run your own internal scan with full device access and fixed the critical and high findings?",
+      "help": "The audit includes a signed-in scan of sampled devices with an approved tool. A practice scan shows missing updates that ordinary reports overlook.",
+      "reference": "Security update management",
+      "evidence": [
+        "Practice scan report",
+        "Rescan showing findings closed"
+      ],
+      "weight": 5,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Run a practice internal scan",
+        "detail": "Ask your IT provider or adviser to scan a representative set of devices with administrator credentials. Fix critical and high findings everywhere, then scan again.",
+        "priority": "high",
+        "effortDays": 2
+      }
+    },
+    {
+      "id": "CEP-VS-02",
+      "section": "Vulnerability scan preparation",
+      "text": "Have you scanned your public internet addresses and dealt with the critical and high findings?",
+      "help": "Only scan systems you own or have permission to test, and tell your hosting provider first if its terms require it.",
+      "reference": "Firewalls",
+      "evidence": [
+        "External scan report",
+        "Scan permission record"
+      ],
+      "weight": 5,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Run a practice external scan",
+        "detail": "Get permission, scan each public address and close or fix anything rated critical or high. Rescan to confirm the result.",
+        "priority": "high",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "CEP-VS-03",
+      "section": "Vulnerability scan preparation",
+      "text": "Do you have the access and permissions ready for the assessor's scanning tool to work?",
+      "help": "Scans often stall because a firewall, sleep setting or missing administrator account gets in the way. Agree any temporary changes and reverse them afterwards.",
+      "reference": "Secure configuration",
+      "evidence": [
+        "Scanning access plan",
+        "Checklist for removing temporary access"
+      ],
+      "weight": 3,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Prepare for scanning",
+        "detail": "Ask the assessor what the tool needs, test it on one device of each type and set up a temporary account. Note who will remove it after the audit.",
+        "priority": "medium",
+        "effortDays": 0.5
+      }
+    },
+    {
+      "id": "CEP-RR-01",
+      "section": "Remediation and retest",
+      "text": "Have you reserved people and time to fix problems across the whole scope within 30 days?",
+      "help": "IASME guidance allows 30 days to correct problems found in the audit. Fixes need to reach the whole scope, not only the sample. Confirm the exact dates with your certification body.",
+      "reference": "Security update management",
+      "evidence": [
+        "Remediation plan with named owners",
+        "Reserved time from IT provider"
+      ],
+      "weight": 4,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Plan the repair window",
+        "detail": "Name who fixes what, reserve support time straight after the audit and set internal targets well inside the 30 days.",
+        "priority": "high",
+        "effortDays": 0.5
+      }
+    },
+    {
+      "id": "CEP-RR-02",
+      "section": "Remediation and retest",
+      "text": "Does your leadership understand the consequences of failing the update retest?",
+      "help": "A second failure on updates can lead to the underlying Cyber Essentials certificate being revoked, not only a failed Plus audit. That could affect contracts that depend on it.",
+      "reference": "Security update management",
+      "evidence": [
+        "Briefing note to directors",
+        "List of contracts needing the certificate"
+      ],
+      "weight": 4,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Brief leadership on retest risk",
+        "detail": "Explain the retest rules to directors, list contracts that depend on certification and agree a go or no-go check before the audit.",
+        "priority": "high",
+        "effortDays": 0.25
+      }
+    },
+    {
+      "id": "CEP-AM-01",
+      "section": "Assessor meeting preparation",
+      "text": "Have you agreed the test plan, dates and contacts with your certification body?",
+      "help": "Ask how sampling will work, which tools will be used, how remote devices are handled and how results are shared.",
+      "reference": "Scope",
+      "evidence": [
+        "Confirmed test plan",
+        "Contact and escalation list"
+      ],
+      "weight": 3,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Hold a planning call",
+        "detail": "Book a call with the certification body, work through the test plan and confirm dates, access needs and contacts in writing.",
+        "priority": "medium",
+        "effortDays": 0.25
+      }
+    },
+    {
+      "id": "CEP-AM-02",
+      "section": "Assessor meeting preparation",
+      "text": "Is there an organised evidence pack and someone who can answer technical questions on the day?",
+      "help": "The person should know your devices, accounts, updates and cloud services. Invite your IT provider if they run those systems.",
+      "reference": "Scope",
+      "evidence": [
+        "Evidence index by control theme",
+        "Audit day attendance list"
+      ],
+      "weight": 3,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Assemble the evidence pack",
+        "detail": "File current reports under each control theme, check the dates and do a short practice run with the people attending.",
+        "priority": "medium",
+        "effortDays": 1
+      }
+    }
+  ]
+}

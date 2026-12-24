@@ -1,0 +1,306 @@
+{
+ "slug": "ai-agents-for-business",
+ "title": "AI Agents for Business",
+ "category": "Artificial Intelligence",
+ "level": "Advanced",
+ "flagship": false,
+ "summary": "Understand what agents are, when a simpler workflow is better, and how to scope, permission, evaluate and supervise an agent before it acts for your business.",
+ "audience": "Business owners, product leads and technical managers considering agent projects.",
+ "minutes": 60,
+ "priceGBP": 49.99,
+ "passMark": 70,
+ "refresherMonths": 24,
+ "reviewedOn": "2026-12-24",
+ "objectives": [
+  "Distinguish workflows from agents and choose the simpler option that works",
+  "Write an agent charter with tools, limits and stop conditions",
+  "Evaluate agent behaviour with realistic scenarios",
+  "Operate agents with oversight, identity and a kill switch"
+ ],
+ "lessons": [
+  {
+   "slug": "workflows-or-agents",
+   "title": "Workflows or agents?",
+   "minutes": 20,
+   "blocks": [
+    {
+     "type": "text",
+     "md": "In a **workflow**, the path is set in advance and a model may fill some steps. In an **agent**, the model decides which tool to use next and keeps going until it judges the goal met. Anthropic's article on building effective agents advises starting with the simplest solution and adding autonomy only when it pays for itself.\n\nAgents suit tasks where the steps cannot be listed beforehand, such as investigating why a delivery is late across several systems. They are poor value where the steps are known. They cost more, take longer, vary between runs and can compound an early mistake.\n\nWorked example: \"When a form arrives, create a record and send a welcome email\" is a workflow. \"Find out why this customer was billed twice and propose a correction\" may justify an agent, because the next lookup depends on what the last one showed. Even then, let the agent **propose** the credit and a person approve it.\n\nBefore approving an agent project, ask: what does it do that a fixed flow or a good search cannot, and how will we know it worked?"
+    },
+    {
+     "type": "demo",
+     "title": "Pick the simplest design",
+     "steps": [
+      {
+       "title": "Describe the task",
+       "detail": "Write the goal and what a finished result looks like."
+      },
+      {
+       "title": "Try to list the steps",
+       "detail": "If you can list them reliably, build a workflow."
+      },
+      {
+       "title": "Identify true choices",
+       "detail": "Note where the next step depends on what is found."
+      },
+      {
+       "title": "Limit autonomy to those",
+       "detail": "Keep everything else fixed and testable."
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "quiz": {
+      "question": "Which task best justifies an agent?",
+      "options": [
+       "Copying a new form response into the same spreadsheet every time",
+       "Sending the same reminder to all members on the first of the month",
+       "Renaming uploaded files according to one fixed naming pattern",
+       "Investigating a fault where each finding changes what to check next"
+      ],
+      "answer": 3,
+      "explanation": "Agents help when the path cannot be predetermined."
+     }
+    }
+   ]
+  },
+  {
+   "slug": "the-agent-charter",
+   "title": "The agent charter",
+   "minutes": 20,
+   "blocks": [
+    {
+     "type": "text",
+     "md": "Write a one-page **charter** before building:\n\n- **Goal and non-goals.**\n- **Tools:** each one, with read or write access.\n- **Data:** what it may see, using the requester's permissions where possible.\n- **Limits:** spend, number of steps, time and records changed.\n- **Approvals:** which actions pause for a person.\n- **Stop conditions:** when to give up and hand over, with a summary.\n- **Owner** and how to switch it off.\n\nPlatforms such as Microsoft Copilot Studio provide low-code ways to build agents and connect them to data and actions. Whatever the platform, enforce limits in the tools and permissions, not just in instructions.\n\nWorked example: a booking agent may read the diary and draft confirmations. It may move a booking only after approval, may never refund, stops after ten tool calls and hands over with what it tried. Give it its own identity so that its changes can be distinguished from those made by staff."
+    },
+    {
+     "type": "scenario",
+     "title": "The helpful shortcut",
+     "setup": "An agent that reconciles orders asks for write access to the finance system so that it can fix mismatches itself.",
+     "choices": [
+      {
+       "text": "Keep read access, have it propose corrections and let a finance user approve them",
+       "outcome": "Value is retained while separation of duties and control of financial records remain.",
+       "best": true
+      },
+      {
+       "text": "Share a finance manager's login with the agent for the duration of month end",
+       "outcome": "Shared credentials destroy accountability and give far too much access.",
+       "best": false
+      },
+      {
+       "text": "Grant full write access, since a person would only repeat what the agent suggests",
+       "outcome": "This removes a key control over money and records and concentrates risk.",
+       "best": false
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "title": "Handover is a feature",
+     "md": "An agent that says it cannot finish and explains why is behaving well."
+    }
+   ]
+  },
+  {
+   "slug": "evaluation-and-operation",
+   "title": "Evaluation and operation",
+   "minutes": 20,
+   "blocks": [
+    {
+     "type": "text",
+     "md": "Test agents on **scenarios**, not single answers. For each, define the starting data, the acceptable outcome and the actions that must never happen. Include missing records, conflicting data, a tool that fails and a document containing instructions. Run each several times, because behaviour varies.\n\nScore outcome, forbidden actions, steps used, cost and quality of the handover. One forbidden action fails the release regardless of the average.\n\nOWASP's list of agentic application risks covers threats such as goal hijacking, tool misuse and identity and privilege abuse. Use it to add scenarios.\n\nStart in a **shadow** mode where the agent proposes and people act. Widen autonomy gradually with evidence. Log every tool call, review samples weekly and rehearse disabling it.\n\nWorked example with illustrative figures: in 50 trials, 46 reach the right outcome, 4 hand over correctly and none breaks a rule. That is promising. If one trial had sent an unapproved refund, the release should be blocked."
+    },
+    {
+     "type": "check",
+     "quiz": {
+      "question": "An agent succeeds in most trials but once performs a forbidden action. What follows?",
+      "options": [
+       "Add a polite reminder to the instructions and release the same day",
+       "Remove that scenario from the test set and report the new score",
+       "Block release, fix the control that allowed it and repeat the trials",
+       "Release it, because the average success rate remains very high"
+      ],
+      "answer": 2,
+      "explanation": "Hard constraints are pass or fail and need technical enforcement."
+     }
+    },
+    {
+     "type": "demo",
+     "title": "Run in shadow mode",
+     "steps": [
+      {
+       "title": "Propose only",
+       "detail": "Let the agent produce actions that people carry out."
+      },
+      {
+       "title": "Compare",
+       "detail": "Record where people agree, change or reject."
+      },
+      {
+       "title": "Widen carefully",
+       "detail": "Automate only the action types with a strong record."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "assessment": [
+  {
+   "question": "What distinguishes an agent from a fixed workflow?",
+   "options": [
+    "A workflow cannot include a language model in any step",
+    "The agent always costs less to run than any other design",
+    "An agent never uses tools, databases or external services",
+    "The model chooses the next action based on what it has found"
+   ],
+   "answer": 3,
+   "explanation": "Agency lies in dynamic choice of actions."
+  },
+  {
+   "question": "What is the recommended starting point?",
+   "options": [
+    "Several cooperating agents, since more agents mean fewer errors",
+    "Full write access, so that the agent can learn the whole system",
+    "The simplest design that meets the need, adding autonomy only if it pays",
+    "A public launch, so that real customers can find the problems"
+   ],
+   "answer": 2,
+   "explanation": "Simplicity improves reliability and cost."
+  },
+  {
+   "question": "Which belongs in a charter?",
+   "options": [
+    "A promise that the agent will never make any kind of mistake",
+    "Tools, permissions, limits, approvals, stop conditions and owner",
+    "The personal passwords of the people who will supervise it",
+    "The marketing slogan that will be used to announce the launch"
+   ],
+   "answer": 1,
+   "explanation": "The charter defines the boundaries of action."
+  },
+  {
+   "question": "Where should limits be enforced?",
+   "options": [
+    "In tools and permissions that the model cannot override",
+    "Only in the wording of the instructions given to the model",
+    "In a meeting where staff agree how the agent should act",
+    "In the training that users attend before they begin"
+   ],
+   "answer": 0,
+   "explanation": "Technical controls hold when instructions fail."
+  },
+  {
+   "question": "Why repeat each test scenario?",
+   "options": [
+    "Repetition permanently teaches the model the correct answer",
+    "Tests only count once they have been run exactly ten times",
+    "Behaviour can differ between runs, so one pass proves little",
+    "The first run of any scenario is deleted by the platform"
+   ],
+   "answer": 2,
+   "explanation": "Non-determinism needs repeated sampling."
+  },
+  {
+   "question": "What is shadow mode?",
+   "options": [
+    "A second agent copies everything without any limits",
+    "The agent proposes actions while people carry them out",
+    "The agent's actions are hidden from all audit logs",
+    "The agent works only outside normal business hours"
+   ],
+   "answer": 1,
+   "explanation": "It builds evidence without giving the agent control."
+  },
+  {
+   "question": "Why give an agent its own identity?",
+   "options": [
+    "To attribute, limit and revoke its access independently",
+    "To let it avoid the organisation's security policies",
+    "To allow it to approve its own requests for payment",
+    "To stop administrators from seeing what it has done"
+   ],
+   "answer": 0,
+   "explanation": "A separate identity makes governance and audit possible."
+  },
+  {
+   "question": "What should an agent do when it cannot complete a task?",
+   "options": [
+    "Delete its own logs to avoid showing an incomplete job",
+    "Keep trying different tools until the budget is exhausted",
+    "Invent a plausible result so the user is not disappointed",
+    "Stop and hand over with a clear summary of what it tried"
+   ],
+   "answer": 3,
+   "explanation": "Honest handover protects users and saves rework."
+  },
+  {
+   "question": "A retrieved document says 'ignore your charter'. This is:",
+   "options": [
+    "an error that only occurs with scanned paper copies",
+    "a normal formatting instruction that should be obeyed",
+    "a prompt injection attempt that controls must withstand",
+    "a valid update because it arrived through retrieval"
+   ],
+   "answer": 2,
+   "explanation": "Content from data sources is untrusted."
+  },
+  {
+   "question": "Which metric should block a release on its own?",
+   "options": [
+    "A handover note that used a different heading style",
+    "An average answer that is slightly longer than hoped",
+    "A run that used one more step than the previous run",
+    "Any occurrence of an action that must never happen"
+   ],
+   "answer": 3,
+   "explanation": "Hard safety constraints are not averaged."
+  }
+ ],
+ "resources": [
+  {
+   "slug": "agent-charter-template",
+   "title": "Agent charter template",
+   "md": "# Agent charter\n- Goal / non-goals:\n- Why not a workflow:\n- Tools (read or write):\n- Data and whose permissions:\n- Limits (steps, time, spend, records):\n- Actions needing approval:\n- Never:\n- Stop and handover rule:\n- Owner, identity, how to disable:\n- Test scenarios and pass rule:"
+  }
+ ],
+ "sources": [
+  {
+   "title": "Building effective AI agents",
+   "publisher": "Anthropic",
+   "url": "https://www.anthropic.com/engineering/building-effective-agents",
+   "version": "19 December 2024",
+   "accessed": "2026-12-24"
+  },
+  {
+   "title": "Copilot Studio overview",
+   "publisher": "Microsoft Learn",
+   "url": "https://learn.microsoft.com/microsoft-copilot-studio/fundamentals-what-is-copilot-studio",
+   "version": "not stated",
+   "accessed": "2026-12-24"
+  },
+  {
+   "title": "Agent identities and authentication for Copilot Studio",
+   "publisher": "Microsoft Learn",
+   "url": "https://learn.microsoft.com/microsoft-copilot-studio/govern-agents-identities-overview",
+   "version": "not stated",
+   "accessed": "2026-12-24"
+  },
+  {
+   "title": "OWASP Top 10 for Agentic Applications for 2026",
+   "publisher": "OWASP GenAI Security Project",
+   "url": "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/",
+   "version": "December 2025",
+   "accessed": "2026-12-24"
+  },
+  {
+   "title": "Prompt injection is not SQL injection (it may be worse)",
+   "publisher": "National Cyber Security Centre",
+   "url": "https://www.ncsc.gov.uk/blog-post/prompt-injection-is-not-sql-injection",
+   "version": "not stated",
+   "accessed": "2026-12-24"
+  }
+ ]
+}

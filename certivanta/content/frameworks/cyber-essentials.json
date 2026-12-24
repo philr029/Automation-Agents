@@ -1,0 +1,1166 @@
+{
+  "code": "cyber-essentials",
+  "name": "Cyber Essentials Readiness",
+  "shortName": "Cyber Essentials",
+  "kind": "cyber-essentials",
+  "version": "Requirements for IT Infrastructure v3.3 (Danzell question set)",
+  "effectiveDate": "2026-04-27",
+  "verifiedOn": "2026-12-24",
+  "summary": "A plain-language check of how ready your organisation is for a Cyber Essentials self-assessment. It covers scope, the five technical control themes, cloud services and the preparation needed before you apply.",
+  "who": "UK organisations of any size preparing for a first Cyber Essentials assessment or an annual renewal, especially SMEs without a dedicated security team.",
+  "stages": [
+    {
+      "title": "Agree the scope",
+      "detail": "List your legal entities, sites, devices, cloud services and suppliers, then decide what the certificate will cover."
+    },
+    {
+      "title": "Find the gaps",
+      "detail": "Answer the readiness questions honestly and note where you have no evidence or are unsure."
+    },
+    {
+      "title": "Fix the essentials",
+      "detail": "Deal with blockers first: unsupported systems, late updates, missing MFA and shared or over-powerful accounts."
+    },
+    {
+      "title": "Gather evidence",
+      "detail": "Collect reports, screenshots and records that support each answer, and have a director review them."
+    },
+    {
+      "title": "Apply through a certification body",
+      "detail": "Complete the official self-assessment with an IASME-licensed certification body, which decides the result."
+    },
+    {
+      "title": "Keep it going",
+      "detail": "Run monthly checks so the controls stay in place, and plan the renewal well before the 12 months end."
+    }
+  ],
+  "disclaimer": "This is an internal readiness indicator produced from your own answers. It is not a certification result and does not predict one. Cyber Essentials certification is carried out by certification bodies licensed by IASME, and only they can decide whether you meet the scheme requirements.",
+  "keyFacts": [
+    {
+      "label": "Current requirements",
+      "value": "Version 3.3 of the NCSC requirements, with the IASME Danzell question set. It applies to assessment accounts created from 27 April 2026."
+    },
+    {
+      "label": "Earlier accounts",
+      "value": "Accounts opened before the change had 6 months to certify under the previous version."
+    },
+    {
+      "label": "Update deadline",
+      "value": "Fixes must be installed within 14 days of release if the maker rates them critical or high risk, they address a CVSS version 3 base score of 7 or above, or no severity is given."
+    },
+    {
+      "label": "Automatic failures include",
+      "value": "Not installing critical and high risk updates within 14 days for operating systems, router and firewall firmware, or applications, and not using MFA on a cloud service that offers it, even as a paid option."
+    },
+    {
+      "label": "Cloud services",
+      "value": "Cloud services holding your data or services are in scope and cannot be excluded."
+    },
+    {
+      "label": "Home working",
+      "value": "Work devices used at home are in scope. A home router is in scope only if your organisation supplies it."
+    },
+    {
+      "label": "Personal devices",
+      "value": "Personal devices that reach work data or services are in scope. Those used only for ordinary calls, ordinary texts or MFA apps are not."
+    },
+    {
+      "label": "Passwordless sign-in",
+      "value": "The requirements recognise passwordless methods, and passkeys using FIDO2 count as MFA."
+    },
+    {
+      "label": "Backups",
+      "value": "Strongly recommended by the NCSC, but not a formal technical requirement of the scheme."
+    },
+    {
+      "label": "Certificate validity",
+      "value": "12 months."
+    },
+    {
+      "label": "Certification fee (excluding VAT)",
+      "value": "Micro, 0 to 9 employees: £320. Small, 10 to 49: £440. Medium, 50 to 249: £500. Large, 250 or more: £600. Check IASME for the current price before budgeting."
+    },
+    {
+      "label": "Included cyber insurance",
+      "value": "Available on opt-in, subject to terms, to organisations based in the UK or Crown Dependencies with turnover under £20 million that certify the whole organisation. The limit is £25,000."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Cyber Essentials: Requirements for IT Infrastructure",
+      "publisher": "NCSC",
+      "url": "https://www.ncsc.gov.uk/files/cyber-essentials-requirements-for-it-infrastructure-v3-3.pdf",
+      "version": "v3.3, April 2026",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Important Update: Changes to Cyber Essentials for April 2026",
+      "publisher": "IASME",
+      "url": "https://iasme.co.uk/articles/important-update-changes-to-cyber-essentials-for-april-2026/",
+      "version": "February 2026",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Preview the Self-Assessment questions for Cyber Essentials",
+      "publisher": "IASME",
+      "url": "https://iasme.co.uk/cyber-essentials/preview-the-self-assessment-questions-for-cyber-essentials/",
+      "version": "Danzell question set, released 27 April 2026",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Cyber Essentials (scheme overview and pricing)",
+      "publisher": "IASME",
+      "url": "https://iasme.co.uk/cyber-essentials/",
+      "version": "not stated",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Cyber Essentials Frequently Asked Questions",
+      "publisher": "IASME",
+      "url": "https://iasme.co.uk/cyber-essentials/frequently-asked-questions/",
+      "version": "not stated",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Cyber Liability Insurance",
+      "publisher": "IASME",
+      "url": "https://iasme.co.uk/cyber-essentials/cyber-liability-insurance/",
+      "version": "not stated",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "questions": [
+    {
+      "id": "CE-SC-01",
+      "section": "Scope",
+      "text": "Have you written down exactly which parts of your organisation the certificate will cover?",
+      "help": "Covering the whole organisation is the simplest choice. A smaller scope is possible, but you must describe what is left out and explain how it is kept separate.",
+      "reference": "Scope",
+      "evidence": [
+        "Scope statement approved by a director",
+        "List of legal entities with addresses and company numbers"
+      ],
+      "weight": 4,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Write and approve a scope statement",
+        "detail": "Draft a short statement naming each legal entity, office, network and team covered. Start from the whole organisation and only leave something out if it is properly separated. Ask a director to approve it.",
+        "priority": "high",
+        "effortDays": 0.5
+      }
+    },
+    {
+      "id": "CE-SC-02",
+      "section": "Scope",
+      "text": "If any part of the business is left out, is it kept apart by a firewall or a VLAN?",
+      "help": "Choose not applicable if everything is in scope. A software firewall on individual computers does not count as the boundary between covered and excluded networks.",
+      "reference": "Scope",
+      "evidence": [
+        "Network diagram showing the boundary",
+        "Firewall or VLAN configuration export"
+      ],
+      "weight": 4,
+      "mandatory": true,
+      "allowNa": true,
+      "remediation": {
+        "title": "Separate excluded networks properly",
+        "detail": "Ask whoever runs your network to place excluded equipment behind its own firewall or VLAN and document why it is excluded. If that is not practical, bring it into scope.",
+        "priority": "high",
+        "effortDays": 3
+      }
+    },
+    {
+      "id": "CE-SC-03",
+      "section": "Scope",
+      "text": "Do you have a current list of every computer, phone, tablet and server used for work, with its operating system version?",
+      "help": "You cannot protect or patch what you do not know about. Include spares and devices held by people on leave. Laptops, desktops and phones cannot simply be left off.",
+      "reference": "Scope",
+      "evidence": [
+        "Asset register with make, model and operating system version",
+        "Export from a device management tool"
+      ],
+      "weight": 5,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Build a device register",
+        "detail": "Create a register showing owner, model, operating system and version for each device. Check it against purchase records and sign-in logs so forgotten equipment is found.",
+        "priority": "critical",
+        "effortDays": 1.5
+      }
+    },
+    {
+      "id": "CE-SC-04",
+      "section": "Scope",
+      "text": "Have you listed every cloud service that holds your business data or runs part of your operation?",
+      "help": "Think of email, file storage, accounts, payroll, CRM and any tool bought by a single team. Choose not applicable only if you use no cloud services at all, which is rare. Cloud services cannot be left out of scope.",
+      "reference": "Scope",
+      "evidence": [
+        "Cloud service register with owner and purpose",
+        "Card or expense review for software subscriptions"
+      ],
+      "weight": 3,
+      "mandatory": false,
+      "allowNa": true,
+      "remediation": {
+        "title": "Create a cloud service register",
+        "detail": "Ask each team what they sign in to, then compare the answers with card statements and browser sign-ins. Record the owner, the data held and the administrators for each service.",
+        "priority": "high",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "CE-SC-05",
+      "section": "Scope",
+      "text": "Do you know who works from home or away from the office, and which devices they use to do it?",
+      "help": "Devices used for work at home are in scope. Choose not applicable if nobody ever works remotely, including checking email in the evening.",
+      "reference": "Scope",
+      "evidence": [
+        "List of remote and hybrid workers with device names",
+        "Remote working policy"
+      ],
+      "weight": 2,
+      "mandatory": false,
+      "allowNa": true,
+      "remediation": {
+        "title": "Record remote workers and their devices",
+        "detail": "Add a remote working field to your device register and confirm it with line managers. Include people who only work away from the office occasionally.",
+        "priority": "medium",
+        "effortDays": 0.5
+      }
+    },
+    {
+      "id": "CE-SC-06",
+      "section": "Scope",
+      "text": "Do you keep a record of personally owned devices that staff use to reach work email, files or systems?",
+      "help": "Choose not applicable if personal devices are blocked. A personal phone used only for ordinary calls, ordinary texts or an authenticator app is out of scope, but one that opens work email is in scope.",
+      "reference": "Scope",
+      "evidence": [
+        "Register of approved personal devices",
+        "Bring your own device policy"
+      ],
+      "weight": 3,
+      "mandatory": false,
+      "allowNa": true,
+      "remediation": {
+        "title": "Identify personal devices in use",
+        "detail": "Check sign-in reports for unfamiliar devices, ask staff what they use, and record each approved device. Block any that you do not want to support.",
+        "priority": "high",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "CE-SC-07",
+      "section": "Scope",
+      "text": "Have you identified which outside suppliers can sign in to or manage your systems?",
+      "help": "This covers IT support firms, web developers and software vendors with an account. Choose not applicable if no outside party has access. Accounts used by suppliers still count as yours to control.",
+      "reference": "Scope",
+      "evidence": [
+        "Supplier access list with named contacts",
+        "IT support contract showing security duties"
+      ],
+      "weight": 2,
+      "mandatory": false,
+      "allowNa": true,
+      "remediation": {
+        "title": "List supplier access",
+        "detail": "Ask your IT provider for a list of the accounts and remote tools it uses. Record who holds them, why they are needed and when access was last checked.",
+        "priority": "medium",
+        "effortDays": 0.5
+      }
+    },
+    {
+      "id": "CE-FW-01",
+      "section": "Firewalls",
+      "text": "Is every office internet connection protected by a firewall or a router with its firewall switched on?",
+      "help": "Most business routers include a firewall, but it needs to be active and managed. If you have no office network, choose not applicable and rely on the firewall on each device.",
+      "reference": "Firewalls",
+      "evidence": [
+        "Firewall or router settings screenshot",
+        "Network diagram"
+      ],
+      "weight": 5,
+      "mandatory": true,
+      "allowNa": true,
+      "remediation": {
+        "title": "Put a working firewall at each site",
+        "detail": "Confirm the model at each location, check that its firewall is on, and replace any unit the maker no longer supports.",
+        "priority": "critical",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "CE-FW-02",
+      "section": "Firewalls",
+      "text": "Have the factory passwords on your routers and firewalls been replaced with strong, unique ones?",
+      "help": "Factory passwords are often published online. If remote administration is completely disabled this risk is lower, but changing the password is still sensible.",
+      "reference": "Firewalls",
+      "evidence": [
+        "Password change record without the password itself",
+        "Entry in a password manager"
+      ],
+      "weight": 5,
+      "mandatory": true,
+      "allowNa": true,
+      "remediation": {
+        "title": "Replace factory passwords",
+        "detail": "Sign in to each router and firewall, set a long unique password and store it in a business password manager. Ask your internet provider for help if you do not have access.",
+        "priority": "critical",
+        "effortDays": 0.25
+      }
+    },
+    {
+      "id": "CE-FW-03",
+      "section": "Firewalls",
+      "text": "Is the firewall management page either unreachable from the internet or tightly protected for a documented reason?",
+      "help": "The safest option is to switch off internet access to it. If you truly need remote access, record why and protect it with MFA, or with a short list of trusted addresses plus well-managed passwords.",
+      "reference": "Firewalls",
+      "evidence": [
+        "Remote administration setting screenshot",
+        "Documented business reason and protection used"
+      ],
+      "weight": 5,
+      "mandatory": true,
+      "allowNa": true,
+      "remediation": {
+        "title": "Close internet access to firewall management",
+        "detail": "Turn off remote administration unless there is a recorded need. Where there is one, add MFA or restrict it to a small set of trusted addresses, then test from outside your network.",
+        "priority": "critical",
+        "effortDays": 0.5
+      }
+    },
+    {
+      "id": "CE-FW-04",
+      "section": "Firewalls",
+      "text": "Do your firewalls refuse unrequested incoming connections unless you have specifically allowed them?",
+      "help": "Think of this as a locked front door: nothing comes in unless you decide it should. It is usually the default, but past changes may have opened gaps.",
+      "reference": "Firewalls",
+      "evidence": [
+        "Inbound rule export",
+        "External port check result"
+      ],
+      "weight": 5,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Block incoming traffic by default",
+        "detail": "Ask your IT support to confirm the default setting is to block incoming traffic on boundary and device firewalls, and to remove any broad allow rules.",
+        "priority": "critical",
+        "effortDays": 0.5
+      }
+    },
+    {
+      "id": "CE-FW-05",
+      "section": "Firewalls",
+      "text": "Is each open incoming firewall rule approved by a named person with the business reason recorded?",
+      "help": "Choose not applicable if there are no incoming rules at all. Old rules for forgotten projects are a common weakness, so remove them once they are not needed.",
+      "reference": "Firewalls",
+      "evidence": [
+        "Firewall rule register with approver and reason",
+        "Dated rule review record"
+      ],
+      "weight": 4,
+      "mandatory": true,
+      "allowNa": true,
+      "remediation": {
+        "title": "Document and tidy firewall rules",
+        "detail": "List each incoming rule with its purpose, owner and approval date. Delete any rule nobody can explain, and repeat the review at least once a year.",
+        "priority": "high",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "CE-FW-06",
+      "section": "Firewalls",
+      "text": "Is the built-in firewall switched on for every laptop and desktop?",
+      "help": "This matters most when a device joins networks you do not control, such as a hotel, a cafe or a home. Windows and macOS both include one.",
+      "reference": "Firewalls",
+      "evidence": [
+        "Device management firewall report",
+        "Screenshots from a sample of devices"
+      ],
+      "weight": 5,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Turn on device firewalls",
+        "detail": "Switch the firewall on through your device management tool and prevent staff from turning it off. Check each device by hand if you have no such tool.",
+        "priority": "critical",
+        "effortDays": 0.5
+      }
+    },
+    {
+      "id": "CE-FW-07",
+      "section": "Firewalls",
+      "text": "For home workers, do you apply your firewall protection on the device itself or on a router you supply and manage?",
+      "help": "A router your organisation supplies is in scope and must meet the requirements. Home routers from an internet provider or bought by staff are out of scope, so the device firewall has to do the job.",
+      "reference": "Firewalls",
+      "evidence": [
+        "Remote working standard",
+        "Register of company-supplied routers"
+      ],
+      "weight": 4,
+      "mandatory": true,
+      "allowNa": false,
+      "condition": {
+        "questionId": "CE-SC-05",
+        "in": [
+          "yes",
+          "partial",
+          "no",
+          "unknown"
+        ]
+      },
+      "remediation": {
+        "title": "Set the home working firewall approach",
+        "detail": "Decide whether you supply routers. If you do not, enforce the firewall on each device. If you do, add those routers to your register, patching and password checks.",
+        "priority": "high",
+        "effortDays": 0.5
+      }
+    },
+    {
+      "id": "CE-CF-01",
+      "section": "Secure configuration",
+      "text": "Do you remove or disable software and accounts that people do not need when setting up a device?",
+      "help": "New devices often come with trial software and spare accounts. Each extra item is one more thing to update and one more way in.",
+      "reference": "Secure configuration",
+      "evidence": [
+        "Device build checklist",
+        "Installed software report"
+      ],
+      "weight": 4,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Create a clean build checklist",
+        "detail": "Write a one-page set-up checklist covering apps, accounts and services to remove. Apply it to new devices and work through existing ones.",
+        "priority": "high",
+        "effortDays": 1.5
+      }
+    },
+    {
+      "id": "CE-CF-02",
+      "section": "Secure configuration",
+      "text": "Have all default or easily guessed passwords been changed on devices, servers and applications?",
+      "help": "Include printers, network storage and business applications as well as computers. A default password is often the first thing an attacker tries.",
+      "reference": "Secure configuration",
+      "evidence": [
+        "Set-up checklist with password change step",
+        "Sample check record"
+      ],
+      "weight": 5,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Eliminate default passwords",
+        "detail": "Go through your device and application lists, change every default password and record completion. Add the step to your set-up checklist.",
+        "priority": "critical",
+        "effortDays": 0.5
+      }
+    },
+    {
+      "id": "CE-CF-03",
+      "section": "Secure configuration",
+      "text": "Is automatic running of files switched off, so nothing opens without the user choosing to open it?",
+      "help": "This applies to downloads as well as USB sticks and other removable media.",
+      "reference": "Secure configuration",
+      "evidence": [
+        "Device policy setting",
+        "Test on a sample computer"
+      ],
+      "weight": 3,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Disable automatic file running",
+        "detail": "Turn off autorun and autoplay through device management or in system settings, then test it with a harmless file on a USB stick.",
+        "priority": "medium",
+        "effortDays": 0.5
+      }
+    },
+    {
+      "id": "CE-CF-04",
+      "section": "Secure configuration",
+      "text": "Does every device need a PIN, password, fingerprint or face to unlock it?",
+      "help": "A PIN or password used only to unlock the device should have at least 6 characters. If the same password also signs in to business systems, your full password rules apply to it.",
+      "reference": "Secure configuration",
+      "evidence": [
+        "Device lock policy",
+        "Device management compliance report"
+      ],
+      "weight": 4,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Require device locking",
+        "detail": "Set a device policy requiring a PIN of at least 6 characters, or biometrics with that PIN as the fallback, on all phones, tablets and computers.",
+        "priority": "high",
+        "effortDays": 0.5
+      }
+    },
+    {
+      "id": "CE-CF-05",
+      "section": "Secure configuration",
+      "text": "Do devices slow down or lock after repeated wrong PIN or password attempts?",
+      "help": "This stops someone with a lost device from simply guessing. The scheme expects no more than 10 guesses in 5 minutes, or a lock after no more than 10 failed tries. Some older devices cannot change this setting, so note those.",
+      "reference": "Secure configuration",
+      "evidence": [
+        "Lockout policy screenshot",
+        "Device management profile"
+      ],
+      "weight": 3,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Limit unlock guesses",
+        "detail": "Set lockout or increasing delays through device management. Record any device where the maker does not let you change the setting.",
+        "priority": "medium",
+        "effortDays": 0.5
+      }
+    },
+    {
+      "id": "CE-CF-06",
+      "section": "Secure configuration",
+      "text": "Do personal devices have to meet your security rules before they can open work data?",
+      "help": "The same basics apply as for company devices: supported software, a lock, current updates and only trusted apps. A written policy alone is weaker than a technical check.",
+      "reference": "Secure configuration",
+      "evidence": [
+        "Conditional access or device compliance policy",
+        "Signed personal device agreements"
+      ],
+      "weight": 4,
+      "mandatory": true,
+      "allowNa": false,
+      "condition": {
+        "questionId": "CE-SC-06",
+        "in": [
+          "yes",
+          "partial",
+          "no",
+          "unknown"
+        ]
+      },
+      "remediation": {
+        "title": "Control personal devices",
+        "detail": "Set minimum rules for personal devices and enforce them with conditional access or a managed work profile. If you cannot check them, move staff to company devices.",
+        "priority": "high",
+        "effortDays": 3
+      }
+    },
+    {
+      "id": "CE-UP-01",
+      "section": "Security update management",
+      "text": "Is all operating system software on your devices, servers and network equipment still supported by its maker?",
+      "help": "Supported means the maker still releases security fixes. Check phones, routers and firewalls too, because their built-in software counts. An unsupported operating system in scope prevents certification.",
+      "reference": "Security update management",
+      "evidence": [
+        "Operating system version report",
+        "Support end dates in the device register"
+      ],
+      "weight": 5,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Replace unsupported systems",
+        "detail": "Compare each version in your register with the maker's support dates. Upgrade or retire anything out of support, starting with internet-facing equipment.",
+        "priority": "critical",
+        "effortDays": 5
+      }
+    },
+    {
+      "id": "CE-UP-02",
+      "section": "Security update management",
+      "text": "Are critical and high risk updates for operating systems, routers and firewalls always installed within 14 days of release?",
+      "help": "The 14 days run from release, not from when you notice the update. Treat an update as urgent if the maker calls it critical or high risk, if it scores 7 or above on CVSS version 3, or if the maker gives no severity. Missing this is an automatic failure.",
+      "reference": "Security update management",
+      "evidence": [
+        "Patch report with release and install dates",
+        "Firmware version record"
+      ],
+      "weight": 5,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Meet the 14-day update window",
+        "detail": "Turn on automatic updates with forced restarts, set a weekly check for failures and add router and firewall firmware to it. Name one person to own it and one deputy.",
+        "priority": "critical",
+        "effortDays": 2
+      }
+    },
+    {
+      "id": "CE-UP-03",
+      "section": "Security update management",
+      "text": "Are critical and high risk updates for your applications, including browsers and add-ons, always installed within 14 days of release?",
+      "help": "Browsers, office software, PDF readers and extensions are easily missed. If one update bundles fixes of different severity and any is critical or high, install the whole update in time. Missing this is an automatic failure.",
+      "reference": "Security update management",
+      "evidence": [
+        "Application patch report",
+        "Browser and extension version report"
+      ],
+      "weight": 5,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Bring applications into your update process",
+        "detail": "List your installed applications, turn on automatic updates and use a patching tool for the rest. Remove any application that you cannot keep current.",
+        "priority": "critical",
+        "effortDays": 2
+      }
+    },
+    {
+      "id": "CE-UP-04",
+      "section": "Security update management",
+      "text": "Do you act on security fixes that are not ordinary updates, such as a setting change or script from the maker?",
+      "help": "Some weaknesses are fixed by changing a setting, editing the registry or running a script. These count as fixes and follow the same 14-day window.",
+      "reference": "Security update management",
+      "evidence": [
+        "Subscription to vendor security notices",
+        "Record of a fix applied"
+      ],
+      "weight": 4,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Track fixes beyond normal updates",
+        "detail": "Subscribe to security notices for your main products and log each action needed, its release date and the date you finished it. Agree with your IT provider who does this.",
+        "priority": "high",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "CE-UP-05",
+      "section": "Security update management",
+      "text": "Are automatic updates switched on wherever the product offers them?",
+      "help": "Automatic updates are the easiest way for a small team to stay on time. Check that devices actually restart, because many updates are not finished until they do.",
+      "reference": "Security update management",
+      "evidence": [
+        "Update policy screenshot",
+        "Device compliance report"
+      ],
+      "weight": 3,
+      "mandatory": false,
+      "allowNa": true,
+      "remediation": {
+        "title": "Enable automatic updates",
+        "detail": "Turn on automatic updates in device management and in each application. Set a restart deadline so updates are completed.",
+        "priority": "high",
+        "effortDays": 0.5
+      }
+    },
+    {
+      "id": "CE-UP-06",
+      "section": "Security update management",
+      "text": "Has unsupported software been removed, or moved to a separate network with no internet traffic in or out?",
+      "help": "Choose not applicable if you have confirmed you have none. Isolation is meant for old systems you truly cannot replace yet, and it takes them out of scope only when done properly.",
+      "reference": "Security update management",
+      "evidence": [
+        "Installed software review",
+        "Isolation design and firewall rules"
+      ],
+      "weight": 5,
+      "mandatory": true,
+      "allowNa": true,
+      "remediation": {
+        "title": "Remove or isolate old software",
+        "detail": "Uninstall software that no longer receives fixes. If the business depends on it, move it to a separate network that blocks all internet traffic and set a replacement date.",
+        "priority": "critical",
+        "effortDays": 5
+      }
+    },
+    {
+      "id": "CE-AC-01",
+      "section": "User access control",
+      "text": "Is there a clear process for requesting, approving and creating new user accounts?",
+      "help": "A short form or ticket is enough for a small business. The aim is that no account appears without someone responsible agreeing to it.",
+      "reference": "User access control",
+      "evidence": [
+        "Starter form or ticket example",
+        "Access control policy"
+      ],
+      "weight": 4,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Set up account approval",
+        "detail": "Create a simple starter form showing the role, access needed and approver. Keep completed forms or tickets for your records.",
+        "priority": "high",
+        "effortDays": 0.5
+      }
+    },
+    {
+      "id": "CE-AC-02",
+      "section": "User access control",
+      "text": "Does each person have their own sign-in, with no shared accounts?",
+      "help": "Shared sign-ins make it impossible to know who did what, and hard to remove one person. Shared mailboxes are fine if people open them from their own account.",
+      "reference": "User access control",
+      "evidence": [
+        "User list for main systems",
+        "Shared account review"
+      ],
+      "weight": 5,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "End account sharing",
+        "detail": "Find shared sign-ins, give each user their own account and change or close the shared one. Use delegated access for shared mailboxes.",
+        "priority": "critical",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "CE-AC-03",
+      "section": "User access control",
+      "text": "Are accounts disabled promptly when someone leaves or no longer needs access?",
+      "help": "Cover cloud services as well as your main network. Old accounts are attractive because nobody notices when they are misused.",
+      "reference": "User access control",
+      "evidence": [
+        "Completed leaver checklist",
+        "Inactive account report"
+      ],
+      "weight": 5,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Create a leaver checklist",
+        "detail": "List every system to close, link it to your HR leaving process and complete it on the last working day. Review unused accounts every quarter.",
+        "priority": "high",
+        "effortDays": 0.5
+      }
+    },
+    {
+      "id": "CE-AC-04",
+      "section": "User access control",
+      "text": "Do people have access only to the systems and data their job needs, and is it changed when they move role?",
+      "help": "Access tends to build up over time. Check it when people change job, not only when they join or leave.",
+      "reference": "User access control",
+      "evidence": [
+        "Role and access matrix",
+        "Dated access review"
+      ],
+      "weight": 3,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Match access to roles",
+        "detail": "Write down what each role needs, compare it with current access and remove anything extra. Repeat the review at least once a year.",
+        "priority": "medium",
+        "effortDays": 1.5
+      }
+    },
+    {
+      "id": "CE-AC-05",
+      "section": "User access control",
+      "text": "Do administrators use a separate account for admin work, never for email or web browsing?",
+      "help": "An administrator needs two accounts: an everyday one, and one used only for admin tasks. This limits the damage if the everyday account is tricked by a phishing email. It applies to business owners too.",
+      "reference": "User access control",
+      "evidence": [
+        "List of admin accounts with matching standard accounts",
+        "Admin account policy"
+      ],
+      "weight": 5,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Separate admin and everyday accounts",
+        "detail": "Create a dedicated admin account for each person who needs one and remove admin rights from everyday accounts. Do not give the admin account a mailbox.",
+        "priority": "critical",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "CE-AC-06",
+      "section": "User access control",
+      "text": "Is there an approved, up-to-date record of everyone with administrator rights?",
+      "help": "Include owners, IT staff, suppliers and cloud administrators. Remove rights when the reason for them ends.",
+      "reference": "User access control",
+      "evidence": [
+        "Admin rights register with approver",
+        "Dated admin access review"
+      ],
+      "weight": 4,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Record and review admin rights",
+        "detail": "Export administrators from each system, confirm each one with a director and remove those not needed. Review the list every quarter.",
+        "priority": "high",
+        "effortDays": 0.5
+      }
+    },
+    {
+      "id": "CE-AC-07",
+      "section": "User access control",
+      "text": "Do your password rules enforce enough length, along with protection against guessing?",
+      "help": "Use one of three routes: MFA with passwords of at least 8 characters, at least 12 characters, or at least 8 characters with common passwords blocked automatically. Do not set a maximum length. Also limit guesses with MFA, delays or lockout.",
+      "reference": "User access control",
+      "evidence": [
+        "Password policy settings",
+        "Lockout or throttling settings"
+      ],
+      "weight": 5,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Set compliant password rules",
+        "detail": "Choose one route, set it in each system and turn on lockout or throttling. Give staff a password manager so that long, unique passwords are practical.",
+        "priority": "high",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "CE-AC-08",
+      "section": "User access control",
+      "text": "Do staff know how to choose good passwords and what to do if one may have been stolen?",
+      "help": "People should know how to report a suspected problem without fear of blame, and passwords should be changed promptly after a suspected compromise.",
+      "reference": "User access control",
+      "evidence": [
+        "Staff password guidance",
+        "Procedure for compromised accounts"
+      ],
+      "weight": 3,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Issue password guidance",
+        "detail": "Give staff a one-page guide on unique passwords, password managers and reporting. Write down who resets accounts and ends active sessions.",
+        "priority": "medium",
+        "effortDays": 0.5
+      }
+    },
+    {
+      "id": "CE-AC-09",
+      "section": "User access control",
+      "text": "Do supplier accounts follow the same rules as your own, including named users, MFA and removal when finished?",
+      "help": "Your organisation remains responsible for these accounts, even if the supplier set them up. Ask for written confirmation of how access is controlled.",
+      "reference": "User access control",
+      "evidence": [
+        "Supplier access review",
+        "Written confirmation from IT provider"
+      ],
+      "weight": 4,
+      "mandatory": true,
+      "allowNa": false,
+      "condition": {
+        "questionId": "CE-SC-07",
+        "in": [
+          "yes",
+          "partial",
+          "no",
+          "unknown"
+        ]
+      },
+      "remediation": {
+        "title": "Tighten supplier access",
+        "detail": "Replace shared supplier sign-ins with named ones, require MFA and remove access that is no longer needed. Add these duties to the contract.",
+        "priority": "high",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "CE-MW-01",
+      "section": "Malware protection",
+      "text": "Does every in-scope device have active malware protection or a rule that only approved apps can run?",
+      "help": "Anti-malware software suits Windows and Mac computers. Allowing only approved apps works on any device and is the usual approach for phones and tablets.",
+      "reference": "Malware protection",
+      "evidence": [
+        "Endpoint protection coverage report",
+        "Approved application list"
+      ],
+      "weight": 5,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Cover every device",
+        "detail": "Compare your device register with your protection tool to find gaps. Turn on built-in protection or install a business product, and limit phones to approved app stores.",
+        "priority": "critical",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "CE-MW-02",
+      "section": "Malware protection",
+      "text": "Is your anti-malware software kept up to date and set to stop harmful files and code from running?",
+      "help": "Choose not applicable if you only use approved-app control. Follow the maker's advice on updates, and make sure staff cannot switch protection off.",
+      "reference": "Malware protection",
+      "evidence": [
+        "Anti-malware policy settings",
+        "Definition update status report"
+      ],
+      "weight": 5,
+      "mandatory": true,
+      "allowNa": true,
+      "remediation": {
+        "title": "Configure anti-malware correctly",
+        "detail": "Set automatic updates, real-time scanning and blocking. Prevent users from turning it off and send alerts to a named person.",
+        "priority": "critical",
+        "effortDays": 0.5
+      }
+    },
+    {
+      "id": "CE-MW-03",
+      "section": "Malware protection",
+      "text": "Does your protection block connections to known harmful websites?",
+      "help": "This may be part of the anti-malware product or the browser. Choose not applicable if you only use approved-app control.",
+      "reference": "Malware protection",
+      "evidence": [
+        "Web protection setting",
+        "Result of a safe test page"
+      ],
+      "weight": 4,
+      "mandatory": true,
+      "allowNa": true,
+      "remediation": {
+        "title": "Turn on web protection",
+        "detail": "Enable harmful site blocking in your protection product or managed browser, then check it with a safe test page from the maker.",
+        "priority": "high",
+        "effortDays": 0.5
+      }
+    },
+    {
+      "id": "CE-MW-04",
+      "section": "Malware protection",
+      "text": "Are staff prevented from installing apps that have not been approved?",
+      "help": "Keep a list of approved apps and restrict phones to official stores. If you rely on approved-app control, only approved, digitally signed apps should be able to run.",
+      "reference": "Malware protection",
+      "evidence": [
+        "Approved application list",
+        "App installation restriction settings"
+      ],
+      "weight": 4,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Control app installation",
+        "detail": "Agree an approved list, remove local admin rights and use device management to limit installation. Give staff a quick way to request a new app.",
+        "priority": "high",
+        "effortDays": 1.5
+      }
+    },
+    {
+      "id": "CE-CL-01",
+      "section": "Cloud services and MFA",
+      "text": "Is multi-factor authentication switched on for all ordinary users of every cloud service that offers it?",
+      "help": "MFA adds a second check, such as an app prompt or passkey. It is required wherever the service offers it, even as a paid extra. Failing to use it is an automatic failure.",
+      "reference": "User access control",
+      "evidence": [
+        "MFA status report for each service",
+        "Cloud register showing MFA availability"
+      ],
+      "weight": 5,
+      "mandatory": true,
+      "allowNa": false,
+      "condition": {
+        "questionId": "CE-SC-04",
+        "in": [
+          "yes",
+          "partial",
+          "no",
+          "unknown"
+        ]
+      },
+      "remediation": {
+        "title": "Enforce MFA for all users",
+        "detail": "Work through your cloud register and enforce MFA for everyone, upgrading the plan where it is a paid option. Start with email and file storage.",
+        "priority": "critical",
+        "effortDays": 2
+      }
+    },
+    {
+      "id": "CE-CL-02",
+      "section": "Cloud services and MFA",
+      "text": "Is multi-factor authentication enforced on every cloud administrator account?",
+      "help": "Administrator accounts can change or delete everything, so they matter most. Include suppliers and any emergency account.",
+      "reference": "User access control",
+      "evidence": [
+        "Admin MFA report",
+        "Conditional access policy"
+      ],
+      "weight": 5,
+      "mandatory": true,
+      "allowNa": false,
+      "condition": {
+        "questionId": "CE-SC-04",
+        "in": [
+          "yes",
+          "partial",
+          "no",
+          "unknown"
+        ]
+      },
+      "remediation": {
+        "title": "Enforce MFA for administrators",
+        "detail": "List all administrators in each cloud service and enforce MFA straight away. Prefer passkeys or security keys for these accounts.",
+        "priority": "critical",
+        "effortDays": 0.5
+      }
+    },
+    {
+      "id": "CE-CL-03",
+      "section": "Cloud services and MFA",
+      "text": "Have you checked and recorded whether MFA is available for each cloud service that does not currently use it?",
+      "help": "Check the supplier's current documentation, because features change. Wrongly recording that MFA is unavailable can itself cause a failure. Choose not applicable if every service already uses it.",
+      "reference": "User access control",
+      "evidence": [
+        "Supplier confirmation or documentation link",
+        "Dated MFA availability check"
+      ],
+      "weight": 4,
+      "mandatory": true,
+      "allowNa": true,
+      "condition": {
+        "questionId": "CE-SC-04",
+        "in": [
+          "yes",
+          "partial",
+          "no",
+          "unknown"
+        ]
+      },
+      "remediation": {
+        "title": "Confirm MFA availability",
+        "detail": "Contact the supplier of each service without MFA and save the reply. Connect the service to single sign-on or plan a replacement where MFA is not offered.",
+        "priority": "critical",
+        "effortDays": 0.5
+      }
+    },
+    {
+      "id": "CE-CL-04",
+      "section": "Cloud services and MFA",
+      "text": "Do you know which security tasks are yours and which belong to the provider for each cloud service?",
+      "help": "Providers look after some controls, but settings, users and access normally stay with you. The split differs by type of service.",
+      "reference": "Scope",
+      "evidence": [
+        "Shared responsibility table",
+        "Provider security documentation"
+      ],
+      "weight": 3,
+      "mandatory": false,
+      "allowNa": false,
+      "condition": {
+        "questionId": "CE-SC-04",
+        "in": [
+          "yes",
+          "partial",
+          "no",
+          "unknown"
+        ]
+      },
+      "remediation": {
+        "title": "Map cloud responsibilities",
+        "detail": "For each service, note who handles updates, configuration, user access and malware protection. Use the provider's documentation to support each entry.",
+        "priority": "medium",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "CE-CL-05",
+      "section": "Cloud services and MFA",
+      "text": "Have the sharing, guest access and default settings in your cloud services been reviewed?",
+      "help": "Default settings often favour convenience. Look for public links, old guests and connected apps nobody recognises.",
+      "reference": "Secure configuration",
+      "evidence": [
+        "Cloud configuration review",
+        "Guest and connected app list"
+      ],
+      "weight": 3,
+      "mandatory": true,
+      "allowNa": false,
+      "condition": {
+        "questionId": "CE-SC-04",
+        "in": [
+          "yes",
+          "partial",
+          "no",
+          "unknown"
+        ]
+      },
+      "remediation": {
+        "title": "Review cloud settings",
+        "detail": "Check sharing links, guests, connected apps and default accounts in each main service. Remove what is not needed and record the settings chosen.",
+        "priority": "medium",
+        "effortDays": 1.5
+      }
+    },
+    {
+      "id": "CE-GV-01",
+      "section": "Governance and preparation",
+      "text": "Has a director or board member agreed to sign the declaration, having reviewed the evidence behind it?",
+      "help": "The declaration is made at senior level and includes responsibility for keeping the controls in place while the certificate is valid. The signatory should be comfortable with the evidence.",
+      "reference": "Governance and preparation",
+      "evidence": [
+        "Meeting note recording the review",
+        "Named signatory"
+      ],
+      "weight": 4,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Brief the signatory",
+        "detail": "Book a short session with the director to go through the scope, gaps and evidence. Record any questions and the decision to proceed.",
+        "priority": "high",
+        "effortDays": 0.5
+      }
+    },
+    {
+      "id": "CE-GV-02",
+      "section": "Governance and preparation",
+      "text": "Is someone responsible for keeping these controls working all year, not only at assessment time?",
+      "help": "Certificates last 12 months, but updates and joiners happen every week. Name a person and a deputy, even if an IT provider does the work.",
+      "reference": "Governance and preparation",
+      "evidence": [
+        "Named owner in a role description",
+        "Calendar of monthly checks"
+      ],
+      "weight": 3,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Name an owner and set a routine",
+        "detail": "Give one person responsibility and add monthly checks of patches, accounts, devices and MFA to the calendar. Report exceptions to a director.",
+        "priority": "medium",
+        "effortDays": 0.5
+      }
+    },
+    {
+      "id": "CE-GV-03",
+      "section": "Governance and preparation",
+      "text": "Do you keep backup copies of important data and test that you can restore them?",
+      "help": "Backups are strongly recommended by the NCSC but are not a formal technical requirement of Cyber Essentials. They are included here because they are vital for recovery.",
+      "reference": "Governance and preparation",
+      "evidence": [
+        "Backup schedule and success report",
+        "Dated restore test"
+      ],
+      "weight": 3,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Set up and test backups",
+        "detail": "Identify your essential data, back it up automatically and keep one copy separate from your main systems. Test a restore at least twice a year.",
+        "priority": "medium",
+        "effortDays": 2
+      }
+    },
+    {
+      "id": "CE-GV-04",
+      "section": "Governance and preparation",
+      "text": "Have you compared your answers with the current question set and gathered evidence for each one?",
+      "help": "Use the version that applies to your assessment account. IASME publishes the questions for you to preview, so there should be no surprises.",
+      "reference": "Governance and preparation",
+      "evidence": [
+        "Evidence folder by control theme",
+        "Completed draft answers"
+      ],
+      "weight": 3,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Do a dry run",
+        "detail": "Download the current question set from IASME, draft honest answers and link each one to evidence. Fix gaps before you submit, as time for corrections afterwards is short.",
+        "priority": "high",
+        "effortDays": 1
+      }
+    }
+  ]
+}

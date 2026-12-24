@@ -1,0 +1,287 @@
+{
+  "slug": "multifactor-authentication",
+  "title": "Multi-Factor Authentication",
+  "category": "Cybersecurity",
+  "level": "Foundation",
+  "flagship": false,
+  "summary": "Choose, set up and use multi-factor authentication well, resist prompt bombing and code theft, and recover safely from a lost device.",
+  "audience": "All account users, plus anyone who administers cloud services for a small organisation.",
+  "minutes": 23,
+  "priceGBP": 19.99,
+  "passMark": 80,
+  "refresherMonths": 12,
+  "reviewedOn": "2026-12-24",
+  "objectives": [
+    "Compare the strength of common MFA methods",
+    "Respond safely to unexpected prompts and code requests",
+    "Plan enrolment, recovery and leaver processes"
+  ],
+  "lessons": [
+    {
+      "slug": "why",
+      "title": "What MFA does",
+      "minutes": 8,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "**Multi-factor authentication** asks for proof from at least two different categories: something you **know** (password or PIN), something you **have** (phone, security key, laptop) and something you **are** (fingerprint or face). Two passwords are not two factors.\n\nIt matters because passwords leak. They are phished, reused and guessed. With MFA, a stolen password is usually not enough on its own.\n\nStart with the accounts that would hurt most:\n\n- Email and collaboration accounts\n- Accounting, payroll and banking\n- Administrator accounts for any cloud service, domain or website\n- Remote access\n\nUnder Cyber Essentials requirements v3.3, authentication to **cloud services must always use MFA** where the service offers it, for users as well as administrators. A six-person design studio that enables MFA only for its owner has left five doors weaker than they need to be.\n\nMFA is a strong layer, not a guarantee. A criminal can still try to trick you into approving a sign-in or handing over a code, or steal an already signed-in session."
+        },
+        {
+          "type": "demo",
+          "title": "Enrolling an authenticator",
+          "steps": [
+            {
+              "title": "Install the approved app",
+              "detail": "Use the app your organisation names, from the official app store."
+            },
+            {
+              "title": "Scan the enrolment code",
+              "detail": "Do this only from the service's own security page that you opened yourself."
+            },
+            {
+              "title": "Test it",
+              "detail": "Sign out and back in to confirm the method works before relying on it."
+            },
+            {
+              "title": "Add a second method",
+              "detail": "Register a backup such as a security key so a lost phone does not lock you out."
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "quiz": {
+            "question": "Which combination is genuinely multi-factor?",
+            "options": [
+              "A password and a second password",
+              "A PIN and the answer to a question",
+              "A password and a security key",
+              "Two usernames entered one after another"
+            ],
+            "answer": 2,
+            "explanation": "Factors must come from different categories: here, something you know and something you have."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "methods",
+      "title": "Choosing a method",
+      "minutes": 8,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Not all MFA is equally strong. In general:\n\n- **Strongest**: phishing-resistant methods such as passkeys and FIDO2 security keys, which only work with the genuine site\n- **Good**: authenticator apps with number matching, or one-time codes generated in an app\n- **Weaker**: codes by text or voice call, which can be intercepted or diverted if a criminal takes over your phone number\n\nAny of these is normally much better than a password alone. Do not leave MFA off while waiting for the ideal option.\n\nThink about people too. A warehouse team who cannot use phones on the floor might use security keys or a managed device. Someone who cannot use a fingerprint reader needs an accessible alternative.\n\n**Number matching** shows a number on the sign-in screen that you type into the app. It stops the reflex tap on \"Approve\". **SIM swap fraud** is where a criminal persuades a provider to move your number to their SIM; a sudden loss of mobile signal combined with account alerts is worth reporting immediately."
+        },
+        {
+          "type": "scenario",
+          "title": "Prompts at midnight",
+          "setup": "A bookkeeper is woken by eight approval prompts for the work email account. She has not tried to sign in.",
+          "choices": [
+            {
+              "text": "Approve one so that the prompts stop and she can get some sleep",
+              "outcome": "That single approval gives the attacker access, which is exactly what repeated prompting aims for.",
+              "best": false
+            },
+            {
+              "text": "Deny them all, then report it and reset the password with IT",
+              "outcome": "The attacker is blocked, the known password is replaced and the sign-in logs can be checked.",
+              "best": true
+            },
+            {
+              "text": "Turn her phone off and deal with it the following week",
+              "outcome": "The stolen password remains valid and the attacker can try other routes meanwhile.",
+              "best": false
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "quiz": {
+            "question": "Which method gives the best protection against phishing?",
+            "options": [
+              "A six-digit code sent by text",
+              "A code read out by an automated call",
+              "A memorable word typed at sign-in",
+              "A FIDO2 security key or passkey"
+            ],
+            "answer": 3,
+            "explanation": "Phishing-resistant methods are bound to the real site, so there is no code to hand to a fake one."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "manage",
+      "title": "Codes, recovery and leavers",
+      "minutes": 7,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "A one-time code is a key. **Never read it out, forward it or type it into a page you reached from a message.** A common trick is a call saying, \"We have just sent you a code to cancel a fraud; what is it?\" The code is really approving the criminal's sign-in.\n\nPlan for the ordinary problems:\n\n- **New phone**: move or re-enrol authenticators before wiping the old one\n- **Lost phone**: report it, so the method can be removed and sessions revoked\n- **Holiday cover**: give a colleague their own access, never your codes\n- **Leavers**: disable the account promptly and remove shared recovery numbers\n\nKeep **backup codes** somewhere controlled. Protect one or two emergency administrator accounts carefully, with MFA, and monitor their use. A community sports club whose only administrator registered MFA on a personal phone and then moved abroad may face a long recovery with the provider. Two named administrators avoid that."
+        },
+        {
+          "type": "callout",
+          "title": "Unexpected prompt equals warning",
+          "md": "An approval request you did not start means someone may have your password. Deny, report and change it."
+        },
+        {
+          "type": "check",
+          "quiz": {
+            "question": "A caller asks for the code you have just received. What is it probably?",
+            "options": [
+              "A routine security audit by your provider",
+              "An attempt to approve their own sign-in or payment",
+              "A test that your phone signal is working",
+              "The normal way for a bank to cancel a fraudulent order"
+            ],
+            "answer": 1,
+            "explanation": "Genuine organisations do not need you to read a one-time code to an unsolicited caller."
+          }
+        }
+      ]
+    }
+  ],
+  "assessment": [
+    {
+      "question": "Why is MFA valuable?",
+      "options": [
+        "A stolen password alone is usually not enough",
+        "It makes phishing messages stop arriving",
+        "It removes the need to update software",
+        "It guarantees an account cannot be breached"
+      ],
+      "answer": 0,
+      "explanation": "It adds a second barrier. Other controls are still needed."
+    },
+    {
+      "question": "Which is 'something you have'?",
+      "options": [
+        "A memorised PIN",
+        "A fingerprint",
+        "A secret phrase",
+        "A security key"
+      ],
+      "answer": 3,
+      "explanation": "A physical token is possession. A PIN is knowledge and a fingerprint is inherence."
+    },
+    {
+      "question": "What is number matching for?",
+      "options": [
+        "Counting how many accounts you have",
+        "Stopping people approving prompts by reflex",
+        "Matching an invoice to a purchase order",
+        "Replacing the need for a password manager"
+      ],
+      "answer": 1,
+      "explanation": "You must see the sign-in screen to type the number, so a surprise prompt cannot be approved blindly."
+    },
+    {
+      "question": "Why are text message codes weaker?",
+      "options": [
+        "Texts cannot contain more than two digits",
+        "Mobile phones are unable to receive them",
+        "They expire before anyone can read them",
+        "Numbers can be hijacked and codes phished"
+      ],
+      "answer": 3,
+      "explanation": "SIM swapping and fake sites can capture them. They are still better than no MFA."
+    },
+    {
+      "question": "Under Cyber Essentials v3.3, what applies to cloud services that offer MFA?",
+      "options": [
+        "It must be used for all users",
+        "It is optional for ordinary users",
+        "It applies only on public wifi",
+        "It applies only to finance staff"
+      ],
+      "answer": 0,
+      "explanation": "The requirements state that authentication to cloud services must always use MFA."
+    },
+    {
+      "question": "What should you do before wiping an old phone?",
+      "options": [
+        "Delete the accounts that use them",
+        "Move or re-enrol your authenticators",
+        "Share the codes with a colleague",
+        "Turn off MFA on every account"
+      ],
+      "answer": 1,
+      "explanation": "Otherwise you may lose access to the only enrolled method."
+    },
+    {
+      "question": "How should holiday cover be arranged?",
+      "options": [
+        "Give the colleague their own access",
+        "Forward your codes to the colleague",
+        "Lend the colleague your unlocked phone",
+        "Disable MFA until you have returned"
+      ],
+      "answer": 0,
+      "explanation": "Individual access keeps accountability and avoids sharing secrets."
+    },
+    {
+      "question": "Where can backup codes be kept?",
+      "options": [
+        "In an email draft titled 'codes'",
+        "On a printed label stuck to the outside of the laptop lid",
+        "In an approved password manager or locked safe",
+        "In the team chat for easy access"
+      ],
+      "answer": 2,
+      "explanation": "They bypass your second factor, so store them as carefully as a key."
+    },
+    {
+      "question": "Your phone suddenly loses signal and you receive account alerts by email. What might it be?",
+      "options": [
+        "A normal effect of installing updates",
+        "A SIM swap, so report it quickly",
+        "A sign that your password is very strong",
+        "A test that providers run every night"
+      ],
+      "answer": 1,
+      "explanation": "A hijacked number moves your calls and texts elsewhere. Contact your provider and IT."
+    },
+    {
+      "question": "What is the right first response to an unexpected prompt?",
+      "options": [
+        "Approve it",
+        "Ignore your email",
+        "Deny it",
+        "Reinstall the app"
+      ],
+      "answer": 2,
+      "explanation": "Denying keeps the attacker out; then report and change the password."
+    }
+  ],
+  "resources": [
+    {
+      "slug": "mfa-rollout",
+      "title": "MFA rollout template",
+      "md": "## MFA rollout template\n\n| Service | Owner | Method | All users enrolled | Backup method | Checked on |\n|---|---|---|---|---|---|\n| Email and files | | | | | |\n| Accounting | | | | | |\n| Payroll | | | | | |\n| Website and domain | | | | | |\n\n**Also confirm**\n- [ ] Two named administrators per critical service\n- [ ] Leaver process removes accounts and methods\n- [ ] Staff know to deny and report unexpected prompts"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Multi-factor authentication for your corporate online services",
+      "publisher": "National Cyber Security Centre",
+      "url": "https://www.ncsc.gov.uk/collection/mfa-for-your-corporate-online-services/recommended-types-of-mfa",
+      "version": "2.0, reviewed 26 September 2024",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Passkeys: what you need to know",
+      "publisher": "National Cyber Security Centre",
+      "url": "https://www.ncsc.gov.uk/passkeys",
+      "version": "2026",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Cyber Essentials Requirements for IT Infrastructure",
+      "publisher": "National Cyber Security Centre",
+      "url": "https://www.ncsc.gov.uk/files/cyber-essentials-requirements-for-it-infrastructure-v3-3.pdf",
+      "version": "v3.3, applies from 27 April 2026",
+      "accessed": "2026-12-24"
+    }
+  ]
+}

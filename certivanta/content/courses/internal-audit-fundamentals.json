@@ -1,0 +1,278 @@
+{
+  "slug": "internal-audit-fundamentals",
+  "title": "Internal Audit Fundamentals",
+  "category": "Compliance",
+  "level": "Intermediate",
+  "flagship": false,
+  "summary": "Plan and run a fair management system audit: sampling, interviewing, gathering evidence, writing findings and following up, informed by ISO 19011:2026.",
+  "audience": "New or occasional internal auditors and the managers who run audit programmes.",
+  "minutes": 34,
+  "priceGBP": 49.99,
+  "passMark": 70,
+  "refresherMonths": 24,
+  "reviewedOn": "2026-12-24",
+  "objectives": [
+    "Plan an audit with clear objectives, scope and criteria",
+    "Collect and test evidence fairly",
+    "Write factual findings and follow up actions"
+  ],
+  "lessons": [
+    {
+      "slug": "plan",
+      "title": "Planning the audit",
+      "minutes": 12,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "An audit is a systematic, independent check of **evidence** against **criteria** to reach a conclusion. **ISO 19011:2026** gives guidance on auditing management systems; ISO 9001, 27001 and others require internal audits at Clause 9.2.\n\nStart with an **audit programme** for the year. Audit risky, changed or poorly performing areas more often. For each audit, agree:\n\n- **Objective**: what you want to learn\n- **Scope**: which process, site and period\n- **Criteria**: the procedure, standard clauses, contract or legal requirement\n- **Auditor**: competent and not auditing their own work\n\nPrepare a checklist of questions and the evidence you expect, but treat it as a prompt, not a script. In a 15-person care agency, the manager who writes the rota process should not audit it; a colleague from training or finance can, with guidance.\n\nTell people the purpose and timing in advance. An audit is not an ambush. Remote auditing is now common; check screen sharing, confidentiality and how you will verify that what you see is current."
+        },
+        {
+          "type": "demo",
+          "title": "Building one audit trail",
+          "steps": [
+            {
+              "title": "Pick a transaction",
+              "detail": "Choose a real recent order, incident or new starter."
+            },
+            {
+              "title": "Follow the steps",
+              "detail": "Look at each stage against the defined process."
+            },
+            {
+              "title": "Verify",
+              "detail": "Ask to see records, not only hear descriptions."
+            },
+            {
+              "title": "Note",
+              "detail": "Record references, dates and who you spoke to."
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "quiz": {
+            "question": "Which is an audit criterion?",
+            "options": [
+              "The requirement evidence is compared with",
+              "The auditor's personal preferred method",
+              "The number of hours the audit will take",
+              "The room where the interview is held"
+            ],
+            "answer": 0,
+            "explanation": "Criteria are the agreed requirements, not opinions."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "evidence",
+      "title": "Interviews and sampling",
+      "minutes": 12,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Good evidence is **verifiable**: records, observations and statements you can corroborate. Use open questions: \"Show me what happens when a complaint arrives\" reveals more than \"Do you follow the complaints procedure?\" Then listen, and allow silence.\n\nYou cannot check everything, so you **sample**. Choose the sample yourself from a complete list, across different periods, people and types of case. Note how you chose it. A sample of five supplier files selected by the person being audited may show only their best five.\n\n**Triangulate**: compare what the procedure says, what people say and what records show. Differences are leads, not verdicts.\n\nStay respectful. Audit the process, not the person. Do not coach, argue or promise outcomes. Protect confidential information and collect only what you need.\n\nFor instance, auditing training at a warehouse, you might take the staff list, pick eight names including recent and night-shift starters, and check induction and forklift authorisations against the dates each person first operated equipment."
+        },
+        {
+          "type": "scenario",
+          "title": "The helpful pre-selection",
+          "setup": "The process owner hands you a folder of six completed job files and says they are typical.",
+          "choices": [
+            {
+              "text": "Audit the six files offered because it saves time for everyone involved",
+              "outcome": "The result may reflect only well-kept cases and cannot support a sound conclusion.",
+              "best": false
+            },
+            {
+              "text": "Take the full job list and choose your own sample, including recent ones",
+              "outcome": "You see how the process performs generally and can explain why the sample is fair.",
+              "best": true
+            },
+            {
+              "text": "Refuse to continue and report that the owner has tried to mislead you",
+              "outcome": "The offer may be well meant; escalation without evidence damages trust.",
+              "best": false
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "title": "Thank and clarify",
+          "md": "Repeat back what you heard before recording it. Many apparent findings are misunderstandings."
+        }
+      ]
+    },
+    {
+      "slug": "findings",
+      "title": "Findings and follow-up",
+      "minutes": 10,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "A strong finding has three parts: **the requirement, the evidence and the gap**. For example: \"The purchasing procedure requires approval before orders over 500 pounds. Of ten orders sampled from October, three, references listed, had no recorded approval.\"\n\nAvoid vague or personal wording such as \"Sam is careless\". Grade findings by your organisation's definitions, commonly major, minor and opportunity for improvement. Record **good practice** too, so that it can be shared.\n\nDiscuss findings at a closing meeting before the report, so that facts can be corrected. The **process owner** decides actions; the auditor should not design them and then judge them. Each action needs a cause, owner and date.\n\n**Follow up**: check that actions were completed and that they worked, by sampling again after enough time has passed. An audit that produces the same finding every year shows that the cause has not been addressed. Report programme results to management review so leaders can see patterns across areas."
+        },
+        {
+          "type": "check",
+          "quiz": {
+            "question": "Which finding is best written?",
+            "options": [
+              "The purchasing team does not seem to care much",
+              "Three of ten sampled orders lacked required approval",
+              "Order approvals could perhaps be a little better soon",
+              "Somebody should really look at the orders again"
+            ],
+            "answer": 1,
+            "explanation": "It states a verifiable fact against a requirement."
+          }
+        },
+        {
+          "type": "callout",
+          "title": "Conclude only what you saw",
+          "md": "Say what the sample showed. Do not claim that every record is right or wrong."
+        }
+      ]
+    }
+  ],
+  "assessment": [
+    {
+      "question": "Why should auditors not audit their own work?",
+      "options": [
+        "It takes too many hours",
+        "It undermines objectivity",
+        "It needs a second standard",
+        "It voids the company accounts"
+      ],
+      "answer": 1,
+      "explanation": "People rarely see the flaws in their own work, so independence makes conclusions more reliable."
+    },
+    {
+      "question": "What guides how often to audit an area?",
+      "options": [
+        "Its importance, risk and past results",
+        "The auditor's favourite topics",
+        "The alphabetical order of team names",
+        "The size of the meeting rooms"
+      ],
+      "answer": 0,
+      "explanation": "A risk-based programme spends audit time where failure matters most or has happened before."
+    },
+    {
+      "question": "Which question gathers the best evidence?",
+      "options": [
+        "Show me how a complaint is handled",
+        "You do handle complaints properly?",
+        "Complaints are fine, aren't they?",
+        "Is it true you never have problems?"
+      ],
+      "answer": 0,
+      "explanation": "An open request makes the person demonstrate the work, while leading questions just invite agreement."
+    },
+    {
+      "question": "Who should choose the sample?",
+      "options": [
+        "The process owner",
+        "A customer",
+        "The newest starter",
+        "The auditor"
+      ],
+      "answer": 3,
+      "explanation": "If the auditee picks, the sample may show only the best cases and the conclusion will not hold."
+    },
+    {
+      "question": "What is triangulation?",
+      "options": [
+        "Comparing several sources of evidence",
+        "Auditing three departments at once",
+        "Writing three versions of a report",
+        "Holding the meeting with three people"
+      ],
+      "answer": 0,
+      "explanation": "Agreement between sources strengthens conclusions."
+    },
+    {
+      "question": "What three elements make a clear finding?",
+      "options": [
+        "Name, blame and recommended penalty",
+        "Opinion, mood and guess",
+        "Cost, logo and slogan",
+        "Requirement, evidence and gap"
+      ],
+      "answer": 3,
+      "explanation": "Stating the requirement, the evidence and the gap lets the owner check the fact and act on it."
+    },
+    {
+      "question": "Who should decide corrective actions?",
+      "options": [
+        "The auditor alone",
+        "The process owner",
+        "The certification body",
+        "The most junior witness"
+      ],
+      "answer": 1,
+      "explanation": "Ownership sits with those who run the process."
+    },
+    {
+      "question": "When is an action verified?",
+      "options": [
+        "When the due date is typed in",
+        "When evidence shows it has worked",
+        "When the owner says it is planned",
+        "When the report is filed away"
+      ],
+      "answer": 1,
+      "explanation": "An action can be completed and still fail, so look for later evidence that the problem has stopped."
+    },
+    {
+      "question": "What should happen if a fact is disputed at the closing meeting?",
+      "options": [
+        "Remove the whole finding to avoid conflict",
+        "Refuse to look at further information",
+        "Review the evidence and correct any error",
+        "Change the requirement to fit the result"
+      ],
+      "answer": 2,
+      "explanation": "Findings must be true; check any new evidence and correct the finding if it was wrong."
+    },
+    {
+      "question": "Which current guidance covers management system auditing?",
+      "options": [
+        "ISO 14064:2006",
+        "ISO 8601:2019",
+        "ISO 19011:2026",
+        "ISO 3166:2020"
+      ],
+      "answer": 2,
+      "explanation": "ISO 19011:2026 is the current guidance and replaced the 2018 edition."
+    }
+  ],
+  "resources": [
+    {
+      "slug": "finding-template",
+      "title": "Audit plan and finding template",
+      "md": "## Audit plan\n\n- Objective:\n- Scope and period:\n- Criteria:\n- Auditor (independent of the area):\n- Sample method:\n\n## Finding record\n\n| Field | Entry |\n|---|---|\n| Requirement | |\n| Evidence and references | |\n| Gap | |\n| Grade | |\n| Cause (from owner) | |\n| Action, owner, due date | |\n| Effectiveness check and date | |"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Guidelines for auditing management systems",
+      "publisher": "ISO",
+      "url": "https://www.iso.org/standard/19011",
+      "version": "ISO 19011:2026",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "ISO 9001:2026: what businesses need to know",
+      "publisher": "ISO",
+      "url": "https://www.iso.org/quality-management/iso-9001-2026",
+      "version": "ISO 9001:2026, published 16 September 2026",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "ISO/IEC 27001 Information security management systems",
+      "publisher": "ISO",
+      "url": "https://www.iso.org/standard/27001",
+      "version": "ISO/IEC 27001:2022, with Amendment 1:2024",
+      "accessed": "2026-12-24"
+    }
+  ]
+}

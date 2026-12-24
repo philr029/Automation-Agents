@@ -1,0 +1,299 @@
+{
+ "slug": "ai-for-marketing",
+ "title": "AI for Marketing",
+ "category": "Artificial Intelligence",
+ "level": "Intermediate",
+ "flagship": false,
+ "summary": "Use AI for research, content and campaign analysis while keeping claims truthful, consent respected, rights cleared and your brand recognisably yours.",
+ "audience": "Marketers, communications staff and small business owners who run their own marketing.",
+ "minutes": 55,
+ "priceGBP": 29.99,
+ "passMark": 70,
+ "refresherMonths": 24,
+ "reviewedOn": "2026-12-24",
+ "objectives": [
+  "Build a source-based content workflow with AI",
+  "Check advertising claims against the CAP Code principles",
+  "Apply UK GDPR and electronic marketing rules to audience data",
+  "Manage rights, disclosure and brand voice"
+ ],
+ "lessons": [
+  {
+   "slug": "research-briefs-and-drafting",
+   "title": "Research, briefs and drafting",
+   "minutes": 18,
+   "blocks": [
+    {
+     "type": "text",
+     "md": "AI is useful for turning material you already have into drafts and options: interview notes into an article outline, one article into three social posts, survey comments into themes. It is weak as a source of facts about your market. It may invent statistics, quotations and reviews.\n\nWork from a **source pack**: product facts, prices, approved claims with their evidence, audience description and a tone guide with two real examples. Tell the assistant to use only the pack and to mark missing facts.\n\nWorked example for a bakery: \"Using only the source pack, write three Instagram captions of under 40 words for the new rye loaf. Audience: local commuters. No health claims.\" The pack says the loaf is baked daily from 5am. A draft claiming it \"boosts gut health\" must be rejected: nothing supports it, and health claims on food are specifically regulated.\n\nGenerate several angles, then choose and edit. Editing for something only you know, such as a real customer question heard this week, is what stops content sounding like everyone else's."
+    },
+    {
+     "type": "demo",
+     "title": "From one source to a week of drafts",
+     "steps": [
+      {
+       "title": "Assemble the pack",
+       "detail": "Gather facts, approved claims, audience and tone examples in one document."
+      },
+      {
+       "title": "Ask for angles",
+       "detail": "Request five distinct angles, each naming the fact it relies on."
+      },
+      {
+       "title": "Draft the chosen ones",
+       "detail": "Produce posts and an email from two angles with length limits."
+      },
+      {
+       "title": "Check and personalise",
+       "detail": "Verify claims, add real detail and remove generic phrases."
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "quiz": {
+      "question": "Where should factual claims in AI-assisted copy come from?",
+      "options": [
+       "Your approved source material and evidence that you hold before publishing",
+       "Competitors' websites, because they have presumably checked the facts",
+       "The assistant's general knowledge, since it was trained on much material",
+       "Whichever wording received the most engagement in an earlier campaign"
+      ],
+      "answer": 0,
+      "explanation": "Advertisers must hold evidence for objective claims before making them."
+     }
+    }
+   ]
+  },
+  {
+   "slug": "truth-consent-and-rights",
+   "title": "Truth, consent and rights",
+   "minutes": 18,
+   "blocks": [
+    {
+     "type": "text",
+     "md": "The **CAP Code**, applied by the Advertising Standards Authority, requires marketing not to mislead and requires evidence for objective claims before publication. It makes no exception for text a machine wrote. Invented testimonials and fake reviews are unlawful, and UK consumer protection law has been strengthened against them.\n\nImages need care too. A generated picture showing a product, result or customer that does not exist can mislead. Say when imagery is illustrative or generated where a reasonable person would otherwise be deceived.\n\nFor audience data, **UK GDPR** applies, and **PECR** governs electronic marketing such as email and texts. Consent is generally needed for marketing to individuals, subject to the limited \"soft opt-in\" for existing customers. People can object to direct marketing at any time.\n\nRights: check the tool's terms for commercial use, avoid prompting for a living artist's style or another brand's characters, and remember that purely machine-generated work may have uncertain copyright protection. Do not upload material you have no right to use."
+    },
+    {
+     "type": "scenario",
+     "title": "The five-star quotes",
+     "setup": "A launch page is due today and there are no customer reviews yet. A colleague suggests asking AI to write five realistic testimonials.",
+     "choices": [
+      {
+       "text": "Generate the testimonials but sign them with first names only so nobody is identified",
+       "outcome": "They would still be fabricated endorsements that mislead buyers.",
+       "best": false
+      },
+      {
+       "text": "Generate them and add a tiny footnote saying that some content may be illustrative",
+       "outcome": "A faint footnote does not cure a false impression of real customers.",
+       "best": false
+      },
+      {
+       "text": "Publish without testimonials and invite early users to give genuine feedback with permission",
+       "outcome": "The page stays honest, and real quotes can be added later with consent.",
+       "best": true
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "title": "Special category targeting",
+     "md": "Do not infer health, religion, sexuality or similar traits to target people without a proper legal basis. Inference is still processing."
+    }
+   ]
+  },
+  {
+   "slug": "analysis-brand-voice-and-measurement",
+   "title": "Analysis, brand voice and measurement",
+   "minutes": 19,
+   "blocks": [
+    {
+     "type": "text",
+     "md": "AI can summarise campaign exports and suggest hypotheses. Give it clean data without personal identifiers and ask it to show calculations.\n\nWorked example: campaign A had 40 sign-ups from 2,000 visits, a 2 per cent rate. Campaign B had 9 from 300, a 3 per cent rate. An assistant may announce that B wins. With only nine sign-ups, a few chance events could explain the difference. Run it longer before moving the budget.\n\nProtect **brand voice** with a short guide: who you speak to, words you use and avoid, sentence length, and two good examples. Ask the assistant to compare a draft with the guide and list mismatches, then decide yourself.\n\nKeep a light approval route. Low-risk posts need one reviewer. Claims about price, performance, health, environment or finance need the person who holds the evidence. Keep a record linking each published claim to its proof, which saves time if it is ever challenged."
+    },
+    {
+     "type": "check",
+     "quiz": {
+      "question": "Campaign B has a higher conversion rate from very few visitors. What is the sensible reading?",
+      "options": [
+       "It is proven better, so move the whole budget to it this same afternoon",
+       "It is certainly worse, because smaller numbers always indicate failure",
+       "It is promising but uncertain, so collect more data before shifting budget",
+       "The rate is meaningless, so no campaign should ever be compared again"
+      ],
+      "answer": 2,
+      "explanation": "Small counts carry large random variation."
+     }
+    },
+    {
+     "type": "demo",
+     "title": "Set up a claims log",
+     "steps": [
+      {
+       "title": "List each claim",
+       "detail": "Copy every factual or comparative statement from the asset."
+      },
+      {
+       "title": "Attach evidence",
+       "detail": "Link the test, record or document that supports it, with its date."
+      },
+      {
+       "title": "Name an approver",
+       "detail": "Record who confirmed the claim and when it should be rechecked."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "assessment": [
+  {
+   "question": "What must an advertiser hold before making an objective claim?",
+   "options": [
+    "A statement from the AI tool saying the claim is probably accurate",
+    "A plan to collect proof if the regulator later asks questions",
+    "Evidence that supports it, gathered before the advert is published",
+    "Approval from the colleague who wrote the most recent campaign"
+   ],
+   "answer": 2,
+   "explanation": "The CAP Code expects substantiation in advance."
+  },
+  {
+   "question": "Which is acceptable?",
+   "options": [
+    "Writing reviews from imagined customers to fill an empty product page",
+    "Changing a three-star review to five stars because most people liked it",
+    "Publishing a quote from a public figure that the assistant suggested",
+    "Using AI to tidy wording of a genuine review with the customer's approval"
+   ],
+   "answer": 3,
+   "explanation": "Genuine, approved wording keeps the meaning. Fabrication and alteration mislead."
+  },
+  {
+   "question": "Which law mainly governs marketing emails to individuals, alongside UK GDPR?",
+   "options": [
+    "The Privacy and Electronic Communications Regulations (PECR)",
+    "The Companies Act rules about filing of annual accounts",
+    "The Bribery Act and the guidance that was issued with it",
+    "The Health and Safety at Work etc. Act and its regulations"
+   ],
+   "answer": 0,
+   "explanation": "PECR sets consent rules for electronic marketing."
+  },
+  {
+   "question": "A recipient objects to direct marketing. What happens?",
+   "options": [
+    "Send one final series of offers in case they change their minds",
+    "Stop marketing to them and record the objection so it is honoured",
+    "Move them to a different list and continue under another brand",
+    "Keep sending, provided the emails are written by an AI system"
+   ],
+   "answer": 1,
+   "explanation": "The right to object to direct marketing is absolute."
+  },
+  {
+   "question": "Why is a source pack helpful?",
+   "options": [
+    "It grants copyright in all of the words the assistant generates",
+    "It removes the need for anyone to approve the finished material",
+    "It makes the assistant incapable of producing any mistake at all",
+    "It limits drafts to checked facts and makes gaps easier to see"
+   ],
+   "answer": 3,
+   "explanation": "Grounding reduces invention, but review is still needed."
+  },
+  {
+   "question": "A generated image shows a 'customer' using your product. What is the concern?",
+   "options": [
+    "Images made by software are always too small for social media",
+    "Viewers may believe it shows a real person and a real result",
+    "The law bans every use of generated pictures in any context",
+    "Generated images cannot be saved in formats used by websites"
+   ],
+   "answer": 1,
+   "explanation": "Misleading impressions matter, whatever tool made them."
+  },
+  {
+   "question": "What should campaign data look like before analysis in an AI tool?",
+   "options": [
+    "Copied into a personal account to keep the company account tidy",
+    "Mixed with customer complaints to give the assistant more text",
+    "Aggregated or with identifiers removed where they are not needed",
+    "Complete, with names and emails so the analysis feels personal"
+   ],
+   "answer": 2,
+   "explanation": "Data minimisation applies to analysis as well."
+  },
+  {
+   "question": "Who should approve an environmental claim?",
+   "options": [
+    "Someone who holds and understands the supporting evidence",
+    "Whoever happens to be online when the post is scheduled",
+    "The assistant, once asked to check its own wording again",
+    "The designer, since the claim appears inside their graphic"
+   ],
+   "answer": 0,
+   "explanation": "Specialist claims need evidence-aware approval."
+  },
+  {
+   "question": "How do you keep AI copy from sounding generic?",
+   "options": [
+    "Add real detail and examples only your organisation would know",
+    "Use the same opening line on each post for consistency",
+    "Increase the word count until every point is made three times",
+    "Ask for more adjectives and a more excited tone throughout"
+   ],
+   "answer": 0,
+   "explanation": "Specific, true detail distinguishes content."
+  },
+  {
+   "question": "Is prompting for a named living artist's style a good idea for an advert?",
+   "options": [
+    "Yes; styles can never cause any legal or ethical difficulty",
+    "Only if the image is posted outside normal business hours",
+    "No; it raises rights and reputational risks that are easily avoided",
+    "Yes; provided the artist's name is left out of the final caption"
+   ],
+   "answer": 2,
+   "explanation": "Avoid the risk and commission or use properly licensed work."
+  }
+ ],
+ "resources": [
+  {
+   "slug": "content-approval-and-claims-log",
+   "title": "Content approval and claims log",
+   "md": "# Pre-publication check\n- [ ] Facts from the source pack only\n- [ ] Every objective claim has evidence on file\n- [ ] No invented quotes, reviews or people\n- [ ] Generated imagery labelled where needed\n- [ ] Audience data has a lawful basis; objections honoured\n- [ ] Rights to all materials confirmed\n\n| Claim | Evidence | Approver | Recheck date |\n|---|---|---|---|"
+  }
+ ],
+ "sources": [
+  {
+   "title": "The CAP Code (non-broadcast advertising)",
+   "publisher": "Advertising Standards Authority",
+   "url": "https://www.asa.org.uk/codes-and-rulings/advertising-codes/non-broadcast-code.html",
+   "version": "not stated",
+   "accessed": "2026-12-24"
+  },
+  {
+   "title": "Direct marketing and privacy and electronic communications",
+   "publisher": "Information Commissioner's Office",
+   "url": "https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/",
+   "version": "not stated",
+   "accessed": "2026-12-24"
+  },
+  {
+   "title": "Guidance on AI and data protection",
+   "publisher": "Information Commissioner's Office",
+   "url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/guidance-on-ai-and-data-protection/",
+   "version": "not stated",
+   "accessed": "2026-12-24"
+  },
+  {
+   "title": "Prompt engineering overview",
+   "publisher": "Anthropic",
+   "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview",
+   "version": "not stated",
+   "accessed": "2026-12-24"
+  }
+ ]
+}

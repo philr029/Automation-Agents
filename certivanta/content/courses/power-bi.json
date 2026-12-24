@@ -1,0 +1,292 @@
+{
+ "slug": "power-bi",
+ "title": "Power BI",
+ "category": "Productivity",
+ "level": "Intermediate",
+ "flagship": false,
+ "summary": "Turn spreadsheets and systems into trustworthy reports: model data as a star schema, write core DAX measures, design clear visuals and share securely.",
+ "audience": "Analysts, finance and operations staff who build reports for others.",
+ "minutes": 75,
+ "priceGBP": 39.99,
+ "passMark": 70,
+ "refresherMonths": 24,
+ "reviewedOn": "2026-12-24",
+ "objectives": [
+  "Shape data with Power Query and model it as a star schema",
+  "Write basic DAX measures and use a date table",
+  "Design reports that answer specific questions",
+  "Share content with suitable licences and row-level security"
+ ],
+ "lessons": [
+  {
+   "slug": "model-first",
+   "title": "Model first",
+   "minutes": 25,
+   "blocks": [
+    {
+     "type": "text",
+     "md": "In **Power BI Desktop** you connect to data, shape it in **Power Query**, build a **semantic model** and design reports, then publish to the Power BI service.\n\nMicrosoft recommends a **star schema**. **Fact** tables hold events you measure, such as one row per sale line. **Dimension** tables hold the things you slice by, such as date, product and customer. Each dimension relates one-to-many to the fact table, with filters flowing from dimension to fact.\n\nA single wide table copied from a spreadsheet seems easier but repeats text, confuses totals and becomes hard to extend.\n\nWorked example: a sales export has date, customer name, customer region, product, category, quantity and net value. Split it into Sales (date, keys, quantity, net), Customer (key, name, region), Product (key, name, category) and a Date table with every day in range, marked as the date table. Check that keys are unique in each dimension. A duplicate customer key is a common reason for unexpected relationship settings or wrong totals."
+    },
+    {
+     "type": "demo",
+     "title": "Build a small star schema",
+     "steps": [
+      {
+       "title": "Load the data",
+       "detail": "Connect to the export and set correct data types in Power Query."
+      },
+      {
+       "title": "Create dimensions",
+       "detail": "Reference the query, keep the descriptive columns and remove duplicates."
+      },
+      {
+       "title": "Add a date table",
+       "detail": "Create a continuous range of dates and mark it as the date table."
+      },
+      {
+       "title": "Relate and check",
+       "detail": "Link each dimension to the fact table and compare a total with the source."
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "quiz": {
+      "question": "In a star schema, what does a fact table hold?",
+      "options": [
+       "The colour theme and layout settings applied to each of the pages",
+       "A list of every user who is allowed to open the published report",
+       "Events or transactions with the numeric values you want to measure",
+       "Only the descriptive names used to label charts and filter lists"
+      ],
+      "answer": 2,
+      "explanation": "Facts record events; dimensions describe them."
+     }
+    }
+   ]
+  },
+  {
+   "slug": "measures-and-clear-visuals",
+   "title": "Measures and clear visuals",
+   "minutes": 25,
+   "blocks": [
+    {
+     "type": "text",
+     "md": "A **measure** is a DAX calculation evaluated when the report is queried, responding to whatever filters are applied.\n\n`Total Sales = SUM(Sales[Net])`\n`Orders = DISTINCTCOUNT(Sales[OrderID])`\n`Average Order = DIVIDE([Total Sales], [Orders])`\n`Sales PY = CALCULATE([Total Sales], SAMEPERIODLASTYEAR('Date'[Date]))`\n\n**DIVIDE** handles a zero denominator safely. Time functions depend on a proper date table.\n\nDesign each page around a question, such as \"Are we on target this month, and where not?\" Put the answer top left. Use bar charts to compare, lines for trends and tables for detail. Avoid crowded pie charts and decorative gauges. Label units and state the data date.\n\nWorked example: average order value shown as the average of line values says 40 pounds, while total sales divided by distinct orders says 120. Both calculate without error, but only one matches the business meaning. Write down each measure's definition and agree it with the owner.\n\nCheck colour contrast and do not rely on colour alone."
+    },
+    {
+     "type": "scenario",
+     "title": "Two different totals",
+     "setup": "The sales director's report shows a different March total from the finance system on the morning of a board meeting.",
+     "choices": [
+      {
+       "text": "Reconcile definitions, date field, filters and refresh time, then state the confirmed basis",
+       "outcome": "Differences often come from invoice versus order date, credits or stale data.",
+       "best": true
+      },
+      {
+       "text": "Remove the total from the page so that nobody can compare the two figures",
+       "outcome": "The question remains and confidence in the report falls.",
+       "best": false
+      },
+      {
+       "text": "Add a manual adjustment measure so that the report matches the finance total exactly",
+       "outcome": "This hides the cause and will drift again next month.",
+       "best": false
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "title": "Show freshness",
+     "md": "Display when the data was last refreshed so readers can judge it."
+    }
+   ]
+  },
+  {
+   "slug": "sharing-and-security",
+   "title": "Sharing and security",
+   "minutes": 25,
+   "blocks": [
+    {
+     "type": "text",
+     "md": "Publish to a **workspace** and distribute through an **app** or controlled sharing. At the time of review, sharing and collaboration generally need **Pro** or **Premium Per User** licences for both publisher and reader, unless the content sits on sufficiently large Fabric or Premium capacity (F64 or above for free viewers). Confirm current licensing before promising access.\n\n**Row-level security (RLS)** filters rows by role, for example `[Region] = \"North\"`, or dynamically using `USERPRINCIPALNAME()` with a mapping table. Test with the **View as** feature, including unexpected users, who should see nothing. RLS applies to people with view access; those with edit rights in a workspace are not restricted by it. Hiding a page or column is not security.\n\nSchedule **refresh** and monitor failures. Pro workspaces allow up to eight scheduled refreshes a day at the time of review. On-premises sources may need a gateway.\n\nAvoid \"Publish to web\" for anything that is not meant to be fully public, because it makes content available to anyone on the internet."
+    },
+    {
+     "type": "check",
+     "quiz": {
+      "question": "A regional manager must see only her region. What should you use?",
+      "options": [
+       "A separate hidden page for each of the other regions",
+       "Row-level security, tested with her identity or role",
+       "A slicer set to her region before you save the file",
+       "A note asking her not to change the report filters"
+      ],
+      "answer": 1,
+      "explanation": "Only security rules restrict the underlying rows."
+     }
+    },
+    {
+     "type": "demo",
+     "title": "Release checklist",
+     "steps": [
+      {
+       "title": "Test security",
+       "detail": "View as each role and confirm the rows shown."
+      },
+      {
+       "title": "Schedule refresh",
+       "detail": "Set refresh and failure alerts to a named owner."
+      },
+      {
+       "title": "Publish an app",
+       "detail": "Give readers view access through the app."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "assessment": [
+  {
+   "question": "What should dimension tables contain?",
+   "options": [
+    "Passwords of the report readers",
+    "One row for each individual sale",
+    "Unique keys and descriptive attributes",
+    "Only the totals for each month"
+   ],
+   "answer": 2,
+   "explanation": "Dimensions hold the unique attributes that describe facts."
+  },
+  {
+   "question": "Why use a date table?",
+   "options": [
+    "It removes the need to set data types",
+    "Time calculations and consistent grouping depend on it",
+    "Power BI cannot open any file that lacks one",
+    "It makes all other relationships unnecessary"
+   ],
+   "answer": 1,
+   "explanation": "Time intelligence functions need a continuous date table."
+  },
+  {
+   "question": "What does DIVIDE offer over the / operator?",
+   "options": [
+    "Safe handling of a zero denominator",
+    "Automatic currency conversion",
+    "Sharing without any licences",
+    "Faster publishing to the service"
+   ],
+   "answer": 0,
+   "explanation": "It returns blank or a chosen alternate result instead."
+  },
+  {
+   "question": "When is a measure calculated?",
+   "options": [
+    "Each time a user signs out of the service",
+    "Once, at the time the file is created",
+    "Only when the data source is deleted",
+    "When queried, within the current filters"
+   ],
+   "answer": 3,
+   "explanation": "Filter context drives results."
+  },
+  {
+   "question": "Which visual suits a trend over twelve months?",
+   "options": [
+    "A word cloud",
+    "A pie chart",
+    "A line chart",
+    "A single card"
+   ],
+   "answer": 2,
+   "explanation": "A line chart shows the direction of change over time clearly."
+  },
+  {
+   "question": "Is hiding a page a security control?",
+   "options": [
+    "No; data can still be reached, so use RLS and access control",
+    "Yes; hidden pages are encrypted by the Power BI service",
+    "Yes; hidden pages are removed from the semantic model",
+    "Only if the page name begins with the word 'private'"
+   ],
+   "answer": 0,
+   "explanation": "Presentation settings are not permissions."
+  },
+  {
+   "question": "Publish to web should be used for:",
+   "options": [
+    "salary data shared with two managers",
+    "customer lists sent to one supplier",
+    "draft board papers before approval",
+    "content intended to be public to anyone"
+   ],
+   "answer": 3,
+   "explanation": "It removes access restrictions."
+  },
+  {
+   "question": "Totals are higher than the source. What is a likely cause?",
+   "options": [
+    "The report theme uses dark colours",
+    "Duplicate rows or a flawed relationship",
+    "A bar chart was used not a line",
+    "The workspace name is too long"
+   ],
+   "answer": 1,
+   "explanation": "Check the model for duplicate keys and relationship faults."
+  },
+  {
+   "question": "Who is unaffected by row-level security?",
+   "options": [
+    "People viewing through the published app",
+    "People with edit rights in the workspace",
+    "Members of the role you have just tested",
+    "Readers who were given view permission"
+   ],
+   "answer": 1,
+   "explanation": "Row-level security applies to viewers, not editors."
+  },
+  {
+   "question": "What should a report page start from?",
+   "options": [
+    "The largest number of visual types",
+    "The author's preferred colour scheme",
+    "A question the reader needs answered",
+    "Every column available in the data"
+   ],
+   "answer": 2,
+   "explanation": "The reader's question should drive the whole design."
+  }
+ ],
+ "resources": [
+  {
+   "slug": "report-design-and-release-sheet",
+   "title": "Report design and release sheet",
+   "md": "# Report\n- Questions to answer:\n- Fact table grain:\n- Dimensions:\n- Measure definitions and owner:\n\n## Release\n- [ ] Totals reconciled\n- [ ] RLS tested, including an unmapped user\n- [ ] Refresh schedule and failure contact\n- [ ] Licences confirmed for readers\n- [ ] Data date shown; accessibility checked"
+  }
+ ],
+ "sources": [
+  {
+   "title": "Understand star schema and the importance for Power BI",
+   "publisher": "Microsoft Learn",
+   "url": "https://learn.microsoft.com/power-bi/guidance/star-schema",
+   "version": "not stated",
+   "accessed": "2026-12-24"
+  },
+  {
+   "title": "Row-level security (RLS) guidance in Power BI Desktop",
+   "publisher": "Microsoft Learn",
+   "url": "https://learn.microsoft.com/power-bi/guidance/rls-guidance",
+   "version": "not stated",
+   "accessed": "2026-12-24"
+  },
+  {
+   "title": "Power BI service features by license type",
+   "publisher": "Microsoft Learn",
+   "url": "https://learn.microsoft.com/power-bi/fundamentals/service-features-license-type",
+   "version": "not stated",
+   "accessed": "2026-12-24"
+  }
+ ]
+}

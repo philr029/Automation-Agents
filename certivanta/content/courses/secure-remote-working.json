@@ -1,0 +1,287 @@
+{
+  "slug": "secure-remote-working",
+  "title": "Secure Remote Working",
+  "category": "Cybersecurity",
+  "level": "Foundation",
+  "flagship": false,
+  "summary": "Keep information safe at home, on the move and on personal devices, with sensible habits for networks, screens, meetings and lost kit.",
+  "audience": "Home, hybrid and mobile workers and their line managers.",
+  "minutes": 23,
+  "priceGBP": 24.99,
+  "passMark": 80,
+  "refresherMonths": 12,
+  "reviewedOn": "2026-12-24",
+  "objectives": [
+    "Set up a safer home working space and network",
+    "Manage risks on public networks and in public places",
+    "Use personal devices and report losses correctly"
+  ],
+  "lessons": [
+    {
+      "slug": "home",
+      "title": "The home workplace",
+      "minutes": 8,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Your kitchen table becomes part of the organisation's security when you work there. A few steps cover most of the risk.\n\n**Router**: change the default administrator password, install firmware updates and use a strong wifi passphrase. **Devices**: use the work device if one is provided, keep it updated and do not let others use it. **Space**: position screens away from windows and shared areas, and take confidential calls where you will not be overheard. Think about voice assistants and smart speakers near the desk.\n\n**Paper** is often forgotten. A part-time payroll clerk who prints payslip queries at home needs somewhere lockable and a way to shred, not the recycling box.\n\n**Files** should live in the organisation's systems, not on the desktop of a family computer or in personal cloud storage. That way they are backed up, access can be removed and a lost laptop does not mean lost work.\n\nAgree how you will reach IT and colleagues. Isolation makes scams easier: it is harder to lean over and ask whether that odd request is real."
+        },
+        {
+          "type": "demo",
+          "title": "Ten-minute home security check",
+          "steps": [
+            {
+              "title": "Router",
+              "detail": "Confirm the default admin password has been changed and updates are installed."
+            },
+            {
+              "title": "Work device",
+              "detail": "Check updates, screen lock timing and that only you use it."
+            },
+            {
+              "title": "Workspace",
+              "detail": "Look at what a visitor or a window could reveal, including paper."
+            },
+            {
+              "title": "Contacts",
+              "detail": "Save the IT and incident numbers on your phone, not only on the laptop."
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "quiz": {
+            "question": "Why keep work files in company systems rather than on a home computer?",
+            "options": [
+              "Access and backup can be managed and removed",
+              "Home computers cannot open office documents",
+              "Company systems never suffer any outages",
+              "It removes the need to lock your screen"
+            ],
+            "answer": 0,
+            "explanation": "Central storage lets the organisation protect, recover and control the information."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "travel",
+      "title": "Networks and public places",
+      "minutes": 8,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "On the road, the main risks are **theft, onlookers, eavesdroppers and untrusted networks**.\n\nEncrypted websites and apps protect much of your traffic, but you may not know who operates a public network, and a criminal can set up a hotspot with a familiar name. Use your phone's hotspot or your organisation's VPN where policy requires, check the network name with staff, and never click through a certificate warning. Turn off automatic joining of open networks.\n\nIn public:\n\n- Use a privacy screen or sit with your back to a wall\n- Lock the screen even for a quick trip to the counter, and do not leave devices unattended\n- Avoid names and details on calls; use initials or wait\n- Keep laptops out of sight in vehicles, and do not leave them overnight\n\nA surveyor who photographs a property and uploads from a cafe should use approved apps with automatic sign-out, not email pictures to a personal address. Before travelling overseas with work data, ask about approval: some destinations carry extra legal and security risks."
+        },
+        {
+          "type": "scenario",
+          "title": "The cafe table",
+          "setup": "You are working in a cafe and need to visit the toilet. Your laptop is open on a client file and your bag is on the chair.",
+          "choices": [
+            {
+              "text": "Lock the laptop and take it with you",
+              "outcome": "Nothing can be read or carried off while you are away. It costs a moment.",
+              "best": true
+            },
+            {
+              "text": "Ask the stranger at the next table to keep an eye on it",
+              "outcome": "A stranger has no duty or means to protect it, and the screen may still be visible.",
+              "best": false
+            },
+            {
+              "text": "Close the lid and leave it because you will only be a minute",
+              "outcome": "A closed laptop is still easy to pick up and carry out of the door.",
+              "best": false
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "quiz": {
+            "question": "A free network with your venue's name asks you to install software. What should you do?",
+            "options": [
+              "Decline, disconnect and use another connection",
+              "Install it, because venues often require it",
+              "Install it and remove it after the session",
+              "Accept it but avoid opening email that day"
+            ],
+            "answer": 0,
+            "explanation": "Installing software from an unknown network hands control to whoever runs it."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "devices",
+      "title": "Personal devices and lost kit",
+      "minutes": 7,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Using your own phone or laptop for work is convenient, but the organisation's information is then on a device it does not fully control. Follow the **bring your own device** policy. It might require:\n\n- A supported operating system with automatic updates\n- A screen lock with a PIN of at least six characters or a biometric\n- A managed work profile that separates business data\n- No \"rooted\" or \"jailbroken\" devices\n- The ability to remove work data, without touching your photographs, if the device is lost or you leave\n\nUnder Cyber Essentials, personal devices that access organisational data or services are generally **in scope**, so these rules are not optional extras.\n\n**Lost or stolen kit** must be reported immediately. Give the time, place, what was on it and whether it was locked and encrypted. IT can revoke sessions and wipe it, and the data protection lead can judge the risk to individuals. A recruiter who leaves a phone on a bus and reports it within the hour gives the business far more options than one who waits until Monday."
+        },
+        {
+          "type": "callout",
+          "title": "Video meeting habits",
+          "md": "Use a waiting room for external meetings, share one window rather than the whole screen, and check what is visible behind you."
+        },
+        {
+          "type": "check",
+          "quiz": {
+            "question": "When should a lost personal phone with work email be reported?",
+            "options": [
+              "At the next team meeting",
+              "Only after a new one arrives",
+              "Immediately",
+              "Only if it had no screen lock"
+            ],
+            "answer": 2,
+            "explanation": "Early reporting allows access to be revoked and the risk assessed."
+          }
+        }
+      ]
+    }
+  ],
+  "assessment": [
+    {
+      "question": "What is the first thing to change on a home router?",
+      "options": [
+        "The colour of the status light",
+        "The position of the telephone socket",
+        "The name of your internet provider",
+        "The default administrator password"
+      ],
+      "answer": 3,
+      "explanation": "Default passwords are widely known, so anyone who reaches the router could change its settings."
+    },
+    {
+      "question": "Who should use your work laptop?",
+      "options": [
+        "Your household",
+        "Only you",
+        "Any visitor",
+        "Children for homework"
+      ],
+      "answer": 1,
+      "explanation": "Others may install software, see data or click something harmful."
+    },
+    {
+      "question": "Which connection is usually preferable to unknown public wifi?",
+      "options": [
+        "The strongest open network",
+        "A network with no password",
+        "Your own phone hotspot",
+        "Whichever connects first"
+      ],
+      "answer": 2,
+      "explanation": "You know who controls your own hotspot, which is not true of an unknown public network."
+    },
+    {
+      "question": "What does a certificate warning indicate?",
+      "options": [
+        "The connection may not be to the genuine site",
+        "Your battery is running lower than usual",
+        "The page will load more slowly than normal",
+        "Your password is due to expire shortly"
+      ],
+      "answer": 0,
+      "explanation": "The browser cannot verify the site, so stop rather than proceed and use another connection."
+    },
+    {
+      "question": "How should printed personal data be disposed of at home?",
+      "options": [
+        "Shredded or returned to the office for secure disposal",
+        "Put whole and unread into the ordinary household recycling bin",
+        "Reused as scrap paper for shopping lists",
+        "Burned in the garden when convenient"
+      ],
+      "answer": 0,
+      "explanation": "Readable paper in a bin can be recovered, so destroy it securely."
+    },
+    {
+      "question": "What can a privacy screen help with?",
+      "options": [
+        "Encrypting files on the hard disk",
+        "Blocking malicious email attachments",
+        "Extending the range of the wifi signal",
+        "Reducing what onlookers can read"
+      ],
+      "answer": 3,
+      "explanation": "A privacy screen narrows the viewing angle; it does not encrypt or filter anything."
+    },
+    {
+      "question": "Are personal devices that access work data in Cyber Essentials scope?",
+      "options": [
+        "Never",
+        "Generally yes",
+        "Only if the owner is a director",
+        "Only when used on holiday"
+      ],
+      "answer": 1,
+      "explanation": "Devices accessing organisational data or services are generally included."
+    },
+    {
+      "question": "Why should a jailbroken phone not access work data?",
+      "options": [
+        "It cannot make ordinary telephone calls",
+        "Built-in protections have been removed",
+        "It will not fit inside a standard case",
+        "Its camera stops working altogether"
+      ],
+      "answer": 1,
+      "explanation": "Jailbreaking weakens the platform's security model."
+    },
+    {
+      "question": "What should you do before travelling abroad with work data?",
+      "options": [
+        "Check whether approval or a different device is needed",
+        "Copy everything onto a personal memory stick",
+        "Remove the screen lock so border checks go more quickly",
+        "Send the files to a hotel email address"
+      ],
+      "answer": 0,
+      "explanation": "Legal and security risks differ by destination."
+    },
+    {
+      "question": "In a video call, what is safest to share?",
+      "options": [
+        "Your whole desktop",
+        "Your email inbox",
+        "The single window needed",
+        "All open browser tabs"
+      ],
+      "answer": 2,
+      "explanation": "It avoids exposing notifications and unrelated client data."
+    }
+  ],
+  "resources": [
+    {
+      "slug": "remote-checklist",
+      "title": "Remote working checklist",
+      "md": "## Remote working checklist\n\n- [ ] Router admin password changed and firmware current\n- [ ] Device updated, encrypted and locked automatically\n- [ ] Work files saved in approved systems only\n- [ ] Screen and calls cannot be seen or overheard\n- [ ] Paper locked away or shredded\n- [ ] Hotspot or VPN used where required\n- [ ] Incident and IT numbers saved on phone\n- [ ] Travel outside the UK approved in advance"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Cyber Essentials Requirements for IT Infrastructure",
+      "publisher": "National Cyber Security Centre",
+      "url": "https://www.ncsc.gov.uk/files/cyber-essentials-requirements-for-it-infrastructure-v3-3.pdf",
+      "version": "v3.3, applies from 27 April 2026",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Small Business Guide: Response and Recovery",
+      "publisher": "National Cyber Security Centre",
+      "url": "https://www.ncsc.gov.uk/collection/small-business-guidance--response-and-recovery",
+      "version": "not stated",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Phishing attacks: defending your organisation",
+      "publisher": "National Cyber Security Centre",
+      "url": "https://www.ncsc.gov.uk/guidance/phishing",
+      "version": "not stated",
+      "accessed": "2026-12-24"
+    }
+  ]
+}

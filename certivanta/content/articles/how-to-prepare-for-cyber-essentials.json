@@ -1,0 +1,59 @@
+{
+  "slug": "how-to-prepare-for-cyber-essentials",
+  "title": "How to prepare for Cyber Essentials without failing on the basics",
+  "description": "Scope first, then fix MFA, patching and admin accounts before you open an assessment. A practical UK preparation plan for Requirements v3.3.",
+  "category": "Cyber Essentials",
+  "published": "2026-12-24",
+  "reviewBy": "2027-06-24",
+  "readMinutes": 5,
+  "body": "To prepare for Cyber Essentials, decide exactly which devices, accounts and cloud services are in scope, then close the gaps in five technical controls before you start the self-assessment. Most of the work is finding things you did not know you had, then turning on multi-factor authentication (MFA), updating what is out of date and removing access nobody needs.\n\nCyber Essentials is a government-backed scheme overseen by the NCSC and delivered through IASME and its licensed certification bodies. Since 27 April 2026, new assessments have used version 3.3 of the Requirements for IT Infrastructure and the Danzell question set, which replaced Willow. Certification is awarded by a certification body. A consultancy such as Certivanta helps you prepare, and cannot award it.\n\n## Scope decides how much work you have\n\nStart with scope, because every later answer depends on it. The simplest and usually strongest choice is the whole organisation. List:\n\n- laptops, desktops, tablets and phones that reach business data, including personally owned ones used for work\n- servers, virtual machines and network equipment\n- every cloud service you use, from email and file storage to accounting, CRM and HR tools\n- user accounts, including administrators, leavers not yet removed and accounts used by suppliers\n\nCloud services that hold your data or run your services cannot be left out of scope. Ask each department what it signs up to. Card statements and your single sign-on logs will find tools that IT has never heard of.\n\n## Five controls, and what to check in each\n\n| Control | What to check before you apply | Common gap |\n|---|---|---|\n| Firewalls | Default passwords changed, unneeded inbound rules removed, software firewalls on laptops | A home or office router still using its supplied password |\n| Secure configuration | Unused accounts and software removed, device locking set, auto-run disabled | Preinstalled software nobody uses |\n| Security update management | Supported software only, high and critical fixes applied within 14 days | An old phone that no longer receives updates |\n| User access control | Named accounts, separate admin accounts, MFA, a leaver process | Staff doing daily work as an administrator |\n| Malware protection | Anti-malware active and updating, or application allow-listing | Protection switched off on one forgotten machine |\n\n## MFA and patching are where applications fail\n\nTurn MFA on for every user of every cloud service that offers it. IASME's April 2026 changes treat missing MFA on a cloud service as an automatic failure where the service makes it available. Check free tiers and paid add-ons too: if MFA exists for that service, plan to use it.\n\nPatching needs a routine rather than a one-off effort. Fixes for vulnerabilities rated high or critical must be applied within 14 days of release. Switch on automatic updates wherever you can, then check they are working. Software that no longer receives security updates has to be removed or taken out of scope in a way the requirements allow.\n\n## A worked example: a 14-person surveying practice\n\nHarrow Lane Surveyors is a fictional company used to illustrate the process. It has 14 staff, 16 laptops, a handful of personal phones reading email, Microsoft 365, an online accounts package and a project tool.\n\n| Week | Task | What it found |\n|---|---|---|\n| 1 | Build the device and service inventory | A second file-sharing service used by one team |\n| 2 | Enforce MFA on all cloud accounts | The accounts package had MFA available but switched off |\n| 3 | Review updates and unsupported software | Two phones that could no longer be updated |\n| 4 | Separate admin accounts, remove leavers | Three former staff still able to sign in |\n| 5 | Confirm router and firewall settings | Office router on its default password |\n\nFive weeks is this example's timeline, not a promise. A tidy organisation may be ready sooner and one with old hardware may need much longer, mainly because of procurement.\n\n## Answer the questions from evidence, not memory\n\nThe self-assessment is signed off by a senior person who confirms the answers are true. For each answer, keep a short note of how you know: an exported user list, a screenshot of an MFA policy, a device report showing operating system versions. This protects the signatory, makes next year's renewal far quicker and is essential if you go on to [Cyber Essentials Plus](/cyber-essentials-plus), where an assessor tests your systems.\n\nWhere the honest answer is no, fix it before submitting. Do not describe an intention as though it were in place.\n\n## Plan for the certificate to expire\n\nA Cyber Essentials certificate lasts 12 months. Put the renewal date in your calendar at least two months early, and review the current requirements then, because the NCSC updates them periodically. The controls should run all year: a monthly check of updates, a joiner and leaver checklist and a quarterly access review will keep you close to ready.\n\n## Outsourced IT does not transfer your responsibility\n\nMany small organisations rely on a managed service provider, and that works well if you are clear about who does what. Before you apply, send your provider a written list of questions: which devices do you patch, and how quickly? Who holds the administrator accounts, and are they protected with MFA? Who removes leavers? Is the router password ours, yours or still the default? Which devices do you not manage at all?\n\nAsk for evidence such as a recent patching report, not a general assurance. Gaps usually sit at the edges: phones, a director's home computer, a specialist machine that runs one old application, or a cloud service a team bought for itself. Those are yours to find. The person signing the declaration is confirming the answers for your organisation, so they should understand what the provider has and has not checked.\n\n## If something cannot be fixed in time\n\nOld equipment and software are the usual blockers. Your options are to upgrade it, replace it, remove it from use or, where the scoping rules allow, separate it onto a segregated network so that it is genuinely outside scope. A label in a spreadsheet does not segregate anything. Discuss this with your certification body before relying on it, and record the decision with an owner and a date.\n\n## Your next steps\n\n1. Name one owner and one senior signatory.\n2. Spend a day building the inventory of devices, users and cloud services.\n3. Turn on MFA everywhere it is offered, starting with email and administrator accounts.\n4. List anything unsupported and decide whether to replace or remove it.\n5. Read Requirements v3.3 for yourself. It is free and written in reasonably plain English.\n6. Choose a certification body and only open the assessment once the gaps are closed.\n\nOur [Cyber Essentials](/cyber-essentials) page explains how we support preparation, and our [readiness assessments](/assessments) will show you where the gaps are. If you are unsure which level you need, read [Cyber Essentials and Cyber Essentials Plus compared](/blog/cyber-essentials-vs-cyber-essentials-plus).",
+  "faqs": [
+    {
+      "q": "How long does it take to prepare for Cyber Essentials?",
+      "a": "It depends on the state of your devices and accounts. A small organisation with modern, managed equipment might need days; one with unsupported hardware, shared logins or no MFA may need several weeks or more."
+    },
+    {
+      "q": "Do personal phones count?",
+      "a": "Personally owned devices that access organisational data or services are generally in scope. Check the current scoping rules in the Requirements document, and decide whether staff need that access at all."
+    },
+    {
+      "q": "Can Certivanta certify us?",
+      "a": "No. Certification comes from an IASME licensed certification body. Certivanta helps you understand the requirements, close gaps and gather evidence before you apply."
+    }
+  ],
+  "relatedServices": [
+    "cyber-essentials",
+    "cyber-essentials-plus",
+    "cybersecurity"
+  ],
+  "sources": [
+    {
+      "title": "Cyber Essentials: Requirements for IT Infrastructure v3.3",
+      "publisher": "NCSC",
+      "url": "https://www.ncsc.gov.uk/files/cyber-essentials-requirements-for-it-infrastructure-v3-3.pdf",
+      "version": "v3.3, applies from 27 April 2026",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Important Update: Changes to Cyber Essentials for April 2026",
+      "publisher": "IASME",
+      "url": "https://iasme.co.uk/articles/important-update-changes-to-cyber-essentials-for-april-2026/",
+      "version": "not stated",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Cyber Essentials overview",
+      "publisher": "NCSC",
+      "url": "https://www.ncsc.gov.uk/cyberessentials/overview",
+      "version": "not stated",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Cyber Essentials: Frequently Asked Questions",
+      "publisher": "IASME",
+      "url": "https://iasme.co.uk/cyber-essentials/faq-cyber-essentials",
+      "version": "not stated",
+      "accessed": "2026-12-24"
+    }
+  ]
+}

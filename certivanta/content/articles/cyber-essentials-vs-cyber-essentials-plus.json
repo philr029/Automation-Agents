@@ -1,0 +1,58 @@
+{
+  "slug": "cyber-essentials-vs-cyber-essentials-plus",
+  "title": "Cyber Essentials vs Cyber Essentials Plus: which do you need?",
+  "description": "Both levels use the same five controls. Plus adds hands-on technical testing by an assessor. How to choose, what to expect and how timing works.",
+  "category": "Cyber Essentials",
+  "published": "2026-12-24",
+  "reviewBy": "2027-06-24",
+  "readMinutes": 5,
+  "body": "Cyber Essentials and Cyber Essentials Plus require the same five technical controls; the difference is that Plus has an assessor test your systems, while the basic level relies on a verified self-assessment. Choose basic unless a contract, customer or insurer asks for Plus, or your board wants independent proof that the controls work in practice.\n\nBoth are part of the same government-backed scheme, run by IASME on behalf of the NCSC. Both certificates are issued by certification bodies and both last 12 months. Current assessments use Requirements for IT Infrastructure v3.3, in force for new assessments since 27 April 2026.\n\n## The controls are identical, the proof is not\n\n| | Cyber Essentials | Cyber Essentials Plus |\n|---|---|---|\n| Controls assessed | Firewalls, secure configuration, security updates, user access control, malware protection | The same five |\n| How it is checked | You complete a questionnaire, a senior person signs it off, an assessor marks it | An assessor also tests a sample of your devices and services |\n| Order | Comes first | Needs a current basic certificate |\n| Effort from you | Gathering answers and fixing gaps | All of that, plus assessor access and remediation during testing |\n| Cost | Banded by organisation size; the NCSC quotes prices from £320 plus VAT | Quoted by the certification body, higher because it involves testing |\n| Valid for | 12 months | 12 months |\n\n## Plus testing looks at what your devices actually do\n\nThe NCSC publishes the Plus test specification. In broad terms an assessor will scan your internet-facing addresses, run authenticated vulnerability scans on a sample of devices, check that malware protection responds as it should, and confirm that MFA and the separation of administrator accounts work. The sample covers the different kinds of device you run, so a single neglected build can affect the result.\n\nThis is why organisations that pass the basic level sometimes struggle at Plus. A policy that says updates install automatically is not the same as a laptop that has been switched off for two months. Third-party applications are a frequent cause: the operating system is current, but an old PDF reader or browser plug-in is not.\n\n## Timing matters: you have a three-month window\n\nThe Plus audit must be completed within three months of your basic Cyber Essentials certification. If you miss the window, you will need to repeat the basic assessment first. Your self-assessment answers should be finalised before testing starts, so do not submit them hoping to tidy up during the audit.\n\nA sensible sequence:\n\n1. Close gaps against all five controls.\n2. Run your own authenticated vulnerability scan and fix what it finds.\n3. Book the Plus assessment date provisionally.\n4. Submit and pass the basic assessment.\n5. Keep patching, then take the Plus test well inside three months.\n\n## When Plus is worth paying for\n\nPlus is usually the right choice when:\n\n- a public sector or larger private sector contract specifies it. Read the tender wording carefully, because \"Cyber Essentials\" and \"Cyber Essentials Plus\" are not interchangeable\n- you hold sensitive data, for example health, legal or safeguarding records\n- your board or a key customer wants assurance from someone other than your own IT team or provider\n- you have outsourced IT and want to check the service you are paying for\n\nBasic is a reasonable place to stop when nobody requires more, your environment is small and simple, and you would rather spend the difference on backups and training, which Cyber Essentials does not cover in full.\n\n## A worked example: two fictional firms\n\nNorthgate Family Law is a fictional practice with 22 staff. A referral partner asks for Cyber Essentials Plus and the firm holds highly sensitive files. It plans Plus from the start, scans its laptops a month before applying, and finds that four have not installed a browser update because users never restart them. Forcing restarts fixes it before the assessor arrives.\n\nPennine Print Studio is a fictional business with 7 staff. A council supplier form asks for Cyber Essentials only. It certifies at basic level, adds tested backups separately and notes in its risk register that it will reconsider Plus if a future tender asks.\n\nNeither choice is better in the abstract. Each matches what the business has to demonstrate and what it needs to protect.\n\n## Neither level is a complete security programme\n\nBoth certificates show that a defined set of controls was in place at the time of assessment. They do not show that you can detect an intrusion, recover your data or handle an incident, and they are not proof of data protection compliance. If customers ask broader questions about how you manage information risk, you may need [ISO 27001](/iso/iso-27001); our guide to [preparing for ISO 27001](/blog/preparing-for-iso-27001) explains the difference in effort.\n\n## Budget for the work, not only the fee\n\nThe assessment fee is often the smaller part. For either level, allow for staff time to build an inventory, any licences needed to enforce MFA or manage devices, and replacement of unsupported equipment. For Plus, add time for someone to sit with the assessor, provide access to the sampled devices and fix anything found.\n\nChoose sample devices for readiness, not for show: you will not necessarily pick them, so treat every machine as if it will be tested. Warn users whose devices are selected, make sure laptops are switched on and connected in the days before, and confirm remote workers can take part.\n\n## Questions to ask a certification body\n\n- Is testing on site, remote or a mixture, and how is the sample chosen?\n- What happens if a test fails, how long do we have to fix it and is a retest charged?\n- Do you include the basic assessment in the quote?\n- What do you need from us beforehand, including accounts and software on the devices?\n\nGet the answers in writing and compare like with like. A cheaper quote may exclude retesting or assume fewer devices than you have.\n\n## Your next steps\n\n1. Check contracts, tenders and insurance wording for the exact level required.\n2. Read our [preparation guide](/blog/how-to-prepare-for-cyber-essentials) and close the obvious gaps.\n3. If Plus is likely, scan your own devices before you apply for anything.\n4. Ask certification bodies for quotes, giving an accurate count of devices, sites and operating systems.\n5. Diary the renewal date and the three-month Plus deadline.\n\nSee [Cyber Essentials](/cyber-essentials) and [Cyber Essentials Plus](/cyber-essentials-plus) for how we help you prepare, or check [pricing](/pricing) for our support.",
+  "faqs": [
+    {
+      "q": "Can we go straight to Cyber Essentials Plus?",
+      "a": "No. Plus builds on a current Cyber Essentials certificate. Many organisations plan both together and take the Plus test shortly after passing the basic assessment, within the three-month window."
+    },
+    {
+      "q": "Is Cyber Essentials Plus a penetration test?",
+      "a": "No. It is a defined set of technical checks against the scheme's five controls. A penetration test has a wider, agreed scope and looks for ways an attacker could get further."
+    },
+    {
+      "q": "Does the certificate renew automatically?",
+      "a": "No. Both levels expire after 12 months and you need a new assessment against the requirements current at that time."
+    }
+  ],
+  "relatedServices": [
+    "cyber-essentials",
+    "cyber-essentials-plus"
+  ],
+  "sources": [
+    {
+      "title": "Cyber Essentials Plus Test Specification v3.2",
+      "publisher": "NCSC",
+      "url": "https://www.ncsc.gov.uk/sites/default/files/2026-05/cyber-essentials-plus-test-specification-v3-2%20english.pdf",
+      "version": "v3.2",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Cyber Essentials: Requirements for IT Infrastructure v3.3",
+      "publisher": "NCSC",
+      "url": "https://www.ncsc.gov.uk/files/cyber-essentials-requirements-for-it-infrastructure-v3-3.pdf",
+      "version": "v3.3, applies from 27 April 2026",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Cyber Essentials overview",
+      "publisher": "NCSC",
+      "url": "https://www.ncsc.gov.uk/cyberessentials/overview",
+      "version": "not stated",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Cyber Essentials: Frequently Asked Questions",
+      "publisher": "IASME",
+      "url": "https://iasme.co.uk/cyber-essentials/faq-cyber-essentials",
+      "version": "not stated",
+      "accessed": "2026-12-24"
+    }
+  ]
+}

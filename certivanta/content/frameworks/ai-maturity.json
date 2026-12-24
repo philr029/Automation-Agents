@@ -1,0 +1,514 @@
+{
+  "code": "ai-maturity",
+  "name": "AI Maturity Assessment",
+  "shortName": "AI Maturity",
+  "kind": "ai",
+  "version": "1.0",
+  "effectiveDate": "December 2026",
+  "verifiedOn": "2026-12-24",
+  "summary": "A structured view of how well your organisation chooses, runs, governs and learns from artificial intelligence, covering strategy, leadership, data, people, technology, governance and value.",
+  "who": "UK organisations of roughly 5 to 500 people that already use some AI and want to know which capability to strengthen next.",
+  "stages": [
+    {
+      "title": "Agree the scope",
+      "detail": "Decide which teams, sites and tools are covered, and name one person who can gather answers from each area."
+    },
+    {
+      "title": "Answer from evidence",
+      "detail": "Work through each capability with the people who do the work. Answer from documents and records, not intentions."
+    },
+    {
+      "title": "Compare the capabilities",
+      "detail": "Look for the weakest area first. Strong tools with weak data or weak oversight rarely produce dependable results."
+    },
+    {
+      "title": "Set a short plan",
+      "detail": "Choose three to five improvements, give each an owner and date, then repeat the assessment in six to twelve months."
+    }
+  ],
+  "disclaimer": "This is an internal advisory indicator based on your own answers. It is not a certification, an audit opinion or legal advice, and it does not confirm compliance with any law or standard. Take qualified advice on decisions that affect legal obligations.",
+  "keyFacts": [
+    {
+      "label": "What it measures",
+      "value": "Seven capability areas, scored from your own answers"
+    },
+    {
+      "label": "Legal status",
+      "value": "Voluntary. This is a Certivanta model, not a published standard"
+    },
+    {
+      "label": "Related standard",
+      "value": "ISO/IEC 42001:2023 covers AI management systems and can be certified separately by a certification body"
+    },
+    {
+      "label": "Suggested repeat",
+      "value": "Every 6 to 12 months"
+    }
+  ],
+  "sources": [
+    {
+      "title": "ISO/IEC 42001:2023 AI management systems",
+      "publisher": "ISO",
+      "url": "https://www.iso.org/standard/42001",
+      "version": "Edition 1, December 2023",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Guidance on AI and data protection",
+      "publisher": "Information Commissioner's Office",
+      "url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/guidance-on-ai-and-data-protection/",
+      "version": "Under review following the Data (Use and Access) Act 2025",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Data (Use and Access) Act 2025: plans for commencement",
+      "publisher": "GOV.UK",
+      "url": "https://www.gov.uk/guidance/data-use-and-access-act-2025-plans-for-commencement",
+      "version": "Main data protection provisions in force 5 February 2026",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "questions": [
+    {
+      "id": "AIM-01",
+      "section": "Strategy",
+      "text": "Do you have a written statement of what your organisation wants AI to achieve?",
+      "help": "One page is enough. It should name the business problems you want to improve, and where you have decided not to use AI.",
+      "reference": "ISO/IEC 42001 Clause 6.2",
+      "evidence": [
+        "AI strategy or section of the business plan",
+        "Board or leadership approval record"
+      ],
+      "weight": 4,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Write a one-page AI direction",
+        "detail": "Hold a short leadership session, choose up to three business outcomes, list exclusions, and record who approved the result.",
+        "priority": "high",
+        "effortDays": 2
+      }
+    },
+    {
+      "id": "AIM-02",
+      "section": "Strategy",
+      "text": "Are AI initiatives chosen by comparing benefit, risk and effort?",
+      "help": "Without a consistent way to choose, the loudest request or newest product tends to win. A simple scored list is sufficient.",
+      "reference": "Internal good practice",
+      "evidence": [
+        "Scored list of AI ideas",
+        "Record of ideas declined and why"
+      ],
+      "weight": 3,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Introduce a simple AI use-case scoring sheet",
+        "detail": "Score each idea for expected benefit, risk to people or data, and effort. Review the list monthly and keep the reasons for declined ideas.",
+        "priority": "medium",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "AIM-03",
+      "section": "Strategy",
+      "text": "Is AI spending visible in one place, including subscriptions bought by teams?",
+      "help": "Include licences, usage charges, consultancy and staff time. Small team subscriptions often add up unnoticed.",
+      "reference": "Internal good practice",
+      "evidence": [
+        "AI cost summary",
+        "Subscription or expense report"
+      ],
+      "weight": 2,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Bring AI costs into one view",
+        "detail": "Search card and expense records for AI products, add usage-based charges, then assign a budget owner for each item.",
+        "priority": "low",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "AIM-04",
+      "section": "Leadership",
+      "text": "Is a named senior person accountable for how AI is used?",
+      "help": "Accountability means having authority to approve, pause or stop a use of AI. In a small firm this is often a director.",
+      "reference": "ISO/IEC 42001 Clause 5.3",
+      "evidence": [
+        "Role description or terms of reference",
+        "Minutes naming the accountable person"
+      ],
+      "weight": 5,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Appoint an accountable AI lead",
+        "detail": "Name a senior owner, record their authority to pause AI uses, and tell staff who the person is.",
+        "priority": "high",
+        "effortDays": 0.5
+      }
+    },
+    {
+      "id": "AIM-05",
+      "section": "Leadership",
+      "text": "Do leaders review AI progress, problems and risks at least quarterly?",
+      "help": "The review can be a standing item in an existing meeting. It should lead to recorded decisions.",
+      "reference": "ISO/IEC 42001 Clause 9.3",
+      "evidence": [
+        "Meeting agenda and minutes",
+        "Quarterly AI summary"
+      ],
+      "weight": 3,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Add AI to the leadership agenda",
+        "detail": "Create a one-page quarterly summary covering uses, benefits, incidents, risks and decisions needed, then minute the outcomes.",
+        "priority": "medium",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "AIM-06",
+      "section": "Leadership",
+      "text": "Do managers know which AI uses need approval before they start?",
+      "help": "Managers should be able to tell a low-risk drafting task from a use that affects customers, staff or personal data.",
+      "reference": "ISO/IEC 42001 Clause 5.3",
+      "evidence": [
+        "Approval thresholds",
+        "Manager briefing record"
+      ],
+      "weight": 3,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Publish approval thresholds for managers",
+        "detail": "Set out which uses are allowed, which need approval and which are prohibited, with two or three examples of each.",
+        "priority": "medium",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "AIM-07",
+      "section": "Data",
+      "text": "Do you know which data sources each AI tool can read?",
+      "help": "Check connected drives, mailboxes, customer systems and uploaded files. Default connections can be broader than expected.",
+      "reference": "UK GDPR Article 5",
+      "evidence": [
+        "AI data source list",
+        "Connector or integration settings export"
+      ],
+      "weight": 5,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Map AI tools to their data sources",
+        "detail": "List each tool, its connections, the kinds of data reachable and the business reason. Remove connections nobody can justify.",
+        "priority": "high",
+        "effortDays": 2
+      }
+    },
+    {
+      "id": "AIM-08",
+      "section": "Data",
+      "text": "Is important business data accurate, current and owned by someone?",
+      "help": "AI repeats errors in the information it is given. Focus first on the data your intended uses depend on.",
+      "reference": "UK GDPR Article 5(1)(d)",
+      "evidence": [
+        "Data owner list",
+        "Data quality checks or cleansing log"
+      ],
+      "weight": 4,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Assign owners to priority data",
+        "detail": "Pick the three data sets that matter most, name an owner for each, agree quality checks and correct known problems.",
+        "priority": "medium",
+        "effortDays": 5
+      }
+    },
+    {
+      "id": "AIM-09",
+      "section": "Data",
+      "text": "Is information classified so people know what may be shared with AI tools?",
+      "help": "Three or four levels work for most SMEs. The rules must say plainly what each level means for AI use.",
+      "reference": "Information classification",
+      "evidence": [
+        "Classification scheme",
+        "Examples of labelled documents"
+      ],
+      "weight": 4,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Adopt a simple classification scheme",
+        "detail": "Define levels such as Public, Internal, Confidential and Restricted, then state which approved AI tools may handle each one.",
+        "priority": "high",
+        "effortDays": 3
+      }
+    },
+    {
+      "id": "AIM-10",
+      "section": "People",
+      "text": "Have staff who use AI been trained on safe use and checking results?",
+      "help": "Training should cover data entry rules, common errors, bias, and when to ask for help, using examples from real roles.",
+      "reference": "ISO/IEC 42001 Clause 7.2",
+      "evidence": [
+        "Training completion records",
+        "Course content or slides"
+      ],
+      "weight": 4,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Deliver role-based AI training",
+        "detail": "Start with a short course for all users, then add practical exercises for teams with higher-risk uses. Record completion.",
+        "priority": "high",
+        "effortDays": 3
+      }
+    },
+    {
+      "id": "AIM-11",
+      "section": "People",
+      "text": "Can staff share working AI practices with colleagues?",
+      "help": "A shared prompt library, short demonstrations or a channel helps good practice spread and exposes weak practice early.",
+      "reference": "Internal good practice",
+      "evidence": [
+        "Shared prompt or practice library",
+        "Notes from demonstrations"
+      ],
+      "weight": 2,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Create a place to share AI practice",
+        "detail": "Set up a shared page with tested examples, known limits and an owner who removes out-of-date entries.",
+        "priority": "low",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "AIM-12",
+      "section": "People",
+      "text": "Are people consulted when AI will change their work?",
+      "help": "Early discussion improves design and reduces fear. Some changes may also need formal employment consultation.",
+      "reference": "Internal good practice",
+      "evidence": [
+        "Consultation notes",
+        "Changes made after staff feedback"
+      ],
+      "weight": 3,
+      "mandatory": false,
+      "allowNa": true,
+      "remediation": {
+        "title": "Consult affected teams before changes",
+        "detail": "Explain what will change and why, ask for concerns, record the response, and take HR advice where duties or roles change.",
+        "priority": "medium",
+        "effortDays": 2
+      }
+    },
+    {
+      "id": "AIM-13",
+      "section": "Technology",
+      "text": "Is there an approved list of AI tools that staff can find easily?",
+      "help": "The list should name the tool, approved account type, permitted data and support contact.",
+      "reference": "ISO/IEC 42001 Clause 8.1",
+      "evidence": [
+        "Approved AI tools list",
+        "Intranet page or staff notice"
+      ],
+      "weight": 4,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Publish an approved AI tools list",
+        "detail": "Start from tools already in use, assess each one, then publish the approved version with clear limits on data.",
+        "priority": "high",
+        "effortDays": 2
+      }
+    },
+    {
+      "id": "AIM-14",
+      "section": "Technology",
+      "text": "Are AI tools protected by managed accounts and multi-factor authentication?",
+      "help": "Business accounts let you control access and remove leavers. Personal accounts usually leave data outside your control.",
+      "reference": "Access control",
+      "evidence": [
+        "Single sign-on or MFA settings",
+        "List of AI accounts and owners"
+      ],
+      "weight": 5,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Move AI use to managed accounts",
+        "detail": "Replace personal accounts with business accounts, enable MFA or passkeys, and add the tools to the leaver process.",
+        "priority": "high",
+        "effortDays": 2
+      }
+    },
+    {
+      "id": "AIM-15",
+      "section": "Technology",
+      "text": "Are AI features tested on realistic work before wider release?",
+      "help": "Test with ordinary, awkward and misleading inputs. Decide what good looks like before looking at the results.",
+      "reference": "ISO/IEC 42001 Clause 8.1",
+      "evidence": [
+        "Test cases and results",
+        "Release decision record"
+      ],
+      "weight": 4,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Set a pre-release AI test",
+        "detail": "Prepare at least 20 realistic cases for each important use, define acceptable results, and record the release decision.",
+        "priority": "medium",
+        "effortDays": 3
+      }
+    },
+    {
+      "id": "AIM-16",
+      "section": "Governance",
+      "text": "Is there an up-to-date register of AI uses with risk levels and owners?",
+      "help": "A register records what each tool is used for. A list of software names alone does not show where the risk lies.",
+      "reference": "ISO/IEC 42001 Clause 6.1",
+      "evidence": [
+        "AI use-case register",
+        "Date of last register review"
+      ],
+      "weight": 5,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Create an AI use-case register",
+        "detail": "Record purpose, owner, data, people affected, supplier, risk level and review date for each use, starting with customer-facing and HR uses.",
+        "priority": "high",
+        "effortDays": 3
+      }
+    },
+    {
+      "id": "AIM-17",
+      "section": "Governance",
+      "text": "Are higher-risk AI uses reviewed after they go live?",
+      "help": "Suppliers change models and features, and usage drifts. A review checks that the original approval still holds.",
+      "reference": "ISO/IEC 42001 Clause 9.1",
+      "evidence": [
+        "Review schedule",
+        "Completed post-launch reviews"
+      ],
+      "weight": 4,
+      "mandatory": false,
+      "allowNa": false,
+      "condition": {
+        "questionId": "AIM-16",
+        "in": [
+          "yes",
+          "partial"
+        ]
+      },
+      "remediation": {
+        "title": "Schedule reviews of higher-risk uses",
+        "detail": "Set review dates in the register, compare current use with the original approval and record any change or restriction.",
+        "priority": "medium",
+        "effortDays": 2
+      }
+    },
+    {
+      "id": "AIM-18",
+      "section": "Governance",
+      "text": "Do people know how to report an AI error or concern?",
+      "help": "The route should cover wrong output, unfair treatment, data leakage and misuse, without blame for honest reporting.",
+      "reference": "ISO/IEC 42001 Clause 10.2",
+      "evidence": [
+        "Reporting instructions",
+        "Log of AI issues"
+      ],
+      "weight": 4,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Add AI issues to incident reporting",
+        "detail": "Extend the existing incident form with AI categories, publish examples, and make sure someone reviews each report.",
+        "priority": "high",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "AIM-19",
+      "section": "Value measurement",
+      "text": "Do you record a baseline before introducing an AI use?",
+      "help": "Measure time, quality, cost or satisfaction before the change. Without a starting point, claimed gains cannot be checked.",
+      "reference": "ISO/IEC 42001 Clause 9.1",
+      "evidence": [
+        "Baseline measurements",
+        "Benefit hypothesis for each use"
+      ],
+      "weight": 3,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Capture a baseline for each new use",
+        "detail": "Choose one or two measures, collect a short sample before launch, and record how the measurement was taken.",
+        "priority": "medium",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "AIM-20",
+      "section": "Value measurement",
+      "text": "Are results compared with the baseline, including checking and rework time?",
+      "help": "Count the time people spend reviewing and correcting output. Include quality changes as well as speed.",
+      "reference": "ISO/IEC 42001 Clause 9.1",
+      "evidence": [
+        "Benefit review",
+        "Comparison of before and after measures"
+      ],
+      "weight": 3,
+      "mandatory": false,
+      "allowNa": false,
+      "condition": {
+        "questionId": "AIM-19",
+        "in": [
+          "yes",
+          "partial"
+        ]
+      },
+      "remediation": {
+        "title": "Run a benefits review after 90 days",
+        "detail": "Repeat the baseline measurement, include review and correction effort, and report the result even when it is disappointing.",
+        "priority": "medium",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "AIM-21",
+      "section": "Value measurement",
+      "text": "Have you stopped or changed an AI use because evidence showed it was not working?",
+      "help": "Being willing to stop is a sign of maturity. Answer not applicable if every use has met its target so far.",
+      "reference": "Internal good practice",
+      "evidence": [
+        "Decision to stop or change",
+        "Lessons learned note"
+      ],
+      "weight": 2,
+      "mandatory": false,
+      "allowNa": true,
+      "condition": {
+        "questionId": "AIM-19",
+        "in": [
+          "yes",
+          "partial"
+        ]
+      },
+      "remediation": {
+        "title": "Set stop criteria for AI uses",
+        "detail": "Agree in advance which results would cause a pause, redesign or withdrawal, and review them on a fixed date.",
+        "priority": "low",
+        "effortDays": 0.5
+      }
+    }
+  ]
+}

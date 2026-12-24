@@ -1,0 +1,486 @@
+{
+  "slug": "iso-27001-awareness",
+  "title": "ISO/IEC 27001 Awareness",
+  "category": "Compliance",
+  "level": "Foundation",
+  "flagship": true,
+  "summary": "How an information security management system works under ISO/IEC 27001:2022, what certification involves and what it asks of everyday staff.",
+  "audience": "Staff, managers and project members in organisations implementing or holding ISO/IEC 27001 certification.",
+  "minutes": 70,
+  "priceGBP": 49.99,
+  "passMark": 70,
+  "refresherMonths": 24,
+  "reviewedOn": "2026-12-24",
+  "objectives": [
+    "Explain what an information security management system is for",
+    "Describe the structure of ISO/IEC 27001:2022 using clause references",
+    "Take part in risk assessment and treatment",
+    "Understand the Annex A control themes and the Statement of Applicability",
+    "Prepare for audits and report weaknesses constructively"
+  ],
+  "lessons": [
+    {
+      "slug": "isms",
+      "title": "What an ISMS is",
+      "minutes": 10,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "**ISO/IEC 27001:2022** sets requirements for an **information security management system** (ISMS). The word \"system\" matters. It is not a product or a single policy. It is the organisation's repeatable way of deciding what information needs protecting, what could go wrong, what to do about it and whether that is working.\n\nSecurity is usually described through three properties:\n\n- **Confidentiality**: only authorised people can see information\n- **Integrity**: information is accurate and not improperly changed\n- **Availability**: it can be used when needed\n\nA payroll bureau illustrates all three. Salaries must not leak, figures must not be altered and the pay run must not fail on the last working day.\n\nThe standard does not prescribe one set of technology for everyone. A five-person consultancy and a 400-person care provider can both conform, with very different arrangements, because choices follow **their own risks and obligations**. Certification by a certification body shows that the system was audited against the requirements within a stated scope. It does not promise that incidents will never happen. When choosing a certification body in the UK, look for UKAS accreditation for this standard."
+        },
+        {
+          "type": "demo",
+          "title": "The improvement cycle",
+          "steps": [
+            {
+              "title": "Plan",
+              "detail": "Set scope, objectives and risk treatment."
+            },
+            {
+              "title": "Do",
+              "detail": "Operate the controls and processes chosen."
+            },
+            {
+              "title": "Check",
+              "detail": "Monitor, audit and review whether they work."
+            },
+            {
+              "title": "Act",
+              "detail": "Correct problems and improve the system."
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "quiz": {
+            "question": "What best describes an ISMS?",
+            "options": [
+              "A firewall appliance that is installed at each office",
+              "A single security policy signed once by the directors",
+              "A certificate that guarantees there will be no breaches",
+              "A managed, repeatable way of handling information risk"
+            ],
+            "answer": 3,
+            "explanation": "An ISMS joins people, processes and technology in a cycle of risk-based management."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "structure",
+      "title": "Context, scope and leadership",
+      "minutes": 10,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "The requirements sit in **Clauses 4 to 10**. The early clauses establish direction.\n\n**Clause 4, context**: understand internal and external issues and what interested parties need, such as clients, staff and regulators. A 2024 amendment also requires organisations to consider whether climate change is a relevant issue. Then define the **scope**: which services, sites, people and systems the ISMS covers, and where it depends on others.\n\n**Clause 5, leadership**: top management sets policy, assigns roles, provides resources and shows that security matters. If directors skip the rules, everyone else notices.\n\n**Clause 6, planning**: assess and treat risks and set measurable objectives. **Clause 7, support**: people, competence, awareness, communication and documented information. **Clause 8, operation**: carry out the plans. **Clause 9, evaluation**: monitoring, internal audit and management review. **Clause 10, improvement**: nonconformity, corrective action and continual improvement.\n\nA software firm might scope its ISMS to the design, hosting and support of one product. That is honest and workable, provided customers are not led to believe other services are covered."
+        },
+        {
+          "type": "scenario",
+          "title": "Writing the scope",
+          "setup": "A training provider wants the certificate quickly. A director suggests scoping only the finance office, although client learner data is handled by the delivery team.",
+          "choices": [
+            {
+              "text": "Scope the services that handle learner data, and state dependencies clearly",
+              "outcome": "The certificate then says something meaningful to clients and covers the real risk.",
+              "best": true
+            },
+            {
+              "text": "Scope only finance and tell clients that the company is ISO 27001 certified",
+              "outcome": "Clients would be misled, and tender evaluators often read the scope statement.",
+              "best": false
+            },
+            {
+              "text": "Leave the scope undefined until the auditor suggests one on the day",
+              "outcome": "Scope is a requirement to determine yourselves, and risk work depends on it.",
+              "best": false
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "title": "Know your own part",
+          "md": "Ask your manager: is my work inside the scope, which policies apply to me, and where do I find the current versions?"
+        }
+      ]
+    },
+    {
+      "slug": "risk",
+      "title": "Assessing and treating risk",
+      "minutes": 12,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Risk assessment is the engine of the ISMS. The organisation sets **criteria** for what level of risk is acceptable, then identifies risks to confidentiality, integrity and availability, names a **risk owner** for each, estimates likelihood and consequence, and compares the result with the criteria.\n\nA useful risk statement has a cause, an event and an effect. \"Cyber\" is too vague. \"Because leavers' accounts are removed manually, a former contractor could still access client files, leading to disclosure and contract loss\" can be acted upon.\n\n**Treatment** options are usually to reduce the risk with controls, avoid the activity, share part of it (for example through insurance or a supplier contract) or accept it. Sharing does not remove accountability. The risk owner approves the treatment plan and the remaining, or **residual**, risk.\n\nThe same method should be applied consistently, so that results can be compared over time. Reassess at planned intervals and when something significant changes: a new system, office, supplier or incident.\n\nStaff are essential here. The people doing the work often know where information really goes, including the workaround nobody has written down."
+        },
+        {
+          "type": "demo",
+          "title": "From worry to treatment",
+          "steps": [
+            {
+              "title": "Describe",
+              "detail": "Write cause, event and effect for one concern."
+            },
+            {
+              "title": "Assign",
+              "detail": "Name an owner with authority to act."
+            },
+            {
+              "title": "Score",
+              "detail": "Apply the organisation's likelihood and impact scales."
+            },
+            {
+              "title": "Treat",
+              "detail": "Choose controls, dates and the expected residual score."
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "quiz": {
+            "question": "Who should approve acceptance of a residual risk?",
+            "options": [
+              "The newest employee",
+              "The named risk owner",
+              "The certification auditor",
+              "The software supplier"
+            ],
+            "answer": 1,
+            "explanation": "Acceptance is a business decision by someone accountable for that risk. Auditors assess; they do not accept risks for you."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "annex-a",
+      "title": "Annex A and the Statement of Applicability",
+      "minutes": 10,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "**Annex A** is a reference set of **93 controls** grouped into four themes:\n\n- **Organisational** (A.5): policies, supplier relationships, incident management, access rules\n- **People** (A.6): screening, terms of employment, awareness, remote working, reporting events\n- **Physical** (A.7): entry controls, equipment protection, clear desk\n- **Technological** (A.8): endpoint devices, authentication, backup, logging, secure development\n\nControls are not a shopping list to be implemented blindly. You choose the controls needed to treat your risks, then compare them with Annex A to make sure nothing necessary has been missed. You may also use controls from elsewhere.\n\nThe **Statement of Applicability** records the necessary controls, why they are included, whether they are implemented, and why any Annex A controls are excluded. It is one of the documents an auditor reads first.\n\nFor a fully remote agency with no premises, some physical controls may look irrelevant, but equipment used at home still needs protection. An exclusion must be justified by the facts, not by the effort involved.\n\nISO/IEC 27002 gives guidance on the controls; it is not the certification standard."
+        },
+        {
+          "type": "scenario",
+          "title": "The awkward control",
+          "setup": "During review, a team finds that backup restoration has never been tested, although backups run nightly.",
+          "choices": [
+            {
+              "text": "Mark it implemented because the nightly job reports success each day",
+              "outcome": "A successful job does not show that data can be restored when needed.",
+              "best": false
+            },
+            {
+              "text": "Exclude backup from the Statement because testing would take time",
+              "outcome": "The risk remains, and effort is not a valid justification for exclusion.",
+              "best": false
+            },
+            {
+              "text": "Record it as partly implemented and plan a restore test with an owner",
+              "outcome": "The Statement of Applicability stays truthful and the gap is closed with evidence.",
+              "best": true
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "quiz": {
+            "question": "What does the Statement of Applicability record?",
+            "options": [
+              "Every password used by members of the workforce",
+              "Necessary controls, reasons and implementation status",
+              "The fee paid to the certification body each year",
+              "A full list of the incidents that other firms have suffered"
+            ],
+            "answer": 1,
+            "explanation": "It links risk treatment to controls and explains inclusions and exclusions."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "staff",
+      "title": "Your role day to day",
+      "minutes": 9,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "An ISMS succeeds or fails in ordinary work. Clause 7 expects people to know the security policy, how they contribute and what happens if requirements are not followed. In practice:\n\n- Follow the **acceptable use, access, classification and remote working** rules that apply to you\n- Use only approved systems and ask before adopting a new tool, including AI services\n- Keep your access to what you need, and say when you have more than you should\n- Handle information according to its classification\n- Lock screens, secure paper and challenge unknown visitors politely\n- Report events and weaknesses quickly through the agreed route\n\nSuppose a project manager at an engineering consultancy wants to use a free transfer site because a client's file is too large. The right move is to ask for an approved method. If there is none, that is a useful finding: the system should provide a secure way to do legitimate work.\n\nA policy that nobody can follow is a weakness in the policy. Raise it, so that it can be changed rather than quietly ignored."
+        },
+        {
+          "type": "callout",
+          "title": "Weakness reports are welcome",
+          "md": "You do not need proof of an incident. A door that does not latch or a shared password is worth reporting."
+        },
+        {
+          "type": "check",
+          "quiz": {
+            "question": "The approved method cannot do a necessary task. What should you do?",
+            "options": [
+              "Ask for an approved alternative and report the gap",
+              "Use any free service and say nothing about it",
+              "Send the file from a personal email account",
+              "Delay the client indefinitely without explanation"
+            ],
+            "answer": 0,
+            "explanation": "Reporting the gap lets the organisation provide a secure route and improve the system."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "suppliers-incidents",
+      "title": "Suppliers, incidents and resilience",
+      "minutes": 10,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Much information security now depends on **other organisations**: cloud platforms, IT support, payroll bureaux, shredding firms. Annex A includes controls on supplier relationships, cloud services and the ICT supply chain. Work out what each supplier can access, agree security requirements in the contract, check that they are met and review when the service changes. Another firm's certificate is useful evidence only if its scope covers the service you actually buy.\n\n**Incident management** is also expected. People need to know how to report events; someone must assess them, decide which are incidents, respond, keep evidence and learn from the result. Legal duties, such as reporting a notifiable personal data breach to the ICO, run alongside the ISMS and are not replaced by it.\n\n**Continuity** matters too. Backups should be protected from the same attack that hits live systems, and restoration should be tested. ICT readiness for business continuity is one of the organisational controls.\n\nFor example, a training provider whose learner platform is hosted by a small supplier might ask how quickly it will be told of a breach, when data was last restored in a test, and how records are returned or deleted when the contract ends."
+        },
+        {
+          "type": "callout",
+          "title": "Cloud does not remove responsibility",
+          "md": "A provider secures parts of the service. You still decide who has access, how accounts are protected, what is stored and what happens when someone leaves."
+        },
+        {
+          "type": "check",
+          "quiz": {
+            "question": "A supplier shows an ISO 27001 certificate. What should you check first?",
+            "options": [
+              "That its logo appears on the latest invoice",
+              "That its offices are in the same town as yours",
+              "That its certificate is printed in colour",
+              "That its scope covers the service you buy"
+            ],
+            "answer": 3,
+            "explanation": "A certificate only speaks for the activities and locations within its stated scope."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "audit",
+      "title": "Audit, review and certification",
+      "minutes": 9,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "**Internal audit** (Clause 9.2) checks whether the ISMS meets the organisation's own requirements and those of the standard, and is effectively implemented. Auditors should be objective: they do not audit their own work. **Management review** (Clause 9.3) is where leaders look at performance, incidents, audit results, risks and changes, and make decisions.\n\nWhen something does not meet a requirement, it is a **nonconformity**. Clause 10.2 expects you to react, find the cause, act so it does not recur and check that the action worked.\n\nCertification audits are commonly carried out in **two stages**: the first reviews readiness and documented information; the second examines implementation. Surveillance audits follow, with recertification typically on a three-year cycle.\n\nIf an auditor speaks to you, answer honestly and plainly. Show how you actually do the task. It is fine to say, \"I am not sure, but I would look here or ask this person.\" Do not invent records or tidy evidence after the fact. A finding is information; a fabricated answer damages trust in everything else."
+        },
+        {
+          "type": "scenario",
+          "title": "Asked by an auditor",
+          "setup": "The auditor asks how you would report a lost phone. You remember there is a procedure but not the exact form.",
+          "choices": [
+            {
+              "text": "Describe a confident process that you have made up on the spot",
+              "outcome": "The auditor will compare it with records, and the mismatch raises wider doubts.",
+              "best": false
+            },
+            {
+              "text": "Say where you would find it and who you would ring straight away",
+              "outcome": "It shows working awareness honestly, which is what matters.",
+              "best": true
+            },
+            {
+              "text": "Refer every question to the security lead without answering at all",
+              "outcome": "Staff are expected to know their own part, so this suggests poor awareness.",
+              "best": false
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "quiz": {
+            "question": "Why should internal auditors not audit their own work?",
+            "options": [
+              "To shorten the audit to a single hour",
+              "To avoid needing any written evidence",
+              "To protect objectivity and impartiality",
+              "To remove the need for top management"
+            ],
+            "answer": 2,
+            "explanation": "People tend not to see flaws in their own arrangements."
+          }
+        }
+      ]
+    }
+  ],
+  "assessment": [
+    {
+      "question": "What are the three core security properties?",
+      "options": [
+        "Cost, speed and convenience",
+        "Confidentiality, integrity and availability",
+        "Policy, procedure and process",
+        "Firewalls, antivirus tools and nightly backups"
+      ],
+      "answer": 1,
+      "explanation": "Controls exist to keep information secret where needed, accurate and usable when required."
+    },
+    {
+      "question": "Which clause concerns context of the organisation?",
+      "options": [
+        "Clause 7",
+        "Clause 9",
+        "Clause 10",
+        "Clause 4"
+      ],
+      "answer": 3,
+      "explanation": "Clause 4 covers issues, interested parties and scope."
+    },
+    {
+      "question": "Who is responsible for demonstrating leadership of the ISMS?",
+      "options": [
+        "Top management",
+        "The IT supplier",
+        "The newest starter",
+        "The certification body"
+      ],
+      "answer": 0,
+      "explanation": "Leadership cannot be delegated away, though tasks can."
+    },
+    {
+      "question": "How many controls are in Annex A of the 2022 edition?",
+      "options": [
+        "14",
+        "37",
+        "93",
+        "250"
+      ],
+      "answer": 2,
+      "explanation": "They are grouped into organisational, people, physical and technological themes."
+    },
+    {
+      "question": "Why is risk assessment central?",
+      "options": [
+        "It replaces the need to operate any security controls at all",
+        "It determines which treatments and controls are needed",
+        "It is only needed after a serious incident occurs",
+        "It fixes the same controls for every organisation"
+      ],
+      "answer": 1,
+      "explanation": "Controls are chosen to treat assessed risks, so assessment comes first."
+    },
+    {
+      "question": "Which is a clear risk statement?",
+      "options": [
+        "Unremoved leaver accounts could expose client files",
+        "Cyber threats are generally very bad for our business",
+        "Security should be better across the company",
+        "Computers sometimes have technical problems"
+      ],
+      "answer": 0,
+      "explanation": "It identifies a cause and consequence that can be acted on."
+    },
+    {
+      "question": "What does sharing a risk with a supplier not remove?",
+      "options": [
+        "Your accountability for it",
+        "The supplier's contract",
+        "The need to pay invoices",
+        "The calendar of audits"
+      ],
+      "answer": 0,
+      "explanation": "You may transfer some cost or activity, but remain answerable."
+    },
+    {
+      "question": "When can an Annex A control be excluded?",
+      "options": [
+        "When it looks expensive or time consuming",
+        "When the auditor has not yet asked any questions about it",
+        "When justified as unnecessary for the risks faced",
+        "When another company chose to exclude it"
+      ],
+      "answer": 2,
+      "explanation": "An exclusion must rest on the risks and facts, not on cost, effort or what others have done."
+    },
+    {
+      "question": "What is the purpose of management review?",
+      "options": [
+        "Staff sit an examination on the standard",
+        "The main supplier reviews and sets the organisation's prices",
+        "The auditor rewrites the security policy",
+        "Leaders evaluate performance and decide actions"
+      ],
+      "answer": 3,
+      "explanation": "It is a decision-making check by top management."
+    },
+    {
+      "question": "What should follow a nonconformity?",
+      "options": [
+        "Correction, cause analysis and checked action",
+        "Removal of the finding from the audit records",
+        "A new logo for the security policy",
+        "Waiting until the recertification visit"
+      ],
+      "answer": 0,
+      "explanation": "Clause 10.2 expects causes to be addressed and effectiveness reviewed."
+    },
+    {
+      "question": "What happens in the usual first stage of certification?",
+      "options": [
+        "Certificates are renewed for ten years",
+        "Readiness and documentation are reviewed",
+        "All staff accounts are deleted",
+        "The standard is rewritten for you"
+      ],
+      "answer": 1,
+      "explanation": "Stage 1 prepares for the implementation audit in Stage 2."
+    },
+    {
+      "question": "What does a certificate's scope tell a customer?",
+      "options": [
+        "That all of its products everywhere are secure",
+        "Which activities and locations were assessed",
+        "That no subcontractor is ever involved",
+        "That data protection law does not apply"
+      ],
+      "answer": 1,
+      "explanation": "Certification applies only to the activities and places in the scope, which may be narrower than the firm."
+    },
+    {
+      "question": "Where can guidance on implementing Annex A controls be found?",
+      "options": [
+        "ISO 9001",
+        "ISO 22301:2019",
+        "ISO/IEC 27002",
+        "ISO 14001"
+      ],
+      "answer": 2,
+      "explanation": "27002 is guidance; 27001 contains the certifiable requirements."
+    },
+    {
+      "question": "You notice you can open HR files you do not need. What is right?",
+      "options": [
+        "Browse to confirm how serious it is",
+        "Keep quiet in case it is useful later",
+        "Tell colleagues how to reach the files",
+        "Report the excess access without browsing"
+      ],
+      "answer": 3,
+      "explanation": "Least privilege relies on people reporting excess access."
+    }
+  ],
+  "resources": [
+    {
+      "slug": "risk-template",
+      "title": "Information risk entry template",
+      "md": "## Information risk entry template\n\n| Field | Entry |\n|---|---|\n| Reference | |\n| Information or service | |\n| Cause, event, effect | |\n| Property affected (C, I, A) | |\n| Risk owner | |\n| Current controls | |\n| Likelihood and impact | |\n| Treatment option and controls | |\n| Due date | |\n| Residual risk and owner approval | |\n| Next review | |"
+    },
+    {
+      "slug": "staff-card",
+      "title": "My part in the ISMS",
+      "md": "## My part in the ISMS\n\n- Scope of our ISMS: ______________________\n- Where policies are kept: ________________\n- How I report an event or weakness: ______\n- Information I handle and its classification: ______\n- Who to ask before using a new tool: ______\n\n**Every day:** lock the screen, use approved systems, keep access minimal, report quickly."
+    }
+  ],
+  "sources": [
+    {
+      "title": "ISO/IEC 27001 Information security management systems",
+      "publisher": "ISO",
+      "url": "https://www.iso.org/standard/27001",
+      "version": "ISO/IEC 27001:2022, with Amendment 1:2024",
+      "accessed": "2026-12-24"
+    }
+  ]
+}

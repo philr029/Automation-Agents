@@ -1,0 +1,529 @@
+{
+  "code": "iso-50001",
+  "name": "ISO 50001 Energy management systems",
+  "shortName": "ISO 50001",
+  "version": "ISO 50001:2018 with Amendment 1:2024",
+  "effectiveDate": "2018-08",
+  "summary": "ISO 50001 helps organisations understand how they use energy, choose the areas that matter most and show measurable improvement in energy performance.",
+  "who": "Organisations with notable energy costs or carbon goals, such as manufacturers, campuses, healthcare sites, data centres and multi-site businesses.",
+  "kind": "iso",
+  "verifiedOn": "2026-12-24",
+  "stages": [
+    {
+      "title": "Scope and gap review",
+      "detail": "Agree what the system covers, buy the current edition of the standard, and compare present practice with it so that the work is sized honestly."
+    },
+    {
+      "title": "Review energy use",
+      "detail": "Gather energy data, find the significant uses and the factors that drive them, and set indicators and a baseline."
+    },
+    {
+      "title": "Improve and control",
+      "detail": "Carry out the action plan, define operating limits, and include energy in design and purchasing decisions."
+    },
+    {
+      "title": "Check and correct",
+      "detail": "Run the system for long enough to generate records, then complete an internal audit and a management review and act on what they find."
+    },
+    {
+      "title": "External audit",
+      "detail": "An independent certification body normally audits in two stages: first readiness and documentation, then how the system works in practice. Surveillance audits follow."
+    }
+  ],
+  "disclaimer": "This is an internal advisory readiness indicator based on your own answers. It is not a certification, an audit result or a statement of conformity with ISO 50001. Certification decisions are made only by independent certification bodies, and we recommend choosing one accredited by UKAS. The questions are our own wording and do not replace the published standard, which you should buy and read.",
+  "keyFacts": [
+    {
+      "label": "Current edition",
+      "value": "ISO 50001:2018, second edition, published August 2018, read together with Amendment 1:2024 on climate change."
+    },
+    {
+      "label": "Review status",
+      "value": "ISO states that the 2018 edition was reviewed and confirmed in 2024 and remains current."
+    },
+    {
+      "label": "Transition",
+      "value": "There is no transition in progress. A third party catalogue lists a very early proposal for a revision, which we could not confirm with ISO."
+    },
+    {
+      "label": "Evidence of improvement",
+      "value": "This standard expects energy performance itself to improve, not only the paperwork. Reliable data and a sound baseline are essential."
+    },
+    {
+      "label": "ESOS",
+      "value": "Large UK undertakings may have duties under the Energy Savings Opportunity Scheme. Check current Environment Agency guidance on how certification can count towards compliance."
+    }
+  ],
+  "sources": [
+    {
+      "title": "ISO 50001:2018 Energy management systems",
+      "publisher": "ISO",
+      "url": "https://www.iso.org/standard/69426.html",
+      "version": "Edition 2, 2018-08; confirmed 2024",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "ISO 50001:2018/Amd 1:2024 Climate action changes",
+      "publisher": "ISO",
+      "url": "https://www.iso.org/standard/88430.html",
+      "version": "2024-02",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "ISO/PWI 50001 (third party catalogue entry, unconfirmed)",
+      "publisher": "Genorma",
+      "url": "https://genorma.com/en/standards/iso-pwi-50001",
+      "version": "29 September 2026",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Joint ISO-IAF communique on climate change amendments to management system standards",
+      "publisher": "ISO and IAF",
+      "url": "https://committee.iso.org/files/live/sites/jtcg/files/news/Joint%20ISO-IAF%20Communique%20re%20Climate%20Change%20Amds%20to%20ISO%20MSS%20Feb%202024a.pdf",
+      "version": "February 2024",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Accreditation: certification bodies",
+      "publisher": "UKAS",
+      "url": "https://www.ukas.com/wp-content/uploads/2022/06/UKAS-Accreditation-Certification.pdf",
+      "version": "June 2022 (from file path)",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "questions": [
+    {
+      "id": "EG50-CONTEXT",
+      "section": "Context and scope",
+      "text": "Have you identified the factors, interested parties and energy-related requirements that influence your energy performance?",
+      "help": "Consider prices, building age, production levels, tenancy terms, climate and customer carbon targets.",
+      "reference": "Clauses 4.1 and 4.2",
+      "evidence": [
+        "Context analysis",
+        "Energy requirements register"
+      ],
+      "weight": 3,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Review the energy context",
+        "detail": "List influences, parties and requirements with operations and finance, and note how each affects energy decisions.",
+        "priority": "medium",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "EG50-SCOPE",
+      "section": "Context and scope",
+      "text": "Are the scope and boundaries written down, with every type of energy used inside them included?",
+      "help": "You cannot leave out a fuel or energy type used within the boundary because the data is inconvenient.",
+      "reference": "Clause 4.3",
+      "evidence": [
+        "Approved scope and boundary statement",
+        "Site and energy type list"
+      ],
+      "weight": 5,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Set scope and boundaries",
+        "detail": "List sites, activities and energy types, agree what you control and approve a clear boundary.",
+        "priority": "critical",
+        "effortDays": 0.5
+      }
+    },
+    {
+      "id": "EG50-LEAD",
+      "section": "Leadership",
+      "text": "Has top management appointed an energy management team with the authority and resources to improve performance?",
+      "help": "In an SME the team may be two people. Include someone who controls operations or spending.",
+      "reference": "Clauses 5.1 and 5.3",
+      "evidence": [
+        "Energy team roles",
+        "Resource or investment approvals"
+      ],
+      "weight": 4,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Form an energy team",
+        "detail": "Appoint a leader and members from operations, facilities and finance, and give them authority, time and a reporting route.",
+        "priority": "high",
+        "effortDays": 0.5
+      }
+    },
+    {
+      "id": "EG50-POLICY",
+      "section": "Leadership",
+      "text": "Is there an approved energy policy that supports better performance, efficient design and efficient purchasing?",
+      "help": "A broad environmental policy may not cover these points. You can combine them if the energy commitments are clear.",
+      "reference": "Clause 5.2",
+      "evidence": [
+        "Approved energy policy",
+        "Communication record"
+      ],
+      "weight": 4,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Approve an energy policy",
+        "detail": "Write or extend a policy to include energy performance, obligations, information, purchasing and design, then approve it.",
+        "priority": "high",
+        "effortDays": 0.5
+      }
+    },
+    {
+      "id": "EG50-RISK",
+      "section": "Risks and opportunities",
+      "text": "Have you considered the risks and opportunities that could affect energy performance and the management system?",
+      "help": "Examples include poor meter data, new equipment, tariff changes and grants for efficiency projects.",
+      "reference": "Clause 6.1",
+      "evidence": [
+        "Risk and opportunity register",
+        "Actions with owners"
+      ],
+      "weight": 3,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Assess energy risks",
+        "detail": "Hold a short session with the energy team, rank risks and opportunities and assign action for the important ones.",
+        "priority": "medium",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "EG50-LEGAL",
+      "section": "Risks and opportunities",
+      "text": "Do you know which energy laws and other commitments apply, and do you check compliance at planned intervals?",
+      "help": "Depending on size and buildings, topics may include ESOS, building energy certificates and carbon reporting.",
+      "reference": "Clauses 4.2 and 9.1.2",
+      "evidence": [
+        "Energy obligations register",
+        "Compliance evaluation"
+      ],
+      "weight": 4,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Create an energy obligations register",
+        "detail": "Confirm which schemes and rules apply, record duties and dates, and complete a compliance check each year.",
+        "priority": "high",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "EG50-REVIEWE",
+      "section": "Energy planning",
+      "text": "Have you completed an energy review that uses data to identify your significant energy uses and improvement opportunities?",
+      "help": "This is the technical centre of the system. Look at the equipment, operating patterns and people behind each significant use.",
+      "reference": "Clause 6.3",
+      "evidence": [
+        "Energy review",
+        "Ranked opportunity list"
+      ],
+      "weight": 5,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Complete an energy review",
+        "detail": "Analyse at least a year of use where available, find the largest or most improvable uses, identify what drives them and rank opportunities.",
+        "priority": "critical",
+        "effortDays": 5
+      }
+    },
+    {
+      "id": "EG50-ENPI",
+      "section": "Energy planning",
+      "text": "Have you set suitable energy performance indicators and a baseline that takes account of factors such as weather or output?",
+      "help": "Total consumption can fall because business is quiet. A sound comparison separates efficiency from activity.",
+      "reference": "Clauses 6.4 and 6.5",
+      "evidence": [
+        "Energy performance indicator method",
+        "Baseline with adjustment factors"
+      ],
+      "weight": 5,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Set indicators and baseline",
+        "detail": "Choose indicators for the site and significant uses, select a baseline period, test relevant variables and document when to adjust it.",
+        "priority": "critical",
+        "effortDays": 3
+      }
+    },
+    {
+      "id": "EG50-DATA",
+      "section": "Energy planning",
+      "text": "Is there a plan for collecting accurate energy data at a suitable level and frequency?",
+      "help": "Main bills may be enough to start, but significant uses often need submeters or logging.",
+      "reference": "Clause 6.6",
+      "evidence": [
+        "Energy data collection plan",
+        "Meter list and data checks"
+      ],
+      "weight": 4,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Create a data collection plan",
+        "detail": "List required data, meters, frequency, accuracy and responsibility, then close the most important metering gaps.",
+        "priority": "high",
+        "effortDays": 3
+      }
+    },
+    {
+      "id": "EG50-OBJ",
+      "section": "Objectives and KPIs",
+      "text": "Are there energy objectives, targets and funded action plans that state how improvement will be proven?",
+      "help": "Decide on the method for checking savings before the project begins, so that the result can be trusted.",
+      "reference": "Clause 6.2",
+      "evidence": [
+        "Energy targets and action plans",
+        "Savings verification method"
+      ],
+      "weight": 4,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Create funded energy actions",
+        "detail": "Select projects from the review, assign budget and dates, and define before and after measurement for each.",
+        "priority": "high",
+        "effortDays": 1.5
+      }
+    },
+    {
+      "id": "EG50-COMP",
+      "section": "Resources, competence and awareness",
+      "text": "Are people who influence significant energy use trained and aware of how their actions affect performance?",
+      "help": "Include operators, cleaners, facilities contractors and managers who set working hours.",
+      "reference": "Clauses 7.2 and 7.3",
+      "evidence": [
+        "Training records for key roles",
+        "Awareness campaign material"
+      ],
+      "weight": 3,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Train people who influence energy",
+        "detail": "Identify roles linked to significant uses, train them in operating limits and share performance feedback.",
+        "priority": "medium",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "EG50-DOC",
+      "section": "Documented information",
+      "text": "Are energy data, calculations, assumptions and operating instructions controlled and traceable?",
+      "help": "Another person should be able to repeat your calculation and understand why a figure was adjusted.",
+      "reference": "Clause 7.5",
+      "evidence": [
+        "Controlled calculation files",
+        "Document and record register"
+      ],
+      "weight": 3,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Control energy records",
+        "detail": "Store data and calculations with version, source and assumptions, protect formulas and set retention.",
+        "priority": "medium",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "EG50-OPS",
+      "section": "Operation",
+      "text": "Are significant energy uses operated and maintained within defined limits, with staff told what to do if they drift?",
+      "help": "Set points, start-up times and maintenance can deliver savings with little investment.",
+      "reference": "Clause 8.1",
+      "evidence": [
+        "Operating criteria for significant uses",
+        "Maintenance and deviation records"
+      ],
+      "weight": 4,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Define energy operating controls",
+        "detail": "Set efficient operating limits, schedules and maintenance checks for each significant use, and monitor departures.",
+        "priority": "high",
+        "effortDays": 2
+      }
+    },
+    {
+      "id": "EG50-DESIGN",
+      "section": "Operation",
+      "text": "Where you design or refurbish buildings, equipment or processes, is energy performance considered before decisions are fixed?",
+      "help": "Early choices affect energy for years. Use not applicable if no relevant design or refurbishment is planned.",
+      "reference": "Clause 8.2",
+      "evidence": [
+        "Design brief with energy criteria",
+        "Option comparison over operating life"
+      ],
+      "weight": 3,
+      "mandatory": false,
+      "allowNa": true,
+      "remediation": {
+        "title": "Include energy in design",
+        "detail": "Add energy criteria and life-long cost comparison to project approval, and record the reason for the chosen option.",
+        "priority": "medium",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "EG50-PROC",
+      "section": "Operation",
+      "text": "Do purchasing decisions for equipment, energy and services that affect significant uses include energy performance criteria?",
+      "help": "Tell suppliers that energy performance is part of the evaluation. Look at running cost along with purchase price.",
+      "reference": "Clause 8.3",
+      "evidence": [
+        "Purchasing criteria",
+        "Tender evaluation showing energy use"
+      ],
+      "weight": 3,
+      "mandatory": false,
+      "allowNa": false,
+      "condition": {
+        "questionId": "EG50-REVIEWE",
+        "in": [
+          "yes",
+          "partial"
+        ]
+      },
+      "remediation": {
+        "title": "Add energy to purchasing",
+        "detail": "Create criteria for relevant equipment and services, include operating cost in evaluation and brief buyers.",
+        "priority": "medium",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "EG50-MONITOR",
+      "section": "Monitoring and measurement",
+      "text": "Do you regularly compare energy performance with the baseline, investigate major differences and show whether improvement was achieved?",
+      "help": "A sudden rise needs a fast response. Record the cause even when it proves to be legitimate.",
+      "reference": "Clause 9.1",
+      "evidence": [
+        "Indicator report against baseline",
+        "Investigation of significant deviations"
+      ],
+      "weight": 5,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Track energy improvement",
+        "detail": "Report indicators at a fixed frequency, set deviation thresholds, investigate exceptions and verify savings.",
+        "priority": "critical",
+        "effortDays": 2
+      }
+    },
+    {
+      "id": "EG50-NORMAL",
+      "section": "Monitoring and measurement",
+      "text": "Are results adjusted fairly when weather, output or other relevant conditions differ from the baseline period?",
+      "help": "Keep the method simple enough to explain and use the same method each time unless a change is justified.",
+      "reference": "Clause 9.1",
+      "evidence": [
+        "Adjustment calculation",
+        "Explanation of the variables used"
+      ],
+      "weight": 3,
+      "mandatory": false,
+      "allowNa": false,
+      "condition": {
+        "questionId": "EG50-ENPI",
+        "in": [
+          "yes",
+          "partial"
+        ]
+      },
+      "remediation": {
+        "title": "Normalise energy results",
+        "detail": "Test how use varies with likely factors, choose a justified method, document it and apply it consistently.",
+        "priority": "medium",
+        "effortDays": 1.5
+      }
+    },
+    {
+      "id": "EG50-AUDIT",
+      "section": "Internal audit",
+      "text": "Has an impartial internal audit checked both the management system and the evidence of energy improvement?",
+      "help": "Include a sample of calculations and a site visit to significant uses.",
+      "reference": "Clause 9.2",
+      "evidence": [
+        "Audit programme",
+        "Audit report"
+      ],
+      "weight": 5,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Audit the energy system",
+        "detail": "Appoint an impartial auditor with energy knowledge or support, test data and site controls, and track findings.",
+        "priority": "critical",
+        "effortDays": 2
+      }
+    },
+    {
+      "id": "EG50-REVIEW",
+      "section": "Management review",
+      "text": "Has top management reviewed energy performance, objectives, risks and resources and recorded decisions?",
+      "help": "Leaders should see whether the promised improvement was delivered and decide what to fund next.",
+      "reference": "Clause 9.3",
+      "evidence": [
+        "Management review minutes",
+        "Investment and action decisions"
+      ],
+      "weight": 5,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Hold an energy review meeting",
+        "detail": "Present indicators, savings, audit and compliance results, and record decisions on targets, projects and resources.",
+        "priority": "critical",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "EG50-CAPA",
+      "section": "Nonconformity and corrective action",
+      "text": "Are system failures and unexpected energy performance investigated, corrected and followed by evidence of improvement?",
+      "help": "Link actions to a system cause, such as missing maintenance, as well as fixing the equipment.",
+      "reference": "Clause 10",
+      "evidence": [
+        "Corrective action log",
+        "Evidence of improvement"
+      ],
+      "weight": 4,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Correct energy failures",
+        "detail": "Log failures and unexplained deviations, find the cause, act on it and confirm the effect using energy data.",
+        "priority": "high",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "EG50-EXT",
+      "section": "External audit preparation",
+      "text": "Are the energy review, baseline, savings evidence and certification body arrangements ready for an external audit?",
+      "help": "Make sure that calculations can be explained by someone available on the audit day.",
+      "reference": "External audit preparation",
+      "evidence": [
+        "Evidence index",
+        "Certification body proposal with accreditation details"
+      ],
+      "weight": 2,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Prepare the energy audit",
+        "detail": "Confirm UKAS accreditation and scope, index technical and system evidence, and rehearse the explanation of the savings.",
+        "priority": "low",
+        "effortDays": 1
+      }
+    }
+  ]
+}

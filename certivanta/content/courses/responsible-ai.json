@@ -1,0 +1,300 @@
+{
+ "slug": "responsible-ai",
+ "title": "Responsible AI",
+ "category": "Artificial Intelligence",
+ "level": "Intermediate",
+ "flagship": false,
+ "summary": "Turn fairness, transparency, accountability and safety into working controls: a use register, impact assessment, meaningful oversight and routes to challenge.",
+ "audience": "Managers, compliance leads and project owners responsible for how AI is used on people.",
+ "minutes": 60,
+ "priceGBP": 39.99,
+ "passMark": 70,
+ "refresherMonths": 12,
+ "reviewedOn": "2026-12-24",
+ "objectives": [
+  "Apply the UK cross-sector AI principles to a real use case",
+  "Set up a use register with owners and risk tiers",
+  "Design meaningful human oversight and a route to challenge",
+  "Recognise the legal duties that apply to AI decisions about people"
+ ],
+ "lessons": [
+  {
+   "slug": "principles-and-the-legal-picture",
+   "title": "Principles and the legal picture",
+   "minutes": 20,
+   "blocks": [
+    {
+     "type": "text",
+     "md": "The UK has not adopted a single AI statute covering all uses. Its 2023 white paper asks existing regulators to apply five principles: **safety, security and robustness**; **appropriate transparency and explainability**; **fairness**; **accountability and governance**; and **contestability and redress**.\n\nPrinciples sit on top of law that already binds you: UK GDPR and the Data Protection Act 2018 (amended by the Data (Use and Access) Act 2025), the Equality Act 2010, consumer and employment law, and sector rules. Organisations supplying or using AI in the European Union may also have duties under the EU AI Act, which takes a risk-based approach and whose timetable was amended in 2026. Check the current dates for your role.\n\nTurn each principle into a question someone must answer. For a tool that prioritises housing repairs:\n\n- Fairness: could people who report by phone, or in limited English, be ranked lower?\n- Transparency: do tenants know a system helps set the order?\n- Contestability: how does a tenant say the priority is wrong?\n- Accountability: which named manager can switch it off?"
+    },
+    {
+     "type": "demo",
+     "title": "Write a one-page principles check",
+     "steps": [
+      {
+       "title": "Describe the use",
+       "detail": "One paragraph: what the system does, whose data it uses and who is affected."
+      },
+      {
+       "title": "Ask the five questions",
+       "detail": "Answer each principle in two sentences, naming evidence rather than intentions."
+      },
+      {
+       "title": "List gaps",
+       "detail": "Record anything unanswered, with an owner and date."
+      },
+      {
+       "title": "Decide",
+       "detail": "Approve, approve with conditions or decline, and record who decided."
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "quiz": {
+      "question": "What does contestability require in practice?",
+      "options": [
+       "A statement on the website saying that the organisation takes fairness seriously",
+       "A working route for an affected person to challenge an outcome and get it reviewed",
+       "A contract clause in which the supplier promises that the model is never wrong",
+       "A yearly competition between two vendors to see whose tool is more accurate"
+      ],
+      "answer": 1,
+      "explanation": "People must be able to challenge and obtain review. Statements and promises do not provide that."
+     }
+    }
+   ]
+  },
+  {
+   "slug": "registers-tiers-and-oversight",
+   "title": "Registers, tiers and oversight",
+   "minutes": 20,
+   "blocks": [
+    {
+     "type": "text",
+     "md": "You cannot govern what you cannot see. Keep an **AI use register** listing each use, its owner, supplier, data, people affected, risk tier, review date and status. Include features switched on inside software you already own, which are easy to miss.\n\nUse simple tiers. **Low:** internal drafting with checking. **Medium:** customer-facing content or internal prioritisation. **High:** anything that materially affects jobs, credit, housing, education, health or legal rights. High tier needs documented assessment, testing across relevant groups and senior approval.\n\nHuman oversight must be real. The reviewer needs information about why the output was produced, time to consider it, competence, and authority to overrule it without penalty. Watch the override rate. A reviewer who has agreed with 500 recommendations in a row may be rubber-stamping.\n\nWorked example: a training provider uses a model to flag learners at risk of dropping out. A tutor sees the flag with the attendance facts behind it, decides whether to contact the learner, and records disagreement. Flags never remove anyone from a course. Each term the provider compares who is flagged and who actually left, by group where lawful data exists."
+    },
+    {
+     "type": "scenario",
+     "title": "A vendor says it is unbiased",
+     "setup": "A supplier offers a CV ranking tool and states that it is bias free because it never sees sex or ethnicity.",
+     "choices": [
+      {
+       "text": "Ask for testing evidence, examine proxies and test on your own context before any use",
+       "outcome": "Other fields can act as proxies, so outcomes need testing. The claim alone is not evidence.",
+       "best": true
+      },
+      {
+       "text": "Accept the claim, since a system cannot discriminate on information it never receives",
+       "outcome": "Postcode, career gaps and names of institutions can all correlate with protected characteristics.",
+       "best": false
+      },
+      {
+       "text": "Use the tool but avoid recording outcomes so that no unfairness can be shown",
+       "outcome": "Not measuring hides harm and weakens accountability, without removing legal liability.",
+       "best": false
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "title": "Embedded features count",
+     "md": "A scoring or summarising feature switched on inside software you already own still belongs in the register."
+    }
+   ]
+  },
+  {
+   "slug": "transparency-incidents-and-review",
+   "title": "Transparency, incidents and review",
+   "minutes": 20,
+   "blocks": [
+    {
+     "type": "text",
+     "md": "Tell people what matters to them, in words they can use: that AI is involved, what it does, what information it uses, who decides, and how to challenge. Put it where the decision is experienced, not only in a long privacy notice.\n\nUnder UK GDPR, significant decisions based **solely** on automated processing carry safeguards, including information about the decision, the chance to make representations, human intervention and a way to contest. Rules are stricter where special category data is involved. The ICO has published updated guidance following the 2025 Act.\n\nPlan for failure. Define an **AI incident**, for example harmful or discriminatory output, disclosure of data or a wrong automated action. Staff need one place to report, an owner who can pause the system, and a record of the fix. Link this to your data breach process, because reporting a qualifying personal data breach to the ICO has a 72-hour timescale.\n\nWorked example: a chatbot tells a customer that a refund is available when it is not. Honour or resolve the case fairly, correct the source content, test the fix and check other transcripts for the same claim."
+    },
+    {
+     "type": "callout",
+     "title": "Retire things too",
+     "md": "A register entry should end with a decision to stop when a use no longer justifies its risk or has no owner."
+    },
+    {
+     "type": "check",
+     "quiz": {
+      "question": "Which disclosure is most useful to a person affected by an AI-assisted decision?",
+      "options": [
+       "What the system does, who decides, what data is used and how to challenge it",
+       "The number of staff who attended the internal launch of the new system",
+       "The programming language the supplier used to build the underlying model",
+       "A notice that advanced technology may be used somewhere in the business"
+      ],
+      "answer": 0,
+      "explanation": "Useful transparency enables understanding and action."
+     }
+    }
+   ]
+  }
+ ],
+ "assessment": [
+  {
+   "question": "Which is one of the five UK cross-sector AI principles?",
+   "options": [
+    "Exclusive use of systems that were built inside the United Kingdom",
+    "Contestability and redress for people affected by outcomes",
+    "Maximum automation of every decision that software can reach",
+    "Secrecy of model design so that nobody can question the results"
+   ],
+   "answer": 1,
+   "explanation": "The principles are safety, transparency, fairness, accountability and contestability."
+  },
+  {
+   "question": "What should an AI use register include?",
+   "options": [
+    "A copy of every prompt that any employee has typed since joining",
+    "The names of models that the organisation decided never to consider",
+    "Only the price of each licence and the date the invoice was paid",
+    "Each use, its owner, data, affected people, risk tier and review date"
+   ],
+   "answer": 3,
+   "explanation": "The register supports oversight, so it needs ownership, impact and review information."
+  },
+  {
+   "question": "Which use belongs in the highest tier?",
+   "options": [
+    "Ranking job applications that determine who is invited to interview",
+    "Summarising a public webpage for a colleague who will read it anyway",
+    "Suggesting a title for an internal meeting that is checked by its host",
+    "Drafting a first version of a social post that an editor will rewrite"
+   ],
+   "answer": 0,
+   "explanation": "It materially affects people's access to work."
+  },
+  {
+   "question": "What undermines human oversight most?",
+   "options": [
+    "Keeping a record of the occasions when a reviewer overrules it",
+    "Showing the reviewer the facts that led to the recommendation",
+    "No time or authority to disagree with what the system recommends",
+    "Training reviewers on the known limits of the particular system"
+   ],
+   "answer": 2,
+   "explanation": "Without time and authority, review is nominal."
+  },
+  {
+   "question": "Why can removing protected characteristics fail to prevent discrimination?",
+   "options": [
+    "Other variables can act as proxies and reproduce the same patterns",
+    "The Equality Act only applies when the fields are present in data",
+    "Models invent the missing fields and display them to the user",
+    "Removing fields always causes the model to stop working at all"
+   ],
+   "answer": 0,
+   "explanation": "Correlated data carries the pattern, so outcomes must be tested."
+  },
+  {
+   "question": "A significant decision is solely automated. What must be available?",
+   "options": [
+    "A printed copy of the model's source code for the person concerned",
+    "Nothing, provided the organisation registered the software supplier",
+    "Safeguards including the ability to contest and obtain human intervention",
+    "A promise that the same decision will never be made a second time"
+   ],
+   "answer": 2,
+   "explanation": "UK GDPR requires safeguards for such decisions."
+  },
+  {
+   "question": "Why link the AI incident process to the data breach process?",
+   "options": [
+    "All AI incidents must be reported to the police within one hour",
+    "It means that no other person in the business needs to be told",
+    "Data breaches can only happen in systems that use a language model",
+    "Some AI failures disclose personal data and have legal timescales"
+   ],
+   "answer": 3,
+   "explanation": "A qualifying personal data breach must be reported to the ICO within 72 hours where required."
+  },
+  {
+   "question": "What should happen to a use with no owner?",
+   "options": [
+    "Leave it running because it has not caused a complaint so far",
+    "Pause it or assign one before it continues to affect anyone",
+    "Allow the supplier to decide on the organisation's behalf",
+    "Remove it from the register so the numbers look more complete"
+   ],
+   "answer": 1,
+   "explanation": "Accountability needs a named person."
+  },
+  {
+   "question": "Which is the best evidence for fairness?",
+   "options": [
+    "The fact that the developers intended no harm to any individual",
+    "A marketing page that describes the tool as ethical and unbiased",
+    "Measured outcomes across relevant groups, with the method recorded",
+    "A high number of customers who have bought the same product"
+   ],
+   "answer": 2,
+   "explanation": "Evidence of outcomes beats intention or popularity."
+  },
+  {
+   "question": "Where should a person learn that AI helps decide their case?",
+   "options": [
+    "After they have complained twice about the result they received",
+    "Only in an archived policy document that is available on request",
+    "From the software supplier, who is better placed to explain it all",
+    "At the point where it affects them, with a route to ask questions"
+   ],
+   "answer": 3,
+   "explanation": "Timely, located transparency lets people act."
+  }
+ ],
+ "resources": [
+  {
+   "slug": "ai-impact-assessment-one-pager",
+   "title": "AI impact assessment one-pager",
+   "md": "# AI impact assessment\n- Use and owner:\n- People affected:\n- Data used (note special category):\n- Risk tier and reason:\n\n| Principle | Question | Evidence | Gap/owner |\n|---|---|---|---|\n| Safety and security | | | |\n| Transparency | | | |\n| Fairness | | | |\n| Accountability | | | |\n| Contestability | | | |\n\n- DPIA screening:\n- Oversight design (who, what they see, authority):\n- Incident contact and pause method:\n- Decision, approver, review date:"
+  }
+ ],
+ "sources": [
+  {
+   "title": "A pro-innovation approach to AI regulation (white paper)",
+   "publisher": "GOV.UK",
+   "url": "https://www.gov.uk/government/publications/ai-regulation-a-pro-innovation-approach/white-paper",
+   "version": "March 2023",
+   "accessed": "2026-12-24"
+  },
+  {
+   "title": "Guidance on AI and data protection",
+   "publisher": "Information Commissioner's Office",
+   "url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/guidance-on-ai-and-data-protection/",
+   "version": "not stated",
+   "accessed": "2026-12-24"
+  },
+  {
+   "title": "Automated decision-making and profiling",
+   "publisher": "Information Commissioner's Office",
+   "url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/individual-rights/automated-decision-making-and-profiling/",
+   "version": "Final guidance reported as published 9 December 2026",
+   "accessed": "2026-12-24"
+  },
+  {
+   "title": "Data (Use and Access) Act 2025",
+   "publisher": "legislation.gov.uk",
+   "url": "https://www.legislation.gov.uk/ukpga/2025/18/contents",
+   "version": "2025 c. 18",
+   "accessed": "2026-12-24"
+  },
+  {
+   "title": "Equality Act 2010",
+   "publisher": "legislation.gov.uk",
+   "url": "https://www.legislation.gov.uk/ukpga/2010/15/contents",
+   "version": "2010 c. 15",
+   "accessed": "2026-12-24"
+  },
+  {
+   "title": "Regulation (EU) 2024/1689 (Artificial Intelligence Act)",
+   "publisher": "EUR-Lex",
+   "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj",
+   "version": "2024, as amended in 2026",
+   "accessed": "2026-12-24"
+  }
+ ]
+}

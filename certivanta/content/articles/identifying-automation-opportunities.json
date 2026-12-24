@@ -1,0 +1,52 @@
+{
+  "slug": "identifying-automation-opportunities",
+  "title": "Identifying automation opportunities worth building",
+  "description": "Look for frequent, rule-based tasks with clear inputs and real cost. How to score candidates, estimate payback and avoid automating a bad process.",
+  "category": "Automation",
+  "published": "2026-12-24",
+  "reviewBy": "2027-12-24",
+  "readMinutes": 4,
+  "body": "The best automation candidates are frequent, rule-based tasks with consistent inputs, a clear owner and a cost you can measure in time, errors or delay. Find them by asking staff what they repeatedly copy, chase and re-enter, then score the answers before choosing any software.\n\nAutomation is not automatically an AI project. A form, a rule and a notification solve many problems more predictably than a language model.\n\n## Look for the tell-tale signs\n\nAsk each team for a week's worth of irritations:\n\n- typing the same details into two or more systems\n- chasing approvals or missing information by email\n- building the same report by hand every week or month\n- saving attachments into folders and renaming them\n- checking a list for dates that are about to expire\n- sending the same message at the same point in a process\n\nWatch someone do the task if you can. The exceptions they handle from memory are often the hard part.\n\n## Fix the process before you automate it\n\nMap the steps, then ask which can be removed. Is the approval needed? Does anyone read the report? Could the information be captured correctly once, at the start? Automating a poor process produces the same waste faster and makes it harder to change. Microsoft's Power Platform guidance similarly advises prioritising tasks that are straightforward, procedural and likely to last, and keeping people involved where judgement is needed.\n\n## Score candidates on the same scale\n\nHere is a worked example for Larkfield Dental Supplies, a fictional distributor. Each factor scores 1 to 5, and a higher score is better, so a low-risk task scores high on safety.\n\n| Task | Volume | Rule clarity | Data quality | Safety | Total |\n|---|---|---|---|---|---|\n| Copy web orders into the accounts system | 5 | 5 | 4 | 4 | 18 |\n| Remind customers about overdue invoices | 4 | 4 | 3 | 3 | 14 |\n| Onboard a new starter's accounts | 2 | 4 | 4 | 4 | 14 |\n| Decide customer credit limits | 2 | 2 | 2 | 1 | 7 |\n\nOrder entry goes first. Credit limits involve judgement and consequences for customers, so the sensible step is better information for the person deciding, not automatic decisions.\n\n## Estimate payback honestly\n\nSuppose Larkfield processes 400 orders a month at four minutes each. That is about 27 hours. If automation handles 80% and the rest still need a person, it saves about 21 hours a month. At an assumed staff cost of £18 an hour, that is roughly £380 a month, or about £4,600 a year.\n\nAgainst that set the build cost, licences, testing, training and ongoing support. If building costs £3,000 and running it costs £60 a month, the net saving is about £320 a month and payback is a little over nine months. All these numbers are invented for illustration. Use your own, and remember that freed time only has value if it goes somewhere useful.\n\n## Design for failure\n\nEvery automation will eventually meet something unexpected. Before building, decide:\n\n- what happens when data is missing or wrong\n- who is alerted when it fails, and how quickly they will notice\n- how to do the task manually in the meantime\n- which account it runs under, with only the access it needs\n- where a person must approve, especially for payments, deletions and external messages\n- who maintains it when the builder leaves\n\nAn automation running under a departing employee's account is a common and avoidable failure.\n\n## Check data protection and tool choice\n\nIf personal data moves between systems, confirm that you have a lawful basis, know where the data goes and update your records. Automated decisions with significant effects on people carry specific safeguards under UK law, as amended by the Data (Use and Access) Act 2025.\n\nCheck what your current software already does before buying anything. Built-in rules, integrations and tools such as Power Automate may be enough. Microsoft also offers process mining features that can suggest where automation may help, where you have suitable process data.\n\n## Ask questions that produce usable answers\n\n\"What could we automate?\" tends to get blank looks. Ask instead: what did you type twice this week? What did you have to chase? What do you dread at month end? What breaks when you are on holiday? Record each answer with the task, how often it happens, how long it takes, which systems it touches and what goes wrong. Ten minutes with each person in a team is usually enough to find several candidates.\n\n## Test before you trust\n\nRun the new workflow alongside the manual one for a short period and compare results. Include awkward cases on purpose: a blank field, a duplicate order, a name with unusual characters, a system that is unavailable. Check that failures produce an alert and that running the same item twice does not create two invoices. Agree who can pause the automation and how. Only then switch off the manual step, and keep written instructions for doing it by hand.\n\n## Keep a simple automation register\n\nOnce something is live, record its purpose, owner, systems touched, account used, data involved, what happens on failure and the date it was last checked. Review the list every six months. Retire automations that no longer serve a purpose, because forgotten workflows keep sending messages and holding access long after the process changed. The register also helps when a supplier updates a connector or a system is replaced, since you can see at once what depends on it and who needs to test it.\n\n## Your next steps\n\n1. Collect candidate tasks from staff for two weeks.\n2. Time and count the top five.\n3. Simplify each process on paper.\n4. Score them and choose one small, low-risk pilot.\n5. Define success measures and a manual fallback.\n6. Review after a month before starting the next.\n\nOur [automation](/automation) service helps with discovery and build, [AI consultancy](/ai-consultancy) covers cases where AI is appropriate, and [AI training](/ai-training) helps teams spot further opportunities. Also see [introducing Microsoft Copilot](/blog/introducing-microsoft-copilot).",
+  "faqs": [
+    {
+      "q": "Do we need AI to automate our processes?",
+      "a": "Often not. If the rules can be written down, conventional workflow tools are usually cheaper, more predictable and easier to test. AI helps where inputs vary, such as free text, and then needs checking."
+    },
+    {
+      "q": "Which process should we automate first?",
+      "a": "One that is frequent, well understood, low risk and owned by someone keen to improve it. A small success teaches your team about exceptions and maintenance before larger work."
+    },
+    {
+      "q": "Will automation replace staff?",
+      "a": "That is a management decision rather than a property of the tool. Be open about the aim, involve the people who do the work and plan how freed time will be used."
+    }
+  ],
+  "relatedServices": [
+    "automation",
+    "ai-consultancy",
+    "software"
+  ],
+  "sources": [
+    {
+      "title": "Recommendations for implementing automation",
+      "publisher": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/power-platform/well-architected/operational-excellence/automate-tasks",
+      "version": "not stated",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Identify automation opportunities",
+      "publisher": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/power-automate/process-advisor-automation",
+      "version": "not stated",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "The Data (Use and Access) Act 2025: what does it mean for organisations?",
+      "publisher": "ICO",
+      "url": "https://ico.org.uk/about-the-ico/what-we-do/legislation-we-cover/data-use-and-access-act-2025/the-data-use-and-access-act-2025-what-does-it-mean-for-organisations",
+      "version": "not stated",
+      "accessed": "2026-12-24"
+    }
+  ]
+}

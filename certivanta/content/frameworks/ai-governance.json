@@ -1,0 +1,614 @@
+{
+  "code": "ai-governance",
+  "name": "AI Governance Assessment",
+  "shortName": "AI Governance",
+  "kind": "ai",
+  "version": "1.0",
+  "effectiveDate": "December 2026",
+  "verifiedOn": "2026-12-24",
+  "summary": "A detailed check of the controls that keep AI use lawful, safe, explainable and accountable, from the inventory and risk classification through to security, supplier checks and incident handling.",
+  "who": "UK organisations that use AI with personal data, customers, staff or important business decisions, and those that sell AI-enabled products or services.",
+  "stages": [
+    {
+      "title": "Build the inventory",
+      "detail": "Identify every AI use, including features switched on inside existing software, and record its purpose and owner."
+    },
+    {
+      "title": "Classify the risk",
+      "detail": "Consider the people affected, the data involved, the seriousness of errors and which legal regimes could apply."
+    },
+    {
+      "title": "Put controls in place",
+      "detail": "Match oversight, testing, transparency and security to the risk level, and record the reasons."
+    },
+    {
+      "title": "Monitor and improve",
+      "detail": "Review incidents, supplier changes and performance, then report significant matters to leadership."
+    }
+  ],
+  "disclaimer": "This is an internal advisory indicator based on your own answers. It is not a certification, an audit opinion or legal advice, and it does not confirm compliance with any law or standard. Take qualified advice on decisions that affect legal obligations.",
+  "keyFacts": [
+    {
+      "label": "UK: automated decisions",
+      "value": "The Data (Use and Access) Act 2025 replaced Article 22 of the UK GDPR with Articles 22A to 22D. The main data protection provisions took effect on 5 February 2026"
+    },
+    {
+      "label": "UK: ICO guidance",
+      "value": "Final automated decision-making guidance was reported as published on 9 December 2026. The wider AI guidance is under review and a statutory AI code is still in development"
+    },
+    {
+      "label": "UK: AI law",
+      "value": "There is no single UK AI Act. Existing data protection, equality, consumer and sector rules apply"
+    },
+    {
+      "label": "EU only if in scope",
+      "value": "High-risk duties under the EU AI Act now start on 2 December 2027 for Annex III systems and 2 August 2028 for AI built into regulated products"
+    },
+    {
+      "label": "Security reference",
+      "value": "OWASP Top 10 for LLM Applications 2026, where prompt injection is ranked first"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Automated decision-making, including profiling",
+      "publisher": "Information Commissioner's Office",
+      "url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/individual-rights/automated-decision-making/",
+      "version": "Final guidance reported as published 9 December 2026",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Guidance on AI and data protection",
+      "publisher": "Information Commissioner's Office",
+      "url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/guidance-on-ai-and-data-protection/",
+      "version": "Under review following the Data (Use and Access) Act 2025",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Data (Use and Access) Act 2025: plans for commencement",
+      "publisher": "GOV.UK",
+      "url": "https://www.gov.uk/guidance/data-use-and-access-act-2025-plans-for-commencement",
+      "version": "Main data protection provisions in force 5 February 2026",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Regulation (EU) 2026/1744 amending the EU AI Act (Digital Omnibus on AI)",
+      "publisher": "EUR-Lex",
+      "url": "https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng",
+      "version": "Published 24 July 2026, in force 27 July 2026",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Timeline for the implementation of the EU AI Act",
+      "publisher": "European Commission AI Act Service Desk",
+      "url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/timeline/timeline-implementation-eu-ai-act",
+      "version": "not stated",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "OWASP Top 10 for LLM Applications 2026",
+      "publisher": "OWASP GenAI Security Project",
+      "url": "https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/",
+      "version": "2026 edition, published 4 August 2026",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Prompt injection is not SQL injection (it may be worse)",
+      "publisher": "National Cyber Security Centre",
+      "url": "https://www.ncsc.gov.uk/blog-post/prompt-injection-is-not-sql-injection",
+      "version": "December 2025",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "ISO/IEC 42001:2023 AI management systems",
+      "publisher": "ISO",
+      "url": "https://www.iso.org/standard/42001",
+      "version": "Edition 1, December 2023",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "questions": [
+    {
+      "id": "AIG-01",
+      "section": "Inventory",
+      "text": "Do you keep a register of every AI use, including AI features inside existing software?",
+      "help": "Many products now include AI by default. Record how each feature is used, who owns it and whether it is live, on trial or retired.",
+      "reference": "ISO/IEC 42001 Clause 6.1",
+      "evidence": [
+        "AI use-case register",
+        "Review of AI features in current software"
+      ],
+      "weight": 5,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Build a complete AI register",
+        "detail": "Ask each team what it uses, review supplier release notes and app sign-ins, then record purpose, owner, data and status.",
+        "priority": "critical",
+        "effortDays": 4
+      }
+    },
+    {
+      "id": "AIG-02",
+      "section": "Inventory",
+      "text": "Does each AI use have a named business owner?",
+      "help": "The owner answers for purpose, results and risk. Technical support or a supplier contact is not a substitute.",
+      "reference": "ISO/IEC 42001 Clause 5.3",
+      "evidence": [
+        "Register showing owners",
+        "Owner acceptance record"
+      ],
+      "weight": 4,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Assign an owner to every AI use",
+        "detail": "Nominate a manager who controls the business process, explain the duties and suspend uses that nobody will own.",
+        "priority": "high",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "AIG-03",
+      "section": "Risk classification",
+      "text": "Is every AI use given a risk level using written criteria?",
+      "help": "Criteria should cover harm to people, personal data, reliance on output, scale, vulnerability and ease of correction.",
+      "reference": "ISO/IEC 42001 Clause 6.1.2",
+      "evidence": [
+        "Risk criteria",
+        "Completed classifications"
+      ],
+      "weight": 5,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Define and apply AI risk criteria",
+        "detail": "Use four levels: prohibited, high, medium and low. Give examples, classify the register and have a second person check high ratings.",
+        "priority": "high",
+        "effortDays": 3
+      }
+    },
+    {
+      "id": "AIG-04",
+      "section": "Risk classification",
+      "text": "Have you checked whether AI makes or strongly influences decisions about individuals?",
+      "help": "Look at recruitment, credit, pricing, eligibility, performance and access to services. Ranking or filtering people can itself be a decision.",
+      "reference": "UK GDPR Articles 22A to 22D",
+      "evidence": [
+        "Decision mapping",
+        "Register entries showing effect on people"
+      ],
+      "weight": 5,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Map AI involvement in decisions",
+        "detail": "For each use affecting people, draw the decision steps, show where AI contributes and note whether a person can truly change the outcome.",
+        "priority": "critical",
+        "effortDays": 2
+      }
+    },
+    {
+      "id": "AIG-05",
+      "section": "Risk classification",
+      "text": "Have you recorded whether the EU AI Act could apply to you?",
+      "help": "EU only if you place AI on the EU market, put it into service there, or its output is used in the EU. A UK address does not remove you from scope.",
+      "reference": "EU AI Act Article 2 (EU only)",
+      "evidence": [
+        "EU scope assessment",
+        "Role decision such as provider or deployer"
+      ],
+      "weight": 4,
+      "mandatory": false,
+      "allowNa": true,
+      "remediation": {
+        "title": "Complete an EU AI Act scope check",
+        "detail": "List EU customers and uses of AI output in the EU, decide your likely role and take legal advice where the answer is unclear.",
+        "priority": "high",
+        "effortDays": 2
+      }
+    },
+    {
+      "id": "AIG-06",
+      "section": "Risk classification",
+      "text": "If the EU AI Act applies, do you have a dated plan for the duties that affect you?",
+      "help": "EU only if in scope. Prohibitions and transparency duties already apply. Annex III high-risk duties start on 2 December 2027.",
+      "reference": "EU AI Act Article 113 (EU only)",
+      "evidence": [
+        "EU obligations plan",
+        "Legal advice or scoping memo"
+      ],
+      "weight": 4,
+      "mandatory": false,
+      "allowNa": true,
+      "condition": {
+        "questionId": "AIG-05",
+        "in": [
+          "yes",
+          "partial"
+        ]
+      },
+      "remediation": {
+        "title": "Prepare an EU AI Act obligations plan",
+        "detail": "Match each in-scope use to its duties and dates, assign owners and check the Commission timeline quarterly for changes.",
+        "priority": "high",
+        "effortDays": 5
+      }
+    },
+    {
+      "id": "AIG-07",
+      "section": "Acceptable use",
+      "text": "Is there an approved AI acceptable use policy that staff have acknowledged?",
+      "help": "It should name permitted data, approved tools, prohibited uses, checking duties and how to ask for approval.",
+      "reference": "ISO/IEC 42001 Clause 5.2",
+      "evidence": [
+        "Approved AI policy",
+        "Staff acknowledgement record"
+      ],
+      "weight": 5,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Issue an AI acceptable use policy",
+        "detail": "Adapt the Certivanta template, approve it, brief staff with practical examples and record acknowledgements.",
+        "priority": "high",
+        "effortDays": 2
+      }
+    },
+    {
+      "id": "AIG-08",
+      "section": "Acceptable use",
+      "text": "Are prohibited AI uses written down with clear examples?",
+      "help": "Consider covert monitoring, deceptive content, unapproved recruitment scoring, emotion inference and sexualised images of real people.",
+      "reference": "Acceptable use",
+      "evidence": [
+        "Prohibited use list",
+        "Staff communication"
+      ],
+      "weight": 3,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Publish a prohibited uses list",
+        "detail": "Agree the list with leadership, HR and data protection contacts, then include it in policy and induction material.",
+        "priority": "medium",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "AIG-09",
+      "section": "Human oversight",
+      "text": "Can a trained person review, change and overrule AI output before it affects someone?",
+      "help": "Meaningful review needs time, information, competence and authority. Approving whatever the tool suggests does not count.",
+      "reference": "UK GDPR Article 22A; ISO/IEC 42001 Annex A",
+      "evidence": [
+        "Review procedure",
+        "Examples of overridden output"
+      ],
+      "weight": 5,
+      "mandatory": true,
+      "allowNa": true,
+      "remediation": {
+        "title": "Introduce meaningful human review",
+        "detail": "Define who reviews which outputs, what they must examine and their power to overrule. Sample cases to detect routine approval.",
+        "priority": "critical",
+        "effortDays": 3
+      }
+    },
+    {
+      "id": "AIG-10",
+      "section": "Human oversight",
+      "text": "For solely automated significant decisions, are the UK GDPR safeguards in place?",
+      "help": "UK: tell people about the decision and let them make representations, obtain human intervention and contest it. Special category data has tighter limits.",
+      "reference": "UK GDPR Articles 22B and 22C",
+      "evidence": [
+        "Privacy information",
+        "Decision challenge procedure",
+        "Lawful basis record"
+      ],
+      "weight": 5,
+      "mandatory": true,
+      "allowNa": true,
+      "condition": {
+        "questionId": "AIG-04",
+        "in": [
+          "yes",
+          "partial"
+        ]
+      },
+      "remediation": {
+        "title": "Add safeguards for automated decisions",
+        "detail": "Pause affected decisions if needed, seek data protection advice, update notices and create a tested route for human review.",
+        "priority": "critical",
+        "effortDays": 5
+      }
+    },
+    {
+      "id": "AIG-11",
+      "section": "DPIA and UK GDPR",
+      "text": "Is a DPIA completed before starting AI processing likely to create high risk to people?",
+      "help": "UK: a data protection impact assessment is required for high-risk processing. Record the screening decision even where a full DPIA is unnecessary.",
+      "reference": "UK GDPR Article 35",
+      "evidence": [
+        "DPIA screening records",
+        "Completed and approved DPIAs"
+      ],
+      "weight": 5,
+      "mandatory": true,
+      "allowNa": true,
+      "remediation": {
+        "title": "Screen AI uses for DPIAs",
+        "detail": "Add screening to the approval process, complete overdue DPIAs and hold launch until high risks have been reduced or the ICO consulted.",
+        "priority": "critical",
+        "effortDays": 5
+      }
+    },
+    {
+      "id": "AIG-12",
+      "section": "DPIA and UK GDPR",
+      "text": "Is the lawful basis and purpose recorded for personal data used by AI?",
+      "help": "Reusing data for AI may be a new purpose. Include prompts, uploaded files, outputs and any training or fine-tuning.",
+      "reference": "UK GDPR Articles 5 and 6",
+      "evidence": [
+        "Record of processing activities",
+        "Lawful basis assessment"
+      ],
+      "weight": 5,
+      "mandatory": true,
+      "allowNa": true,
+      "remediation": {
+        "title": "Record lawful basis for AI processing",
+        "detail": "Update processing records for each AI use, test whether the purpose is compatible and document any legitimate interests assessment.",
+        "priority": "high",
+        "effortDays": 2
+      }
+    },
+    {
+      "id": "AIG-13",
+      "section": "DPIA and UK GDPR",
+      "text": "Can you respond to rights requests and complaints that involve AI?",
+      "help": "UK: this includes access requests and data protection complaints. Complaints must be acknowledged within 30 days.",
+      "reference": "UK GDPR Chapter III; Data Protection Act 2018 section 164A",
+      "evidence": [
+        "Rights request procedure",
+        "Complaints log"
+      ],
+      "weight": 4,
+      "mandatory": false,
+      "allowNa": true,
+      "remediation": {
+        "title": "Extend rights and complaints handling to AI",
+        "detail": "Confirm where prompts and outputs are stored, how they can be searched and who can explain a contested result.",
+        "priority": "high",
+        "effortDays": 2
+      }
+    },
+    {
+      "id": "AIG-14",
+      "section": "Vendor assessment",
+      "text": "Do you assess AI suppliers before buying or switching on a feature?",
+      "help": "Ask about training on your data, retention, location, subprocessors, security evidence, incident notice and model changes.",
+      "reference": "ISO/IEC 42001 Annex A; UK GDPR Article 28",
+      "evidence": [
+        "AI supplier questionnaire",
+        "Supplier approval record"
+      ],
+      "weight": 4,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Add AI questions to supplier checks",
+        "detail": "Create a short questionnaire, apply it first to suppliers handling personal or confidential data and record the approval decision.",
+        "priority": "high",
+        "effortDays": 2
+      }
+    },
+    {
+      "id": "AIG-15",
+      "section": "Vendor assessment",
+      "text": "Do contracts cover data use, model changes and exit for important AI suppliers?",
+      "help": "Check terms for training rights, confidentiality, deletion, ownership of output and notice of significant changes.",
+      "reference": "UK GDPR Article 28",
+      "evidence": [
+        "Contract review notes",
+        "Data processing agreement"
+      ],
+      "weight": 4,
+      "mandatory": false,
+      "allowNa": true,
+      "condition": {
+        "questionId": "AIG-14",
+        "in": [
+          "yes",
+          "partial"
+        ]
+      },
+      "remediation": {
+        "title": "Review key AI supplier contracts",
+        "detail": "Compare current terms with your requirements, request changes and record accepted gaps with a senior decision.",
+        "priority": "high",
+        "effortDays": 3
+      }
+    },
+    {
+      "id": "AIG-16",
+      "section": "Transparency",
+      "text": "Are people told when they interact with AI or when AI affects them?",
+      "help": "UK: fairness and transparency duties apply to personal data. EU only if in scope: Article 50 sets specific disclosure rules.",
+      "reference": "UK GDPR Articles 13 and 14; EU AI Act Article 50 (EU only)",
+      "evidence": [
+        "Privacy notice",
+        "Chatbot or content disclosure wording"
+      ],
+      "weight": 4,
+      "mandatory": false,
+      "allowNa": true,
+      "remediation": {
+        "title": "Add clear AI notices",
+        "detail": "Update privacy information and place short notices where interaction happens, including how to reach a person.",
+        "priority": "high",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "AIG-17",
+      "section": "Transparency",
+      "text": "Can you explain important AI-assisted results in plain language?",
+      "help": "An explanation should cover the main factors, the information used, the role of a person and how to challenge the result.",
+      "reference": "ISO/IEC 42001 Annex A",
+      "evidence": [
+        "Example explanations",
+        "System or supplier documentation"
+      ],
+      "weight": 3,
+      "mandatory": false,
+      "allowNa": true,
+      "remediation": {
+        "title": "Prepare plain-language explanations",
+        "detail": "Write a standard explanation for each higher-risk use, test it with someone outside the project and keep it current.",
+        "priority": "medium",
+        "effortDays": 2
+      }
+    },
+    {
+      "id": "AIG-18",
+      "section": "Monitoring",
+      "text": "Are accuracy, bias and harmful results checked on a planned schedule?",
+      "help": "Choose measures suited to the use. Compare results across relevant groups where decisions affect people.",
+      "reference": "ISO/IEC 42001 Clause 9.1; Equality Act 2010",
+      "evidence": [
+        "Monitoring results",
+        "Fairness checks and actions"
+      ],
+      "weight": 4,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Set an AI monitoring schedule",
+        "detail": "Define measures, sample size, thresholds and frequency for each medium or high-risk use, then record action taken.",
+        "priority": "high",
+        "effortDays": 4
+      }
+    },
+    {
+      "id": "AIG-19",
+      "section": "Monitoring",
+      "text": "Are model, prompt, data source and supplier changes reviewed before use continues?",
+      "help": "A changed model can behave differently even where the product name stays the same. Retest important cases after a change.",
+      "reference": "ISO/IEC 42001 Clause 8.1",
+      "evidence": [
+        "Change records",
+        "Regression test results"
+      ],
+      "weight": 3,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Bring AI changes into change control",
+        "detail": "Subscribe to supplier notices, define which changes trigger testing and retain the previous configuration where possible.",
+        "priority": "medium",
+        "effortDays": 2
+      }
+    },
+    {
+      "id": "AIG-20",
+      "section": "Security",
+      "text": "Are AI systems designed on the assumption that prompt injection may succeed?",
+      "help": "Hidden instructions can sit in emails, documents or web pages. The NCSC advises reducing likelihood and impact because full prevention may not be possible.",
+      "reference": "OWASP LLM01:2026",
+      "evidence": [
+        "Threat model",
+        "Test results for direct and indirect injection"
+      ],
+      "weight": 5,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Limit the impact of prompt injection",
+        "detail": "Separate untrusted content, restrict tools and data, require approval for consequential actions, monitor behaviour and test with malicious examples.",
+        "priority": "critical",
+        "effortDays": 5
+      }
+    },
+    {
+      "id": "AIG-21",
+      "section": "Security",
+      "text": "Do AI agents and connectors have only the access they need?",
+      "help": "Check permission to send messages, change records, spend money or delete data. Separate reading from acting where possible.",
+      "reference": "OWASP LLM03:2026",
+      "evidence": [
+        "Permission review",
+        "List of agent actions needing approval"
+      ],
+      "weight": 5,
+      "mandatory": false,
+      "allowNa": true,
+      "remediation": {
+        "title": "Reduce AI agent permissions",
+        "detail": "Remove unused connectors, replace shared administrator access, set limits and require a person to approve high-impact actions.",
+        "priority": "critical",
+        "effortDays": 3
+      }
+    },
+    {
+      "id": "AIG-22",
+      "section": "Security",
+      "text": "Is AI output checked before it reaches code, databases or other systems?",
+      "help": "Treat output as untrusted input. Validation, encoding and review help prevent injection, unsafe code and corrupted records.",
+      "reference": "OWASP LLM10:2026",
+      "evidence": [
+        "Output validation design",
+        "Code review record"
+      ],
+      "weight": 4,
+      "mandatory": false,
+      "allowNa": true,
+      "remediation": {
+        "title": "Validate AI output before use",
+        "detail": "Define allowed formats, validate on the server, encode content and block automatic execution of generated code.",
+        "priority": "high",
+        "effortDays": 4
+      }
+    },
+    {
+      "id": "AIG-23",
+      "section": "Security",
+      "text": "Are sensitive prompts, outputs and connected data protected from exposure?",
+      "help": "Consider logs, shared chats, retrieval indexes and hidden instructions. Do not place passwords or secrets in prompts.",
+      "reference": "OWASP LLM02:2026",
+      "evidence": [
+        "Retention settings",
+        "Access control and log review"
+      ],
+      "weight": 4,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Reduce sensitive data exposure in AI",
+        "detail": "Shorten retention, restrict logs, remove secrets, preserve document permissions in search and test access between users.",
+        "priority": "high",
+        "effortDays": 3
+      }
+    },
+    {
+      "id": "AIG-24",
+      "section": "Incidents",
+      "text": "Does the incident plan cover AI failures, misuse and data leakage?",
+      "help": "Include how to stop the system, preserve prompts and logs, assess affected people and meet notification duties.",
+      "reference": "ISO/IEC 42001 Clause 10.2; UK GDPR Article 33",
+      "evidence": [
+        "AI incident scenarios",
+        "Exercise or incident record"
+      ],
+      "weight": 5,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Add AI scenarios to incident response",
+        "detail": "Create steps for harmful output, prompt injection and data leakage, name who can stop each system and run a short exercise.",
+        "priority": "high",
+        "effortDays": 2
+      }
+    }
+  ]
+}

@@ -1,0 +1,607 @@
+[
+  {
+    "theme": "Scope statement",
+    "description": "A single approved document describing the services, sites and boundaries of an integrated management system, with a section for each discipline.",
+    "questionIds": [
+      "Q9-SCOPE",
+      "IS27-SCOPE",
+      "EN14-SCOPE",
+      "OH45-SCOPE",
+      "BC22-SCOPE",
+      "AI42-SCOPE",
+      "SM20-SCOPE",
+      "EG50-SCOPE",
+      "PV27-SCOPE"
+    ],
+    "confidence": "partial",
+    "rationale": "The format and approval can be shared, but each standard needs its own boundary and exclusions. One combined statement works only if every discipline is described explicitly.",
+    "status": "draft"
+  },
+  {
+    "theme": "Technical scope and boundaries",
+    "description": "A description of the organisation, networks, devices and cloud services covered, including anything kept separate.",
+    "questionIds": [
+      "IS27-SCOPE",
+      "CE-SC-01",
+      "CE-SC-02"
+    ],
+    "confidence": "partial",
+    "rationale": "Both ask where the boundary lies, but Cyber Essentials needs network and device detail that a business level security scope may leave out.",
+    "status": "draft"
+  },
+  {
+    "theme": "Context analysis",
+    "description": "One leadership workshop record that covers internal and external factors, including the climate relevance decision, across disciplines.",
+    "questionIds": [
+      "Q9-CONTEXT",
+      "IS27-CONTEXT",
+      "EN14-CONTEXT",
+      "OH45-CONTEXT",
+      "BC22-CONTEXT",
+      "AI42-CONTEXT",
+      "SM20-CONTEXT",
+      "EG50-CONTEXT",
+      "PV27-CONTEXT"
+    ],
+    "confidence": "partial",
+    "rationale": "The shared management system structure allows one analysis. Privacy role decisions and AI role decisions need extra evidence of their own.",
+    "status": "draft"
+  },
+  {
+    "theme": "Interested parties and requirements",
+    "description": "A combined register of customers, regulators, workers and others, with the needs that the organisation has decided or is obliged to meet.",
+    "questionIds": [
+      "Q9-PARTIES",
+      "IS27-PARTIES",
+      "EN14-CONTEXT",
+      "OH45-CONTEXT",
+      "BC22-CONTEXT",
+      "AI42-PARTIES",
+      "SM20-CONTEXT",
+      "EG50-CONTEXT",
+      "PV27-CONTEXT"
+    ],
+    "confidence": "strong",
+    "rationale": "Each system needs an understanding of who matters and what they expect. One register can serve all if each entry is labelled by discipline.",
+    "status": "draft"
+  },
+  {
+    "theme": "Legal and compliance obligations",
+    "description": "A register of laws, permits and contractual duties, with owners and evidence that compliance is checked.",
+    "questionIds": [
+      "IS27-PARTIES",
+      "EN14-LEGAL",
+      "EN14-COMPL",
+      "OH45-LEGAL",
+      "OH45-MONITOR",
+      "EG50-LEGAL",
+      "PV27-CONTEXT"
+    ],
+    "confidence": "partial",
+    "rationale": "The register method is common, but the legal content is specialised and environmental, safety and energy systems also need a recorded compliance check.",
+    "status": "draft"
+  },
+  {
+    "theme": "Leadership commitment",
+    "description": "Leadership minutes, budget decisions and named sponsors that show direct involvement in the management systems.",
+    "questionIds": [
+      "Q9-LEAD",
+      "IS27-LEAD",
+      "EN14-LEAD",
+      "OH45-LEAD",
+      "BC22-LEAD",
+      "AI42-LEAD",
+      "SM20-LEAD",
+      "EG50-LEAD",
+      "PV27-LEAD"
+    ],
+    "confidence": "strong",
+    "rationale": "The expected behaviour of leaders is very similar in all nine standards. Minutes should show a decision for each discipline concerned.",
+    "status": "draft"
+  },
+  {
+    "theme": "Policy approval and communication",
+    "description": "Approved policies with owner, date and evidence of communication, managed through one approval process.",
+    "questionIds": [
+      "Q9-POLICY",
+      "IS27-POLICY",
+      "EN14-POLICY",
+      "OH45-POLICY",
+      "BC22-POLICY",
+      "AI42-POLICY",
+      "SM20-LEAD",
+      "EG50-POLICY",
+      "PV27-POLICY"
+    ],
+    "confidence": "partial",
+    "rationale": "One process, or a carefully built integrated policy, can support all of these. Each standard expects particular commitments that must be visible.",
+    "status": "draft"
+  },
+  {
+    "theme": "Roles and responsibilities",
+    "description": "A responsibility matrix naming system owners, risk owners, deputies and reporting lines.",
+    "questionIds": [
+      "Q9-ROLES",
+      "IS27-ROLES",
+      "EN14-LEAD",
+      "OH45-LEAD",
+      "BC22-LEAD",
+      "AI42-ROLES",
+      "SM20-LEAD",
+      "EG50-LEAD",
+      "PV27-LEAD",
+      "CE-GV-02"
+    ],
+    "confidence": "strong",
+    "rationale": "A single matrix can show clear assignment for each discipline, including who maintains the Cyber Essentials controls during the year.",
+    "status": "draft"
+  },
+  {
+    "theme": "Risk assessment method and register",
+    "description": "A common scoring method and register that records risks, owners, treatment and review dates.",
+    "questionIds": [
+      "Q9-RISK",
+      "IS27-RISKM",
+      "IS27-RISKA",
+      "EN14-RISK",
+      "BC22-RISK",
+      "AI42-RISKA",
+      "SM20-RISK",
+      "EG50-RISK",
+      "PV27-RISK"
+    ],
+    "confidence": "partial",
+    "rationale": "The register can be shared, but privacy and AI work must consider harm to people, and safety or environmental assessment needs its own technical criteria.",
+    "status": "draft"
+  },
+  {
+    "theme": "Statement of Applicability",
+    "description": "A controlled table of selected and excluded controls with reasons, status and links to risk.",
+    "questionIds": [
+      "IS27-SOA",
+      "AI42-SOA",
+      "PV27-SOA"
+    ],
+    "confidence": "partial",
+    "rationale": "All three use the same type of document, but the control sets differ. A combined workbook needs a separate view for each set.",
+    "status": "draft"
+  },
+  {
+    "theme": "Impact on people assessments",
+    "description": "Assessments that consider how data use or AI could affect individuals before a project starts.",
+    "questionIds": [
+      "AI42-IMPACT",
+      "PV27-DPIA"
+    ],
+    "confidence": "partial",
+    "rationale": "Facts about purpose, people and mitigation can be reused. A DPIA addresses data protection, while an AI impact assessment also considers wider social effects.",
+    "status": "draft"
+  },
+  {
+    "theme": "Objectives and KPI reporting",
+    "description": "An objectives plan and scorecard with baseline, target, owner, date and progress for each discipline.",
+    "questionIds": [
+      "Q9-OBJ",
+      "IS27-OBJ",
+      "EN14-OBJ",
+      "OH45-OBJ",
+      "BC22-OBJ",
+      "AI42-OBJ",
+      "SM20-OBJ",
+      "EG50-OBJ",
+      "PV27-OBJ"
+    ],
+    "confidence": "strong",
+    "rationale": "The planning elements are the same throughout. The evidence is reusable as long as each discipline has at least one relevant objective.",
+    "status": "draft"
+  },
+  {
+    "theme": "Planned change",
+    "description": "A change procedure and completed records showing impact, approval, communication and follow-up.",
+    "questionIds": [
+      "Q9-CHANGE",
+      "IS27-CHANGEM",
+      "EN14-CHANGE",
+      "OH45-CHANGE",
+      "SM20-CHANGE"
+    ],
+    "confidence": "partial",
+    "rationale": "One form can prompt for quality, security, environment and safety. IT service changes happen at a different level and need their own detailed records.",
+    "status": "draft"
+  },
+  {
+    "theme": "Competence records",
+    "description": "A skills matrix with required and actual competence, training and evidence that learning worked.",
+    "questionIds": [
+      "Q9-COMP",
+      "IS27-COMP",
+      "EN14-COMP",
+      "OH45-COMP",
+      "BC22-COMP",
+      "AI42-COMP",
+      "SM20-COMP",
+      "EG50-COMP",
+      "PV27-COMP"
+    ],
+    "confidence": "strong",
+    "rationale": "The approach to showing competence is shared. Role requirements must include the specialist knowledge that each discipline needs.",
+    "status": "draft"
+  },
+  {
+    "theme": "Security and privacy awareness",
+    "description": "Induction and annual training records covering safe behaviour, passwords, data handling and reporting.",
+    "questionIds": [
+      "IS27-AWARE",
+      "PV27-COMP",
+      "CE-AC-08",
+      "BC22-COMP"
+    ],
+    "confidence": "partial",
+    "rationale": "One training programme can cover several topics, but completion records help only where the course content addresses the question concerned.",
+    "status": "draft"
+  },
+  {
+    "theme": "Document and record control",
+    "description": "A register and repository with owners, versions, approval, access and retention rules.",
+    "questionIds": [
+      "Q9-DOC",
+      "IS27-DOC",
+      "EN14-DOC",
+      "OH45-DOC",
+      "BC22-DOC",
+      "AI42-DOC",
+      "SM20-DOC",
+      "EG50-DOC",
+      "PV27-DOC"
+    ],
+    "confidence": "strong",
+    "rationale": "The need for current, protected and retrievable information is common to every standard, so one controlled repository is normally suitable.",
+    "status": "draft"
+  },
+  {
+    "theme": "Supplier evaluation and review",
+    "description": "Supplier tiers, assessments, contract terms and performance reviews held in one register.",
+    "questionIds": [
+      "Q9-SUPP",
+      "IS27-SUPP",
+      "EN14-SUPP",
+      "OH45-CONTR",
+      "BC22-SUPP",
+      "AI42-SUPP",
+      "SM20-SUPP",
+      "PV27-PROC",
+      "CE-SC-07"
+    ],
+    "confidence": "partial",
+    "rationale": "A shared supplier register avoids repeated work, but questions and contract terms must cover each relevant subject for the supplier.",
+    "status": "draft"
+  },
+  {
+    "theme": "Asset and device inventory",
+    "description": "A reconciled inventory of devices, operating systems, software and services with owners.",
+    "questionIds": [
+      "IS27-ASSET",
+      "SM20-CONFIG",
+      "CE-SC-03"
+    ],
+    "confidence": "strong",
+    "rationale": "One accurate inventory can support all three if it includes operating system versions and service relationships.",
+    "status": "draft"
+  },
+  {
+    "theme": "Cloud service register",
+    "description": "A list of cloud services showing owner, data, provider responsibilities and sign-in protection.",
+    "questionIds": [
+      "IS27-ASSET",
+      "IS27-SUPP",
+      "CE-SC-04",
+      "CE-CL-03",
+      "CE-CL-04"
+    ],
+    "confidence": "partial",
+    "rationale": "The register provides the base evidence. Supplier assurance and proof of multi-factor authentication settings must be added.",
+    "status": "draft"
+  },
+  {
+    "theme": "AI system inventory and processing record",
+    "description": "Linked records showing which AI tools are used, for what purpose and with which personal data.",
+    "questionIds": [
+      "AI42-INVENT",
+      "PV27-ROPA",
+      "IS27-ASSET"
+    ],
+    "confidence": "partial",
+    "rationale": "Linking the records reduces duplicate discovery work. Each still has fields that the others do not normally contain.",
+    "status": "draft"
+  },
+  {
+    "theme": "Joiner, mover and leaver access",
+    "description": "Access requests, approvals, role changes and leaver records taken from live systems.",
+    "questionIds": [
+      "IS27-ACCESS",
+      "PV27-SEC",
+      "CE-AC-01",
+      "CE-AC-03",
+      "CE-AC-04"
+    ],
+    "confidence": "strong",
+    "rationale": "The same samples can show that access is approved, limited and removed. For privacy, include systems that hold personal data.",
+    "status": "draft"
+  },
+  {
+    "theme": "Multi-factor authentication",
+    "description": "Reports from identity and cloud platforms showing enforced multi-factor authentication for users and administrators.",
+    "questionIds": [
+      "IS27-AUTH",
+      "CE-CL-01",
+      "CE-CL-02"
+    ],
+    "confidence": "strong",
+    "rationale": "The report directly supports all three questions. Cyber Essentials needs coverage across every relevant cloud service, so exceptions must be visible.",
+    "status": "draft"
+  },
+  {
+    "theme": "Administrator account control",
+    "description": "An approved list of privileged accounts, with separate everyday accounts and periodic review.",
+    "questionIds": [
+      "IS27-AUTH",
+      "IS27-ACCESS",
+      "CE-AC-05",
+      "CE-AC-06"
+    ],
+    "confidence": "strong",
+    "rationale": "A current, reviewed list supports the same aim of limiting powerful access. Add proof that administrator accounts are not used for email or browsing.",
+    "status": "draft"
+  },
+  {
+    "theme": "Malware protection",
+    "description": "A central report comparing protected devices with the asset inventory, with update and alert status.",
+    "questionIds": [
+      "IS27-MALWARE",
+      "CE-MW-01",
+      "CE-MW-02"
+    ],
+    "confidence": "strong",
+    "rationale": "Coverage and update evidence can be used directly for both. ISO/IEC 27001 also benefits from evidence that alerts are handled.",
+    "status": "draft"
+  },
+  {
+    "theme": "Vulnerability and update management",
+    "description": "Update reports showing supported software, installation times, exceptions and scan results.",
+    "questionIds": [
+      "IS27-VULN",
+      "CE-UP-01",
+      "CE-UP-02",
+      "CE-UP-03",
+      "CE-UP-04"
+    ],
+    "confidence": "strong",
+    "rationale": "The reports support both, but Cyber Essentials uses a fixed 14 day limit while ISO/IEC 27001 allows a justified, risk-based period.",
+    "status": "draft"
+  },
+  {
+    "theme": "Physical premises controls",
+    "description": "Site risk assessments and inspection records covering entry, fire, equipment and environmental hazards.",
+    "questionIds": [
+      "IS27-PHYS",
+      "OH45-HAZARD",
+      "EN14-EMERG"
+    ],
+    "confidence": "partial",
+    "rationale": "One site inspection can collect evidence for all three, but the inspector must consider security, safety and environmental questions separately.",
+    "status": "draft"
+  },
+  {
+    "theme": "Backup and recovery testing",
+    "description": "Backup reports and dated restore tests with actual recovery times compared with targets.",
+    "questionIds": [
+      "IS27-BACKUP",
+      "BC22-EXERCISE",
+      "SM20-ASSURE",
+      "CE-GV-03",
+      "PV27-SEC"
+    ],
+    "confidence": "partial",
+    "rationale": "A restore test provides useful evidence for each, but continuity also needs people, premises and process exercises beyond IT recovery.",
+    "status": "draft"
+  },
+  {
+    "theme": "IT continuity planning",
+    "description": "Recovery priorities, technical recovery plans and test results for critical services.",
+    "questionIds": [
+      "IS27-BC",
+      "BC22-BIA",
+      "BC22-PLAN",
+      "SM20-ASSURE"
+    ],
+    "confidence": "partial",
+    "rationale": "The business impact analysis can set priorities for security and service continuity. Technical plans do not cover the whole continuity system.",
+    "status": "draft"
+  },
+  {
+    "theme": "Incident response",
+    "description": "An incident procedure, contact list, log and exercise report with branches for security, privacy, AI and service events.",
+    "questionIds": [
+      "IS27-INC",
+      "PV27-BREACH",
+      "AI42-INC",
+      "SM20-INC",
+      "BC22-PLAN"
+    ],
+    "confidence": "partial",
+    "rationale": "One process with clear branches works well. Notification rules, severity criteria and specialist roles differ and must be shown.",
+    "status": "draft"
+  },
+  {
+    "theme": "Emergency preparedness",
+    "description": "Site emergency plans and drill records covering fire, injury, spills and severe weather.",
+    "questionIds": [
+      "EN14-EMERG",
+      "OH45-EMERG",
+      "BC22-PLAN"
+    ],
+    "confidence": "partial",
+    "rationale": "A joint drill can provide evidence for all three if it tests protection of people, protection of the environment and recovery of critical work.",
+    "status": "draft"
+  },
+  {
+    "theme": "Learning from incidents",
+    "description": "Post-incident reviews showing causes, actions, updated risks and proof that lessons were shared.",
+    "questionIds": [
+      "IS27-LESSON",
+      "OH45-LEARN",
+      "PV27-BRLEARN",
+      "BC22-EXIMP",
+      "SM20-PROBLEM"
+    ],
+    "confidence": "partial",
+    "rationale": "A common review template can support each discipline, but examples must come from the relevant type of event.",
+    "status": "draft"
+  },
+  {
+    "theme": "Design and development control",
+    "description": "Project records showing requirements, risk review, testing, approval and controlled release.",
+    "questionIds": [
+      "Q9-DESIGN",
+      "Q9-RELEASE",
+      "IS27-DEV",
+      "AI42-LIFE",
+      "AI42-TEST",
+      "SM20-RELEASE"
+    ],
+    "confidence": "partial",
+    "rationale": "One project gate process can include all requirements. Security tests, AI evaluation and service readiness must appear as separate checks.",
+    "status": "draft"
+  },
+  {
+    "theme": "Energy and environmental performance",
+    "description": "Verified energy data, trends and improvement actions used in both environmental and energy reporting.",
+    "questionIds": [
+      "EN14-MONITOR",
+      "EN14-OBJ",
+      "EG50-MONITOR",
+      "EG50-DATA",
+      "EG50-OBJ"
+    ],
+    "confidence": "partial",
+    "rationale": "Energy records can support environmental performance. ISO 50001 needs more detailed indicators, baselines and evidence of improvement.",
+    "status": "draft"
+  },
+  {
+    "theme": "Operational control on site",
+    "description": "Operating instructions, maintenance records and inspections for equipment that affects quality, safety, environment or energy.",
+    "questionIds": [
+      "Q9-DELIVER",
+      "EN14-OPS",
+      "OH45-CONTROL",
+      "EG50-OPS"
+    ],
+    "confidence": "partial",
+    "rationale": "Joint work instructions and inspections reduce duplication, but each needs limits and checks for its own discipline.",
+    "status": "draft"
+  },
+  {
+    "theme": "Customer and service feedback",
+    "description": "Service reviews, surveys and complaint records with trends and completed actions.",
+    "questionIds": [
+      "Q9-CSAT",
+      "Q9-CUSTFOCUS",
+      "SM20-SLA",
+      "SM20-MONITOR"
+    ],
+    "confidence": "partial",
+    "rationale": "Customer review records support both systems. IT service management also needs measured results against agreed service targets.",
+    "status": "draft"
+  },
+  {
+    "theme": "Performance monitoring",
+    "description": "A monitoring plan and reports stating what is measured, how, how often and who acts on the results.",
+    "questionIds": [
+      "Q9-MONITOR",
+      "IS27-MONITOR",
+      "EN14-MONITOR",
+      "OH45-MONITOR",
+      "BC22-MONITOR",
+      "AI42-MONITOR",
+      "SM20-MONITOR",
+      "EG50-MONITOR",
+      "PV27-MONITOR"
+    ],
+    "confidence": "partial",
+    "rationale": "One reporting process can be used, but the technical measures and their reliability must be shown for each discipline.",
+    "status": "draft"
+  },
+  {
+    "theme": "Internal audit programme",
+    "description": "A risk-based programme, auditor competence records, reports and follow-up covering each management system.",
+    "questionIds": [
+      "Q9-AUDIT",
+      "IS27-AUDIT",
+      "EN14-AUDIT",
+      "OH45-AUDIT",
+      "BC22-AUDIT",
+      "AI42-AUDIT",
+      "SM20-AUDIT",
+      "EG50-AUDIT",
+      "PV27-AUDIT",
+      "Q9-AUDIND"
+    ],
+    "confidence": "strong",
+    "rationale": "A combined audit programme is widely practical because the audit process is the same. The plan and report must show coverage of each standard and scope.",
+    "status": "draft"
+  },
+  {
+    "theme": "Management review",
+    "description": "A combined review pack and minutes with a dedicated section and decisions for each management system.",
+    "questionIds": [
+      "Q9-REVIEW",
+      "IS27-REVIEW",
+      "EN14-REVIEW",
+      "OH45-REVIEW",
+      "BC22-REVIEW",
+      "AI42-REVIEW",
+      "SM20-REVIEW",
+      "EG50-REVIEW",
+      "PV27-REVIEW"
+    ],
+    "confidence": "strong",
+    "rationale": "The purpose and most inputs are shared. Evidence is strong only when specific results and decisions are recorded for every discipline.",
+    "status": "draft"
+  },
+  {
+    "theme": "Corrective action",
+    "description": "One log showing correction, cause, action, owner and effectiveness check for failures and audit findings.",
+    "questionIds": [
+      "Q9-CAPA",
+      "IS27-CAPA",
+      "EN14-CAPA",
+      "OH45-INCID",
+      "BC22-CAPA",
+      "AI42-CAPA",
+      "SM20-CAPA",
+      "EG50-CAPA",
+      "PV27-CAPA"
+    ],
+    "confidence": "strong",
+    "rationale": "All nine use the same basic improvement cycle. Safety investigations also need worker involvement and may have reporting duties.",
+    "status": "draft"
+  },
+  {
+    "theme": "Certification body selection and audit planning",
+    "description": "A record of accreditation checks, edition, scope, dates and evidence index for integrated certification.",
+    "questionIds": [
+      "Q9-EXT",
+      "IS27-EXT",
+      "EN14-EXT",
+      "OH45-EXT",
+      "BC22-EXT",
+      "AI42-EXT",
+      "SM20-EXT",
+      "EG50-EXT",
+      "PV27-EXT"
+    ],
+    "confidence": "partial",
+    "rationale": "A joint audit plan can be efficient, but accreditation and edition must be checked separately for each standard, especially where transitions are open.",
+    "status": "draft"
+  }
+]

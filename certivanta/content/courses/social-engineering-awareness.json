@@ -1,0 +1,278 @@
+{
+  "slug": "social-engineering-awareness",
+  "title": "Social Engineering Awareness",
+  "category": "Cybersecurity",
+  "level": "Intermediate",
+  "flagship": false,
+  "summary": "Understand how criminals manipulate people by phone, message and in person, and build polite, reliable ways to say no.",
+  "audience": "Reception, finance, help desk, HR and leadership staff, and anyone who answers the door or the phone.",
+  "minutes": 26,
+  "priceGBP": 29.99,
+  "passMark": 80,
+  "refresherMonths": 12,
+  "reviewedOn": "2026-12-24",
+  "objectives": [
+    "Recognise manipulation techniques and pretexts",
+    "Apply identity checks by phone and in person",
+    "Reduce the public information that attackers use"
+  ],
+  "lessons": [
+    {
+      "slug": "tactics",
+      "title": "The tactics",
+      "minutes": 9,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "**Social engineering** means persuading people to do something that helps an attacker. It often avoids technical defences altogether.\n\nThe levers are familiar: **authority** (\"I am calling for the director\"), **urgency**, **fear**, **helpfulness**, **familiarity** and **reciprocity** (\"I fixed your problem, now just confirm your code\").\n\nA **pretext** is the story that makes the request seem normal. Common ones include a new starter who is locked out, a software engineer needing remote access, a courier at the back door, an auditor wanting a staff list, or a relative asking about a patient.\n\nAttackers research first. A company website, social media and public registers can reveal names, job titles, suppliers, holiday plans and the style of your email addresses. A fraudster who knows that the finance manager is at a conference, because she posted about it, has an ideal moment to pose as her.\n\nFeeling rushed, flattered or unable to check is the signal. A legitimate request can survive a short delay and a call back."
+        },
+        {
+          "type": "demo",
+          "title": "Anatomy of a phone pretext",
+          "steps": [
+            {
+              "title": "Research",
+              "detail": "The caller finds the name of your IT supplier and a manager on public pages."
+            },
+            {
+              "title": "Build rapport",
+              "detail": "They mention both names and sympathise about how slow the computers have been."
+            },
+            {
+              "title": "Ask small",
+              "detail": "They request harmless details, such as which computer you use."
+            },
+            {
+              "title": "Ask big",
+              "detail": "They ask you to install a remote tool or read out a sign-in code."
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "quiz": {
+            "question": "What is a pretext?",
+            "options": [
+              "The invented story that makes a request seem normal",
+              "A filter that checks messages before they arrive",
+              "A password reminder that is stored in a browser",
+              "The legal notice printed at the foot of an email"
+            ],
+            "answer": 0,
+            "explanation": "The pretext gives the target a reason not to question what is being asked."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "defences",
+      "title": "Checking identity",
+      "minutes": 9,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Good defences are **agreed in advance**, so that a nervous new employee is not left to improvise.\n\n- Call back on a number held in your records, never one the caller gives\n- Do not treat knowledge of names, projects or part of an account number as proof\n- Never share passwords or one-time codes, whoever asks\n- Allow remote access only when you have raised a request and confirmed the technician\n- Escalate unusual requests to a named person\n\nIn person, visitors should sign in, show identification, wear a badge and be accompanied. **Tailgating** is following someone through a secured door. It is not rude to say, \"I will walk you to reception.\"\n\nFor healthcare, education and care settings, callers asking about a named person need special caution. A school office receiving a call from a \"parent\" wanting a child's new address should follow the recorded contact and authority details, and should not even confirm facts it cannot verify are safe to give."
+        },
+        {
+          "type": "scenario",
+          "title": "The engineer at reception",
+          "setup": "A man in a branded jacket says he is from your broadband provider and needs the comms cupboard. Nothing is in the visitor diary and the office manager is at lunch.",
+          "choices": [
+            {
+              "text": "Let him in because the jacket and toolbag look entirely genuine",
+              "outcome": "Clothing is easy to obtain. Unsupervised access to network equipment is serious.",
+              "best": false
+            },
+            {
+              "text": "Let him in and check the booking with the manager after lunch",
+              "outcome": "By then any device could already have been installed or removed.",
+              "best": false
+            },
+            {
+              "text": "Ask him to wait while you verify the visit with the provider and manager",
+              "outcome": "Verification uses numbers you hold. A real engineer can wait; an impostor usually leaves.",
+              "best": true
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "title": "Say the policy, not the suspicion",
+          "md": "\"We check every visit, including ones we expect.\" This keeps the exchange friendly and makes refusal easy."
+        }
+      ]
+    },
+    {
+      "slug": "footprint",
+      "title": "Reducing your footprint and responding",
+      "minutes": 8,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "You cannot hide your organisation, but you can give attackers less to work with.\n\nReview what is public: staff directories with direct lines and email formats, photographs showing badges or screens, posts announcing absences, supplier case studies that reveal systems you use. Ask whether each serves a purpose. Set out-of-office replies to external senders with minimal detail.\n\n**Voice and video can be imitated** using AI tools. A call that sounds like your director is not proof. For payments or sensitive disclosures, use a second channel or an agreed check.\n\nIf you think you have been manipulated, report it at once and describe the conversation: the number, the names used, what was asked and what you gave. This lets others be warned before the same caller tries them. A small architecture practice that logs \"odd call about our accounts software\" may connect it two days later with an email from the same supposed supplier. Where money or fraud is involved, contact the bank and Report Fraud."
+        },
+        {
+          "type": "check",
+          "quiz": {
+            "question": "A voice that sounds like your director asks for an urgent payment. What is best?",
+            "options": [
+              "Pay it, since the voice is clearly recognisable",
+              "Verify through a second channel before acting",
+              "Ask the caller to repeat the request slowly",
+              "Record the call and pay while it is saved"
+            ],
+            "answer": 1,
+            "explanation": "Voices can be imitated, so recognition alone is not verification."
+          }
+        },
+        {
+          "type": "callout",
+          "title": "Thank the challenger",
+          "md": "Leaders should praise staff who check them. One irritated reaction can undo the whole habit."
+        }
+      ]
+    }
+  ],
+  "assessment": [
+    {
+      "question": "Social engineering mainly exploits what?",
+      "options": [
+        "Human trust and habits",
+        "Weak cooling in servers",
+        "Slow broadband speeds",
+        "Out-of-date furniture"
+      ],
+      "answer": 0,
+      "explanation": "The attacker targets trust, helpfulness and habit to get round technical defences."
+    },
+    {
+      "question": "Which is an example of tailgating?",
+      "options": [
+        "Sending the same email to many people",
+        "Guessing a password several times",
+        "Copying a logo onto a letterhead",
+        "Following staff through a secured door"
+      ],
+      "answer": 3,
+      "explanation": "It bypasses physical access control through politeness."
+    },
+    {
+      "question": "What best confirms a caller's identity?",
+      "options": [
+        "Calling back on a number you already hold",
+        "Their knowledge of a colleague's first name",
+        "A confident and friendly manner on the phone",
+        "The number shown on your telephone display"
+      ],
+      "answer": 0,
+      "explanation": "Names are researchable and caller ID can be spoofed."
+    },
+    {
+      "question": "Why might public holiday posts matter?",
+      "options": [
+        "They change the lawful basis for data processing",
+        "They show attackers when to impersonate someone",
+        "They stop automatic software updates",
+        "They shorten the life of laptop batteries"
+      ],
+      "answer": 1,
+      "explanation": "Absence makes checks harder and stories more believable."
+    },
+    {
+      "question": "Who should be given a one-time code over the phone?",
+      "options": [
+        "IT",
+        "Your bank",
+        "Nobody",
+        "Your manager"
+      ],
+      "answer": 2,
+      "explanation": "A code authenticates you; no genuine caller needs it."
+    },
+    {
+      "question": "An unexpected 'IT technician' asks to control your screen. What do you do?",
+      "options": [
+        "Accept and watch closely what they click on",
+        "Accept if they know the name of your computer",
+        "Refuse until you have verified them through IT",
+        "Accept, then change your password afterwards"
+      ],
+      "answer": 2,
+      "explanation": "Remote control gives full access; verification must come first."
+    },
+    {
+      "question": "What is the value of an agreed checking procedure?",
+      "options": [
+        "It removes all need for door locks",
+        "Staff need not improvise under pressure",
+        "It guarantees no scam will be attempted",
+        "It lets passwords be shared safely"
+      ],
+      "answer": 1,
+      "explanation": "With an agreed rule, staff can pause and check without fear of seeming rude or unhelpful."
+    },
+    {
+      "question": "What should a report of a suspicious call include?",
+      "options": [
+        "Only the time that your shift started that day",
+        "Number, names used, requests and what was given",
+        "Only your opinion of the caller's manner",
+        "Nothing until a loss has been confirmed"
+      ],
+      "answer": 1,
+      "explanation": "Specific details let colleagues recognise the same caller and support any investigation."
+    },
+    {
+      "question": "A relative phones a clinic asking whether someone attended today. What is right?",
+      "options": [
+        "Confirm attendance but give no medical detail at all",
+        "Read the appointment time if they know the birth date",
+        "Transfer them to any clinician who happens to be free",
+        "Follow the disclosure procedure and confirm nothing yet"
+      ],
+      "answer": 3,
+      "explanation": "Saying whether someone attended discloses health-related information, so follow the procedure first."
+    },
+    {
+      "question": "Which pressure should prompt extra care?",
+      "options": [
+        "A demand to act now and not tell anyone",
+        "A request sent with a week's notice",
+        "A meeting invitation with an agenda",
+        "A reminder to complete your timesheet"
+      ],
+      "answer": 0,
+      "explanation": "Secrecy and urgency remove your chance to check."
+    }
+  ],
+  "resources": [
+    {
+      "slug": "challenge-script",
+      "title": "Polite challenge scripts",
+      "md": "## Polite challenge scripts\n\n**Phone:** \"Thank you. I will ring you back on the number we hold. May I take your name?\"\n\n**Visitor:** \"Please take a seat while I confirm the visit. We do this for everyone.\"\n\n**Door:** \"I cannot let people through on my pass, but I will take you to reception.\"\n\n**Urgent request:** \"I can help as soon as I have completed our check.\"\n\nRecord anything unusual: date, time, number or description, request, information given."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Phishing attacks: defending your organisation",
+      "publisher": "National Cyber Security Centre",
+      "url": "https://www.ncsc.gov.uk/guidance/phishing",
+      "version": "not stated",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Report Fraud service goes live",
+      "publisher": "Report Fraud, City of London Police",
+      "url": "https://www.reportfraud.police.uk/news/report-fraud-service-goes-live/",
+      "version": "December 2025",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Small Business Guide: Response and Recovery",
+      "publisher": "National Cyber Security Centre",
+      "url": "https://www.ncsc.gov.uk/collection/small-business-guidance--response-and-recovery",
+      "version": "not stated",
+      "accessed": "2026-12-24"
+    }
+  ]
+}

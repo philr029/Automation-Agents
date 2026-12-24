@@ -1,0 +1,279 @@
+{
+ "slug": "microsoft-teams",
+ "title": "Microsoft Teams",
+ "category": "Productivity",
+ "level": "Foundation",
+ "flagship": false,
+ "summary": "Organise Teams so people can find things: choose teams, channels and chats well, manage files and guests, run better meetings and keep information secure.",
+ "audience": "Staff, team owners and project leads who use Teams daily.",
+ "minutes": 50,
+ "priceGBP": 19.99,
+ "passMark": 70,
+ "refresherMonths": 24,
+ "reviewedOn": "2026-12-24",
+ "objectives": [
+  "Choose between chat, standard, private and shared channels",
+  "Understand where Teams files are stored and who can access them",
+  "Run meetings with clear actions and appropriate recording",
+  "Manage owners, guests and housekeeping"
+ ],
+ "lessons": [
+  {
+   "slug": "teams-channels-and-chats",
+   "title": "Teams, channels and chats",
+   "minutes": 18,
+   "blocks": [
+    {
+     "type": "text",
+     "md": "A **team** is a group of people with shared content. **Channels** organise it by topic. **Chats** are for quick, smaller conversations and are easy to lose as a record.\n\nAt the time of review, Microsoft describes three channel types. **Standard** channels are open to every team member. **Private** channels are limited to chosen members of the team. **Shared** channels can include people from outside the team, including external participants where your organisation allows it. Features differ between types, so check before planning around one.\n\nTeams has been combining chat and channel lists and adding threaded conversations in channels. Your layout may differ by settings and release, so learn the ideas and not only the buttons.\n\nWorked example: a ten-person office creates one team, \"Office\", with channels for Announcements, Premises and Events. A salary review goes in a private space limited to two managers, not a standard channel. A project with an outside designer could use a shared channel, so the designer sees that work and nothing else.\n\nWrite subject lines on channel posts and reply within the thread so that answers stay with questions."
+    },
+    {
+     "type": "demo",
+     "title": "Plan a team's channels",
+     "steps": [
+      {
+       "title": "List recurring topics",
+       "detail": "Write the subjects your group discusses every week."
+      },
+      {
+       "title": "Merge small ones",
+       "detail": "Fewer channels with clear names are easier to follow than many quiet ones."
+      },
+      {
+       "title": "Mark restricted topics",
+       "detail": "Identify anything that only some people should see."
+      },
+      {
+       "title": "Agree conventions",
+       "detail": "Decide what goes in chat, what goes in a channel and how to title posts."
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "quiz": {
+      "question": "Which channel type suits a discussion that only some team members may see?",
+      "options": [
+       "A public team that anyone in the organisation is able to join",
+       "A standard channel with a title asking others not to open it",
+       "The General channel, posted outside normal working hours",
+       "A private channel, with membership limited to those who need it"
+      ],
+      "answer": 3,
+      "explanation": "Only restricted membership controls access. Requests and timing do not."
+     }
+    }
+   ]
+  },
+  {
+   "slug": "files-guests-and-security",
+   "title": "Files, guests and security",
+   "minutes": 16,
+   "blocks": [
+    {
+     "type": "text",
+     "md": "Files shared in a channel live in **SharePoint**. Standard channels share the team's site. Private and shared channels have their own separate sites with their own membership. Files sent in a chat are normally stored in the sender's **OneDrive** and shared with the chat.\n\nThat matters when people leave: material kept only in one person's chats and OneDrive can be hard to recover. Keep team records in channels.\n\n**Guests** can be invited where administrators permit. Review them regularly, because access often outlives the project. Every team should have at least two owners so that it does not become ownerless.\n\nEdit one shared copy instead of emailing attachments. Version history then helps you recover from mistakes.\n\nWorked example: a supplier contract sent in a one to one chat disappears when the buyer leaves. Had it been filed in the Procurement channel, the team would still have it, with history and the right access.\n\nBe wary of unexpected external chat requests, links and file shares. Impersonation of IT support through Teams is a known attack approach."
+    },
+    {
+     "type": "scenario",
+     "title": "A call from IT support",
+     "setup": "An unfamiliar external account messages you in Teams, says it is IT support and asks you to start a remote control session.",
+     "choices": [
+      {
+       "text": "Ask them for their employee number and accept if they reply with one",
+       "outcome": "An attacker can invent a number that you cannot verify.",
+       "best": false
+      },
+      {
+       "text": "Do not accept; contact IT through a known route and report the account",
+       "outcome": "Verifying through a separate trusted channel defeats impersonation.",
+       "best": true
+      },
+      {
+       "text": "Accept, because messages inside Teams can only come from people in your organisation",
+       "outcome": "External contact can be possible depending on settings, and names can be imitated.",
+       "best": false
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "title": "Check the label",
+     "md": "Look for the external or guest marker next to names before sharing anything sensitive."
+    }
+   ]
+  },
+  {
+   "slug": "meetings-that-lead-somewhere",
+   "title": "Meetings that lead somewhere",
+   "minutes": 16,
+   "blocks": [
+    {
+     "type": "text",
+     "md": "Put the purpose and agenda in the invitation. Start by naming who will note actions. End by reading back each action with an owner and date.\n\n**Recording and transcription** capture personal data. Follow your organisation's policy, tell participants, respect objections where possible, and decide how long to keep them. Some automated summaries depend on transcription and on licences such as Microsoft Copilot or Teams Premium, so availability varies.\n\nUse lobby and presenter settings for external or large meetings so that only the right people enter and share screens. Before sharing your screen, close unrelated windows and pause notifications, or share a single window.\n\nWorked example: a weekly 60-minute catch-up becomes 30 minutes by moving status updates into a channel post beforehand. The meeting handles only decisions and blockers, and the actions are posted in the same channel where everyone, including absentees, can see them.\n\nSet your status and notification preferences so that focus time is respected, and mention people with **@** only when they need to act."
+    },
+    {
+     "type": "check",
+     "quiz": {
+      "question": "What should happen before a meeting is recorded?",
+      "options": [
+       "Recording starts quietly so that people speak more naturally",
+       "Only the organiser needs to know, since it is their meeting",
+       "Participants are told and the organisation's recording policy is followed",
+       "The recording is emailed to guests before anyone has joined"
+      ],
+      "answer": 2,
+      "explanation": "Recording is processing of personal data and needs transparency."
+     }
+    },
+    {
+     "type": "callout",
+     "title": "Post the actions",
+     "md": "Put the action table in the meeting channel so absentees can find it."
+    }
+   ]
+  }
+ ],
+ "assessment": [
+  {
+   "question": "Where are files shared in a standard channel stored?",
+   "options": [
+    "Inside the meeting calendar entry",
+    "In a personal email mailbox",
+    "Only on the sender's own laptop",
+    "In the team's SharePoint site"
+   ],
+   "answer": 3,
+   "explanation": "Channel files are stored in the team's SharePoint site."
+  },
+  {
+   "question": "Where do files sent in a chat normally go?",
+   "options": [
+    "The sender's OneDrive, shared with the chat",
+    "The recipient's printer queue for review",
+    "A public folder that anyone can browse",
+    "The team's main SharePoint document library"
+   ],
+   "answer": 0,
+   "explanation": "This is why important records belong in channels."
+  },
+  {
+   "question": "Why should a team have at least two owners?",
+   "options": [
+    "So that the storage limit is doubled for the team",
+    "So it can still be managed if one leaves or is away",
+    "So that guests are approved without any checking",
+    "So that two people can each post announcements"
+   ],
+   "answer": 1,
+   "explanation": "A second owner prevents the team becoming ownerless."
+  },
+  {
+   "question": "Who can a shared channel include?",
+   "options": [
+    "Only people who are physically in the same office",
+    "Anyone on the internet without any invitation",
+    "People outside the parent team, where policy allows",
+    "Only the owners of the team that created it"
+   ],
+   "answer": 2,
+   "explanation": "Shared channels extend beyond team membership."
+  },
+  {
+   "question": "Which belongs in a channel post?",
+   "options": [
+    "A password for the shared finance system",
+    "A decision the whole team needs to find later",
+    "A private health matter about one colleague",
+    "A quick personal note to a single friend"
+   ],
+   "answer": 1,
+   "explanation": "Channels are the findable shared record."
+  },
+  {
+   "question": "What is good practice for guests?",
+   "options": [
+    "Share one guest account among several suppliers",
+    "Keep it for ever in case they are needed again",
+    "Give them ownership so they can manage themselves",
+    "Review access periodically and remove it when work ends"
+   ],
+   "answer": 3,
+   "explanation": "Access should match the current need and no more."
+  },
+  {
+   "question": "Before screen sharing you should:",
+   "options": [
+    "open your mailbox to prove you are online",
+    "increase the volume so everyone can hear you",
+    "close unrelated items or share only one window",
+    "turn off the lobby for all future meetings"
+   ],
+   "answer": 2,
+   "explanation": "This avoids accidental disclosure."
+  },
+  {
+   "question": "How do you keep answers with questions in a channel?",
+   "options": [
+    "Reply within the same thread",
+    "Send the answer by text message",
+    "Start a new post for each reply",
+    "Rename the channel to the topic"
+   ],
+   "answer": 0,
+   "explanation": "Threads keep the context together for later readers."
+  },
+  {
+   "question": "A meeting action needs:",
+   "options": [
+    "a new channel for it",
+    "a longer description",
+    "an owner and a date",
+    "the chair's signature"
+   ],
+   "answer": 2,
+   "explanation": "Ownership and timing make follow-through possible."
+  },
+  {
+   "question": "An external account asks for your sign-in code. You should:",
+   "options": [
+    "refuse and report it through your security route",
+    "send it quickly so they can fix the problem",
+    "send half of it and wait to see what happens",
+    "post it in the General channel for advice"
+   ],
+   "answer": 0,
+   "explanation": "Sign-in codes must never be shared with anyone."
+  }
+ ],
+ "resources": [
+  {
+   "slug": "team-setup-and-meeting-template",
+   "title": "Team setup and meeting template",
+   "md": "# Team setup\n- Purpose:\n- Owners (two or more):\n- Channels and what goes in each:\n- Restricted areas and type:\n- Guest review date:\n\n# Meeting\n- Purpose and agenda:\n- Recording or transcription agreed? Retention:\n- Actions:\n\n| Action | Owner | Due |\n|---|---|---|"
+  }
+ ],
+ "sources": [
+  {
+   "title": "Overview of teams and channels in Microsoft Teams",
+   "publisher": "Microsoft Learn",
+   "url": "https://learn.microsoft.com/microsoftteams/teams-channels-overview",
+   "version": "not stated",
+   "accessed": "2026-12-24"
+  },
+  {
+   "title": "Overview of Teams and SharePoint integration",
+   "publisher": "Microsoft Learn",
+   "url": "https://learn.microsoft.com/sharepoint/teams-connected-sites",
+   "version": "not stated",
+   "accessed": "2026-12-24"
+  },
+  {
+   "title": "Release notes for Microsoft Teams admin features",
+   "publisher": "Microsoft Learn",
+   "url": "https://learn.microsoft.com/officeupdates/teams-admin",
+   "version": "not stated",
+   "accessed": "2026-12-24"
+  }
+ ]
+}

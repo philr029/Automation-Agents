@@ -1,0 +1,52 @@
+{
+  "slug": "creating-a-business-risk-register",
+  "title": "Creating a business risk register that people actually use",
+  "description": "A risk register needs clear risk statements, owners, scores and dated actions. Includes a worked register, a scoring scale and a review routine.",
+  "category": "Risk and audit",
+  "published": "2026-12-24",
+  "reviewBy": "2027-12-24",
+  "readMinutes": 4,
+  "body": "A useful risk register is a short list of what could stop you meeting your objectives, with an owner, a score, current controls and a dated next action for each. Start with ten to fifteen real risks and review them regularly; a list of 200 that nobody reads protects nothing.\n\nThe register is a record of decisions. Its value comes from the conversation that fills it in and the actions that follow. The government's Orange Book, written for public bodies but readable by anyone, sets out sound principles: risk management should be led from the top, built into normal work, informed by good information and continually improved.\n\n## Begin with objectives, then ask what threatens them\n\nWrite your three or four most important aims for the next year. For each, ask what could prevent it. This keeps the register focused and helps you see risks beyond IT and health and safety: losing a key client, a single person holding essential knowledge, a supplier failing, cash flow, regulation.\n\n## Write risks so they can be acted on\n\nUse the pattern: because of a cause, an event may happen, leading to a consequence. \"Staff\" is a topic. \"Because only our office manager knows how to run payroll, her absence at month end could leave staff unpaid\" is a risk, and it suggests its own treatment.\n\n## Use a simple scale and define it\n\n| Score | Likelihood | Impact |\n|---|---|---|\n| 1 | Very unlikely in three years | Barely noticed |\n| 2 | Could happen in three years | Minor cost or disruption |\n| 3 | Could happen this year | Missed commitments or notable cost |\n| 4 | Likely this year | Serious loss of customers, money or service |\n| 5 | Expected or already happening | Threatens the organisation |\n\nMultiply the two. Agree what each band means: for example, 15 or more goes to the directors at once, 8 to 14 needs an action plan, 7 or below is monitored. Scores are judgements to help you compare, not precise measurements. Look separately at any risk with severe impact even if it seems unlikely.\n\n## A worked register\n\nTideway Joinery is a fictional manufacturer with 28 staff.\n\n| Risk | Owner | Controls now | Score | Action and date | Target |\n|---|---|---|---|---|---|\n| Ransomware stops production planning for a week | Operations director | Anti-malware, nightly backup never tested | 3 x 4 = 12 | Test a restore and enable MFA by 31 January | 8 |\n| Largest client, a third of sales, moves supplier | Managing director | Quarterly meetings | 3 x 5 = 15 | Pipeline plan for two new accounts by 31 March | 10 |\n| Only one person can programme the CNC machine | Workshop manager | None | 4 x 4 = 16 | Train a second operator by 30 April | 6 |\n| Personal data sent to the wrong recipient | Office manager | Guidance at induction | 3 x 3 = 9 | Turn off risky autocomplete, add breach log | 6 |\n\nThe target column shows what you expect the score to be once the action is done. If it does not change, question whether the action is worth doing.\n\n## Choose a response and own it\n\nYou can reduce a risk, avoid the activity, share it through insurance or contract, or accept it. Acceptance is legitimate when recorded, with who accepted it and when to look again. Insurance moves some of the cost but not the disruption or your legal duties. Each risk has one named person as owner, not a committee or a department.\n\n## Review on a rhythm\n\nLook at high risks monthly and the full register quarterly. Also review after an incident, a near miss, a major change or a new contract. In each review ask: has anything changed, are actions done, do controls really work, is anything missing? Close risks that no longer apply and keep the history.\n\n## Link it to your other registers\n\nData protection, health and safety and information security may need their own detailed assessments, such as data protection impact assessments for high-risk processing. Keep the detail there and show the significant items in the business register. If you are working towards [ISO 27001](/iso/iso-27001), the information security risk assessment must follow your defined method; see [preparing for ISO 27001](/blog/preparing-for-iso-27001).\n\n## Test whether your controls are real\n\nThe \"controls now\" column is where registers most often flatter the organisation. For each important control ask who operates it, how often and what shows that it happened. A backup is a control only if a restore has worked. A dual approval rule is a control only if the bank mandate or finance system enforces it, or records show both people acted. Where you cannot show a control operating, score the risk as though it were absent and add an action to check.\n\n## Watch for early warning signs\n\nFor your largest risks, choose one indicator that would move before the harm does: overdue invoices for cash flow, a client's falling order volume for dependency, unfilled vacancies for key skills, failed backup alerts for resilience. Note the level that triggers a discussion. This turns a quarterly document into something that helps between reviews, and gives directors a reason to open it.\n\n## Your next steps\n\n1. Book a 90-minute session with people from different parts of the business.\n2. Agree the objectives and scoring scale at the start.\n3. Capture risks as full sentences.\n4. Score them and pick the top five for action.\n5. Give each an owner and a date.\n6. Put the first review in the diary before you leave the room.\n\nYou can find templates in our [resources](/resources), record risks in our [software](/software) or start with a [readiness assessment](/assessments).",
+  "faqs": [
+    {
+      "q": "How many risks should a register contain?",
+      "a": "Enough to cover what genuinely matters. For many small organisations ten to twenty is manageable. More detailed operational or security assessments can sit underneath."
+    },
+    {
+      "q": "What is the difference between a risk and an issue?",
+      "a": "A risk might happen; an issue has happened or is happening now. Issues need a response and an owner immediately, though they may also change the score of related risks."
+    },
+    {
+      "q": "Who should see the register?",
+      "a": "Directors and risk owners as a minimum. Share relevant entries with staff who operate the controls, while restricting sensitive items such as security weaknesses or staffing matters."
+    }
+  ],
+  "relatedServices": [
+    "software",
+    "iso",
+    "cybersecurity"
+  ],
+  "sources": [
+    {
+      "title": "The Orange Book: Management of Risk, Principles and Concepts",
+      "publisher": "GOV.UK (HM Treasury)",
+      "url": "https://www.gov.uk/government/publications/orange-book/the-orange-book-management-of-risk-principles-and-concepts",
+      "version": "not stated",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "When do we need to do a DPIA?",
+      "publisher": "ICO",
+      "url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/accountability-and-governance/data-protection-impact-assessments-dpias/when-do-we-need-to-do-a-dpia/",
+      "version": "not stated",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "ISO/IEC 27001:2022 Information security management systems",
+      "publisher": "ISO",
+      "url": "https://www.iso.org/standard/27001",
+      "version": "Edition 3, October 2022",
+      "accessed": "2026-12-24"
+    }
+  ]
+}

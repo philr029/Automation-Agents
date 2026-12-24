@@ -1,0 +1,300 @@
+{
+ "slug": "claude-for-business",
+ "title": "Claude for Business",
+ "category": "Artificial Intelligence",
+ "level": "Foundation",
+ "flagship": false,
+ "summary": "Put Anthropic's Claude to work on documents, analysis and drafting, using projects, skills and connectors with clear rules on data, permissions and review.",
+ "audience": "Business users and team leads evaluating or already using Claude for knowledge work.",
+ "minutes": 60,
+ "priceGBP": 29.99,
+ "passMark": 70,
+ "refresherMonths": 24,
+ "reviewedOn": "2026-12-24",
+ "objectives": [
+  "Select a suitable Claude plan and feature for a business task",
+  "Structure long-document requests so that answers are traceable",
+  "Use projects, artifacts, skills and connectors with appropriate caution",
+  "Apply review and data protection rules to Claude output"
+ ],
+ "lessons": [
+  {
+   "slug": "plans-data-and-first-tasks",
+   "title": "Plans, data and first tasks",
+   "minutes": 20,
+   "blocks": [
+    {
+     "type": "text",
+     "md": "Claude is an AI assistant made by Anthropic, available on the web, desktop and mobile. At the time of review there are individual plans (Free and paid tiers) and organisational plans including **Team** and **Enterprise**, with central billing and administration. Prices and features change, so confirm them on Anthropic's pricing page.\n\nAnthropic says it does not use data from its commercial products to train models unless the customer opts into a specific programme. Consumer accounts have separate terms and settings. For work, use the account your organisation controls.\n\nClaude is well suited to reading long material, comparing documents, drafting and explaining. Start with a task you can check.\n\nWorked example: give Claude two versions of a staff handbook section and ask, \"List every change in meaning, quoting old and new wording side by side. Ignore formatting.\" Then scan the originals for the clauses it lists and a sample of those it did not. A comparison that misses a changed notice period is worse than none, so test coverage as well as accuracy."
+    },
+    {
+     "type": "demo",
+     "title": "A traceable document question",
+     "steps": [
+      {
+       "title": "Attach the document",
+       "detail": "Add a non-sensitive policy or contract that you are allowed to share."
+      },
+      {
+       "title": "Ask for quotations first",
+       "detail": "Request the relevant passages, copied exactly, before any interpretation."
+      },
+      {
+       "title": "Ask for the answer",
+       "detail": "Tell Claude to answer using only those passages and to say when they are silent."
+      },
+      {
+       "title": "Verify",
+       "detail": "Search the original for two quotations to confirm that they are exact."
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "quiz": {
+      "question": "Why ask Claude for quotations before its conclusion on a contract?",
+      "options": [
+       "It makes the answer legally binding on both of the parties to the contract",
+       "It guarantees that no relevant clause anywhere could have been overlooked",
+       "It anchors the answer in the text and gives you something quick to verify",
+       "It stops the service from storing any copy of the document you attached"
+      ],
+      "answer": 2,
+      "explanation": "Quotations improve focus and checking, but do not guarantee completeness or legal effect."
+     }
+    }
+   ]
+  },
+  {
+   "slug": "projects-artifacts-and-skills",
+   "title": "Projects, artifacts and skills",
+   "minutes": 20,
+   "blocks": [
+    {
+     "type": "text",
+     "md": "Several features organise repeated work. Availability depends on your plan and administrator settings.\n\n- **Projects** hold reference documents and custom instructions for a piece of work. Team plans can share them with colleagues.\n- **Artifacts** present substantial outputs, such as documents or small interactive tools, separately from the chat so they can be revised.\n- **Skills** are packaged instructions, and sometimes scripts, that Claude can load for a particular kind of task. Because a skill can include code, only use skills from sources your organisation trusts, and read them first.\n- **Connectors** let Claude reach services such as file stores or email, using your own access. Each third-party connector has its own data practices.\n\nWorked example: a charity creates a project for grant applications containing its approved mission statement, audited figures and a tone guide. Instructions say: \"Use only figures from the finance file. Where a funder asks for something not in the files, list it under Missing information.\" Staff reuse the project, and one named owner updates the figures after each audit. Without an owner, old numbers would quietly reappear in new bids."
+    },
+    {
+     "type": "scenario",
+     "title": "Connector request",
+     "setup": "A team member wants to connect Claude to the whole company drive so that it can answer any question without uploading files.",
+     "choices": [
+      {
+       "text": "Connect everything using a director's account so that nothing is ever missing from answers",
+       "outcome": "This gives far wider access than the user needs and bypasses normal permissions.",
+       "best": false
+      },
+      {
+       "text": "Check approval, connect only what the role needs and confirm whose permissions apply",
+       "outcome": "Least privilege limits exposure and lets the organisation see what is connected and why.",
+       "best": true
+      },
+      {
+       "text": "Copy the whole drive into a personal account and connect Claude to that copy instead",
+       "outcome": "This moves organisational data outside its controls.",
+       "best": false
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "title": "Review shared projects",
+     "md": "When someone leaves or changes role, check project access and remove files that are no longer needed."
+    }
+   ]
+  },
+  {
+   "slug": "reviewing-output-and-working-responsibly",
+   "title": "Reviewing output and working responsibly",
+   "minutes": 20,
+   "blocks": [
+    {
+     "type": "text",
+     "md": "Claude can be mistaken. It may state an outdated rule, misread a table or produce a citation that does not exist. It may also be too agreeable if your question assumes an answer.\n\nTwo habits help. Ask neutral questions: \"What are the arguments for and against renewing?\" rather than \"Confirm that we should renew.\" Then ask it to critique: \"What would a sceptical auditor challenge in this draft, and which claims lack evidence?\" Treat the critique as ideas to check, not as an independent review.\n\nWorked example: you ask Claude to total overtime from a pasted table. Ask it to show the rows it used and the method. Where the platform offers code execution for analysis, the calculation is easier to inspect, but still check the input rows and one total in your spreadsheet.\n\nPersonal data remains subject to UK GDPR. Recruitment, disciplinary or credit decisions must not be left to Claude. Record who reviewed significant outputs."
+    },
+    {
+     "type": "callout",
+     "title": "A polite answer is not agreement",
+     "md": "If you push back, a model may change its answer to suit you. Decide using evidence, not on which answer arrived last."
+    },
+    {
+     "type": "check",
+     "quiz": {
+      "question": "Which question is least likely to steer Claude towards the answer you want?",
+      "options": [
+       "You agree that renewing this supplier is the obvious choice, don't you?",
+       "Explain why renewing this supplier is clearly the best thing to do.",
+       "Confirm my view that no other supplier could possibly meet our needs.",
+       "What are the strongest reasons for and against renewing this supplier?"
+      ],
+      "answer": 3,
+      "explanation": "Neutral framing invites a balanced analysis. Leading framing invites agreement."
+     }
+    }
+   ]
+  }
+ ],
+ "assessment": [
+  {
+   "question": "What should you use for work material in Claude?",
+   "options": [
+    "A free account registered with a made-up name for extra privacy",
+    "A shared login that several departments pass around by email",
+    "Whichever personal account happens to be signed in on your phone",
+    "The account or workspace your organisation has approved and controls"
+   ],
+   "answer": 3,
+   "explanation": "Organisation-controlled accounts apply the right terms, access and offboarding."
+  },
+  {
+   "question": "What is a project useful for?",
+   "options": [
+    "Keeping instructions and reference files together for ongoing work",
+    "Blocking every colleague from seeing the outputs of one another",
+    "Certifying that all stored documents are accurate and up to date",
+    "Making decisions on behalf of the team without any human input"
+   ],
+   "answer": 0,
+   "explanation": "Projects supply consistent context. Someone must still keep the files current."
+  },
+  {
+   "question": "Why read a third-party skill before using it?",
+   "options": [
+    "Reading it once makes all later versions of the skill automatically safe",
+    "Skills are printed documents and have no effect on the behaviour of the tool",
+    "It can contain instructions and code that change what Claude does with your data",
+    "Claude refuses to load any skill until a person has typed it out by hand"
+   ],
+   "answer": 2,
+   "explanation": "Skills can direct actions and run code, so their source and content matter."
+  },
+  {
+   "question": "What does least privilege mean for connectors?",
+   "options": [
+    "Giving every user administrator rights so that nothing is ever blocked",
+    "Granting only the access the task and the person's role actually require",
+    "Allowing access only during the first day after a connector is installed",
+    "Connecting the fewest possible users but with access to all company data"
+   ],
+   "answer": 1,
+   "explanation": "Limiting scope reduces the impact of mistakes, misuse or injected instructions."
+  },
+  {
+   "question": "How can you make a long-document answer easier to verify?",
+   "options": [
+    "Ask Claude to state that it read every page very carefully",
+    "Ask for the answer in one word so there is less room for error",
+    "Ask for exact quotations and locations before the interpretation",
+    "Ask for a more persuasive tone and fewer qualifications overall"
+   ],
+   "answer": 2,
+   "explanation": "Quotations and locations allow quick comparison with the source."
+  },
+  {
+   "question": "Which task should not be delegated to Claude as the decision maker?",
+   "options": [
+    "Suggesting clearer wording for an internal newsletter article",
+    "Deciding which job applicants are rejected from a recruitment round",
+    "Listing questions you might ask at a supplier review meeting",
+    "Proposing headings for a report that you will write and edit"
+   ],
+   "answer": 1,
+   "explanation": "Significant decisions about people carry legal safeguards and need accountable humans."
+  },
+  {
+   "question": "A critique written by the same assistant is best treated as:",
+   "options": [
+    "proof that the draft now meets every professional standard",
+    "evidence that no further factual checking is necessary",
+    "a replacement for sign-off by the responsible colleague",
+    "useful prompts for your own checking, not an independent review"
+   ],
+   "answer": 3,
+   "explanation": "The same system can share the same blind spots."
+  },
+  {
+   "question": "What is true of Anthropic's commercial data statement?",
+   "options": [
+    "Commercial data is not used for training unless you opt in; confirm current terms",
+    "Commercial customers are not allowed to see or change any settings",
+    "Every plan, including free consumer use, has exactly the same terms",
+    "The statement removes the customer's duties under UK data law"
+   ],
+   "answer": 0,
+   "explanation": "Terms differ between consumer and commercial products, and the customer keeps legal duties."
+  },
+  {
+   "question": "Why should a project have a named owner?",
+   "options": [
+    "So that reference material is updated and obsolete facts are removed",
+    "So that only that person is ever allowed to read the final answers",
+    "So that Claude can bill its usage to that person's own bank card",
+    "So that errors can never occur while that person is in the office"
+   ],
+   "answer": 0,
+   "explanation": "Stored context goes stale without ownership."
+  },
+  {
+   "question": "A summed total matters. What is a sensible check?",
+   "options": [
+    "Ask for the total three times and take the answer that repeats",
+    "Recalculate from the source data and confirm which rows were included",
+    "Trust it if the response includes a neatly formatted table",
+    "Round the figure so that any small mistake is hidden from view"
+   ],
+   "answer": 1,
+   "explanation": "Verification needs the underlying data. Repetition and formatting are not evidence."
+  }
+ ],
+ "resources": [
+  {
+   "slug": "claude-project-setup-sheet",
+   "title": "Claude project setup sheet",
+   "md": "# Project setup\n- Purpose:\n- Owner and deputy:\n- Who may access:\n- Reference files (with review dates):\n- Data classification allowed:\n\n## Project instructions template\nUse only facts in the project files. Quote sources for figures. List anything missing under \"Missing information\". Write in UK English for [audience].\n\n## Connector check\n- [ ] Approved by the organisation\n- [ ] Minimum scope\n- [ ] Removal date or review date set"
+  }
+ ],
+ "sources": [
+  {
+   "title": "Claude plans and pricing",
+   "publisher": "Anthropic",
+   "url": "https://claude.com/pricing",
+   "version": "not stated",
+   "accessed": "2026-12-24"
+  },
+  {
+   "title": "Claude Team plan",
+   "publisher": "Anthropic",
+   "url": "https://support.claude.com/en/articles/9267385-claude-team-plan",
+   "version": "not stated",
+   "accessed": "2026-12-24"
+  },
+  {
+   "title": "Use skills in Claude",
+   "publisher": "Anthropic",
+   "url": "https://support.claude.com/en/articles/12512180-use-skills-in-claude",
+   "version": "not stated",
+   "accessed": "2026-12-24"
+  },
+  {
+   "title": "What are artifacts and how do I use them?",
+   "publisher": "Anthropic",
+   "url": "https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them",
+   "version": "not stated",
+   "accessed": "2026-12-24"
+  },
+  {
+   "title": "Connectors policies",
+   "publisher": "Anthropic",
+   "url": "https://claude.com/docs/connectors/policies",
+   "version": "not stated",
+   "accessed": "2026-12-24"
+  },
+  {
+   "title": "Guidance on AI and data protection",
+   "publisher": "Information Commissioner's Office",
+   "url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/guidance-on-ai-and-data-protection/",
+   "version": "not stated",
+   "accessed": "2026-12-24"
+  }
+ ]
+}

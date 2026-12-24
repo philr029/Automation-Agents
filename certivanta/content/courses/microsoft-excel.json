@@ -1,0 +1,279 @@
+{
+ "slug": "microsoft-excel",
+ "title": "Microsoft Excel",
+ "category": "Productivity",
+ "level": "Intermediate",
+ "flagship": false,
+ "summary": "Build reliable workbooks: structured tables, sound lookups, Power Query cleaning, PivotTables and checks that catch errors before anyone acts on the numbers.",
+ "audience": "Excel users who know basic formulas and want workbooks that others can trust and maintain.",
+ "minutes": 75,
+ "priceGBP": 29.99,
+ "passMark": 70,
+ "refresherMonths": 24,
+ "reviewedOn": "2026-12-24",
+ "objectives": [
+  "Structure data as tables with one row per record",
+  "Use XLOOKUP, SUMIFS and absolute references correctly",
+  "Clean repeatable imports with Power Query",
+  "Summarise with PivotTables and add checks and controls"
+ ],
+ "lessons": [
+  {
+   "slug": "tables-and-formulas-that-survive-change",
+   "title": "Tables and formulas that survive change",
+   "minutes": 25,
+   "blocks": [
+    {
+     "type": "text",
+     "md": "Most spreadsheet problems start with layout. Keep **data** as one header row, one record per row and one kind of value per column. No blank rows, merged cells or totals inside the data. Put assumptions such as rates in labelled input cells, not inside formulas.\n\nPress **Ctrl+T** to turn a range into a **table**. It expands as you add rows, and you can refer to columns by name, such as `=SUM(Sales[Net])`.\n\n**XLOOKUP** finds a value in one column and returns from another: `=XLOOKUP(A2, Products[Code], Products[Price], \"Not found\")`. It matches exactly by default and can look left or right. It is not available in some older Excel versions, so check what your recipients use.\n\n**SUMIFS** totals with conditions: `=SUMIFS(Sales[Net], Sales[Region], \"North\", Sales[Month], \"March\")`.\n\nWorked example: VAT rate in cell B1, net amount in A4. `=A4*$B$1` keeps pointing at B1 when copied down because of the **$** signs. Without them row 5 would multiply by B2, often empty, and silently return zero."
+    },
+    {
+     "type": "demo",
+     "title": "Turn a list into a reliable table",
+     "steps": [
+      {
+       "title": "Tidy the range",
+       "detail": "Remove blank rows, merged cells and subtotals, and give every column a heading."
+      },
+      {
+       "title": "Create the table",
+       "detail": "Select a cell in the data, press Ctrl+T and confirm the headers."
+      },
+      {
+       "title": "Name it",
+       "detail": "On the table design options, give it a meaningful name such as Sales."
+      },
+      {
+       "title": "Add a calculated column",
+       "detail": "Enter a formula using column names and check that it fills every row."
+      }
+     ]
+    },
+    {
+     "type": "scenario",
+     "title": "The hard-coded rate",
+     "setup": "A pricing sheet has 0.2 typed into dozens of formulas, and the rate used in one product line needs to change.",
+     "choices": [
+      {
+       "text": "Edit only the formulas you can see on the first screen and save the workbook",
+       "outcome": "Hidden or lower rows will still use the old rate.",
+       "best": false
+      },
+      {
+       "text": "Use Find and Replace to change every 0.2 in the whole workbook to the new figure",
+       "outcome": "This may change unrelated numbers and leaves the same weakness for next time.",
+       "best": false
+      },
+      {
+       "text": "Put each rate in a labelled input cell or table and have formulas refer to it",
+       "outcome": "Changes happen in one place, can be seen and are less likely to be missed.",
+       "best": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "cleaning-and-summarising",
+   "title": "Cleaning and summarising",
+   "minutes": 25,
+   "blocks": [
+    {
+     "type": "text",
+     "md": "**Power Query** records cleaning steps and replays them on new data. Use it when you import the same export each week. Typical steps: set data types, trim spaces, split a column, remove duplicates and append files from a folder. Find it on the **Data** tab. Available data sources differ between Excel versions and platforms.\n\nSet types deliberately. A UK date such as 03/04/2026 means 3 April, but can be read as 4 March under US settings. Specify the locale when converting. Treat account codes with leading zeros as text.\n\nA **PivotTable** then summarises without formulas. Put categories in Rows, periods in Columns and amounts in Values. Check that Values says **Sum** and not **Count**; a count often means the column contains text.\n\nWorked example: a weekly sales export has trailing spaces so that \"North\" and \"North \" appear as two regions. A Trim step in Power Query fixes it every week. Press **Refresh** and the PivotTable updates from the cleaned table. Compare the row count and grand total with the source after each refresh."
+    },
+    {
+     "type": "check",
+     "quiz": {
+      "question": "A PivotTable shows Count of Amount when you expected a total. What is the likely cause?",
+      "options": [
+       "PivotTables are unable to add values that are larger than one thousand",
+       "The workbook has been saved in a format that only permits counting rows",
+       "Sum is only offered after the file has been shared with another person",
+       "The source column contains text or blanks in places instead of numbers only"
+      ],
+      "answer": 3,
+      "explanation": "Mixed or text values lead Excel to count. Fix the data type at source."
+     }
+    },
+    {
+     "type": "callout",
+     "title": "Refresh is not automatic",
+     "md": "A PivotTable does not necessarily update when data changes. Refresh it and note the refresh date on the report."
+    }
+   ]
+  },
+  {
+   "slug": "checking-and-sharing",
+   "title": "Checking and sharing",
+   "minutes": 25,
+   "blocks": [
+    {
+     "type": "text",
+     "md": "Assume there is an error and look for it. Add **reconciliation checks**: the total of the summary should equal the total of the data. For example `=IF(ROUND(SUM(Sales[Net])-B20,2)=0,\"OK\",\"CHECK\")`.\n\nUse **Data validation** for inputs, such as a list of regions or a date range. Use **IFERROR** sparingly: `=IFERROR(x,0)` can hide a broken reference and turn a fault into a believable zero. Prefer a visible message such as \"Not found\".\n\n**Trace Precedents** and **Evaluate Formula** help you follow a calculation. Protect formula cells to prevent accidents, but remember that sheet protection is not strong security.\n\nBefore sharing, check for hidden sheets, hidden columns, comments and PivotTable caches that may still contain personal data. Sharing a summary does not guarantee the details are gone. Send only what the recipient needs, and use a controlled location with permissions instead of email copies.\n\nIf you use Copilot features in Excel, test on a copy and verify the results."
+    },
+    {
+     "type": "check",
+     "quiz": {
+      "question": "Why is wrapping every formula in IFERROR with zero risky?",
+      "options": [
+       "IFERROR slows Excel so much that large workbooks can no longer open",
+       "It prevents the workbook from being saved to any shared location",
+       "Real faults become believable zeros that nobody notices in the totals",
+       "It converts every number in the column into text without any warning"
+      ],
+      "answer": 2,
+      "explanation": "Errors are information; suppressing them hides broken logic."
+     }
+    },
+    {
+     "type": "callout",
+     "title": "Document the workbook",
+     "md": "Add a short notes sheet: purpose, owner, data source, refresh steps and checks."
+    }
+   ]
+  }
+ ],
+ "assessment": [
+  {
+   "question": "Which layout is best for data you want to analyse?",
+   "options": [
+    "Months across the top with merged headings and totals between them",
+    "Colour coding rows to show their category instead of a column",
+    "A separate sheet for each customer with its own column arrangement",
+    "One header row, one record per row and no blank rows or subtotals"
+   ],
+   "answer": 3,
+   "explanation": "Tidy tabular data works with tables, PivotTables and Power Query."
+  },
+  {
+   "question": "What do the $ signs in $B$1 do?",
+   "options": [
+    "Turn the number in the cell into text for use in a heading",
+    "Keep the reference fixed on that cell when the formula is copied",
+    "Format the result as a currency amount in pounds or dollars",
+    "Lock the cell so that no other person can ever edit its value"
+   ],
+   "answer": 1,
+   "explanation": "Absolute references do not shift."
+  },
+  {
+   "question": "What does the fourth argument in XLOOKUP(A2, T[Code], T[Price], \"Not found\") provide?",
+   "options": [
+    "The value returned when no match is found",
+    "The column from which the price is returned",
+    "The number of rows that should be searched",
+    "A request to sort the table before looking"
+   ],
+   "answer": 0,
+   "explanation": "It replaces the error with a clear message."
+  },
+  {
+   "question": "When is Power Query most useful?",
+   "options": [
+    "Changing the colour of a chart once a year",
+    "Typing a single total into one cell by hand",
+    "Repeating the same cleaning steps on new imports",
+    "Writing a letter to a customer about prices"
+   ],
+   "answer": 2,
+   "explanation": "It records and replays transformations."
+  },
+  {
+   "question": "How should an account code such as 00457 be typed in an import?",
+   "options": [
+    "As a number, then formatted to hide the problem",
+    "As a currency value rounded to no decimal places",
+    "As text, so that the leading zeros are preserved",
+    "As a date, because it contains several digits"
+   ],
+   "answer": 2,
+   "explanation": "Codes are identifiers, not quantities."
+  },
+  {
+   "question": "What should you check after refreshing a report?",
+   "options": [
+    "Row counts and totals against the source data",
+    "That the file name includes the current year",
+    "That the cursor is placed in the top left cell",
+    "Only that the chart colours remain unchanged"
+   ],
+   "answer": 0,
+   "explanation": "Reconciliation catches missed or duplicated rows."
+  },
+  {
+   "question": "Which is true of sheet protection?",
+   "options": [
+    "It stops the file from being copied to another computer",
+    "It removes personal data from hidden rows and columns",
+    "It encrypts the workbook so that no one can ever read it",
+    "It helps prevent accidental edits but is not strong security"
+   ],
+   "answer": 3,
+   "explanation": "Use access controls for confidentiality."
+  },
+  {
+   "question": "Why might sharing a PivotTable file expose personal data?",
+   "options": [
+    "The summary figures are always personal data alone",
+    "Cached source records can remain inside the workbook",
+    "Excel emails the source file to each new recipient",
+    "PivotTables publish their rows to a public website"
+   ],
+   "answer": 1,
+   "explanation": "Details can be recoverable from the cache."
+  },
+  {
+   "question": "Which date issue affects UK imports?",
+   "options": [
+    "Day and month may be swapped if US settings are used",
+    "Dates are always read as text in every version",
+    "Years before 2000 cannot be stored in any workbook",
+    "Weekends are removed automatically on import"
+   ],
+   "answer": 0,
+   "explanation": "Specify locale when converting."
+  },
+  {
+   "question": "A check formula reports CHECK. What should you do?",
+   "options": [
+    "Delete the check cell so the report looks clean",
+    "Investigate the difference before the figures are used",
+    "Type the expected number over the summary value",
+    "Round both totals to thousands until they agree"
+   ],
+   "answer": 1,
+   "explanation": "A mismatch signals missing, duplicated or wrong data."
+  }
+ ],
+ "resources": [
+  {
+   "slug": "workbook-quality-checklist",
+   "title": "Workbook quality checklist",
+   "md": "# Before you share a workbook\n- [ ] Data in named tables, one record per row\n- [ ] Inputs and assumptions labelled, not buried in formulas\n- [ ] Lookups show a clear message when not found\n- [ ] Data types and date locale checked\n- [ ] Reconciliation check shows OK\n- [ ] PivotTables refreshed, date noted\n- [ ] Hidden sheets, comments and cached data reviewed\n- [ ] Shared through a controlled location"
+  }
+ ],
+ "sources": [
+  {
+   "title": "XLOOKUP function",
+   "publisher": "Microsoft Support",
+   "url": "https://support.microsoft.com/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929",
+   "version": "not stated",
+   "accessed": "2026-12-24"
+  },
+  {
+   "title": "Use calculated columns in an Excel table",
+   "publisher": "Microsoft Support",
+   "url": "https://support.microsoft.com/office/use-calculated-columns-in-an-excel-table-873fbac6-7110-4300-8f6f-aafa2ea11ce8",
+   "version": "not stated",
+   "accessed": "2026-12-24"
+  },
+  {
+   "title": "Power Query data sources in Excel versions",
+   "publisher": "Microsoft Support",
+   "url": "https://support.microsoft.com/office/power-query-data-sources-in-excel-versions-e9332067-8e49-46fc-97ff-f2e1bfa0cb16",
+   "version": "not stated",
+   "accessed": "2026-12-24"
+  }
+ ]
+}

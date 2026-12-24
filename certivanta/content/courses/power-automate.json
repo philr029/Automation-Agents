@@ -1,0 +1,306 @@
+{
+ "slug": "power-automate",
+ "title": "Power Automate",
+ "category": "Productivity",
+ "level": "Intermediate",
+ "flagship": false,
+ "summary": "Build cloud flows that run reliably: triggers, connectors, conditions and approvals, error handling, ownership, data policies and licensing basics.",
+ "audience": "Business users and citizen developers automating everyday Microsoft 365 processes.",
+ "minutes": 60,
+ "priceGBP": 34.99,
+ "passMark": 70,
+ "refresherMonths": 24,
+ "reviewedOn": "2026-12-24",
+ "objectives": [
+  "Choose the right flow type, trigger and connector",
+  "Build conditions and approvals that handle exceptions",
+  "Add error handling and protect against loops and duplicates",
+  "Understand ownership, data policies and licence considerations"
+ ],
+ "lessons": [
+  {
+   "slug": "flows-triggers-and-connectors",
+   "title": "Flows, triggers and connectors",
+   "minutes": 20,
+   "blocks": [
+    {
+     "type": "text",
+     "md": "Power Automate offers **cloud flows**, which connect online services, and **desktop flows**, which automate applications on a computer. Cloud flows start from an **automated** trigger (something happens), an **instant** trigger (a person presses a button) or a **scheduled** one.\n\n**Connectors** are the links to services. Microsoft classes them as **standard** or **premium**, and premium ones need suitable licensing. Free and Microsoft 365 use is generally limited to standard connectors. Power Automate Premium adds premium connectors and desktop automation features, and Process licences cover particular flows. Licensing changes, so check Microsoft Learn before designing around it.\n\nWorked example: \"When a new response is submitted in Microsoft Forms, add an item to a Microsoft List and send the requester an acknowledgement.\" That is an automated cloud flow using standard connectors.\n\nName actions clearly: \"Get manager of requester\" helps far more than the default label when something fails at 6am. Use **trigger conditions** or filters so that a flow only runs when needed, which saves actions against your limits."
+    },
+    {
+     "type": "demo",
+     "title": "Build a request flow",
+     "steps": [
+      {
+       "title": "Choose the trigger",
+       "detail": "Start when a new form response is submitted."
+      },
+      {
+       "title": "Get details",
+       "detail": "Add the action that retrieves the response fields."
+      },
+      {
+       "title": "Record it",
+       "detail": "Create an item in a list with status set to New."
+      },
+      {
+       "title": "Acknowledge",
+       "detail": "Send the requester a message containing the item reference."
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "quiz": {
+      "question": "Which trigger suits a report that must be sent every Monday morning?",
+      "options": [
+       "A trigger that fires whenever any email is received",
+       "A scheduled trigger set to run weekly at the chosen time",
+       "An instant button that somebody must remember to press",
+       "A desktop recording replayed by hand once each week"
+      ],
+      "answer": 1,
+      "explanation": "Time-based work fits a scheduled trigger."
+     }
+    }
+   ]
+  },
+  {
+   "slug": "conditions-approvals-and-loops",
+   "title": "Conditions, approvals and loops",
+   "minutes": 20,
+   "blocks": [
+    {
+     "type": "text",
+     "md": "A **Condition** splits the path; **Switch** handles several named values. Think about blanks and unexpected values, and give them a path.\n\n**Approvals** send a request to named people and wait. Choose whether one response is enough or all must approve. Cloud flows cannot wait for ever, as a run has a maximum duration (30 days at the time of review), so plan reminders and timeouts.\n\nBeware **infinite loops**. A flow triggered \"when an item is modified\" that then modifies the item will trigger itself. Add a trigger condition, or update a status field and only run when the status is something else.\n\n**Apply to each** repeats actions for every item in a list. Filter the data first so you are not looping over thousands of rows.\n\nWorked example: purchases under 100 pounds are recorded automatically. From 100 to 2,000 pounds the line manager approves. Above that, finance also approves. A blank amount goes to a person with the message \"amount missing\", and is never treated as zero."
+    },
+    {
+     "type": "scenario",
+     "title": "The self-triggering flow",
+     "setup": "After adding a step that writes 'Processed' to the same list item, your flow runs hundreds of times.",
+     "choices": [
+      {
+       "text": "Turn the flow off, add a trigger condition that excludes processed items and test on one record",
+       "outcome": "This stops the damage first, then fixes the cause and verifies it safely.",
+       "best": true
+      },
+      {
+       "text": "Add a delay of one hour before the update so that the loop runs more slowly",
+       "outcome": "A slower loop is still a loop.",
+       "best": false
+      },
+      {
+       "text": "Leave it running, because it will stop once the list item has been processed enough times",
+       "outcome": "Each write can trigger another run, consuming limits and possibly sending repeated messages.",
+       "best": false
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "title": "Test with yourself",
+     "md": "Point notifications at your own address while testing, so colleagues are not flooded."
+    }
+   ]
+  },
+  {
+   "slug": "reliability-and-governance",
+   "title": "Reliability and governance",
+   "minutes": 20,
+   "blocks": [
+    {
+     "type": "text",
+     "md": "Group the main actions in a **scope** and add a second scope configured to **run after** failure or timeout. In it, send the owner the flow name, a run link and the item reference. Set retry policies for temporary faults.\n\nA flow uses **connections** that act as a particular person. If that person leaves or changes password policy, it can stop. Share ownership, document the connections and for important processes consider a service principal or licensed service arrangement that your IT team approves. Do not share passwords.\n\nAdministrators can set **data policies** that control which connectors may be used together, so a blocked connector is usually deliberate. Ask rather than work round it.\n\nFlows have action limits based on licence. Microsoft has announced changes to how per-user limits are applied, with a phased rollout from April 2027, so busy flows should be reviewed.\n\nKeep secrets out of plain action inputs, use secure inputs and outputs for sensitive values, and review run history."
+    },
+    {
+     "type": "check",
+     "quiz": {
+      "question": "Where should the failure notification sit?",
+      "options": [
+       "Inside each success message so that it is sent every time",
+       "In a separate flow that nobody has been given access to",
+       "At the very start, before the flow has attempted anything",
+       "In a branch set to run after the main actions fail or time out"
+      ],
+      "answer": 3,
+      "explanation": "Run after settings route failures to a handler."
+     }
+    },
+    {
+     "type": "demo",
+     "title": "Add error handling",
+     "steps": [
+      {
+       "title": "Create a Try scope",
+       "detail": "Move the main actions into one scope."
+      },
+      {
+       "title": "Create a Catch scope",
+       "detail": "Set it to run after Try has failed or timed out."
+      },
+      {
+       "title": "Notify",
+       "detail": "Send the owner a message with the run link and item reference."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "assessment": [
+  {
+   "question": "Which flow type starts when something happens in a service?",
+   "options": [
+    "A scheduled cloud flow",
+    "An instant cloud flow",
+    "An automated cloud flow",
+    "A recorded desktop flow"
+   ],
+   "answer": 2,
+   "explanation": "Automated triggers respond to events."
+  },
+  {
+   "question": "What is a premium connector?",
+   "options": [
+    "One that requires qualifying premium licensing",
+    "One that works only during business hours",
+    "One that only administrators are able to view",
+    "One that runs faster than all of the others"
+   ],
+   "answer": 0,
+   "explanation": "Premium connectors depend on the licence that applies."
+  },
+  {
+   "question": "What causes an infinite loop most often?",
+   "options": [
+    "The flow sends one message to one person",
+    "The flow reads from a list without changes",
+    "The flow runs on a schedule every Monday",
+    "The flow updates the item that triggers it"
+   ],
+   "answer": 3,
+   "explanation": "The flow's own write fires the trigger again and again."
+  },
+  {
+   "question": "What do data policies in Power Platform do?",
+   "options": [
+    "Grant premium licences to all of the makers",
+    "Control which connectors can be used together",
+    "Encrypt every email that a flow ever sends",
+    "Delete flows that have not run for a week"
+   ],
+   "answer": 1,
+   "explanation": "They limit how data can move between services."
+  },
+  {
+   "question": "A flow owner leaves the organisation. What is the risk?",
+   "options": [
+    "All of the list items are automatically deleted",
+    "The flow becomes public for anyone on the internet",
+    "The flow speeds up because fewer checks are made",
+    "Connections may stop working and nobody maintains it"
+   ],
+   "answer": 3,
+   "explanation": "Share ownership and document connections so work survives leavers."
+  },
+  {
+   "question": "How should a blank amount be handled in an approval flow?",
+   "options": [
+    "Send it to a person to resolve",
+    "Assume the largest value",
+    "Treat it as zero and approve",
+    "Delete the request silently"
+   ],
+   "answer": 0,
+   "explanation": "Unexpected data needs a safe path."
+  },
+  {
+   "question": "Why name actions descriptively?",
+   "options": [
+    "It removes the need to test before going live",
+    "Connectors become standard rather than premium",
+    "Failures are easier to locate and understand",
+    "The flow then consumes no actions when run"
+   ],
+   "answer": 2,
+   "explanation": "Readable flows are much quicker to support and fix."
+  },
+  {
+   "question": "What is a sensible way to handle temporary service errors?",
+   "options": [
+    "Ignore them since they will never recur",
+    "Configure a retry policy and a failure path",
+    "Ask users to resubmit every single request",
+    "Turn off all of the flow's notifications"
+   ],
+   "answer": 1,
+   "explanation": "Retries handle transient faults; a catch handles the rest."
+  },
+  {
+   "question": "Why set a timeout on approvals?",
+   "options": [
+    "It guarantees that everyone will respond quickly",
+    "Runs cannot wait indefinitely, so plan what happens",
+    "It makes the approval legally binding in the UK",
+    "Approvers are unable to read messages after noon"
+   ],
+   "answer": 1,
+   "explanation": "Handle non-response explicitly."
+  },
+  {
+   "question": "Where should a password used by a flow never appear?",
+   "options": [
+    "In a secure vault with controlled access",
+    "In the organisation's password manager",
+    "In plain text within action inputs or messages",
+    "In a managed connection approved by IT"
+   ],
+   "answer": 2,
+   "explanation": "Run history can expose plain inputs."
+  }
+ ],
+ "resources": [
+  {
+   "slug": "flow-design-and-handover-sheet",
+   "title": "Flow design and handover sheet",
+   "md": "# Flow record\n- Name and purpose:\n- Trigger and expected volume:\n- Connectors (standard or premium):\n- Owners and connections:\n- Approval rules and timeouts:\n- Failure handler and who is told:\n- Test cases run:\n- Review date:"
+  }
+ ],
+ "sources": [
+  {
+   "title": "Types of Power Automate licenses",
+   "publisher": "Microsoft Learn",
+   "url": "https://learn.microsoft.com/power-platform/admin/power-automate-licensing/types",
+   "version": "not stated",
+   "accessed": "2026-12-24"
+  },
+  {
+   "title": "Power Automate licensing FAQ",
+   "publisher": "Microsoft Learn",
+   "url": "https://learn.microsoft.com/power-platform/admin/power-automate-licensing/faqs",
+   "version": "not stated",
+   "accessed": "2026-12-24"
+  },
+  {
+   "title": "Use robust error handling",
+   "publisher": "Microsoft Learn",
+   "url": "https://learn.microsoft.com/power-automate/guidance/coding-guidelines/error-handling",
+   "version": "not stated",
+   "accessed": "2026-12-24"
+  },
+  {
+   "title": "Get started with approvals",
+   "publisher": "Microsoft Learn",
+   "url": "https://learn.microsoft.com/power-automate/get-started-approvals",
+   "version": "not stated",
+   "accessed": "2026-12-24"
+  },
+  {
+   "title": "Data loss prevention policies",
+   "publisher": "Microsoft Learn",
+   "url": "https://learn.microsoft.com/power-platform/admin/wp-data-loss-prevention",
+   "version": "not stated",
+   "accessed": "2026-12-24"
+  }
+ ]
+}

@@ -1,0 +1,285 @@
+{
+ "slug": "digital-productivity",
+ "title": "Digital Productivity",
+ "category": "Productivity",
+ "level": "Foundation",
+ "flagship": false,
+ "summary": "Practical habits for calmer work: task and inbox systems, shared files people can find, focused time, sensible meetings and secure everyday tools.",
+ "audience": "Anyone who feels buried by email, messages, files and meetings.",
+ "minutes": 45,
+ "priceGBP": 19.99,
+ "passMark": 70,
+ "refresherMonths": 24,
+ "reviewedOn": "2026-12-24",
+ "objectives": [
+  "Run one trusted task list and weekly review",
+  "Process email and messages deliberately",
+  "Name, store and share files so others can find them",
+  "Protect focus and keep accounts secure"
+ ],
+ "lessons": [
+  {
+   "slug": "tasks-inbox-and-messages",
+   "title": "Tasks, inbox and messages",
+   "minutes": 15,
+   "blocks": [
+    {
+     "type": "text",
+     "md": "Your inbox is where work arrives, not a plan. Keep **one trusted task list**, whether paper, Outlook tasks, Microsoft To Do, Planner or another approved tool.\n\nProcess messages in batches. For each one choose: **delete or archive**, **reply now** if it takes about two minutes, **add a task** with a next action, **delegate** with a date, or **schedule** time. Then move it out of the inbox.\n\nWrite tasks as actions. \"Accounts\" is a worry. \"Email Priya the March expenses by Thursday\" is a task.\n\nUse rules and filters for routine notifications, but check the filtered folder so that nothing important hides there.\n\nWorked example: an office coordinator has 140 unread messages. In 30 minutes she archives newsletters, turns six requests into dated tasks, answers eight quick ones and books an hour for the grant report. She does not need an empty inbox, only confidence that nothing is lost.\n\nOnce a week, spend 20 minutes reviewing tasks, calendar and waiting-for items. Drop what no longer matters and say so."
+    },
+    {
+     "type": "demo",
+     "title": "Do a weekly review",
+     "steps": [
+      {
+       "title": "Clear captures",
+       "detail": "Move loose notes, flags and messages into your task list."
+      },
+      {
+       "title": "Look back and forward",
+       "detail": "Check last week's and the next fortnight's calendar for actions."
+      },
+      {
+       "title": "Chase waiting items",
+       "detail": "List what others owe you and follow up."
+      },
+      {
+       "title": "Pick priorities",
+       "detail": "Choose up to three outcomes for the week and book time for them."
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "quiz": {
+      "question": "Which task entry is most useful?",
+      "options": [
+       "Send Sam the signed lease by Friday",
+       "Lease",
+       "Think about the property things",
+       "Sam (important, do not forget)"
+      ],
+      "answer": 0,
+      "explanation": "It names the action, person, object and date."
+     }
+    }
+   ]
+  },
+  {
+   "slug": "files-others-can-find",
+   "title": "Files others can find",
+   "minutes": 15,
+   "blocks": [
+    {
+     "type": "text",
+     "md": "Agree a simple structure by the work people do, not by individual names. Keep folders shallow. Store team documents in shared team locations and drafts that are only yours in your own work storage.\n\nName files so they sort and search well: `2026-03-04 Fire risk review - Unit 2.docx`. Year-month-day sorts correctly. Avoid \"final_v3_REAL\". Use **version history** in OneDrive or SharePoint instead of copies.\n\nShare a **link** with the narrowest access that works: named people before \"anyone with the link\". Set expiry where offered. Check what you are sharing, because a folder link may expose far more than one file.\n\nPersonal data should be kept only as long as needed. Follow your retention schedule rather than keeping everything or deleting on a whim, as some records must be retained by law.\n\nWorked example: three staff email copies of a rota and two turn up on the wrong day. One shared file, linked in the team channel, with edit rights for the manager and view rights for others, removes the confusion."
+    },
+    {
+     "type": "scenario",
+     "title": "Sharing with a supplier",
+     "setup": "A supplier needs one price list from a folder that also contains staff salary information.",
+     "choices": [
+      {
+       "text": "Share the whole folder with anyone who has the link because it is quicker",
+       "outcome": "The link can be forwarded and would expose salaries.",
+       "best": false
+      },
+      {
+       "text": "Share only the price list with named recipients and an expiry, then check the access",
+       "outcome": "Minimum access protects other data and can be withdrawn.",
+       "best": true
+      },
+      {
+       "text": "Move salaries into the same file as the price list and hide that worksheet",
+       "outcome": "Hidden content remains accessible and the risk grows.",
+       "best": false
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "title": "Check before you send",
+     "md": "Autocomplete can insert the wrong person. Read the recipient line every time."
+    }
+   ]
+  },
+  {
+   "slug": "focus-meetings-and-security",
+   "title": "Focus, meetings and security",
+   "minutes": 15,
+   "blocks": [
+    {
+     "type": "text",
+     "md": "Switching between tasks has a cost, so protect blocks of focus. Book them in your calendar, silence non-urgent notifications and tell colleagues how to reach you if something is urgent.\n\nQuestion meetings. Could a short written update do? If you meet, state the decision needed and finish with owners and dates. Default to 25 or 50 minutes to leave a gap.\n\nAccessibility and wellbeing are part of productivity: use headings in documents, captions in meetings and alternative text on images, and respect colleagues' working hours, perhaps by scheduling messages.\n\nKeep tools secure. Use a password manager, unique passwords and multi-factor authentication or passkeys. Lock your screen when away. Install updates promptly. Report suspicious messages; a busy person clearing an inbox quickly is exactly whom phishing targets.\n\nWorked example: a manager moves a daily 30-minute status meeting to a written morning update plus two short sessions a week, and frees time for focused work. Try changes for two weeks, then keep what helps."
+    },
+    {
+     "type": "check",
+     "quiz": {
+      "question": "When is a meeting most justified?",
+      "options": [
+       "One person wants to read an update aloud to the others",
+       "Nobody has yet written down what the problem is",
+       "The calendar slot is free and has always been used",
+       "A decision or discussion needs several people interacting"
+      ],
+      "answer": 3,
+      "explanation": "Meetings earn their time through interaction."
+     }
+    },
+    {
+     "type": "demo",
+     "title": "Protect a focus block",
+     "steps": [
+      {
+       "title": "Book it",
+       "detail": "Reserve 60 to 90 minutes in the calendar with a clear title."
+      },
+      {
+       "title": "Reduce noise",
+       "detail": "Set status and silence non-urgent alerts."
+      },
+      {
+       "title": "Start with the next action",
+       "detail": "Open only what the task needs."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "assessment": [
+  {
+   "question": "What is the main job of a task list?",
+   "options": [
+    "To replace your calendar completely",
+    "To hold next actions in one trusted place",
+    "To store every email you have received",
+    "To show colleagues how busy you are"
+   ],
+   "answer": 1,
+   "explanation": "One trusted list reduces forgetting."
+  },
+  {
+   "question": "Which date format in file names sorts chronologically?",
+   "options": [
+    "4 March 26",
+    "March 4th",
+    "04-03-2026",
+    "2026-03-04"
+   ],
+   "answer": 3,
+   "explanation": "Putting the year first, then month and day, sorts correctly."
+  },
+  {
+   "question": "What should replace files named final_v2_new?",
+   "options": [
+    "Version history in a shared location",
+    "Emailing each new copy to everyone",
+    "A longer list of adjectives in names",
+    "Printing each version for a folder"
+   ],
+   "answer": 0,
+   "explanation": "One file with history avoids confusion."
+  },
+  {
+   "question": "Which sharing option is safest for a confidential file?",
+   "options": [
+    "A public post in an organisation-wide channel",
+    "Anyone with the link and permission to edit",
+    "Named people with only the access they need",
+    "A personal email attachment to your own account"
+   ],
+   "answer": 2,
+   "explanation": "Giving the least access needed limits the exposure."
+  },
+  {
+   "question": "How should notifications be managed for focus?",
+   "options": [
+    "Silence non-urgent ones and set an urgent route",
+    "Keep all on so nothing is ever missed",
+    "Turn off the computer for the whole day",
+    "Reply to each instantly to clear them"
+   ],
+   "answer": 0,
+   "explanation": "Balance responsiveness and concentration."
+  },
+  {
+   "question": "What is the purpose of a weekly review?",
+   "options": [
+    "To delete everything older than seven days",
+    "To copy tasks into several different apps",
+    "To count the number of emails you have sent",
+    "To bring commitments up to date and choose priorities"
+   ],
+   "answer": 3,
+   "explanation": "It keeps the system trustworthy."
+  },
+  {
+   "question": "Why keep personal data only as long as needed?",
+   "options": [
+    "Search stops working when folders are large",
+    "Data protection law expects storage limitation",
+    "Colleagues are not allowed to see old work",
+    "Old files cannot be opened after one year"
+   ],
+   "answer": 1,
+   "explanation": "Retention should follow a schedule."
+  },
+  {
+   "question": "What helps a colleague using assistive technology?",
+   "options": [
+    "Very long unbroken blocks of writing",
+    "Colour as the only way to show meaning",
+    "Headings, captions and alternative text",
+    "Images of text in place of real text"
+   ],
+   "answer": 2,
+   "explanation": "Accessible structure helps everyone."
+  },
+  {
+   "question": "You receive an urgent payment request while clearing email fast. Best action?",
+   "options": [
+    "Pay quickly to keep the inbox empty",
+    "Pause and verify through a known channel",
+    "Forward it to everyone to ask opinions",
+    "Reply asking them to send it again"
+   ],
+   "answer": 1,
+   "explanation": "Urgency is a common pressure tactic."
+  },
+  {
+   "question": "Which is the better approach to an inbox?",
+   "options": [
+    "Delete all mail every Friday evening",
+    "Keep everything unread as reminders",
+    "Reread unread mail several times a day",
+    "Decide and act on each message, then move it"
+   ],
+   "answer": 3,
+   "explanation": "Deciding once saves repeated effort."
+  }
+ ],
+ "resources": [
+  {
+   "slug": "weekly-review-checklist",
+   "title": "Weekly review checklist",
+   "md": "# Weekly review (20 minutes)\n- [ ] Inbox and notes processed\n- [ ] Tasks written as actions with dates\n- [ ] Last week and next two weeks of calendar checked\n- [ ] Waiting-for list chased\n- [ ] Three outcomes chosen and time booked\n- [ ] Shared links and access I created this week checked"
+  }
+ ],
+ "sources": [
+  {
+   "title": "Overview of Teams and SharePoint integration",
+   "publisher": "Microsoft Learn",
+   "url": "https://learn.microsoft.com/sharepoint/teams-connected-sites",
+   "version": "not stated",
+   "accessed": "2026-12-24"
+  },
+  {
+   "title": "How data is protected and audited in Microsoft 365 and Microsoft Copilot",
+   "publisher": "Microsoft Learn",
+   "url": "https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing",
+   "version": "not stated",
+   "accessed": "2026-12-24"
+  }
+ ]
+}

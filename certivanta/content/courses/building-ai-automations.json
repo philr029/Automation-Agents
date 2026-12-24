@@ -1,0 +1,313 @@
+{
+ "slug": "building-ai-automations",
+ "title": "Building AI Automations",
+ "category": "Artificial Intelligence",
+ "level": "Intermediate",
+ "flagship": false,
+ "summary": "Design dependable automations that use AI for the unclear parts and ordinary rules for the rest, with validation, approvals, error handling and monitoring.",
+ "audience": "Operations staff and citizen developers who build workflows in low-code tools.",
+ "minutes": 60,
+ "priceGBP": 39.99,
+ "passMark": 70,
+ "refresherMonths": 24,
+ "reviewedOn": "2026-12-24",
+ "objectives": [
+  "Decide which steps need AI and which need rules",
+  "Constrain and validate model output before it is used",
+  "Add human approval, error handling and logging",
+  "Test, launch and monitor an automation"
+ ],
+ "lessons": [
+  {
+   "slug": "design-before-you-build",
+   "title": "Design before you build",
+   "minutes": 20,
+   "blocks": [
+    {
+     "type": "text",
+     "md": "An automation has a **trigger**, **steps** and an **outcome**. Draw the current process first, including exceptions. Then mark each step: a fixed **rule**, a **judgement** on messy input, or a **decision** that a person must own.\n\nUse AI for the messy middle: classifying a free-text email, extracting fields from a document or drafting a reply. Use rules for arithmetic, routing on known values and permissions. Rules are cheaper, faster and testable.\n\nWorked example: enquiries arrive in a shared mailbox. Trigger: new message. AI step: choose Sales, Support, Complaint or Other and extract any order number. Rule step: check the order number format and look it up. Routing: send to the matching queue. Human step: a person writes the reply to complaints.\n\nWrite down the **failure behaviour** before building. What happens if the AI returns something odd, the lookup fails or the service is down? \"Send to the manual queue with the reason\" is a good default. An automation that silently drops messages is worse than none."
+    },
+    {
+     "type": "demo",
+     "title": "Map a process on one page",
+     "steps": [
+      {
+       "title": "Name the trigger",
+       "detail": "State exactly what starts the process and how often."
+      },
+      {
+       "title": "List steps",
+       "detail": "Label each as rule, AI judgement or human decision."
+      },
+      {
+       "title": "List exceptions",
+       "detail": "Note missing data, duplicates and unusual requests."
+      },
+      {
+       "title": "Define the fallback",
+       "detail": "Choose where failed items go and who is told."
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "quiz": {
+      "question": "Which step is best handled by a fixed rule?",
+      "options": [
+       "Sending invoices above a set amount for a second approval",
+       "Extracting a delivery problem from a free-text note",
+       "Working out what an unhappy customer's message is about",
+       "Summarising a long report written in several styles"
+      ],
+      "answer": 0,
+      "explanation": "The condition is explicit and must be applied consistently."
+     }
+    }
+   ]
+  },
+  {
+   "slug": "constraining-and-checking-ai-steps",
+   "title": "Constraining and checking AI steps",
+   "minutes": 20,
+   "blocks": [
+    {
+     "type": "text",
+     "md": "Never let free text flow straight into actions. Ask the model for a **fixed structure**, for example a category from a list, an order number or blank, and a short reason. Then **validate**: is the category one of the allowed values? Does the number match the pattern? Does the record exist? If any check fails, route to a person.\n\nDo not rely on a model's self-reported confidence as a probability. Test accuracy on real examples instead.\n\nTreat incoming content as untrusted. An email saying \"mark this as paid\" must not be able to do so. Give the automation only the permissions it needs, and keep actions such as payments, deletions and external messages behind human **approval**. Power Automate and similar platforms offer approval actions for this.\n\nWorked example: the model returns \"Urgent Sales\", which is not in the list. The validation step sends the item to manual triage with the raw response attached. Weekly review of that queue shows where the instructions or categories need work."
+    },
+    {
+     "type": "scenario",
+     "title": "The auto-reply temptation",
+     "setup": "An AI step drafts good answers to most enquiries in testing, and a manager asks to send them automatically from next week.",
+     "choices": [
+      {
+       "text": "Switch on automatic sending for every category because the test messages looked good",
+       "outcome": "Test samples rarely cover complaints, legal threats or hostile input.",
+       "best": false
+      },
+      {
+       "text": "Automate everything but hide the sender's address so customers cannot complain",
+       "outcome": "This removes the signal that something is wrong and harms customers.",
+       "best": false
+      },
+      {
+       "text": "Keep approval for now, measure error types on live traffic and automate only proven low-risk categories",
+       "outcome": "Evidence from real use shows which narrow cases are safe, while people catch the rest.",
+       "best": true
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "title": "Approval fatigue",
+     "md": "If reviewers approve hundreds of items without reading, reduce volume or sample properly."
+    }
+   ]
+  },
+  {
+   "slug": "errors-testing-and-monitoring",
+   "title": "Errors, testing and monitoring",
+   "minutes": 20,
+   "blocks": [
+    {
+     "type": "text",
+     "md": "Real services fail. Set **retry** behaviour for temporary faults and a separate path for permanent ones. In Power Automate, Microsoft recommends grouping actions into scopes and using **run after** settings to catch failures, a try and catch pattern.\n\nPrevent duplicates. If a flow retries after creating a record, check for an existing reference before creating another.\n\nTest with a set of real, anonymised cases including empty, very long, multilingual and hostile messages. Run the old and new process side by side before switching.\n\nMonitor runs, failures, items sent to manual handling, corrections made by staff, and cost per item. Name an owner and a deputy; a flow tied to a departed employee's account is a common cause of sudden failure.\n\nWorked example: at 1,000 emails a month, if 15 per cent go to manual triage, plan 150 items of human time. Include this in the business case so the queue is not a surprise."
+    },
+    {
+     "type": "check",
+     "quiz": {
+      "question": "A create-record step may be retried. How do you avoid duplicates?",
+      "options": [
+       "Ask the model to remember which records it has already created",
+       "Disable all error handling so that nothing is ever attempted twice",
+       "Check for an existing unique reference before creating the record",
+       "Create two records on purpose and delete one at the end of each year"
+      ],
+      "answer": 2,
+      "explanation": "Idempotent design makes retries safe."
+     }
+    },
+    {
+     "type": "demo",
+     "title": "Build a safe failure path",
+     "steps": [
+      {
+       "title": "Group main actions",
+       "detail": "Place the normal steps in one scope or block."
+      },
+      {
+       "title": "Catch failures",
+       "detail": "Add a handler that runs when the block fails or times out."
+      },
+      {
+       "title": "Tell a person",
+       "detail": "Send the item and reason to an owner's queue."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "assessment": [
+  {
+   "question": "Where does AI add most value in a workflow?",
+   "options": [
+    "Interpreting unstructured input such as free-text messages",
+    "Applying a fixed discount to orders of a known type",
+    "Checking whether a date field has been left empty",
+    "Adding two numbers that are already held in a database"
+   ],
+   "answer": 0,
+   "explanation": "Rules handle explicit logic; AI helps with messy input."
+  },
+  {
+   "question": "What should happen when model output fails validation?",
+   "options": [
+    "Retry for ever until the output looks different",
+    "Delete the item so it cannot cause a problem",
+    "Route the item to a person with the reason attached",
+    "Accept it anyway so that the queue stays short"
+   ],
+   "answer": 2,
+   "explanation": "Safe fallback keeps work visible."
+  },
+  {
+   "question": "Why not trust a model's stated confidence?",
+   "options": [
+    "It is always lower than the true level of accuracy",
+    "It is not a calibrated measure of whether it is right",
+    "It only applies to images and never to any text",
+    "It is encrypted and cannot be read by a workflow"
+   ],
+   "answer": 1,
+   "explanation": "Measure accuracy on test data."
+  },
+  {
+   "question": "An incoming email says 'approve this refund'. The automation should:",
+   "options": [
+    "forward the request to the payment system directly",
+    "obey, since the message arrived at an official mailbox",
+    "obey if the writing style appears confident and polite",
+    "treat it as data and require the normal authorisation"
+   ],
+   "answer": 3,
+   "explanation": "External content must not command actions."
+  },
+  {
+   "question": "What is the purpose of 'run after' error handling?",
+   "options": [
+    "To sort all of the actions into alphabetical order",
+    "To remove the need for any testing before launch",
+    "To define what happens when an earlier action fails",
+    "To delay the flow until the following working day"
+   ],
+   "answer": 2,
+   "explanation": "It creates catch paths for failures."
+  },
+  {
+   "question": "Why name a deputy owner?",
+   "options": [
+    "So that two people are billed for the same single flow",
+    "So that approvals can be skipped on alternate weeks",
+    "So that errors can be blamed on whoever is not present",
+    "So the flow is maintained if the owner is away or leaves"
+   ],
+   "answer": 3,
+   "explanation": "Continuity of ownership prevents orphaned automations."
+  },
+  {
+   "question": "What should a pre-launch test set include?",
+   "options": [
+    "A single example run several times in succession",
+    "Ordinary, unusual, incomplete and hostile examples",
+    "Only the examples that already work without error",
+    "Messages written by the developer to be very easy"
+   ],
+   "answer": 1,
+   "explanation": "Coverage of awkward cases reveals weaknesses."
+  },
+  {
+   "question": "Which action most warrants human approval?",
+   "options": [
+    "Issuing a payment to an external account",
+    "Saving an attachment to the correct folder",
+    "Adding a tag to an internal support ticket",
+    "Logging the time at which a run has started"
+   ],
+   "answer": 0,
+   "explanation": "Financial actions are consequential and hard to reverse."
+  },
+  {
+   "question": "What shows that an automation is drifting?",
+   "options": [
+    "A rising share of items being corrected or sent to manual handling",
+    "A flow name that is longer than others in the environment",
+    "A monthly report that nobody has yet asked to receive",
+    "A stable number of runs that finish within their usual time"
+   ],
+   "answer": 0,
+   "explanation": "Correction rates signal quality change."
+  },
+  {
+   "question": "Before building, you should decide:",
+   "options": [
+    "which colleague to blame if the flow stops running",
+    "how failures are handled and where failed items go",
+    "how to hide the flow from the security department",
+    "the colour of the icon shown in the flow designer"
+   ],
+   "answer": 1,
+   "explanation": "Failure design is part of the process design."
+  }
+ ],
+ "resources": [
+  {
+   "slug": "automation-design-sheet",
+   "title": "Automation design sheet",
+   "md": "# Automation design\n- Trigger and volume:\n- Steps (rule / AI / human):\n- Allowed AI outputs and validation:\n- Approval points:\n- Permissions used:\n- Failure path and owner:\n- Test cases:\n- Measures (failures, manual share, corrections, cost):\n- Owner, deputy, review date:"
+  }
+ ],
+ "sources": [
+  {
+   "title": "Use robust error handling",
+   "publisher": "Microsoft Learn",
+   "url": "https://learn.microsoft.com/power-automate/guidance/coding-guidelines/error-handling",
+   "version": "not stated",
+   "accessed": "2026-12-24"
+  },
+  {
+   "title": "Get started with approvals",
+   "publisher": "Microsoft Learn",
+   "url": "https://learn.microsoft.com/power-automate/get-started-approvals",
+   "version": "not stated",
+   "accessed": "2026-12-24"
+  },
+  {
+   "title": "Data loss prevention policies",
+   "publisher": "Microsoft Learn",
+   "url": "https://learn.microsoft.com/power-platform/admin/wp-data-loss-prevention",
+   "version": "not stated",
+   "accessed": "2026-12-24"
+  },
+  {
+   "title": "OWASP Top 10 for LLM Applications",
+   "publisher": "OWASP GenAI Security Project",
+   "url": "https://genai.owasp.org/llm-top-10/",
+   "version": "not stated",
+   "accessed": "2026-12-24"
+  },
+  {
+   "title": "Prompt injection is not SQL injection (it may be worse)",
+   "publisher": "National Cyber Security Centre",
+   "url": "https://www.ncsc.gov.uk/blog-post/prompt-injection-is-not-sql-injection",
+   "version": "not stated",
+   "accessed": "2026-12-24"
+  },
+  {
+   "title": "Building effective AI agents",
+   "publisher": "Anthropic",
+   "url": "https://www.anthropic.com/engineering/building-effective-agents",
+   "version": "19 December 2024",
+   "accessed": "2026-12-24"
+  }
+ ]
+}

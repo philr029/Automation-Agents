@@ -1,0 +1,285 @@
+{
+  "slug": "phishing-awareness",
+  "title": "Phishing Awareness",
+  "category": "Cybersecurity",
+  "level": "Foundation",
+  "flagship": false,
+  "summary": "Recognise deceptive emails, texts, calls and QR codes, verify requests safely and report them so that colleagues are protected too.",
+  "audience": "Anyone who receives email, texts or calls on behalf of an organisation, especially finance, reception and administration staff.",
+  "minutes": 28,
+  "priceGBP": 24.99,
+  "passMark": 80,
+  "refresherMonths": 12,
+  "reviewedOn": "2026-12-24",
+  "objectives": [
+    "Identify the signs of phishing across email, text, voice and QR codes",
+    "Verify unusual requests through an independent route",
+    "Respond correctly after clicking or entering details"
+  ],
+  "lessons": [
+    {
+      "slug": "anatomy",
+      "title": "How phishing works",
+      "minutes": 10,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "A phishing message wants one of four things: **your sign-in details, your money, a file opened or information disclosed**. To get it, the sender borrows trust from someone you know and adds a reason to hurry.\n\nThe channels vary:\n\n- **Email phishing**, including targeted messages that use your name and role\n- **Smishing**: texts about parcels, tolls, bank alerts or tax\n- **Vishing**: calls from a \"bank\", \"supplier\" or \"IT help desk\"\n- **Quishing**: QR codes on posters, parking meters or emailed documents that hide the destination\n\nConsider a Norwich garage that orders parts monthly. An email in the style of the parts supplier says the account is on hold and links to a \"payment portal\". The logo is correct and the tone is familiar. What gives it away is the request: a new way to pay, under pressure.\n\nDo not rely on spelling mistakes. Fluent, convincing messages are easy to produce. Ask instead: **was I expecting this, what does it want me to do, and can I check it another way?**"
+        },
+        {
+          "type": "demo",
+          "title": "Reading a suspicious email",
+          "steps": [
+            {
+              "title": "Check the sender",
+              "detail": "Expand the full address. A display name can say anything; look for altered or unrelated domains."
+            },
+            {
+              "title": "Preview the link",
+              "detail": "Hover on a computer to see where it really goes. On a phone, avoid tapping and open the service yourself."
+            },
+            {
+              "title": "Weigh the request",
+              "detail": "Identify what is being asked and whether it departs from the normal process."
+            },
+            {
+              "title": "Report it",
+              "detail": "Use your organisation's report button or forward to report@phishing.gov.uk."
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "quiz": {
+            "question": "What is quishing?",
+            "options": [
+              "A scam that uses only recorded telephone messages",
+              "A method of testing whether a chosen password is strong enough to use",
+              "A filter that removes junk messages before delivery",
+              "A scam that uses a QR code to hide where you are being sent"
+            ],
+            "answer": 3,
+            "explanation": "A QR code conceals the web address until scanned, and scanning often happens on a phone with fewer protections."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "verify",
+      "title": "Verifying requests",
+      "minutes": 10,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Verification is the defence that works even when a message is flawless. The rule is simple: **check through a route the sender did not give you**.\n\n- Ring a number from your own records, a contract or the organisation's website that you typed yourself\n- Walk over to the colleague, or message them in your usual internal chat\n- Open the bank, courier or supplier account from a bookmark or app\n\nRemember that a genuine mailbox can be taken over. A real email address is not proof that the real person wrote the message, especially when it changes payment details.\n\nBuild verification into the process so nobody has to feel awkward. A small accountancy practice might require that **any new or changed bank details are confirmed by phone by a second person** before payment, with the check noted on the record. Directors should say openly that they expect to be checked and will never ask staff to skip it.\n\nCaller identification can be faked, and voices and video can be imitated. For high-value or unusual requests, hang up and ring back."
+        },
+        {
+          "type": "scenario",
+          "title": "The supplier's new account",
+          "setup": "A builders' merchant you pay every month emails from its usual address saying it has changed bank. The next payment of 7,200 pounds is due tomorrow.",
+          "choices": [
+            {
+              "text": "Phone your known contact at the supplier before changing any details",
+              "outcome": "The known number is independent of the email, so a taken-over mailbox cannot fool the check.",
+              "best": true
+            },
+            {
+              "text": "Update the details, since the message came from the usual address",
+              "outcome": "Attackers who control the supplier's mailbox send from the usual address. The payment may be lost.",
+              "best": false
+            },
+            {
+              "text": "Send one pound first and ask them by email to confirm receipt",
+              "outcome": "The criminal reading that mailbox will happily confirm, and the full payment would follow.",
+              "best": false
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "title": "A script you can use",
+          "md": "\"I am not doubting you. Our rule is that I ring back on the number we hold before changing anything.\" Genuine callers understand; impostors usually push harder."
+        }
+      ]
+    },
+    {
+      "slug": "respond",
+      "title": "When you have been caught",
+      "minutes": 8,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "People click. Well-run organisations plan for it and make reporting easy, because a fast report limits harm and a hidden one does not.\n\nIf you **clicked but entered nothing**, close the page and report it. If you **entered a password**, report at once, change it from a trusted device, sign out other sessions and check MFA methods and mailbox forwarding rules with IT. If you **approved a prompt or gave a code**, treat the account as compromised. If you **paid**, ring the bank immediately, then report to Report Fraud on 0300 123 2040, or Police Scotland on 101.\n\nReporting also protects others. Forward suspicious emails to **report@phishing.gov.uk** and suspicious texts to **7726**. Internally, one report lets IT remove the same message from every inbox. For instance, a receptionist at a dental practice who reports a fake \"voicemail\" email at 9:05 may stop a colleague opening it at 9:30.\n\nNever punish honest reporting. Blame teaches people to stay quiet, which is exactly what an attacker needs."
+        },
+        {
+          "type": "callout",
+          "title": "Do not reply or unsubscribe",
+          "md": "Replying, calling a number in the message or using its unsubscribe link confirms that your address is live and may invite more."
+        },
+        {
+          "type": "check",
+          "quiz": {
+            "question": "You typed your work password into a page that now looks fake. What should happen?",
+            "options": [
+              "Change it at your next routine review in a few weeks",
+              "Clear the browser history and cache so the page cannot be used again",
+              "Report it at once and change the password from a trusted device",
+              "Wait for signs of misuse before troubling IT"
+            ],
+            "answer": 2,
+            "explanation": "Attackers may use a captured password within minutes. Changing it and ending sessions removes their access."
+          }
+        }
+      ]
+    }
+  ],
+  "assessment": [
+    {
+      "question": "Which feature is the strongest warning sign?",
+      "options": [
+        "A greeting that uses your first name",
+        "A request to bypass the normal process urgently",
+        "A company logo placed at the top",
+        "A message that happens to arrive before nine o'clock"
+      ],
+      "answer": 1,
+      "explanation": "Attackers need you to skip your checks, so pressure to depart from procedure is telling. Names and logos are easy to copy."
+    },
+    {
+      "question": "A display name shows your director. What does that prove?",
+      "options": [
+        "That the message came from the company server",
+        "Very little, because anyone can set a display name",
+        "That your director personally wrote the text",
+        "That the attachment has been scanned and cleared"
+      ],
+      "answer": 1,
+      "explanation": "The visible name is chosen by the sender. The underlying address and the nature of the request matter more."
+    },
+    {
+      "question": "How should you check an unexpected 'account locked' email?",
+      "options": [
+        "Use the sign-in button provided in the message",
+        "Ring the helpline number printed in the email",
+        "Reply asking them to explain why it was locked",
+        "Open the service from your own bookmark or app"
+      ],
+      "answer": 3,
+      "explanation": "Going to the service yourself avoids every link and number controlled by the sender."
+    },
+    {
+      "question": "Why can a message from a genuine address still be fraudulent?",
+      "options": [
+        "Genuine addresses are never filtered",
+        "Addresses change owner every month",
+        "The real mailbox may have been taken over",
+        "Email is always altered during delivery"
+      ],
+      "answer": 2,
+      "explanation": "Account compromise lets criminals send from, and read, the real mailbox, including earlier conversations."
+    },
+    {
+      "question": "Where do you forward a suspicious email outside your organisation?",
+      "options": [
+        "report@phishing.gov.uk",
+        "7726",
+        "999",
+        "your bank's marketing team"
+      ],
+      "answer": 0,
+      "explanation": "The NCSC's reporting service accepts forwarded emails. 7726 is for texts."
+    },
+    {
+      "question": "A caller from your 'bank' asks you to move money to a safe account. What is right?",
+      "options": [
+        "Hang up and ring the number on your bank card",
+        "Move it, because the caller knows your details",
+        "Ask the caller to prove identity with a text",
+        "Transfer half while you check the rest"
+      ],
+      "answer": 0,
+      "explanation": "Banks do not ask customers to move money to safe accounts. Ringing a known number breaks the attacker's control."
+    },
+    {
+      "question": "What should a payment process require for changed bank details?",
+      "options": [
+        "An email from the supplier's finance address",
+        "Independent confirmation before any payment is made",
+        "A scanned letter attached to the same request",
+        "Approval by whichever person received the message first"
+      ],
+      "answer": 1,
+      "explanation": "Confirmation must be independent of the request, and a second person adds resilience."
+    },
+    {
+      "question": "What helps colleagues most when you spot phishing?",
+      "options": [
+        "Deleting it quietly from your own inbox only",
+        "Forwarding it to the whole team with its link included",
+        "Reporting it internally so it can be removed for all",
+        "Replying to the sender to warn them off"
+      ],
+      "answer": 2,
+      "explanation": "Central reporting allows the message to be blocked and purged. Forwarding live links spreads the risk."
+    },
+    {
+      "question": "Why is a no-blame approach to reporting important?",
+      "options": [
+        "People report sooner, so harm can be limited",
+        "It removes the need for technical filtering",
+        "It means that nobody needs any training",
+        "It lets staff ignore the payment process"
+      ],
+      "answer": 0,
+      "explanation": "Speed of reporting matters. Fear of blame delays it."
+    },
+    {
+      "question": "A QR code on a car park sign asks for card details. What is safest?",
+      "options": [
+        "Scan it, as printed signs in car parks are always genuine",
+        "Scan it and check that the page has a padlock",
+        "Enter an old card so any loss is smaller",
+        "Use the official app or a method you already trust"
+      ],
+      "answer": 3,
+      "explanation": "Stickers can be placed over genuine codes, and a padlock only shows the connection is encrypted, not that the site is honest."
+    }
+  ],
+  "resources": [
+    {
+      "slug": "verify-checklist",
+      "title": "Request verification checklist",
+      "md": "## Request verification checklist\n\nUse before acting on a request involving money, sign-in details or personal data.\n\n- [ ] Was I expecting this?\n- [ ] Does it ask me to depart from the normal process?\n- [ ] Have I checked the full sender address or caller details?\n- [ ] Have I confirmed through a number or route I already held?\n- [ ] For bank detail changes, has a second person checked?\n- [ ] If suspicious: reported internally, then to report@phishing.gov.uk or 7726"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Phishing attacks: defending your organisation",
+      "publisher": "National Cyber Security Centre",
+      "url": "https://www.ncsc.gov.uk/guidance/phishing",
+      "version": "not stated",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Report a scam email",
+      "publisher": "National Cyber Security Centre",
+      "url": "https://www.ncsc.gov.uk/report-scam-email",
+      "version": "not stated",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Report a scam text message",
+      "publisher": "National Cyber Security Centre",
+      "url": "https://www.ncsc.gov.uk/collection/phishing-scams/report-scam-text-message",
+      "version": "not stated",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Report Fraud service goes live",
+      "publisher": "Report Fraud, City of London Police",
+      "url": "https://www.reportfraud.police.uk/news/report-fraud-service-goes-live/",
+      "version": "December 2025",
+      "accessed": "2026-12-24"
+    }
+  ]
+}

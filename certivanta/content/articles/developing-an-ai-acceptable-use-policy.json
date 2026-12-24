@@ -1,0 +1,59 @@
+{
+  "slug": "developing-an-ai-acceptable-use-policy",
+  "title": "Developing an AI acceptable use policy that staff will follow",
+  "description": "A good AI policy names approved tools, says what data may go in, and requires human checks. Structure, a worked data table and rollout steps.",
+  "category": "AI governance",
+  "published": "2026-12-24",
+  "reviewBy": "2027-12-24",
+  "readMinutes": 4,
+  "body": "An AI acceptable use policy should tell staff which tools they may use, what information they may put into them and what they must check before relying on the output. Keep it to a few pages, write it around real tasks and give people a quick route to ask when a case is not covered.\n\nA ban with no alternative tends to push use onto personal accounts, where you cannot see it. It is better to approve something safe and be clear about its limits.\n\n## Find out what is already happening\n\nBefore drafting, ask teams how they use AI now, and promise that honest answers will not lead to discipline. You are likely to hear about drafting emails, summarising documents, writing formulas, translating, transcribing meetings and producing images. Check which of your existing products have switched on AI features. The policy should address these, not a hypothetical future.\n\n## Seven things the policy needs to settle\n\n1. **Scope:** staff, contractors and any personal devices used for work.\n2. **Approved tools:** named products and account types, and who can approve a new one.\n3. **Data rules:** what may and may not be entered.\n4. **Human review:** what must be checked, and by whom.\n5. **Decisions about people:** no significant decision about an individual made by AI without the agreed safeguards.\n6. **Transparency:** when to tell a customer or colleague that AI was used.\n7. **Reporting:** how to report a mistake or a suspected data exposure, without blame.\n\n## A data table does more than paragraphs\n\nHere is a worked example for Saltmarsh Accounting, a fictional practice.\n\n| Information | Approved business assistant | Public or personal AI tool |\n|---|---|---|\n| Published marketing copy | Yes | Yes |\n| Internal procedures with no personal data | Yes | No |\n| Client names and financial records | Only for listed tasks | Never |\n| Staff health or disciplinary details | Never | Never |\n| Passwords, keys and access codes | Never | Never |\n\nAnd two short scenarios people remember:\n\n- A colleague wants to paste a client's bank statement into a free chatbot to categorise transactions. **Not allowed.** Use the approved tool for that listed task, or do it in the accounting software.\n- A manager asks an assistant to draft feedback on an employee's performance. **Allowed with care:** give general points, not sensitive details, and rewrite it in your own judgement before sending.\n\n## Require checking that matches the risk\n\nGenerative AI can produce confident statements that are wrong, including invented references and figures. Say plainly that the person who sends or files the work is responsible for it. Then set levels: a light read for internal notes; verification against source documents for anything with numbers, law, safety or medical content; a second reviewer for anything published or sent to a regulator.\n\n## Connect the policy to data protection\n\nWhere personal data is involved, UK GDPR applies as it does to any other processing: you need a lawful basis, transparency with the people concerned, appropriate security and, where risk is likely to be high, a data protection impact assessment. The ICO publishes guidance on AI and data protection. The Data (Use and Access) Act 2025 changed the rules on automated decision-making, so if you plan to automate decisions about people, check the current ICO guidance before you do.\n\nCheck each approved supplier's terms: whether your inputs are used for training, where data is processed, how long it is kept and who at the supplier can see it.\n\n## Cover instructions hidden in content\n\nIf an assistant can read emails, web pages or documents, text inside them may try to steer it. This is called prompt injection, and the NCSC has warned that it may never be fully prevented. Your policy should require human approval before an AI tool sends messages, moves money, changes records or shares files.\n\n## Roll it out as a habit\n\nPublish the policy, then run a short session using your own scenarios. Ask staff to confirm they have read it. Put the approved tool list somewhere easy to update, because products change faster than policies. Review the policy at least every six months in the first year, and after any incident. Track questions people ask: each one shows where the wording was unclear.\n\n## Deal with the awkward cases explicitly\n\nPolicies fail at the edges, so write a line on each of these. **Meetings:** who may switch on recording or transcription, how participants are told and how long the transcript is kept. **Recruitment:** whether managers may use AI to compare candidates, and what review is required. **Code and formulas:** generated code is tested and reviewed like any other. **Images and copyright:** who checks that generated material can be used commercially. **Agents and plug-ins:** nothing is connected to company email or files without approval.\n\n## Give an easy way to request a new tool\n\nPeople will find tools you have not considered. Offer a short request form asking what the task is, what data is involved and why existing tools do not work. Promise an answer within a set time, such as ten working days, and publish the decisions so others can learn from them. A request process that takes three months is, in practice, a ban, and will be treated like one. Record each approval with the permitted uses, the owner and a review date. That list doubles as the start of your AI inventory.\n\n## Your next steps\n\n1. Run a short, blame-free survey of current AI use.\n2. Choose and configure at least one approved tool.\n3. Draft the data table first, then the rest of the policy around it.\n4. Name an owner and a contact for questions.\n5. Train staff with five scenarios from their own jobs.\n6. Add AI risks to your [risk register](/blog/creating-a-business-risk-register).\n\nOur [AI governance](/ai-governance) service can help with drafting, [AI training](/ai-training) covers safe day-to-day use, and you will find further material in [resources](/resources). For a fuller management system, read [understanding ISO 42001](/blog/understanding-iso-42001).",
+  "faqs": [
+    {
+      "q": "Is an AI policy legally required in the UK?",
+      "a": "There is no general law requiring a document with that name. However, data protection duties apply to AI use involving personal data, and a clear policy is a practical way to meet and evidence them."
+    },
+    {
+      "q": "Should we ban public AI tools?",
+      "a": "Restrict what goes into them and provide an approved alternative. A complete ban is hard to enforce and often leads to use you cannot see."
+    },
+    {
+      "q": "How often should the policy be reviewed?",
+      "a": "At least annually, and every six months while adoption is new. Review sooner after an incident, a change in the law or guidance, or the introduction of a significant new tool."
+    }
+  ],
+  "relatedServices": [
+    "ai-governance",
+    "ai-training",
+    "ai-consultancy"
+  ],
+  "sources": [
+    {
+      "title": "Guidance on AI and data protection",
+      "publisher": "ICO",
+      "url": "https://www.ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/guidance-on-ai-and-data-protection",
+      "version": "not stated",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "When do we need to do a DPIA?",
+      "publisher": "ICO",
+      "url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/accountability-and-governance/data-protection-impact-assessments-dpias/when-do-we-need-to-do-a-dpia/",
+      "version": "not stated",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "The Data (Use and Access) Act 2025: what does it mean for organisations?",
+      "publisher": "ICO",
+      "url": "https://ico.org.uk/about-the-ico/what-we-do/legislation-we-cover/data-use-and-access-act-2025/the-data-use-and-access-act-2025-what-does-it-mean-for-organisations",
+      "version": "not stated",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Prompt injection is not SQL injection (it may be worse)",
+      "publisher": "NCSC",
+      "url": "https://www.ncsc.gov.uk/blog-post/prompt-injection-is-not-sql-injection",
+      "version": "not stated",
+      "accessed": "2026-12-24"
+    }
+  ]
+}

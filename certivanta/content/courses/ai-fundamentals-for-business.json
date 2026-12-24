@@ -1,0 +1,595 @@
+{
+ "slug": "ai-fundamentals-for-business",
+ "title": "AI Fundamentals for Business",
+ "category": "Artificial Intelligence",
+ "level": "Foundation",
+ "flagship": true,
+ "summary": "A practical grounding in how modern AI works, where it helps a UK organisation, where it fails, and how to adopt it with sensible controls, measurable pilots and honest expectations.",
+ "audience": "Owners, managers and staff in UK organisations who want a clear, non-technical foundation before using or approving AI tools.",
+ "minutes": 200,
+ "priceGBP": 49.99,
+ "passMark": 70,
+ "refresherMonths": 24,
+ "reviewedOn": "2026-12-24",
+ "objectives": [
+  "Explain machine learning and generative AI in plain terms and tell them apart from rule-based software",
+  "Recognise the typical failure modes of AI output and apply proportionate checking",
+  "Select and score use cases by value, risk and readiness",
+  "Apply UK data protection principles and simple house rules to everyday AI use",
+  "Design a small pilot with a baseline, success measures and a stop rule"
+ ],
+ "lessons": [
+  {
+   "slug": "what-ai-is-and-what-it-is-not",
+   "title": "What AI is and what it is not",
+   "minutes": 25,
+   "blocks": [
+    {
+     "type": "text",
+     "md": "**Artificial intelligence** is a broad label for software that performs tasks we associate with human judgement, such as recognising speech, classifying documents or drafting text. Three layers are worth separating.\n\n**Rule-based software** follows instructions that a person wrote. A payroll system applies the tax calculation it was given. If the rule is wrong, it is wrong in a predictable way.\n\n**Machine learning** learns patterns from examples. A spam filter is shown large numbers of messages labelled spam or not spam, and it works out which features tend to separate them. Nobody writes every rule, so its behaviour depends heavily on what the examples contained.\n\n**Generative AI** produces new content, such as text, images, audio or code. The chat assistants most people now meet are built on large language models, which are trained on very large amounts of text to predict what is likely to come next. Further training then shapes them to follow instructions and behave helpfully.\n\nA useful worked comparison: an accounts team wants to deal with supplier invoices. A rule can reject any invoice without a purchase order number. A machine learning model can learn to read totals from differently laid out invoices. A generative assistant can draft the polite email that asks the supplier for the missing number. These are three tools for three jobs, and a good solution often combines them."
+    },
+    {
+     "type": "demo",
+     "title": "Sorting a to-do list by the right kind of tool",
+     "steps": [
+      {
+       "title": "List the tasks",
+       "detail": "Write down five tasks your team repeats each week, such as routing enquiries, totalling hours and drafting replies."
+      },
+      {
+       "title": "Ask whether a fixed rule would do",
+       "detail": "If you can write the logic as if-then statements that rarely change, use ordinary software or a spreadsheet formula."
+      },
+      {
+       "title": "Ask whether it is pattern recognition",
+       "detail": "If the input is messy but examples exist, for example photographs or varied forms, a machine learning feature may fit."
+      },
+      {
+       "title": "Ask whether it is drafting or summarising",
+       "detail": "If the output is language that a person will read and check, a generative assistant is a candidate."
+      },
+      {
+       "title": "Note who checks the result",
+       "detail": "Beside each task, name the person who would notice a wrong answer before it causes harm."
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "quiz": {
+      "question": "A team wants every expense claim over 500 pounds sent to a director. What is the most suitable approach?",
+      "options": [
+       "A generative assistant that reads each claim and decides which ones seem large enough",
+       "A machine learning model trained on past approvals to predict what a director would do",
+       "A weekly prompt to a chatbot asking it to list the claims a director ought to review",
+       "A fixed rule in the expenses system, because the logic is clear and must apply every time"
+      ],
+      "answer": 3,
+      "explanation": "The threshold is an explicit rule. A rule applies it consistently and can be audited. Generative or predictive tools would add uncertainty to a problem that has none."
+     }
+    }
+   ]
+  },
+  {
+   "slug": "how-language-models-produce-answers",
+   "title": "How language models produce answers",
+   "minutes": 25,
+   "blocks": [
+    {
+     "type": "text",
+     "md": "A large language model works with **tokens**, which are words or pieces of words. Given everything in front of it, the model estimates which token is likely to come next, adds it, and repeats. The text in front of it, including your instructions and any files, is called the **context**. The context has a limit, and material outside it cannot influence the answer.\n\nTwo consequences matter at work.\n\nFirst, the model is producing a **plausible** continuation, which is not the same as a verified fact. Ask for the date of a regulation and it may give a confident date that is wrong. This is often called a hallucination or fabrication. It is most likely for specific details: figures, quotations, case names, web addresses and product settings.\n\nSecond, the model only knows what it learned in training plus what it can see now. Many assistants can search the web or read connected files, which helps with freshness, but search can return poor sources and the summary can still misread them.\n\nWorked example: you paste a twelve-page supplier contract and ask for the notice period. A good habit is to add, \"Quote the exact sentence you relied on and give its clause number. If the document does not say, reply that it does not say.\" You can then check the quotation against the contract in under a minute, and you have given the model an honest way out."
+    },
+    {
+     "type": "demo",
+     "title": "Testing a model's limits safely",
+     "steps": [
+      {
+       "title": "Choose a document you know well",
+       "detail": "Pick a non-sensitive policy or public leaflet whose contents you can verify from memory."
+      },
+      {
+       "title": "Ask a question the document answers",
+       "detail": "Request the answer with an exact supporting quotation so you can check it."
+      },
+      {
+       "title": "Ask a question it does not answer",
+       "detail": "Watch whether the assistant says the information is missing or invents something plausible."
+      },
+      {
+       "title": "Record what happened",
+       "detail": "Note the prompt, the answer and whether it was right. A short log teaches colleagues more than a warning does."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "title": "Confidence is not a signal",
+     "md": "Models write fluent sentences whether they are right or wrong. Judge an answer by whether you can trace it to a source you trust, not by how assured it sounds."
+    },
+    {
+     "type": "check",
+     "quiz": {
+      "question": "Why can a chat assistant give a wrong but convincing answer?",
+      "options": [
+       "It only produces errors when the person typing the question makes a spelling mistake",
+       "It generates likely text from patterns, and likely wording is not the same as a checked fact",
+       "It always copies answers from the first web page it finds, including any errors on it",
+       "It deliberately guesses whenever a question is commercially sensitive or legally awkward"
+      ],
+      "answer": 1,
+      "explanation": "Generation is prediction from patterns and context. Nothing in that process guarantees truth, which is why details need tracing to a source."
+     }
+    }
+   ]
+  },
+  {
+   "slug": "finding-use-cases-worth-doing",
+   "title": "Finding use cases worth doing",
+   "minutes": 30,
+   "blocks": [
+    {
+     "type": "text",
+     "md": "Start from work that hurts, not from the tool. Good early candidates share four features: the task happens **often**, the output is **easy to check**, a mistake is **cheap to catch**, and the input data is **allowed** to be used with the tool.\n\nScore each idea from 1 to 3 on four questions:\n\n- **Value:** how much time or quality would improve?\n- **Frequency:** how often does the task occur?\n- **Checkability:** can a competent person spot errors quickly?\n- **Risk (reverse scored):** 3 means little harm if wrong, 1 means serious harm to a person or the business.\n\nWorked example for a lettings agency. \"Draft replies to routine maintenance requests\" scores value 2, frequency 3, checkability 3, risk 3, a total of 11. \"Decide which applicants get a tenancy\" might score value 3, frequency 2, checkability 1, risk 1, a total of 7, and it also raises discrimination and automated decision-making issues. The first is a sensible pilot. The second should not be handed to an AI tool without serious legal and governance work, if at all.\n\nTotals are a conversation aid, not a verdict. Any idea with a risk score of 1 deserves a separate review whatever its total. Also ask whether fixing the process, or adding a simple template, would solve the problem without AI at all."
+    },
+    {
+     "type": "scenario",
+     "title": "Choosing the first pilot",
+     "setup": "A twenty-person accountancy practice has budget for one AI pilot this quarter. Partners propose three ideas and ask you to recommend one.",
+     "choices": [
+      {
+       "text": "Draft first versions of routine client reminder emails, checked by the sender",
+       "outcome": "This is frequent, low risk and easy to check, so the practice learns quickly without exposing clients to unreviewed output.",
+       "best": true
+      },
+      {
+       "text": "Let an assistant give clients tax advice directly through the website chat",
+       "outcome": "Errors would reach clients unchecked and could cause financial loss and professional liability. This is a poor first project.",
+       "best": false
+      },
+      {
+       "text": "Use an assistant to decide which staff members should be made redundant",
+       "outcome": "This is a high-impact decision about people with serious legal and ethical exposure. It is not a suitable use for a pilot.",
+       "best": false
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "quiz": {
+      "question": "Which feature most strongly suggests a task is a good first AI pilot?",
+      "options": [
+       "A competent person can check the output quickly and mistakes are caught before they matter",
+       "The task is so specialised that nobody in the organisation could judge the quality of output",
+       "The result will be sent automatically to customers so that no staff time is used at all",
+       "The task happens once a year and involves the most sensitive records the business holds"
+      ],
+      "answer": 0,
+      "explanation": "Checkability and low consequence let you learn safely. Unchecked, specialised or sensitive tasks make errors both likelier to slip through and costlier."
+     }
+    }
+   ]
+  },
+  {
+   "slug": "writing-instructions-that-get-useful-results",
+   "title": "Writing instructions that get useful results",
+   "minutes": 30,
+   "blocks": [
+    {
+     "type": "text",
+     "md": "A prompt is simply a briefing. The test is whether a capable new colleague, with no background, could do the job from what you wrote. A dependable structure is:\n\n- **Goal:** what the output is for and who will read it.\n- **Context:** the facts the assistant cannot know.\n- **Constraints:** length, tone, things to avoid, and what to do when information is missing.\n- **Format:** bullets, a table, an email with a subject line.\n- **Example:** one sample of the style you want, when style matters.\n\nWeak: \"Write something about our new opening hours.\"\n\nStronger: \"Write an email of under 120 words to existing customers of a family dental practice. From 3 February we open until 7pm on Tuesdays and close at 1pm on Fridays. Tone warm and plain. Do not offer discounts. End by inviting them to reply to book.\"\n\nThen **iterate**. Say what was wrong and why: \"The second sentence sounds like a sales pitch. We are informing people, so make it factual.\" A specific reason helps far more than \"try again\".\n\nFor analysis, ask the assistant to show the material it used and to list assumptions separately. That makes checking faster and exposes gaps in your own briefing. Save prompts that work in a shared library, with a note of what they are for and who last checked them."
+    },
+    {
+     "type": "demo",
+     "title": "Improving a prompt in three passes",
+     "steps": [
+      {
+       "title": "Pass one: state the goal",
+       "detail": "Write the request as you would naturally, then read the output and note what is generic."
+      },
+      {
+       "title": "Pass two: add the missing facts",
+       "detail": "Supply audience, dates, figures and limits that the assistant could not know."
+      },
+      {
+       "title": "Pass three: set the shape",
+       "detail": "Specify length and layout, and say what to write if a fact is unavailable."
+      },
+      {
+       "title": "Keep the winner",
+       "detail": "Store the final prompt with a short description so colleagues can reuse and adapt it."
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "quiz": {
+      "question": "An assistant's draft is too formal and too long. What is the best next message?",
+      "options": [
+       "Type the whole original request in capital letters so the assistant treats it as more important",
+       "Start a new chat with a shorter request that leaves out who the readers are and why it matters",
+       "Ask for under 100 words in a friendly tone, and explain that the readers are long-standing customers",
+       "Reply only with the word 'again' and repeat this until a version you like happens to appear"
+      ],
+      "answer": 2,
+      "explanation": "Specific feedback plus the reason lets the model adjust what matters. Repetition, emphasis or removing context gives it nothing new to work with."
+     }
+    }
+   ]
+  },
+  {
+   "slug": "data-protection-and-confidentiality",
+   "title": "Data protection and confidentiality",
+   "minutes": 30,
+   "blocks": [
+    {
+     "type": "text",
+     "md": "Using AI does not suspend the law. If personal data goes into a tool, **UK GDPR** and the Data Protection Act 2018 apply, as amended by the Data (Use and Access) Act 2025. Your organisation needs a lawful basis, must tell people what it does with their data, use only what is necessary, keep it secure and respect individuals' rights. Where processing is likely to result in a high risk to people, a **data protection impact assessment (DPIA)** is required before you start. The Information Commissioner's Office publishes guidance on AI and data protection.\n\nConsumer and business versions of AI products often have **different terms** on retention and on whether content may be used to improve models. Check the current terms for the exact plan you use, and do not assume that paying for a subscription changes them.\n\nA practical traffic-light rule:\n\n- **Green:** public information and your own non-sensitive drafts.\n- **Amber:** internal business information, only in an approved business tool.\n- **Red:** health, criminal offence or other special category data, passwords, payment card data and client secrets, unless a documented assessment and contract specifically permit it.\n\nWorked example: instead of pasting a complaint with a customer's name, address and medical detail, replace them with \"Customer A\" and remove anything the drafting task does not need. Removing names reduces risk but may not make data anonymous, so the rules can still apply."
+    },
+    {
+     "type": "scenario",
+     "title": "A complaint and a free chatbot",
+     "setup": "A receptionist at a physiotherapy clinic wants help replying to a long complaint that includes the patient's name, date of birth and details of an injury.",
+     "choices": [
+      {
+       "text": "Paste the whole complaint into a personal free account, then delete the chat afterwards",
+       "outcome": "Deleting a chat does not undo the disclosure, and the clinic has no contract or assessment covering that account.",
+       "best": false
+      },
+      {
+       "text": "Use the clinic's approved tool if health data is permitted there, otherwise draft from a summary with identifying and health details removed",
+       "outcome": "This keeps special category data out of unapproved services while still getting drafting help. The reply is personalised afterwards by a person.",
+       "best": true
+      },
+      {
+       "text": "Send the complaint to a colleague's home computer and use an app installed there",
+       "outcome": "This spreads health data to an unmanaged device and makes the situation worse on both security and data protection.",
+       "best": false
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "quiz": {
+      "question": "Which statement about removing names from text before using an AI tool is correct?",
+      "options": [
+       "It is pointless, because UK data protection law only covers paper files and not typed text",
+       "It always makes the text anonymous, so no data protection law has any bearing on what happens next",
+       "It is only needed when the tool is free, since paid tools are exempt from data protection law",
+       "It reduces risk, but people may still be identifiable, so data protection duties can still apply"
+      ],
+      "answer": 3,
+      "explanation": "Identification can happen through context such as job title or an unusual event. Minimisation helps, but it is not automatically anonymisation, and price does not change the law."
+     }
+    }
+   ]
+  },
+  {
+   "slug": "checking-output-and-staying-accountable",
+   "title": "Checking output and staying accountable",
+   "minutes": 30,
+   "blocks": [
+    {
+     "type": "text",
+     "md": "The person who uses an output is accountable for it. Scale the checking to the consequences.\n\n- **Low:** a brainstorm list or internal draft. Read it through.\n- **Medium:** a customer email, a report or a spreadsheet formula. Verify names, dates, figures and claims, and test formulas on values where you know the answer.\n- **High:** anything affecting someone's job, money, health, safety or legal position. A qualified person reviews against primary sources, the review is recorded, and AI does not make the decision.\n\nWatch for **bias**. Models learn from human-written data and can reproduce stereotypes. If you generate interview questions or customer descriptions, ask whether the result would differ if the person's age, sex, ethnicity or disability changed. The Equality Act 2010 applies to your decisions however they were drafted.\n\nWatch for **automation bias** too: people tend to accept what a system suggests, especially when busy. A review only counts if the reviewer has the time, knowledge and authority to reject the output. Where a significant decision about a person is made solely by automated means, UK GDPR adds specific safeguards, including the ability to contest it and obtain human intervention.\n\nWorked example: an assistant summarises a meeting and writes that a supplier \"agreed\" to a price. Before sending minutes, check the recording or your notes. The supplier may only have said they would consider it."
+    },
+    {
+     "type": "demo",
+     "title": "A five-minute verification routine",
+     "steps": [
+      {
+       "title": "Mark every checkable claim",
+       "detail": "Highlight figures, names, dates, quotations, legal references and links in the draft."
+      },
+      {
+       "title": "Trace each one",
+       "detail": "Open the original document or an authoritative website. Do not ask the same assistant to confirm itself."
+      },
+      {
+       "title": "Test calculations",
+       "detail": "Recalculate one or two totals by hand and try a formula on a small known case."
+      },
+      {
+       "title": "Read for fairness and tone",
+       "detail": "Ask how the text would feel to the person it describes or addresses."
+      },
+      {
+       "title": "Sign it off",
+       "detail": "If you would not put your name to it without the tool, do not send it with the tool."
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "quiz": {
+      "question": "When is a human review of AI output meaningful?",
+      "options": [
+       "The reviewer clicks approve on every item because the system has been reliable so far",
+       "The reviewer has the time, knowledge and authority to change or reject the output",
+       "A second AI tool agrees with the first, so a person only needs to glance at the total",
+       "The reviewer signs at the end of the month without seeing the individual cases"
+      ],
+      "answer": 1,
+      "explanation": "Oversight must be able to change outcomes. Rubber-stamping, machine agreement or after-the-fact signatures do not give a person real control."
+     }
+    }
+   ]
+  },
+  {
+   "slug": "running-a-pilot-and-deciding-what-next",
+   "title": "Running a pilot and deciding what next",
+   "minutes": 30,
+   "blocks": [
+    {
+     "type": "text",
+     "md": "A pilot is an experiment with an end date. Before it starts, write down:\n\n- **The problem** and who has it.\n- **A baseline:** how long the task takes now and how often it goes wrong.\n- **Success measures:** for example time per item including checking, error rate found on review, and user confidence.\n- **Guardrails:** permitted data, approved tool, who reviews.\n- **A stop rule:** the result that would make you halt, such as any disclosure of personal data or errors reaching customers.\n\nWorked example: a housing association measures that staff spend 14 minutes on average on a routine tenant letter. In a four-week pilot with three volunteers, drafting with an approved assistant plus review averages 9 minutes, and reviewers find two factual slips in 60 letters, both caught before sending. That is a saving of 5 minutes per letter. At 200 letters a month it is about 16 hours, to be weighed against licence cost, training and review time. The figures here are illustrative: measure your own.\n\nAfterwards choose one of three outcomes: **scale**, **change and retest**, or **stop**. Stopping is a valid result. If you scale, publish a short usage policy, train people, name an owner for each use case and review it at least every six months, because tools, prices and terms change quickly."
+    },
+    {
+     "type": "scenario",
+     "title": "The pilot results are mixed",
+     "setup": "After four weeks, drafting time has fallen, but reviewers found that two letters quoted a repair deadline the organisation does not offer.",
+     "choices": [
+      {
+       "text": "Roll out to everyone immediately because the time saving outweighs a small number of errors",
+       "outcome": "Errors about deadlines create promises to tenants. Scaling would multiply them before the cause is fixed.",
+       "best": false
+      },
+      {
+       "text": "Remove the review step so that the measured time saving looks larger in the report",
+       "outcome": "This hides the problem and sends unchecked claims to the public. The measurement would also be misleading.",
+       "best": false
+      },
+      {
+       "text": "Fix the prompt and source material, keep mandatory review and retest before widening use",
+       "outcome": "You keep the benefit while addressing the cause. Retesting shows whether the change worked.",
+       "best": true
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "quiz": {
+      "question": "Why record a baseline before a pilot starts?",
+      "options": [
+       "It is needed so the supplier can lower the licence price at the end of the first month",
+       "It replaces the need to check outputs, because the old error rate is already accepted",
+       "Without it you cannot show whether the tool changed time or quality compared with before",
+       "It lets the assistant learn your averages and adjust its own settings during the trial"
+      ],
+      "answer": 2,
+      "explanation": "A baseline gives a comparison. Without one, impressions of speed or quality cannot be tested, and review is still required."
+     }
+    }
+   ]
+  }
+ ],
+ "assessment": [
+  {
+   "question": "Which best describes machine learning?",
+   "options": [
+    "A database that stores every possible question together with an approved answer",
+    "A method of copying a human expert's memory directly into a computer chip",
+    "Software that learns patterns from example data instead of following only hand-written rules",
+    "Software that follows a fixed list of instructions that a programmer typed one by one"
+   ],
+   "answer": 2,
+   "explanation": "Machine learning infers patterns from data, so its behaviour depends on the quality and coverage of those examples."
+  },
+  {
+   "question": "What is a 'context' in a language model?",
+   "options": [
+    "The text the model can currently see, including instructions and supplied material",
+    "The permanent record of every conversation any customer has ever had with it",
+    "The physical location of the data centre that happens to answer the question",
+    "The licence agreement that governs what the organisation pays each month"
+   ],
+   "answer": 0,
+   "explanation": "Only material in the context, plus what was learned in training, can shape a reply. This is why supplying relevant facts matters."
+  },
+  {
+   "question": "An assistant supplies a legal case name you have not heard of. What should you do?",
+   "options": [
+    "Ask the same assistant whether it is sure and accept a yes as confirmation",
+    "Trust it, since models never invent names that look like real legal citations",
+    "Include it in the document with a note that software produced the citation",
+    "Check it in an authoritative legal source before relying on it or repeating it"
+   ],
+   "answer": 3,
+   "explanation": "Citations are a common fabrication. Only an independent authoritative source can confirm them, and a disclaimer does not make a false citation safe."
+  },
+  {
+   "question": "Which prompt is most likely to produce a usable customer notice?",
+   "options": [
+    "One that says only 'write a notice' and leaves every other choice to the tool",
+    "One giving audience, facts, length, tone and what to do if a detail is unknown",
+    "One that demands the best notice ever written, repeated in several capitals",
+    "One that pastes the whole staff handbook with no question or stated purpose"
+   ],
+   "answer": 1,
+   "explanation": "The assistant cannot guess your facts or audience. A clear briefing with limits produces checkable, relevant output."
+  },
+  {
+   "question": "When is a DPIA required under UK GDPR?",
+   "options": [
+    "Before processing that is likely to result in a high risk to individuals",
+    "Only after a complaint has been upheld by the Information Commissioner",
+    "Never for AI, because assessments only apply to paper filing systems",
+    "Whenever any employee opens an AI tool, whatever data is being handled"
+   ],
+   "answer": 0,
+   "explanation": "The duty is triggered by likely high risk and applies before processing begins. New technology is one factor to weigh."
+  },
+  {
+   "question": "Which belongs in the 'red' category of the traffic-light rule?",
+   "options": [
+    "A press release the organisation has already published on its website",
+    "A publicly available bank holiday calendar for England and Wales",
+    "A generic agenda for a team meeting with no names or business detail",
+    "A client's medical history together with their name and date of birth"
+   ],
+   "answer": 3,
+   "explanation": "Health data is special category data and needs a specific lawful condition, assessment and suitable contract."
+  },
+  {
+   "question": "What is automation bias?",
+   "options": [
+    "A fault where software refuses to run any task that has been scheduled twice",
+    "The preference of managers for buying automated tools over hiring more people",
+    "The tendency to accept a system's suggestion without enough independent judgement",
+    "A legal term for a model that was trained using only automatically collected data"
+   ],
+   "answer": 2,
+   "explanation": "Busy people defer to systems. Reviews need time, knowledge and authority to counter that."
+  },
+  {
+   "question": "Which scoring result should trigger a separate review whatever the total?",
+   "options": [
+    "A checkability score showing that errors are obvious to any reader",
+    "A risk score showing that mistakes could seriously harm a person",
+    "A frequency score showing that the task happens several times a day",
+    "A value score showing that only a few minutes would be saved weekly"
+   ],
+   "answer": 1,
+   "explanation": "A high total can hide a severe downside. Potential serious harm is assessed on its own."
+  },
+  {
+   "question": "How should a pilot's time saving be measured?",
+   "options": [
+    "Ask the supplier how much time their other customers normally report",
+    "Compare against a baseline and include the time spent checking and correcting",
+    "Count only the seconds the assistant takes to generate the first draft",
+    "Assume every task takes half as long once the licences have been issued"
+   ],
+   "answer": 1,
+   "explanation": "Real effort includes review and rework. Generation speed alone overstates the benefit."
+  },
+  {
+   "question": "A colleague says a paid subscription means data rules no longer apply. What is correct?",
+   "options": [
+    "The supplier takes on every duty, so the organisation has none remaining",
+    "Paid plans are exempt, so personal data can be entered without restriction",
+    "Legal duties still apply, and the terms for that exact plan need checking",
+    "Duties apply only if the subscription costs more than a set monthly figure"
+   ],
+   "answer": 2,
+   "explanation": "The organisation remains responsible for its processing. Plan terms affect risk but do not remove the law."
+  },
+  {
+   "question": "What helps most when you want to check an AI summary of a long document?",
+   "options": [
+    "Asking for the exact supporting quotation and clause reference for each point",
+    "Asking the assistant to state that it has not made any errors this time",
+    "Asking the assistant to write the summary in a more confident style",
+    "Asking for a shorter summary so there is less text that could be wrong"
+   ],
+   "answer": 0,
+   "explanation": "Quotations and references let you verify quickly. Tone, brevity and self-assurance prove nothing."
+  },
+  {
+   "question": "Which statement about bias is most accurate?",
+   "options": [
+    "Adding the word 'unbiased' to a prompt fully removes the risk in every case",
+    "Bias only appears in image tools and never in written drafts or summaries",
+    "Models are neutral because mathematics cannot carry any human assumptions",
+    "Outputs can reflect stereotypes in training data, so fairness needs deliberate checking"
+   ],
+   "answer": 3,
+   "explanation": "Training data carries human patterns. Instructions can help but do not guarantee fairness."
+  },
+  {
+   "question": "What is a stop rule?",
+   "options": [
+    "A result agreed in advance that would cause the pilot to be halted",
+    "A setting that limits how many words an assistant may produce per reply",
+    "A button staff press to close the application at the end of each day",
+    "A law that forbids organisations from running pilots longer than a month"
+   ],
+   "answer": 0,
+   "explanation": "Agreeing the trigger before starting prevents enthusiasm from overriding warning signs."
+  },
+  {
+   "question": "A significant decision about a person is made solely by automated means. What follows?",
+   "options": [
+    "The decision is automatically unlawful in every sector with no exceptions",
+    "Specific UK GDPR safeguards apply, including a route to contest and get human review",
+    "The person loses access rights because no member of staff handled their data",
+    "No safeguards are needed if the software was bought from a well-known supplier"
+   ],
+   "answer": 1,
+   "explanation": "The reformed rules permit some solely automated decisions but require safeguards. Special category data is restricted further."
+  },
+  {
+   "question": "Which is the best reason to review an approved AI use case every six months?",
+   "options": [
+    "UK law sets a fixed six month expiry date on every software licence issued",
+    "Staff memory resets twice a year, so all guidance must then be withdrawn",
+    "Tools, prices, terms and risks change, so earlier assumptions may no longer hold",
+    "A review is the only way to stop a model forgetting how to write sentences"
+   ],
+   "answer": 2,
+   "explanation": "Products and terms move quickly. Periodic review keeps the approval evidence-based."
+  }
+ ],
+ "resources": [
+  {
+   "slug": "ai-use-case-scorecard",
+   "title": "AI use case scorecard",
+   "md": "# AI use case scorecard\n\n**Idea:**\n**Owner:**\n**Task today (who, how often, how long):**\n\n| Question | 1 | 2 | 3 | Score |\n|---|---|---|---|---|\n| Value | minor | useful | substantial | |\n| Frequency | monthly or less | weekly | daily | |\n| Checkability | hard | some effort | quick | |\n| Risk (reverse) | serious harm | moderate | little harm | |\n\n- Data involved: public / internal / personal / special category\n- Approved tool and plan:\n- DPIA screening done (date):\n- Would a rule, template or process fix solve it instead?\n- Decision: pilot / research further / reject"
+  },
+  {
+   "slug": "pilot-plan-and-results-template",
+   "title": "Pilot plan and results template",
+   "md": "# Pilot plan\n\n- Problem and people affected:\n- Baseline (time per item, error rate, sample size, dates):\n- Success measures and targets:\n- Permitted data and approved tool:\n- Reviewer for every output:\n- Stop rule:\n- Start and end date:\n\n## Results\n\n| Measure | Baseline | Pilot | Note |\n|---|---|---|---|\n| Minutes per item including review | | | |\n| Errors found before release | | | |\n| Errors reaching recipients | | | |\n\nDecision: scale / change and retest / stop. Reason:\nNext review date:"
+  }
+ ],
+ "sources": [
+  {
+   "title": "Guidance on AI and data protection",
+   "publisher": "Information Commissioner's Office",
+   "url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/guidance-on-ai-and-data-protection/",
+   "version": "not stated",
+   "accessed": "2026-12-24"
+  },
+  {
+   "title": "Automated decision-making and profiling",
+   "publisher": "Information Commissioner's Office",
+   "url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/individual-rights/automated-decision-making-and-profiling/",
+   "version": "Final guidance reported as published 9 December 2026",
+   "accessed": "2026-12-24"
+  },
+  {
+   "title": "Data (Use and Access) Act 2025",
+   "publisher": "legislation.gov.uk",
+   "url": "https://www.legislation.gov.uk/ukpga/2025/18/contents",
+   "version": "2025 c. 18",
+   "accessed": "2026-12-24"
+  },
+  {
+   "title": "Equality Act 2010",
+   "publisher": "legislation.gov.uk",
+   "url": "https://www.legislation.gov.uk/ukpga/2010/15/contents",
+   "version": "2010 c. 15",
+   "accessed": "2026-12-24"
+  },
+  {
+   "title": "A pro-innovation approach to AI regulation (white paper)",
+   "publisher": "GOV.UK",
+   "url": "https://www.gov.uk/government/publications/ai-regulation-a-pro-innovation-approach/white-paper",
+   "version": "March 2023",
+   "accessed": "2026-12-24"
+  },
+  {
+   "title": "Guidelines for secure AI system development",
+   "publisher": "National Cyber Security Centre",
+   "url": "https://www.ncsc.gov.uk/collection/guidelines-secure-ai-system-development",
+   "version": "November 2023",
+   "accessed": "2026-12-24"
+  },
+  {
+   "title": "Prompt engineering overview",
+   "publisher": "Anthropic",
+   "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview",
+   "version": "not stated",
+   "accessed": "2026-12-24"
+  }
+ ]
+}

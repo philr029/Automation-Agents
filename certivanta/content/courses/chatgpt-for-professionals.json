@@ -1,0 +1,300 @@
+{
+ "slug": "chatgpt-for-professionals",
+ "title": "ChatGPT for Professionals",
+ "category": "Artificial Intelligence",
+ "level": "Foundation",
+ "flagship": false,
+ "summary": "Use ChatGPT at work with confidence: choose the right plan and feature, brief it well, work with files and sources, and keep company information protected.",
+ "audience": "Office professionals who use or are about to use ChatGPT for drafting, research and analysis.",
+ "minutes": 60,
+ "priceGBP": 29.99,
+ "passMark": 70,
+ "refresherMonths": 24,
+ "reviewedOn": "2026-12-24",
+ "objectives": [
+  "Choose between chat, projects, custom GPTs, deep research and agent features for a task",
+  "Brief ChatGPT so that drafts need less rework",
+  "Check data controls and plan terms before entering work information",
+  "Verify facts, figures and sources in responses"
+ ],
+ "lessons": [
+  {
+   "slug": "plans-data-controls-and-safe-starting-habits",
+   "title": "Plans, data controls and safe starting habits",
+   "minutes": 20,
+   "blocks": [
+    {
+     "type": "text",
+     "md": "At the time of review, ChatGPT is offered as individual plans (including Free and paid tiers) and as organisational plans such as **Business** and **Enterprise**. Names, prices and limits change often, so check OpenAI's pricing page before buying.\n\nThe difference that matters most at work is **who controls the data**. OpenAI states that content from Business, Enterprise and Edu workspaces is not used to train its models by default, and administrators manage members and connected apps. On individual accounts there is a setting in **Data controls** that governs whether your chats help improve models. A personal account is not a company-controlled one: your employer cannot manage retention, access or what happens when you leave.\n\nWorked example: a marketing assistant wants help rewriting a product sheet. If the sheet is already public, the risk is small. If it describes an unannounced product, it belongs only in the workspace your organisation has approved.\n\nBefore your first work task, find out three things: which account to use, what information is allowed, and whom to tell if something sensitive is pasted by mistake."
+    },
+    {
+     "type": "demo",
+     "title": "Set up a safe working habit",
+     "steps": [
+      {
+       "title": "Sign in to the approved account",
+       "detail": "Use the workspace your organisation provides rather than a personal login for work material."
+      },
+      {
+       "title": "Review data controls",
+       "detail": "Open settings and read the current data control options so that you know what applies to your chats."
+      },
+      {
+       "title": "Label the sensitivity",
+       "detail": "Before pasting, decide whether the text is public, internal or restricted under your policy."
+      },
+      {
+       "title": "Trim what you share",
+       "detail": "Delete names, account numbers and anything the task does not need."
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "quiz": {
+      "question": "What should you confirm before pasting a client report into ChatGPT?",
+      "options": [
+       "That the account and plan are approved for that class of information",
+       "That the report is shorter than the longest message you have sent before",
+       "That the client's logo has been removed so the pages look more generic",
+       "That you have asked ChatGPT to promise that it will keep the text secret"
+      ],
+      "answer": 0,
+      "explanation": "Permission depends on your organisation's policy and the terms for the account. A request inside the chat changes neither."
+     }
+    }
+   ]
+  },
+  {
+   "slug": "briefing-projects-and-custom-gpts",
+   "title": "Briefing, projects and custom GPTs",
+   "minutes": 20,
+   "blocks": [
+    {
+     "type": "text",
+     "md": "A good brief states the **goal**, the **reader**, the **facts**, the **limits** and the **format**. Then iterate with specific feedback.\n\nThree features help with repeated work, subject to your plan and administrator settings:\n\n- **Projects** keep related chats, files and instructions together, so you do not re-explain a client or topic each time.\n- **Custom GPTs** are saved assistants with their own instructions and reference files. A GPT can also call external services; OpenAI says it does not control how those third parties use data, so check before using one you did not build.\n- **Connected apps** let ChatGPT read from services such as file stores or email. Grant only what the task needs.\n\nWorked example: a bid writer creates a project holding the tender questions, the approved company profile and a style note. Each new chat can ask, \"Draft the answer to question 4 in under 300 words, using only facts in the profile. Mark anything you could not find with [CHECK].\" The marker turns silent gaps into visible jobs for a person.\n\nReview project files now and then. Out-of-date facts stored for reuse will be reused confidently."
+    },
+    {
+     "type": "scenario",
+     "title": "A shared GPT from the internet",
+     "setup": "A colleague sends a link to a public custom GPT that promises to polish contracts and asks you to upload a live supplier agreement.",
+     "choices": [
+      {
+       "text": "Upload it but ask the GPT in the first message to forget the contract afterwards",
+       "outcome": "An instruction in chat does not control what a connected service stores.",
+       "best": false
+      },
+      {
+       "text": "Do not upload it; check who built the GPT and whether it sends data elsewhere, and use an approved tool",
+       "outcome": "An unknown GPT may pass content to third-party services. Contracts are confidential and need an approved route.",
+       "best": true
+      },
+      {
+       "text": "Upload it because the GPT has a professional looking name and a clear description",
+       "outcome": "A name and description say nothing about data handling or who receives the file.",
+       "best": false
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "title": "Keep the human voice",
+     "md": "Before sending, rewrite the opening and closing yourself. Readers notice generic phrasing, and the rewrite forces you to read the draft properly."
+    }
+   ]
+  },
+  {
+   "slug": "research-agents-and-checking-answers",
+   "title": "Research, agents and checking answers",
+   "minutes": 20,
+   "blocks": [
+    {
+     "type": "text",
+     "md": "ChatGPT can search the web and, on eligible plans, run **deep research**, which gathers many sources into a longer report with links. It also offers **agent** capabilities that can browse and carry out multi-step tasks. Availability and limits vary by plan.\n\nTreat research output as a well-organised starting point. Open the links that support your key points. Check that the source says what the summary claims, that it is current and that it applies to the UK. A US rule presented without that label is a common trap.\n\nFor agents, set boundaries. Say which sites it may use, tell it to stop before buying, sending or submitting anything, and watch sensitive steps. Web pages can contain hidden instructions intended to mislead an agent, so do not give it access to accounts it does not need.\n\nWorked example: asked for \"the current VAT registration threshold\", a response might quote an old figure from a blog. The fix takes a minute: ask for the GOV.UK page, open it, and record the date you checked. For calculations on uploaded spreadsheets, spot check two rows and a total by hand."
+    },
+    {
+     "type": "callout",
+     "title": "Links are not proof",
+     "md": "A citation shows where to look. It does not show that the source was read correctly. Click through before you rely on it."
+    },
+    {
+     "type": "check",
+     "quiz": {
+      "question": "A research report cites a source for a key figure. What is the right next step?",
+      "options": [
+       "Remove the link and keep the figure so that readers are not distracted",
+       "Accept the figure, because a linked source means it has already been verified",
+       "Ask for a second report and use whichever figure appears in both of them",
+       "Open the source and confirm the figure, its date and whether it applies to you"
+      ],
+      "answer": 3,
+      "explanation": "Summaries can misread or use outdated sources. Two generated reports may repeat the same mistake."
+     }
+    }
+   ]
+  }
+ ],
+ "assessment": [
+  {
+   "question": "What best protects work data when using ChatGPT?",
+   "options": [
+    "Using the organisation's approved workspace and sharing only what is needed",
+    "Deleting the chat straight away after copying the answer somewhere",
+    "Writing 'confidential' at the top of every message that you send",
+    "Using a personal account so that your employer's systems are not involved"
+   ],
+   "answer": 0,
+   "explanation": "Approved workspaces put terms and controls in the organisation's hands. Labels and deletion do not undo disclosure."
+  },
+  {
+   "question": "What is a project mainly for?",
+   "options": [
+    "Removing all usage limits for whichever team creates the project",
+    "Guaranteeing that every answer in it has been checked for accuracy",
+    "Keeping related chats, files and instructions together for repeated work",
+    "Sending documents automatically to clients once a draft is ready"
+   ],
+   "answer": 2,
+   "explanation": "Projects provide persistent context. They do not verify or send anything."
+  },
+  {
+   "question": "Why check a third-party custom GPT before using it with work data?",
+   "options": [
+    "It permanently changes your account password when it is first opened",
+    "It may send information to external services with their own data practices",
+    "It will always refuse to answer questions from anyone but its builder",
+    "It can only produce images, so text documents would be discarded"
+   ],
+   "answer": 1,
+   "explanation": "Actions can pass data to third parties, which OpenAI says it does not audit or control."
+  },
+  {
+   "question": "Which brief will reduce rework most?",
+   "options": [
+    "A copy of last year's document with no explanation of what has changed",
+    "A single line naming the topic and nothing about who will read the result",
+    "A request for the longest possible answer so that nothing is left out",
+    "Audience, purpose, key facts, word limit and what to do with missing details"
+   ],
+   "answer": 3,
+   "explanation": "Explicit context and limits let the model aim correctly and flag gaps."
+  },
+  {
+   "question": "How should you treat a deep research report?",
+   "options": [
+    "As a final legal opinion that can be forwarded without any checking",
+    "As unusable, because no statement in it could ever turn out correct",
+    "As verified, provided it is long and uses a large number of links",
+    "As a draft whose important claims you verify against the cited sources"
+   ],
+   "answer": 3,
+   "explanation": "It saves gathering time but can misread sources. Length and link counts are not quality."
+  },
+  {
+   "question": "What is a sensible limit to set for a browsing agent?",
+   "options": [
+    "Stop and ask before purchasing, sending or submitting anything",
+    "Accept any instruction found on a web page as though you had typed it",
+    "Store your banking password in the chat to avoid repeated questions",
+    "Continue without pause so that the task finishes as quickly as possible"
+   ],
+   "answer": 0,
+   "explanation": "Human confirmation before consequential actions limits the damage of mistakes or injected instructions."
+  },
+  {
+   "question": "Asking ChatGPT to mark unknown facts with [CHECK] helps because:",
+   "options": [
+    "it prevents the chat from being stored by the service after you leave",
+    "it removes the need for anyone to read the final version of the document",
+    "it makes gaps visible so that a person can fill them from a reliable source",
+    "it forces the model to know facts that were not in its training material"
+   ],
+   "answer": 2,
+   "explanation": "Giving the model a way to signal uncertainty reduces invented filler, though checking is still needed."
+  },
+  {
+   "question": "You pasted restricted data into an unapproved account. What should you do first?",
+   "options": [
+    "Paste it again with names removed so the earlier message is overwritten",
+    "Report it promptly through your organisation's incident or data protection route",
+    "Say nothing, because removing the chat from the list solves the problem",
+    "Wait a month and report it only if somebody complains about a leak"
+   ],
+   "answer": 1,
+   "explanation": "Early reporting allows assessment, containment and any notification within legal timescales."
+  },
+  {
+   "question": "Which statement about plan features is safest?",
+   "options": [
+    "Every plan includes identical features and limits that never change",
+    "Features and limits vary by plan and change, so check the official page",
+    "Free accounts always give administrators full control over staff data",
+    "Paid plans remove the need for any internal policy on acceptable use"
+   ],
+   "answer": 1,
+   "explanation": "Vendors change offerings frequently. Policy is still needed on any plan."
+  },
+  {
+   "question": "Why review files stored in a project from time to time?",
+   "options": [
+    "Files expire every week and the project stops working without them",
+    "The model deletes your instructions unless you reopen them daily",
+    "Stored files increase the accuracy of facts the longer they are kept",
+    "Outdated facts left there will be reused confidently in new drafts"
+   ],
+   "answer": 3,
+   "explanation": "Stored context is treated as current. Stale material produces stale output."
+  }
+ ],
+ "resources": [
+  {
+   "slug": "work-prompt-and-safety-checklist",
+   "title": "Work prompt and safety checklist",
+   "md": "# Before you send\n\n- [ ] I am in the approved account or workspace\n- [ ] The information is allowed for this tool\n- [ ] Names and identifiers removed where not needed\n- [ ] Brief states goal, reader, facts, limits and format\n\n## Prompt template\nGoal:\nReader:\nFacts to use:\nLimits (length, tone, exclusions):\nIf something is missing, write [CHECK].\nFormat:\n\n## Before you use the answer\n- [ ] Figures, names and dates traced to a source\n- [ ] Links opened and read\n- [ ] I am happy to put my name to it"
+  }
+ ],
+ "sources": [
+  {
+   "title": "Data controls in ChatGPT",
+   "publisher": "OpenAI",
+   "url": "https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt",
+   "version": "not stated",
+   "accessed": "2026-12-24"
+  },
+  {
+   "title": "Managing data, sharing, and privacy in ChatGPT Business",
+   "publisher": "OpenAI",
+   "url": "https://help.openai.com/en/articles/8798634-managing-data-sharing-and-privacy-in-chatgpt-business",
+   "version": "not stated",
+   "accessed": "2026-12-24"
+  },
+  {
+   "title": "GPTs in ChatGPT: data privacy FAQ",
+   "publisher": "OpenAI",
+   "url": "https://help.openai.com/en/articles/8554402-gpts-data-privacy-faq",
+   "version": "not stated",
+   "accessed": "2026-12-24"
+  },
+  {
+   "title": "Connected apps in ChatGPT",
+   "publisher": "OpenAI",
+   "url": "https://help.openai.com/en/articles/11487775-connected-apps-in-chatgpt",
+   "version": "not stated",
+   "accessed": "2026-12-24"
+  },
+  {
+   "title": "ChatGPT agent",
+   "publisher": "OpenAI",
+   "url": "https://help.openai.com/en/articles/11752874-chatgpt-agent",
+   "version": "not stated",
+   "accessed": "2026-12-24"
+  },
+  {
+   "title": "Guidance on AI and data protection",
+   "publisher": "Information Commissioner's Office",
+   "url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/guidance-on-ai-and-data-protection/",
+   "version": "not stated",
+   "accessed": "2026-12-24"
+  }
+ ]
+}

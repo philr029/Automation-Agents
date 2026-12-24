@@ -1,0 +1,796 @@
+{
+  "code": "iso-9001",
+  "name": "ISO 9001 Quality management systems",
+  "shortName": "ISO 9001",
+  "version": "ISO 9001:2026 (sixth edition)",
+  "effectiveDate": "2026-09-16",
+  "summary": "ISO 9001 describes how an organisation runs a quality management system so that customers consistently receive what they were promised and the organisation learns from its results.",
+  "who": "Organisations of any size or sector that want dependable delivery, need certification for tenders, or hold an ISO 9001:2015 certificate that must move to the 2026 edition.",
+  "kind": "iso",
+  "verifiedOn": "2026-12-24",
+  "stages": [
+    {
+      "title": "Scope and gap review",
+      "detail": "Agree what the system covers, buy the current edition of the standard, and compare present practice with it so that the work is sized honestly."
+    },
+    {
+      "title": "Design the processes",
+      "detail": "Map the key processes, name owners, decide risks, objectives and controls, and write only the documents people need to work consistently."
+    },
+    {
+      "title": "Operate and gather records",
+      "detail": "Use the processes on live work, collect delivery, customer and supplier data, and train people in their part of the system."
+    },
+    {
+      "title": "Check and correct",
+      "detail": "Run the system for long enough to generate records, then complete an internal audit and a management review and act on what they find."
+    },
+    {
+      "title": "External audit",
+      "detail": "An independent certification body normally audits in two stages: first readiness and documentation, then how the system works in practice. Surveillance audits follow."
+    }
+  ],
+  "disclaimer": "This is an internal advisory readiness indicator based on your own answers. It is not a certification, an audit result or a statement of conformity with ISO 9001. Certification decisions are made only by independent certification bodies, and we recommend choosing one accredited by UKAS. The questions are our own wording and do not replace the published standard, which you should buy and read.",
+  "keyFacts": [
+    {
+      "label": "Current edition",
+      "value": "ISO 9001:2026, sixth edition, published by ISO on 16 September 2026. It replaces ISO 9001:2015 and its 2024 climate amendment."
+    },
+    {
+      "label": "Transition deadline",
+      "value": "30 September 2029 for organisations certified to ISO 9001:2015, as stated by ISO/TC 176 and UKAS."
+    },
+    {
+      "label": "New certificates",
+      "value": "ISO/TC 176 states that from 31 March 2028 new accredited certificates may only be issued to the 2026 edition. The UKAS bulletin tells certification bodies to stop accepting applications against the 2015 edition from 16 March 2028."
+    },
+    {
+      "label": "What moved",
+      "value": "Leaders are asked to promote quality culture and ethical behaviour, awareness covers the same themes, and risks and opportunities are handled in separate subclauses."
+    },
+    {
+      "label": "Choosing an edition",
+      "value": "If you are starting now, build to the 2026 edition. Ask your certification body when its accreditation covers that edition before booking an audit."
+    }
+  ],
+  "sources": [
+    {
+      "title": "ISO 9001:2026 Quality management systems: Requirements",
+      "publisher": "ISO",
+      "url": "https://www.iso.org/standard/9001",
+      "version": "Edition 6, 2026-09",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "ISO launches update to its quality management standard",
+      "publisher": "ISO",
+      "url": "https://www.iso.org/news/2026/09/ISO9001-2026",
+      "version": "September 2026",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "ISO 9001:2026: What businesses need to know",
+      "publisher": "ISO",
+      "url": "https://www.iso.org/quality-management/iso-9001-2026",
+      "version": "not stated",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "ISO 9001:2026 has been released (committee news)",
+      "publisher": "ISO/TC 176",
+      "url": "https://committee.iso.org/sites/tc176/home/news/content-left-area/news-and-updates/news.html",
+      "version": "September 2026",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Technical Bulletin: QMS ISO 9001:2026 transition",
+      "publisher": "UKAS",
+      "url": "https://www.ukas.com/resources/technical-bulletins/qms-iso-9001-2026-transition/",
+      "version": "Revision 1, replacing the version of 16 September 2026",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Accreditation: certification bodies",
+      "publisher": "UKAS",
+      "url": "https://www.ukas.com/wp-content/uploads/2022/06/UKAS-Accreditation-Certification.pdf",
+      "version": "June 2022 (from file path)",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "questions": [
+    {
+      "id": "Q9-CONTEXT",
+      "section": "Context and scope",
+      "text": "Have you identified the internal and external factors, including climate change where relevant, that could affect the quality of what you deliver?",
+      "help": "Think about markets, regulation, staffing, technology and supply. You must consider whether climate change matters to you, but you may conclude that it does not.",
+      "reference": "Clause 4.1",
+      "evidence": [
+        "Context analysis such as a SWOT or PESTLE with a review date",
+        "Leadership minutes showing the climate consideration"
+      ],
+      "weight": 3,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Complete a context review",
+        "detail": "Hold a short leadership workshop, list the factors that help or threaten quality, record your view on climate relevance, and set a date to repeat the exercise.",
+        "priority": "medium",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "Q9-PARTIES",
+      "section": "Context and scope",
+      "text": "Do you know which interested parties matter to your quality system and which of their expectations you have chosen or are obliged to meet?",
+      "help": "Customers come first, but regulators, funders, suppliers, staff and owners may also have expectations that shape how you work.",
+      "reference": "Clause 4.2",
+      "evidence": [
+        "Interested party register with relevant needs",
+        "Contract or regulatory requirement list"
+      ],
+      "weight": 3,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Create an interested party register",
+        "detail": "List each relevant party, what they expect, which expectations you will meet through the system, and who keeps the entry up to date.",
+        "priority": "medium",
+        "effortDays": 0.5
+      }
+    },
+    {
+      "id": "Q9-SCOPE",
+      "section": "Context and scope",
+      "text": "Is there a written scope that states the products, services and sites covered, and justifies any requirement you treat as not applicable?",
+      "help": "An auditor uses the scope to decide what to look at. Leaving out an activity that affects customer results is a frequent early problem.",
+      "reference": "Clause 4.3",
+      "evidence": [
+        "Approved scope statement",
+        "Justification for any requirement treated as not applicable"
+      ],
+      "weight": 5,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Write and approve the scope",
+        "detail": "Draft one paragraph naming activities, sites and boundaries, add the reason for any exclusion, and have top management approve it.",
+        "priority": "critical",
+        "effortDays": 0.5
+      }
+    },
+    {
+      "id": "Q9-PROCESS",
+      "section": "Context and scope",
+      "text": "Have you mapped the processes that deliver your service, showing how they connect, who owns each one and how you know it is working?",
+      "help": "A one page process map plus a short description for each process is usually enough for an SME. Include support work such as purchasing and recruitment.",
+      "reference": "Clause 4.4",
+      "evidence": [
+        "Process map",
+        "Process descriptions with owners, inputs, outputs and measures"
+      ],
+      "weight": 4,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Map and assign the key processes",
+        "detail": "Walk one typical order from enquiry to completion, draw the steps, then name an owner, main risk and measure for each process.",
+        "priority": "high",
+        "effortDays": 3
+      }
+    },
+    {
+      "id": "Q9-LEAD",
+      "section": "Leadership",
+      "text": "Can senior leaders show that they personally direct and support the quality system rather than leaving it to one manager?",
+      "help": "Auditors interview leaders directly. They look for time, budget and decisions, not only a signature on a policy.",
+      "reference": "Clause 5.1",
+      "evidence": [
+        "Leadership meeting minutes covering quality",
+        "Resource decisions made by directors"
+      ],
+      "weight": 4,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Put quality on the leadership agenda",
+        "detail": "Add a standing quality item to leadership meetings and give each director a visible responsibility, such as sponsoring an objective.",
+        "priority": "high",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "Q9-CULTURE",
+      "section": "Leadership",
+      "text": "Do leaders actively encourage a culture in which people act ethically, raise quality concerns and put things right?",
+      "help": "This theme became explicit in the 2026 edition. Existing codes of conduct, speak-up routes and recognition schemes can all count.",
+      "reference": "Clause 5.1",
+      "evidence": [
+        "Code of conduct or values statement in use",
+        "Examples of concerns raised and how leaders responded"
+      ],
+      "weight": 3,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Define and model quality behaviours",
+        "detail": "Agree a few expected behaviours, explain them in team meetings, provide a safe way to raise concerns and keep examples of action taken.",
+        "priority": "medium",
+        "effortDays": 2
+      }
+    },
+    {
+      "id": "Q9-CUSTFOCUS",
+      "section": "Leadership",
+      "text": "Do leaders review customer requirements, satisfaction and delivery risks and act when performance slips?",
+      "help": "The aim is to see customer information reaching decision makers in time for them to do something about it.",
+      "reference": "Clause 5.1",
+      "evidence": [
+        "Customer performance dashboard",
+        "Records of leadership action on a customer issue"
+      ],
+      "weight": 3,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Bring customer data to leaders",
+        "detail": "Select three or four customer measures, report them monthly, and log the decisions taken when a measure misses its target.",
+        "priority": "medium",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "Q9-POLICY",
+      "section": "Leadership",
+      "text": "Is there a quality policy, approved by top management, that fits your business and that staff can explain in their own words?",
+      "help": "Short is good. People should be able to say what it means for their job rather than recite it.",
+      "reference": "Clause 5.2",
+      "evidence": [
+        "Approved quality policy",
+        "Evidence that the policy was communicated to staff"
+      ],
+      "weight": 4,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Approve and communicate a quality policy",
+        "detail": "Write a one page policy linked to your direction and objectives, have it approved, and discuss it in team briefings and induction.",
+        "priority": "high",
+        "effortDays": 0.5
+      }
+    },
+    {
+      "id": "Q9-ROLES",
+      "section": "Leadership",
+      "text": "Are quality responsibilities and decision rights assigned to named roles and understood by the people who hold them?",
+      "help": "Include who can stop work, approve release, change a process and report system performance to leadership.",
+      "reference": "Clause 5.3",
+      "evidence": [
+        "Responsibility matrix or organisation chart",
+        "Job descriptions with quality duties"
+      ],
+      "weight": 3,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Assign quality responsibilities",
+        "detail": "Produce a simple responsibility matrix for the main processes and confirm it with each person named in it.",
+        "priority": "medium",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "Q9-RISK",
+      "section": "Risks and opportunities",
+      "text": "Have you identified the risks that could stop you meeting customer requirements and planned proportionate action for each important one?",
+      "help": "A formal risk methodology is not needed, but you should be able to explain why some risks received action and others did not.",
+      "reference": "Clause 6.1",
+      "evidence": [
+        "Quality risk register",
+        "Action plans with owners and dates"
+      ],
+      "weight": 5,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Build a quality risk register",
+        "detail": "Work through the process map with process owners, record what could go wrong, rank the results, and assign action for the highest.",
+        "priority": "critical",
+        "effortDays": 2
+      }
+    },
+    {
+      "id": "Q9-OPP",
+      "section": "Risks and opportunities",
+      "text": "Do you identify and pursue opportunities to improve quality separately from managing risks?",
+      "help": "The 2026 edition gives opportunities their own place. Examples include new technology, partnerships or a better way to serve a customer group.",
+      "reference": "Clause 6.1",
+      "evidence": [
+        "Opportunity log with decisions",
+        "Business case or project record for a chosen opportunity"
+      ],
+      "weight": 3,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Start an opportunity log",
+        "detail": "Add opportunities as a separate list with an owner, expected benefit and decision, then review it at the same time as risks.",
+        "priority": "medium",
+        "effortDays": 0.5
+      }
+    },
+    {
+      "id": "Q9-OBJ",
+      "section": "Objectives and KPIs",
+      "text": "Do you have measurable quality objectives, each with an owner, a deadline and a plan for reaching it?",
+      "help": "Vague aims such as improving service cannot be tested. State the measure, the target and the current position.",
+      "reference": "Clause 6.2",
+      "evidence": [
+        "Quality objectives with targets and plans",
+        "Progress reports against each objective"
+      ],
+      "weight": 4,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Set measurable quality objectives",
+        "detail": "Choose three to six objectives linked to the policy, state baseline, target, owner, resources and date, and report progress quarterly.",
+        "priority": "high",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "Q9-CHANGE",
+      "section": "Objectives and KPIs",
+      "text": "Are changes to the quality system planned, communicated and checked afterwards to see whether they worked?",
+      "help": "Restructures, new software and site moves can break working processes. The 2026 edition gives more attention to communication and follow-up.",
+      "reference": "Clause 6.3",
+      "evidence": [
+        "Change plan with impacts and responsibilities",
+        "Post-change review"
+      ],
+      "weight": 3,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Introduce a change checklist",
+        "detail": "Create a one page checklist covering purpose, side effects, resources, communication and a review date, and use it for the next significant change.",
+        "priority": "medium",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "Q9-RES",
+      "section": "Resources, competence and awareness",
+      "text": "Have you provided the people, equipment, workplaces and systems needed to deliver consistent quality?",
+      "help": "Look for the places where work queues, equipment fails or people cover several jobs. These show where resourcing is weak.",
+      "reference": "Clause 7.1",
+      "evidence": [
+        "Capacity or resourcing plan",
+        "Maintenance records for key equipment"
+      ],
+      "weight": 3,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Review quality resources",
+        "detail": "Ask process owners where shortages affect results, agree priorities with leadership and record the decisions.",
+        "priority": "medium",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "Q9-CAL",
+      "section": "Resources, competence and awareness",
+      "text": "Where measurements are used to prove that work is acceptable, do you know that the measuring equipment or method can be trusted?",
+      "help": "This covers calibrated instruments and also less obvious tools such as test software or scoring forms. Answer not applicable if you do no such measurement.",
+      "reference": "Clause 7.1.5",
+      "evidence": [
+        "Equipment register with calibration status",
+        "Calibration certificates or verification results"
+      ],
+      "weight": 3,
+      "mandatory": false,
+      "allowNa": true,
+      "remediation": {
+        "title": "Set up measurement control",
+        "detail": "List each device or method used for acceptance decisions, define checks and intervals, and decide what happens if one is found unreliable.",
+        "priority": "medium",
+        "effortDays": 2
+      }
+    },
+    {
+      "id": "Q9-KNOW",
+      "section": "Resources, competence and awareness",
+      "text": "Is important know-how captured so that the service does not depend on the memory of one or two people?",
+      "help": "Consider lessons learned, templates, handover notes and recorded walkthroughs as well as formal procedures.",
+      "reference": "Clause 7.1.6",
+      "evidence": [
+        "Knowledge base or how-to guides",
+        "Succession or handover plan for critical roles"
+      ],
+      "weight": 2,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Capture critical knowledge",
+        "detail": "Identify the roles whose absence would hurt delivery most, record their essential knowledge, and test it by having someone else follow it.",
+        "priority": "low",
+        "effortDays": 3
+      }
+    },
+    {
+      "id": "Q9-COMP",
+      "section": "Resources, competence and awareness",
+      "text": "Have you defined the competence needed for roles that affect quality and kept evidence that people meet it?",
+      "help": "Competence can come from education, training or experience. Attendance alone does not show that someone can do the job.",
+      "reference": "Clause 7.2",
+      "evidence": [
+        "Skills matrix",
+        "Training, qualification or observed practice records"
+      ],
+      "weight": 4,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Create a skills matrix",
+        "detail": "List each quality-related role, the skills required, the current level of each person and the action for each gap, then check that training worked.",
+        "priority": "high",
+        "effortDays": 2
+      }
+    },
+    {
+      "id": "Q9-AWARE",
+      "section": "Resources, competence and awareness",
+      "text": "Do staff and relevant contractors understand how their work affects quality, including expected behaviour and what happens when things go wrong?",
+      "help": "Auditors commonly ask people at their desks. Practical understanding of their own role matters more than knowing clause numbers.",
+      "reference": "Clause 7.3",
+      "evidence": [
+        "Induction and briefing records",
+        "Short quiz or conversation notes that test understanding"
+      ],
+      "weight": 3,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Run quality awareness sessions",
+        "detail": "Brief each team on the policy, relevant objectives, ethical behaviour and how to report a problem, using examples from its own work.",
+        "priority": "medium",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "Q9-DOC",
+      "section": "Documented information",
+      "text": "Are quality documents and records controlled so that people use the current version and records can be found, protected and disposed of when due?",
+      "help": "A shared drive can be sufficient if ownership, versions, access and retention are clear.",
+      "reference": "Clause 7.5",
+      "evidence": [
+        "Document register with versions and owners",
+        "Retention schedule"
+      ],
+      "weight": 4,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Set up document control",
+        "detail": "Move live documents to one location, add owner, version and review date, withdraw old copies and define how long records are kept.",
+        "priority": "high",
+        "effortDays": 2
+      }
+    },
+    {
+      "id": "Q9-REQ",
+      "section": "Operation",
+      "text": "Before accepting work, do you confirm what the customer needs, check that you can deliver it and record any later changes?",
+      "help": "Consider requirements the customer has not mentioned but would expect, along with any legal requirements for the product or service.",
+      "reference": "Clause 8.2",
+      "evidence": [
+        "Reviewed quotations, orders or contracts",
+        "Records of agreed changes"
+      ],
+      "weight": 4,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Standardise contract review",
+        "detail": "Create a pre-acceptance checklist for scope, capacity, legal needs and delivery date, and record who approved the commitment.",
+        "priority": "high",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "Q9-DESIGN",
+      "section": "Operation",
+      "text": "Where you design or develop a product or service, is that work controlled from initial brief through review and testing to final approval?",
+      "help": "Training courses, software and consultancy methods can all involve design. Use not applicable only when customers or others supply the full design.",
+      "reference": "Clause 8.3",
+      "evidence": [
+        "Design plan and brief",
+        "Review, verification and validation records"
+      ],
+      "weight": 4,
+      "mandatory": false,
+      "allowNa": true,
+      "remediation": {
+        "title": "Define a design process",
+        "detail": "Set stages for brief, review, testing and approval that match the size of the project, and keep the decision record at each stage.",
+        "priority": "high",
+        "effortDays": 3
+      }
+    },
+    {
+      "id": "Q9-DESCHG",
+      "section": "Operation",
+      "text": "Are changes made during or after design assessed, approved and recorded before they reach customers?",
+      "help": "Late, informal changes are a common source of defects. Keep a clear link between the change, its approval and the new version.",
+      "reference": "Clause 8.3",
+      "evidence": [
+        "Design change log",
+        "Approval and retest records"
+      ],
+      "weight": 3,
+      "mandatory": false,
+      "allowNa": false,
+      "condition": {
+        "questionId": "Q9-DESIGN",
+        "in": [
+          "yes",
+          "partial"
+        ]
+      },
+      "remediation": {
+        "title": "Control design changes",
+        "detail": "Add a change log to the design process showing reason, effect, retesting needed and approver, and block release until it is complete.",
+        "priority": "medium",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "Q9-SUPP",
+      "section": "Operation",
+      "text": "Do you select, monitor and re-evaluate suppliers and subcontractors according to their effect on your quality?",
+      "help": "You remain answerable to the customer for outsourced work. Apply stronger checks to suppliers whose failure the customer would notice.",
+      "reference": "Clause 8.4",
+      "evidence": [
+        "Approved supplier list with evaluation criteria",
+        "Supplier performance reviews"
+      ],
+      "weight": 4,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Introduce supplier evaluation",
+        "detail": "Rank suppliers by impact, set entry criteria for critical ones, state requirements in orders and review performance at least yearly.",
+        "priority": "high",
+        "effortDays": 2
+      }
+    },
+    {
+      "id": "Q9-DELIVER",
+      "section": "Operation",
+      "text": "Is day to day delivery carried out under defined conditions, with the instructions, equipment and checks that people need?",
+      "help": "Focus on steps where a mistake would be costly or hard to detect later. Observe actual work as well as reading the procedure.",
+      "reference": "Clause 8.5",
+      "evidence": [
+        "Work instructions or checklists",
+        "Completed job records"
+      ],
+      "weight": 5,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Define controls for delivery",
+        "detail": "For each delivery process, agree the critical steps, acceptance criteria and required checks, then confirm by observation that they are followed.",
+        "priority": "critical",
+        "effortDays": 4
+      }
+    },
+    {
+      "id": "Q9-TRACE",
+      "section": "Operation",
+      "text": "Can you trace outputs where this matters, and do you look after property or data that customers entrust to you?",
+      "help": "Customer property includes equipment, documents, intellectual property and personal data. Tell the customer if something is lost or damaged.",
+      "reference": "Clause 8.5",
+      "evidence": [
+        "Job or batch identification records",
+        "Customer property log"
+      ],
+      "weight": 2,
+      "mandatory": false,
+      "allowNa": true,
+      "remediation": {
+        "title": "Add identification and custody rules",
+        "detail": "Give each job a unique reference, record customer items on receipt and return, and define what happens when something is lost or damaged.",
+        "priority": "low",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "Q9-RELEASE",
+      "section": "Operation",
+      "text": "Are products or services checked against agreed criteria before release, with a record of who approved them?",
+      "help": "The check may be an inspection, a peer review or a customer acceptance step. The approver must be identifiable.",
+      "reference": "Clause 8.6",
+      "evidence": [
+        "Completed release or acceptance checklist",
+        "Named approver on the job record"
+      ],
+      "weight": 4,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Create a release check",
+        "detail": "Define acceptance criteria and the authorised approvers for each output, and store the completed check with the job record.",
+        "priority": "high",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "Q9-NCO",
+      "section": "Operation",
+      "text": "When an output fails to meet requirements, is it contained, resolved and recorded so that it does not reach the customer by mistake?",
+      "help": "For services this could mean pausing delivery, redoing work or agreeing a concession with the customer.",
+      "reference": "Clause 8.7",
+      "evidence": [
+        "Log of failed outputs with decisions",
+        "Customer concession or rework records"
+      ],
+      "weight": 4,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Establish handling of failed outputs",
+        "detail": "Set a simple rule for stopping, labelling, deciding and rechecking failed work, and record each case with the person who decided.",
+        "priority": "high",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "Q9-MONITOR",
+      "section": "Monitoring and measurement",
+      "text": "Do you collect and analyse process, supplier and delivery data and use it to make decisions?",
+      "help": "A small set of trusted measures reviewed regularly is better than a long report that no one uses.",
+      "reference": "Clause 9.1",
+      "evidence": [
+        "KPI report with trends",
+        "Meeting records showing decisions based on data"
+      ],
+      "weight": 4,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Build a quality scorecard",
+        "detail": "Choose measures for each key process, define source and frequency, chart the trend and discuss exceptions monthly.",
+        "priority": "high",
+        "effortDays": 2
+      }
+    },
+    {
+      "id": "Q9-CSAT",
+      "section": "Monitoring and measurement",
+      "text": "Do you gather customer feedback in a planned way and act on what it tells you?",
+      "help": "Combine sources such as surveys, complaints, repeat business and account reviews. Silence does not prove satisfaction.",
+      "reference": "Clause 9.1.2",
+      "evidence": [
+        "Survey or feedback results",
+        "Complaint log with outcomes"
+      ],
+      "weight": 3,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Plan customer feedback",
+        "detail": "Choose at least two feedback methods, set timing and responsibility, and review themes and complaints with leadership each quarter.",
+        "priority": "medium",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "Q9-AUDIT",
+      "section": "Internal audit",
+      "text": "Have you completed a planned internal audit that covers the whole quality system and reported the findings to management?",
+      "help": "Expect an external auditor to ask for this. The programme should give more attention to important or troubled areas.",
+      "reference": "Clause 9.2",
+      "evidence": [
+        "Internal audit programme",
+        "Audit reports with findings and follow-up"
+      ],
+      "weight": 5,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Plan and complete an internal audit",
+        "detail": "Create a programme covering every process and clause area, use trained auditors, report the results and track findings to closure.",
+        "priority": "critical",
+        "effortDays": 4
+      }
+    },
+    {
+      "id": "Q9-AUDIND",
+      "section": "Internal audit",
+      "text": "Are internal auditors competent and kept from auditing their own work?",
+      "help": "A small organisation can swap auditors between teams or bring in outside help to keep the process impartial.",
+      "reference": "Clause 9.2",
+      "evidence": [
+        "Auditor training or experience records",
+        "Programme showing who audited each area"
+      ],
+      "weight": 3,
+      "mandatory": false,
+      "allowNa": false,
+      "condition": {
+        "questionId": "Q9-AUDIT",
+        "in": [
+          "yes",
+          "partial"
+        ]
+      },
+      "remediation": {
+        "title": "Secure impartial auditors",
+        "detail": "Train at least two people or appoint an external auditor, and check the programme for conflicts before each audit.",
+        "priority": "medium",
+        "effortDays": 2
+      }
+    },
+    {
+      "id": "Q9-REVIEW",
+      "section": "Management review",
+      "text": "Has top management formally reviewed the quality system, considered its performance and recorded decisions and actions?",
+      "help": "Cover audits, customer feedback, objectives, risks, resources, suppliers and earlier actions. Decisions are as important as the slides.",
+      "reference": "Clause 9.3",
+      "evidence": [
+        "Management review agenda and inputs",
+        "Minutes with decisions, owners and dates"
+      ],
+      "weight": 5,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Hold a full management review",
+        "detail": "Prepare the inputs in advance, meet with top management present, record decisions on improvement and resources, and track the actions.",
+        "priority": "critical",
+        "effortDays": 1.5
+      }
+    },
+    {
+      "id": "Q9-CAPA",
+      "section": "Nonconformity and corrective action",
+      "text": "When a problem occurs, do you correct it, find the cause, act to stop it recurring and check that the action worked?",
+      "help": "Retraining is often chosen by habit. Ask why the process allowed the error before deciding on an action.",
+      "reference": "Clause 10",
+      "evidence": [
+        "Corrective action log with root cause",
+        "Effectiveness check records"
+      ],
+      "weight": 5,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Introduce a corrective action process",
+        "detail": "Create a log with immediate correction, cause, action, owner and effectiveness check, then work recent complaints and failures through it.",
+        "priority": "critical",
+        "effortDays": 2
+      }
+    },
+    {
+      "id": "Q9-EXT",
+      "section": "External audit preparation",
+      "text": "Have you confirmed the edition, scope, certification body and audit dates, and checked that several months of records are ready?",
+      "help": "Certified organisations need a transition plan for the 2026 edition. New applicants should allow time for the system to generate evidence.",
+      "reference": "External audit preparation",
+      "evidence": [
+        "Certification body proposal showing accreditation and edition",
+        "Audit readiness or transition plan"
+      ],
+      "weight": 3,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Prepare the external audit plan",
+        "detail": "Compare certification bodies, check their UKAS accreditation covers the 2026 edition, agree dates and assemble an index of evidence.",
+        "priority": "medium",
+        "effortDays": 1.5
+      }
+    }
+  ]
+}

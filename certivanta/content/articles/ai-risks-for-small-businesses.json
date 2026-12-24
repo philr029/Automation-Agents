@@ -1,0 +1,80 @@
+{
+  "slug": "ai-risks-for-small-businesses",
+  "title": "AI risks for small businesses, and what to do about each",
+  "description": "The main AI risks for a small UK business are data leaks, wrong answers, convincing fraud and unchecked automation. Practical controls for each.",
+  "category": "AI governance",
+  "published": "2026-12-24",
+  "reviewBy": "2027-12-24",
+  "readMinutes": 4,
+  "body": "The biggest AI risks for most small businesses are staff putting confidential data into the wrong tool, relying on wrong answers, being fooled by AI-assisted fraud and letting an AI system act without anyone checking. Each can be reduced with ordinary controls: approved tools, clear data rules, human review, payment verification and limited permissions.\n\nYou do not need a large governance programme. You need to know where AI is used and to decide what must never happen.\n\n## Risk and response at a glance\n\n| Risk | How it shows up | First control | Who owns it |\n|---|---|---|---|\n| Data leakage | Client details pasted into a personal chatbot | Approved business tool and a data rule | Operations |\n| Wrong output | Invented figure or reference in a proposal | Check against source before sending | Author |\n| Fraud | Cloned voice or polished email asking for payment | Call back on a known number | Finance |\n| Prompt injection | Hidden text in a document steers an assistant | Approval before any action | IT |\n| Unfair decisions | A screening tool disadvantages applicants | Human review and impact assessment | Manager responsible |\n| Dependency | Supplier changes price, terms or behaviour | Exit plan and periodic review | Director |\n\n## Data leaves quietly\n\nThe risk is rarely dramatic. Someone trying to work quickly uploads a contract to a free tool on a personal account. You may not know the supplier's retention or training terms, and you cannot retrieve the data. Provide a business tool with terms you have read, and say which categories of information never go into any assistant: passwords, health details, anything under a confidentiality agreement that forbids it.\n\n## Fluent is not the same as correct\n\nGenerative tools can state falsehoods convincingly. The damage comes when output goes straight to a customer, a tender or a tax return. Require the sender to verify names, numbers, dates, quotations and legal claims. Do not ask the same tool to confirm its own answer and treat that as verification.\n\n## Fraud has become more convincing\n\nSpelling mistakes are no longer a reliable warning. Criminals can produce fluent messages and imitate voices. Adjust your process rather than hoping staff will spot it: any new or changed bank details are confirmed by phoning a number you already hold, urgent payment requests get a second approver, and nobody is criticised for pausing to check. Keep MFA on email and finance systems.\n\n## Assistants can be tricked\n\nWhen an AI tool reads external content, instructions hidden in that content can influence what it does. The NCSC has explained that current language models do not enforce a secure boundary between instructions and data, so this may never be fully solved. Limit what a tool can access and do. An assistant that can only draft is much safer than one that can send, delete or pay.\n\n## Decisions about people carry legal duties\n\nIf AI helps decide who is hired, offered credit or given a service, UK data protection law applies, and a data protection impact assessment is likely to be needed. The Data (Use and Access) Act 2025 changed the rules on solely automated decisions, keeping safeguards such as the ability to contest a decision and obtain human involvement. A person who approves every recommendation without looking is not meaningful involvement. Check the current ICO guidance.\n\n## A worked example: scoring three uses\n\nBrindle and Oak Lettings is a fictional agency with nine staff. It scores likelihood and impact from 1 to 5.\n\n| Use | Likelihood | Impact | Score | Decision |\n|---|---|---|---|---|\n| Drafting property descriptions | 3 | 2 | 6 | Allow, check facts before listing |\n| Summarising tenant emails | 3 | 3 | 9 | Allow only in the approved tool |\n| Ranking tenant applications | 3 | 5 | 15 | Stop until assessed |\n\nScores are a way to prioritise a conversation, not a measurement. The third use affects people's housing and could discriminate, so it needs far more care than the others.\n\n## Keep the basics strong\n\nAI does not remove ordinary security needs. Supported and updated software, MFA, restricted access and tested backups limit damage from AI-assisted attacks just as they do from others. [Cyber Essentials](/cyber-essentials) is a sensible baseline.\n\n## Know what to do when something goes wrong\n\nDecide this before it happens. If confidential information has gone into an unapproved tool, record what, when and by whom, delete the history where the tool allows, contact the supplier if needed and assess whether it is a personal data breach. Breaches that pose a risk to people must be reported to the ICO without undue delay and, where feasible, within 72 hours of becoming aware of them, so escalate quickly rather than investigating for a week first.\n\nIf money has been sent to a fraudster, ring your bank immediately and report it to the police through the current national fraud reporting service. If a wrong AI-assisted answer reached a customer, correct it promptly and in writing.\n\n## Do not forget the quieter risk of over-trust\n\nWhen a tool is usually right, people stop checking. Spot-check a sample of AI-assisted work each month, note the errors found and share them without naming individuals. If the error rate or the consequences are higher than you expected, narrow the permitted uses until the checking is reliable again.\n\n## Your next steps\n\n1. Spend 30 minutes listing where AI is used, including inside existing software.\n2. Write a one-page rule on data and checking, then grow it into an [acceptable use policy](/blog/developing-an-ai-acceptable-use-policy).\n3. Introduce call-back verification for payment changes this week.\n4. Review what any AI tool is permitted to access and do.\n5. Add the top risks to your register and review them quarterly.\n6. Train staff with examples from their own work.\n\nOur [AI governance](/ai-governance) support, [AI training](/ai-training) and [assessments](/assessments) can help you work through these in order.",
+  "faqs": [
+    {
+      "q": "Is AI too risky for a small business to use?",
+      "a": "Not if use matches the controls around it. Drafting and summarising with human checks is usually manageable. Uses that affect people's opportunities or move money need much more scrutiny."
+    },
+    {
+      "q": "Can we detect AI-generated scams?",
+      "a": "Not reliably by eye or ear. Use process controls, such as calling back on a known number and requiring a second approval, which work however convincing the message is."
+    },
+    {
+      "q": "Does the EU AI Act apply to a UK small business?",
+      "a": "It can, for example if you supply AI systems into the EU or their output is used there. Get advice on your specific activities rather than assuming either way."
+    }
+  ],
+  "relatedServices": [
+    "ai-governance",
+    "ai-training",
+    "cybersecurity"
+  ],
+  "sources": [
+    {
+      "title": "AI and cyber security: what you need to know",
+      "publisher": "NCSC",
+      "url": "https://www.ncsc.gov.uk/guidance/ai-and-cyber-security-what-you-need-to-know",
+      "version": "not stated",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Prompt injection is not SQL injection (it may be worse)",
+      "publisher": "NCSC",
+      "url": "https://www.ncsc.gov.uk/blog-post/prompt-injection-is-not-sql-injection",
+      "version": "not stated",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Guidance on AI and data protection",
+      "publisher": "ICO",
+      "url": "https://www.ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/guidance-on-ai-and-data-protection",
+      "version": "not stated",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "When do we need to do a DPIA?",
+      "publisher": "ICO",
+      "url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/accountability-and-governance/data-protection-impact-assessments-dpias/when-do-we-need-to-do-a-dpia/",
+      "version": "not stated",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "The Data (Use and Access) Act 2025: what does it mean for organisations?",
+      "publisher": "ICO",
+      "url": "https://ico.org.uk/about-the-ico/what-we-do/legislation-we-cover/data-use-and-access-act-2025/the-data-use-and-access-act-2025-what-does-it-mean-for-organisations",
+      "version": "not stated",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Digital Omnibus on AI (legislative file)",
+      "publisher": "European Parliament",
+      "url": "https://www.europarl.europa.eu/legislative-train/spotlight-JD26/file-digital-omnibus-on-ai",
+      "version": "Regulation (EU) 2026/1744",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Personal data breaches: a guide",
+      "publisher": "ICO",
+      "url": "https://ico.org.uk/for-organisations/report-a-breach/personal-data-breach/personal-data-breaches-a-guide/",
+      "version": "not stated",
+      "accessed": "2026-12-24"
+    }
+  ]
+}

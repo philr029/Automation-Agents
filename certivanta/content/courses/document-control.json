@@ -1,0 +1,271 @@
+{
+  "slug": "document-control",
+  "title": "Document Control",
+  "category": "Compliance",
+  "level": "Foundation",
+  "flagship": false,
+  "summary": "Keep policies, procedures and records current, approved, findable and protected, without burying people in bureaucracy.",
+  "audience": "Anyone who writes, approves, files or relies on controlled documents.",
+  "minutes": 24,
+  "priceGBP": 24.99,
+  "passMark": 70,
+  "refresherMonths": 24,
+  "reviewedOn": "2026-12-24",
+  "objectives": [
+    "Distinguish documents from records",
+    "Apply versioning, approval and review",
+    "Control access, retention and disposal"
+  ],
+  "lessons": [
+    {
+      "slug": "basics",
+      "title": "Documents and records",
+      "minutes": 8,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Management system standards call both **documented information** (ISO 9001 and 27001, Clause 7.5), but they behave differently.\n\nA **document** tells people what to do: a policy, procedure, template or work instruction. It changes over time. A **record** shows what was done: a signed checklist, an inspection result or meeting minutes. It should not be altered after the fact.\n\nControl exists so that people use the **right version**, can find it, can trust it and cannot accidentally lose or expose it. Imagine a kitchen where two allergen sheets are in use: one updated last week and one from last year taped inside a cupboard. The consequence could be serious.\n\nYou do not need to control everything. A scribbled reminder is not a procedure. Control the items that affect quality, safety, security, legal duties or customer commitments.\n\nKeep a simple **register**: title, identifier, owner, version, approver, location, review date and access level. A spreadsheet is enough for many small firms."
+        },
+        {
+          "type": "demo",
+          "title": "Publishing a new version",
+          "steps": [
+            {
+              "title": "Draft",
+              "detail": "The owner edits a copy, leaving the live version in place."
+            },
+            {
+              "title": "Review",
+              "detail": "People who do the work check that it is accurate."
+            },
+            {
+              "title": "Approve",
+              "detail": "The named approver records approval and date."
+            },
+            {
+              "title": "Release and withdraw",
+              "detail": "Publish, tell users and archive the old version."
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "quiz": {
+            "question": "Which is a record?",
+            "options": [
+              "The procedure for checking fridge temperatures",
+              "A completed daily fridge temperature log",
+              "The blank temperature log template",
+              "The food safety policy statement"
+            ],
+            "answer": 1,
+            "explanation": "A completed log is evidence of what happened."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "versions",
+      "title": "Versions, approval and review",
+      "minutes": 8,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Every controlled document should show **what it is, which version, who approved it, when it took effect and when it will be reviewed**.\n\nUse a consistent naming pattern, for example \"PR-HR-02 Induction v3.0\". Avoid files named \"final\", \"final2\" or \"new final\". Keep a short **change history** so readers can see what differs.\n\nGive people **one source**: a controlled library where the current version lives. Link to it instead of emailing attachments, which live on for years. If printed copies are needed, say who holds them and replace them at each issue.\n\n**Review** at set intervals and when something changes: law, systems, incidents or audit findings. A review can conclude that nothing needs changing; record that too.\n\nExternal documents matter as well: manufacturer instructions, contracts, standards and regulations. Note the version you rely on and who watches for updates. A garage using last year's torque settings has a document control problem."
+        },
+        {
+          "type": "scenario",
+          "title": "The old form",
+          "setup": "You find a colleague using a printed induction form that was replaced two months ago.",
+          "choices": [
+            {
+              "text": "Give them the current version, remove old copies and tell the owner",
+              "outcome": "The immediate risk is fixed and the owner can find how the old copy survived.",
+              "best": true
+            },
+            {
+              "text": "Let them carry on until the box of printed forms has been used up",
+              "outcome": "New starters may miss a required check while old stock is consumed.",
+              "best": false
+            },
+            {
+              "text": "Alter the old form by hand so that it roughly matches the new one",
+              "outcome": "An uncontrolled hybrid version now exists and nobody has approved it.",
+              "best": false
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "title": "Make the right one easy",
+          "md": "If the current version is hard to find, people will keep their own copy."
+        }
+      ]
+    },
+    {
+      "slug": "protect",
+      "title": "Access, retention and disposal",
+      "minutes": 8,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Decide **who can read, edit and approve**. Most people need to read procedures, few need to edit them. Restrict sensitive records, such as HR files or client data, to those with a need.\n\nProtect against loss with backups and against silent change with version history and permissions. Check that you can **retrieve** records when a customer, auditor or regulator asks.\n\nSet **retention periods** based on legal duties, contracts, insurance and genuine business need. Personal data should not be kept longer than necessary. When the period ends, **dispose securely** and record bulk destruction where required. Suspend disposal for records subject to a dispute, investigation or access request; deliberately destroying information after a request can be an offence.\n\nA lettings agency might keep a simple table: tenancy files, the period after the tenancy ends, the reason, the owner and the annual clear-out month. Without that, archives grow forever and become a liability in any breach."
+        },
+        {
+          "type": "check",
+          "quiz": {
+            "question": "A retention date arrives for files that are part of a live dispute. What happens?",
+            "options": [
+              "Destroy them on schedule",
+              "Hold them and pause disposal",
+              "Edit them to remove detail",
+              "Move them to personal storage"
+            ],
+            "answer": 1,
+            "explanation": "Records needed for disputes or requests must be preserved."
+          }
+        },
+        {
+          "type": "callout",
+          "title": "Records are not drafts",
+          "md": "Correct a mistake in a record transparently: show the change, who made it, when and why."
+        }
+      ]
+    }
+  ],
+  "assessment": [
+    {
+      "question": "Why control documents?",
+      "options": [
+        "So people use current, approved information",
+        "So every note needs a director's signature",
+        "So files can never be updated again",
+        "So staff cannot read any procedures"
+      ],
+      "answer": 0,
+      "explanation": "The aim is that people act on current, approved information, not that everything needs a signature."
+    },
+    {
+      "question": "What is the key feature of a record?",
+      "options": [
+        "It instructs future activity only",
+        "It is evidence of what happened",
+        "It changes each time it is read",
+        "It never has an owner or location"
+      ],
+      "answer": 1,
+      "explanation": "A record is fixed evidence of what was done, whereas a document sets out what should be done."
+    },
+    {
+      "question": "Which file name is best controlled?",
+      "options": [
+        "induction final new",
+        "Induction (2) copy",
+        "stuff for HR",
+        "PR-02 Induction v3.0"
+      ],
+      "answer": 3,
+      "explanation": "A reference, title and version number let anyone confirm they are looking at the right issue."
+    },
+    {
+      "question": "What should happen to a superseded version?",
+      "options": [
+        "Leave it beside the new version",
+        "Rename it as the new version",
+        "Email it to everyone again",
+        "Withdraw it and archive it clearly"
+      ],
+      "answer": 3,
+      "explanation": "Prevent unintended use while keeping history."
+    },
+    {
+      "question": "Who should check a draft procedure?",
+      "options": [
+        "Only someone who never does it",
+        "A customer chosen at random",
+        "People who carry out the work",
+        "Nobody, to save time"
+      ],
+      "answer": 2,
+      "explanation": "People who do the task can spot steps that are wrong, missing or impossible before release."
+    },
+    {
+      "question": "When should documents be reviewed?",
+      "options": [
+        "At set intervals and after changes",
+        "Only when they are physically torn",
+        "Only if an auditor finds a fault",
+        "Once, on the day they are written"
+      ],
+      "answer": 0,
+      "explanation": "Scheduled reviews catch slow drift, and changes in law or systems need action before the next date."
+    },
+    {
+      "question": "How are external standards controlled?",
+      "options": [
+        "Copy their full text into every company procedure",
+        "Note the version relied on and watch for updates",
+        "Assume they never change after purchase",
+        "Hand them to any visitor who asks"
+      ],
+      "answer": 1,
+      "explanation": "Using a superseded source creates errors; copying may breach copyright."
+    },
+    {
+      "question": "What guides retention periods?",
+      "options": [
+        "The size of the filing cabinet",
+        "How long the software has existed",
+        "Legal, contractual and business need",
+        "The preference of the newest staff"
+      ],
+      "answer": 2,
+      "explanation": "Each period should be defensible by a legal duty, contract or real need, not by habit or storage space."
+    },
+    {
+      "question": "How should an error in a record be corrected?",
+      "options": [
+        "By replacing it without a trace",
+        "Visibly, with who, when and why",
+        "By changing the date to match",
+        "By deleting the entire file"
+      ],
+      "answer": 1,
+      "explanation": "A visible, attributed correction preserves the original evidence and shows nothing was hidden."
+    },
+    {
+      "question": "Why prefer links to attachments?",
+      "options": [
+        "Readers reach the current version",
+        "Links never require any permission",
+        "Attachments cannot be opened at all",
+        "Links remove the need for backups"
+      ],
+      "answer": 0,
+      "explanation": "A link leads to the maintained version, while an attachment stays frozen in inboxes after updates."
+    }
+  ],
+  "resources": [
+    {
+      "slug": "document-register",
+      "title": "Document register template",
+      "md": "## Document register\n\n| ID | Title | Owner | Version | Approver | Effective | Review due | Location | Access | Retention |\n|---|---|---|---|---|---|---|---|---|---|\n| | | | | | | | | | |\n\n**Change history:** version, date, summary of change, approver."
+    }
+  ],
+  "sources": [
+    {
+      "title": "ISO 9001:2026: what businesses need to know",
+      "publisher": "ISO",
+      "url": "https://www.iso.org/quality-management/iso-9001-2026",
+      "version": "ISO 9001:2026, published 16 September 2026",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "ISO/IEC 27001 Information security management systems",
+      "publisher": "ISO",
+      "url": "https://www.iso.org/standard/27001",
+      "version": "ISO/IEC 27001:2022, with Amendment 1:2024",
+      "accessed": "2026-12-24"
+    }
+  ]
+}

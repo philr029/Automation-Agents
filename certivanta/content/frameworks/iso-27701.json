@@ -1,0 +1,589 @@
+{
+  "code": "iso-27701",
+  "name": "ISO/IEC 27701 Privacy information management systems",
+  "shortName": "ISO/IEC 27701",
+  "version": "ISO/IEC 27701:2025 (second edition)",
+  "effectiveDate": "2025-10-14",
+  "summary": "ISO/IEC 27701 describes a management system for handling personal data responsibly, with separate attention to organisations that decide how data is used and those that process it for others.",
+  "who": "Organisations that handle personal data in volume or on behalf of clients, and that want structured evidence of privacy governance.",
+  "kind": "iso",
+  "verifiedOn": "2026-12-24",
+  "stages": [
+    {
+      "title": "Scope and gap review",
+      "detail": "Agree what the system covers, buy the current edition of the standard, and compare present practice with it so that the work is sized honestly."
+    },
+    {
+      "title": "Map data and privacy risk",
+      "detail": "Confirm whether you act as controller, processor or both, record your processing and assess the risks to people."
+    },
+    {
+      "title": "Operate privacy controls",
+      "detail": "Put notices, rights handling, retention, processor contracts, security and breach response into daily practice."
+    },
+    {
+      "title": "Check and correct",
+      "detail": "Run the system for long enough to generate records, then complete an internal audit and a management review and act on what they find."
+    },
+    {
+      "title": "External audit",
+      "detail": "An independent certification body normally audits in two stages: first readiness and documentation, then how the system works in practice. Surveillance audits follow."
+    }
+  ],
+  "disclaimer": "This is an internal advisory readiness indicator based on your own answers. It is not a certification, an audit result or a statement of conformity with ISO/IEC 27701. Certification decisions are made only by independent certification bodies, and we recommend choosing one accredited by UKAS. The questions are our own wording and do not replace the published standard, which you should buy and read.",
+  "keyFacts": [
+    {
+      "label": "Current edition",
+      "value": "ISO/IEC 27701:2025, second edition, published on 14 October 2025. ISO lists the 2019 edition as withdrawn."
+    },
+    {
+      "label": "Now standalone",
+      "value": "The 2025 edition can be implemented and certified by itself. The 2019 edition was an extension that depended on ISO/IEC 27001."
+    },
+    {
+      "label": "Transition deadline",
+      "value": "UKAS gives 31 October 2028 as the date by which certification bodies must move certified clients to the 2025 edition."
+    },
+    {
+      "label": "Certification body rules",
+      "value": "Bodies that certify privacy management systems move to ISO/IEC 27706:2025 at the same time. Ask whether your chosen body has completed its own transition."
+    },
+    {
+      "label": "Not proof of legal compliance",
+      "value": "Certification does not by itself show compliance with the UK GDPR or the Data Protection Act 2018. The ICO remains the regulator."
+    }
+  ],
+  "sources": [
+    {
+      "title": "ISO/IEC 27701:2025 Privacy information management systems",
+      "publisher": "ISO",
+      "url": "https://www.iso.org/standard/27701",
+      "version": "Edition 2, 2025-10",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Technical Bulletin: Transition arrangements for PIMS",
+      "publisher": "UKAS",
+      "url": "https://www.ukas.com/resources/technical-bulletins/transition-arrangements-for-pims/",
+      "version": "Revision 1, 18 August 2026",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "ISO/IEC 27701:2025 key changes and guidance",
+      "publisher": "BSI",
+      "url": "https://www.bsigroup.com/en-GB/products-and-services/standards-services/iso-iec-27701-key-changes-and-guidance/",
+      "version": "not stated",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "ISO/IEC 27701:2019 (withdrawn edition)",
+      "publisher": "ISO",
+      "url": "https://www.iso.org/standard/71670.html",
+      "version": "2019",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Accreditation: certification bodies",
+      "publisher": "UKAS",
+      "url": "https://www.ukas.com/wp-content/uploads/2022/06/UKAS-Accreditation-Certification.pdf",
+      "version": "June 2022 (from file path)",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "questions": [
+    {
+      "id": "PV27-CONTEXT",
+      "section": "Context and scope",
+      "text": "Have you established where you act as controller, joint controller or processor, and which privacy laws and expectations apply?",
+      "help": "Decide this for each processing activity. A company is often controller for staff data and processor for client data.",
+      "reference": "Clauses 4.1 and 4.2",
+      "evidence": [
+        "Role analysis by processing activity",
+        "Register of legal and contractual requirements"
+      ],
+      "weight": 4,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Confirm privacy roles and duties",
+        "detail": "Review each processing activity, record your role and reason, and list the laws, contracts and expectations that apply.",
+        "priority": "high",
+        "effortDays": 1.5
+      }
+    },
+    {
+      "id": "PV27-SCOPE",
+      "section": "Context and scope",
+      "text": "Does an approved scope state which personal data processing, services and locations the privacy system covers?",
+      "help": "The 2025 edition allows a separate privacy scope. If you also hold ISO/IEC 27001, explain how the two scopes relate.",
+      "reference": "Clause 4.3",
+      "evidence": [
+        "Approved privacy scope",
+        "Boundary diagram"
+      ],
+      "weight": 5,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Define the privacy scope",
+        "detail": "Name processing activities, services, sites and roles covered, describe interfaces and obtain approval.",
+        "priority": "critical",
+        "effortDays": 0.5
+      }
+    },
+    {
+      "id": "PV27-LEAD",
+      "section": "Leadership",
+      "text": "Do leaders oversee privacy, provide resources and assign clear roles, including a data protection officer where required?",
+      "help": "A DPO needs independence and access to senior management. If you decided that none is required, record why.",
+      "reference": "Clauses 5.1 and 5.3",
+      "evidence": [
+        "Privacy roles and DPO decision",
+        "Leadership minutes"
+      ],
+      "weight": 4,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Assign privacy accountability",
+        "detail": "Name an accountable leader and privacy lead, document the DPO decision and report privacy matters to leadership.",
+        "priority": "high",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "PV27-POLICY",
+      "section": "Leadership",
+      "text": "Is there an approved privacy policy for staff that sets commitments and responsibilities for handling personal data?",
+      "help": "This is the internal policy, separate from the privacy notice that you give to the public.",
+      "reference": "Clause 5.2",
+      "evidence": [
+        "Approved internal privacy policy",
+        "Staff communication record"
+      ],
+      "weight": 4,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Approve an internal privacy policy",
+        "detail": "Write a policy that explains principles, roles, rights, retention and breach reporting, then approve and communicate it.",
+        "priority": "high",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "PV27-RISK",
+      "section": "Risks and opportunities",
+      "text": "Have you assessed privacy risks from the viewpoint of the people whose data you handle, using a repeatable method?",
+      "help": "Consider distress, discrimination, fraud and loss of control, as well as cost and reputation for the organisation.",
+      "reference": "Clause 6.1.2",
+      "evidence": [
+        "Privacy risk method",
+        "Completed privacy risk register"
+      ],
+      "weight": 5,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Complete a privacy risk assessment",
+        "detail": "Define criteria that include harm to individuals, assess each important processing activity and assign owners.",
+        "priority": "critical",
+        "effortDays": 3
+      }
+    },
+    {
+      "id": "PV27-SOA",
+      "section": "Risks and opportunities",
+      "text": "Is there a treatment plan and Statement of Applicability explaining the privacy and security controls you chose and left out?",
+      "help": "Annex A separates controls for controllers, processors and shared security. Use the parts that match your roles.",
+      "reference": "Clause 6.1.3",
+      "evidence": [
+        "Privacy Statement of Applicability",
+        "Risk treatment plan"
+      ],
+      "weight": 5,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Prepare the privacy control statement",
+        "detail": "Match controls to risks and roles, compare them with Annex A, record reasons and status, and obtain approval.",
+        "priority": "critical",
+        "effortDays": 2.5
+      }
+    },
+    {
+      "id": "PV27-OBJ",
+      "section": "Objectives and KPIs",
+      "text": "Have you set measurable privacy objectives with owners and progress reporting?",
+      "help": "Examples include rights requests answered on time, overdue retention actions and assessments completed before launch.",
+      "reference": "Clause 6.2",
+      "evidence": [
+        "Privacy objectives",
+        "KPI report"
+      ],
+      "weight": 3,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Set privacy objectives",
+        "detail": "Choose measures linked to key risks, state baseline, target, owner and date, and report progress quarterly.",
+        "priority": "medium",
+        "effortDays": 0.5
+      }
+    },
+    {
+      "id": "PV27-COMP",
+      "section": "Resources, competence and awareness",
+      "text": "Do staff who handle personal data receive role-based training and know how to spot a request or a breach?",
+      "help": "People may exercise rights by phone, email or social media. Front line staff need to recognise this.",
+      "reference": "Clauses 7.2 and 7.3",
+      "evidence": [
+        "Training completion and test results",
+        "Role-based training plan"
+      ],
+      "weight": 4,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Deliver role-based privacy training",
+        "detail": "Train all staff on basics and add deeper sessions for HR, marketing, support and IT, using realistic examples.",
+        "priority": "high",
+        "effortDays": 1.5
+      }
+    },
+    {
+      "id": "PV27-DOC",
+      "section": "Documented information",
+      "text": "Are privacy documents and decisions controlled, current and retained so that you can show accountability?",
+      "help": "Keep the reasoning for decisions such as legitimate interests, not only the result.",
+      "reference": "Clause 7.5",
+      "evidence": [
+        "Privacy document register",
+        "Version and approval history"
+      ],
+      "weight": 3,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Control privacy records",
+        "detail": "Create an indexed repository for processing records, assessments, contracts and decisions, with owners and review dates.",
+        "priority": "medium",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "PV27-ROPA",
+      "section": "Operation",
+      "text": "Do you keep an accurate record of processing that shows purpose, data, recipients, transfers, retention and security?",
+      "help": "Build it from real workflows, not only systems. Include spreadsheets, shared mailboxes and AI tools.",
+      "reference": "Record of processing (Annex A)",
+      "evidence": [
+        "Record of processing activities",
+        "Review log"
+      ],
+      "weight": 5,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Build a processing record",
+        "detail": "Interview each department, map data from collection to deletion, record the required details and review after changes.",
+        "priority": "high",
+        "effortDays": 4
+      }
+    },
+    {
+      "id": "PV27-BASIS",
+      "section": "Operation",
+      "text": "As controller, have you identified a lawful basis for each purpose and managed consent and objections properly?",
+      "help": "Do not default to consent. If you rely on it, people must be able to withdraw it easily.",
+      "reference": "Annex A Table A.1 (lawful basis)",
+      "evidence": [
+        "Lawful basis register",
+        "Consent and objection records"
+      ],
+      "weight": 5,
+      "mandatory": false,
+      "allowNa": true,
+      "remediation": {
+        "title": "Document lawful bases",
+        "detail": "Assign a justified basis to each purpose, complete balancing tests where needed and correct weak consent practices.",
+        "priority": "high",
+        "effortDays": 2
+      }
+    },
+    {
+      "id": "PV27-NOTICE",
+      "section": "Operation",
+      "text": "Are people given clear privacy information at the right time, matching what you actually do with their data?",
+      "help": "Compare the notice with your processing record. Include employees, applicants and website visitors.",
+      "reference": "Annex A Table A.1 (information for individuals)",
+      "evidence": [
+        "Published privacy notices",
+        "Notice review against processing record"
+      ],
+      "weight": 4,
+      "mandatory": false,
+      "allowNa": true,
+      "remediation": {
+        "title": "Update privacy notices",
+        "detail": "Rewrite notices in plain language, check them against real processing and set a trigger to update them after change.",
+        "priority": "high",
+        "effortDays": 1.5
+      }
+    },
+    {
+      "id": "PV27-RIGHTS",
+      "section": "Operation",
+      "text": "Can you recognise, verify, answer and record requests from people about their personal data within the legal time?",
+      "help": "Processors should know how to help their clients respond. Plan for searches in email and chat.",
+      "reference": "Annex A (rights of individuals)",
+      "evidence": [
+        "Rights request procedure",
+        "Request log with response dates"
+      ],
+      "weight": 5,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Run a rights request process",
+        "detail": "Set intake, identity check, search, review and response steps with templates, and test the process using a sample request.",
+        "priority": "high",
+        "effortDays": 1.5
+      }
+    },
+    {
+      "id": "PV27-DPIA",
+      "section": "Operation",
+      "text": "Are privacy impact assessments completed before higher risk processing starts, with privacy built into design?",
+      "help": "Use a short screening form for every project. Large scale sensitive data, monitoring and AI are common triggers.",
+      "reference": "Annex A Table A.1 (privacy impact assessment)",
+      "evidence": [
+        "Screening records",
+        "Completed DPIAs with decisions"
+      ],
+      "weight": 5,
+      "mandatory": false,
+      "allowNa": true,
+      "remediation": {
+        "title": "Embed DPIAs in projects",
+        "detail": "Add privacy screening to project approval, define when a full assessment is needed and prevent launch until actions are agreed.",
+        "priority": "high",
+        "effortDays": 2
+      }
+    },
+    {
+      "id": "PV27-RETAIN",
+      "section": "Operation",
+      "text": "Do you collect only the data you need and delete or anonymise it when its purpose ends?",
+      "help": "Test whether deletion happens in live systems, archives and suppliers. A schedule alone is not enough.",
+      "reference": "Annex A (minimisation and retention)",
+      "evidence": [
+        "Retention schedule",
+        "Deletion records"
+      ],
+      "weight": 4,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Put retention into practice",
+        "detail": "Set periods by purpose, assign system owners, automate deletion where possible and sample results.",
+        "priority": "high",
+        "effortDays": 3
+      }
+    },
+    {
+      "id": "PV27-PROC",
+      "section": "Operation",
+      "text": "Are processors, sub-processors and international transfers assessed, covered by suitable contracts and reviewed?",
+      "help": "If you are a processor, follow client instructions and tell clients about sub-processors as agreed.",
+      "reference": "Annex A (processors and suppliers)",
+      "evidence": [
+        "Processor register and contracts",
+        "Transfer assessments"
+      ],
+      "weight": 5,
+      "mandatory": false,
+      "allowNa": true,
+      "remediation": {
+        "title": "Control processors and transfers",
+        "detail": "List all processors and locations, assess them, complete contracts and transfer safeguards, and set review dates.",
+        "priority": "high",
+        "effortDays": 3
+      }
+    },
+    {
+      "id": "PV27-SEC",
+      "section": "Operation",
+      "text": "Are suitable security controls in place for personal data, such as limited access, encryption, backup and logging?",
+      "help": "If you run ISO/IEC 27001, reuse its evidence and add checks that are specific to personal data.",
+      "reference": "Annex A Table A.3 (security)",
+      "evidence": [
+        "Security control assessment",
+        "Access review and encryption evidence"
+      ],
+      "weight": 5,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Strengthen personal data security",
+        "detail": "Compare current controls with privacy risks, fix gaps in access, encryption, backup and logs, and retain evidence.",
+        "priority": "high",
+        "effortDays": 4
+      }
+    },
+    {
+      "id": "PV27-BREACH",
+      "section": "Operation",
+      "text": "Is there a tested process for personal data breaches that covers risk to people and notification decisions?",
+      "help": "UK law sets a 72 hour limit for reporting certain breaches to the ICO. Processors must tell the controller without undue delay.",
+      "reference": "Annex A Table A.3 (incident management)",
+      "evidence": [
+        "Breach response procedure",
+        "Breach log and exercise record"
+      ],
+      "weight": 5,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Prepare for privacy breaches",
+        "detail": "Define reporting, assessment, notification and evidence steps, provide out-of-hours contacts and rehearse one scenario.",
+        "priority": "high",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "PV27-BRLEARN",
+      "section": "Nonconformity and corrective action",
+      "text": "Are breaches and near misses analysed for causes, with lessons applied to controls and training?",
+      "help": "Small misdirected emails can show a pattern. Record events even if they do not need to be reported.",
+      "reference": "Annex A Table A.3 (incident management)",
+      "evidence": [
+        "Breach trend review",
+        "Control or training update"
+      ],
+      "weight": 3,
+      "mandatory": false,
+      "allowNa": false,
+      "condition": {
+        "questionId": "PV27-BREACH",
+        "in": [
+          "yes",
+          "partial"
+        ]
+      },
+      "remediation": {
+        "title": "Learn from breaches",
+        "detail": "Review the breach log quarterly, identify repeat causes and track the resulting changes to completion.",
+        "priority": "medium",
+        "effortDays": 0.5
+      }
+    },
+    {
+      "id": "PV27-MONITOR",
+      "section": "Monitoring and measurement",
+      "text": "Do you measure privacy performance and check that key controls are being followed?",
+      "help": "Combine numbers, such as response time, with checks of real records.",
+      "reference": "Clause 9.1",
+      "evidence": [
+        "Privacy metrics report",
+        "Compliance sample checks"
+      ],
+      "weight": 3,
+      "mandatory": false,
+      "allowNa": false,
+      "condition": {
+        "questionId": "PV27-OBJ",
+        "in": [
+          "yes",
+          "partial"
+        ]
+      },
+      "remediation": {
+        "title": "Monitor privacy performance",
+        "detail": "Define a small set of measures and sample checks, record the results and report exceptions to leadership.",
+        "priority": "medium",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "PV27-AUDIT",
+      "section": "Internal audit",
+      "text": "Has the privacy management system been audited internally by someone impartial?",
+      "help": "A DPO who wrote the procedures may not be the right auditor. Cover both controller and processor work where relevant.",
+      "reference": "Clause 9.2",
+      "evidence": [
+        "Audit programme",
+        "Audit report and actions"
+      ],
+      "weight": 5,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Audit the privacy system",
+        "detail": "Plan coverage of clauses, roles and controls, appoint an independent auditor and track every finding.",
+        "priority": "critical",
+        "effortDays": 2.5
+      }
+    },
+    {
+      "id": "PV27-REVIEW",
+      "section": "Management review",
+      "text": "Has top management reviewed privacy risks, breaches, requests, audits and resources and recorded decisions?",
+      "help": "A combined security and privacy review is acceptable if privacy conclusions are recorded clearly.",
+      "reference": "Clause 9.3",
+      "evidence": [
+        "Management review minutes",
+        "Action tracker"
+      ],
+      "weight": 5,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Hold a privacy management review",
+        "detail": "Prepare privacy performance and risk inputs, meet with top management and record decisions with owners.",
+        "priority": "critical",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "PV27-CAPA",
+      "section": "Nonconformity and corrective action",
+      "text": "Are privacy nonconformities and complaints recorded, investigated, corrected and checked for effectiveness?",
+      "help": "Include late rights responses, missing contracts and valid complaints from individuals.",
+      "reference": "Clause 10.2",
+      "evidence": [
+        "Corrective action and complaint log",
+        "Effectiveness checks"
+      ],
+      "weight": 4,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Track privacy corrections",
+        "detail": "Log each failure or complaint with cause, action and owner, look for similar cases and verify the result.",
+        "priority": "high",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "PV27-EXT",
+      "section": "External audit preparation",
+      "text": "Is there a plan for certification or transition to the 2025 edition with a body that can audit against it?",
+      "help": "Certificates to the 2019 edition need to move by the transition deadline. Confirm accreditation and any link with your security audit.",
+      "reference": "External audit preparation",
+      "evidence": [
+        "Transition or certification plan",
+        "Certification body confirmation"
+      ],
+      "weight": 3,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Plan privacy certification",
+        "detail": "Complete a gap check against the 2025 edition, confirm the body has moved to the new rules, and agree scope and dates.",
+        "priority": "medium",
+        "effortDays": 1
+      }
+    }
+  ]
+}

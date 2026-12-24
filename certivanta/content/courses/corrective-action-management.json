@@ -1,0 +1,271 @@
+{
+  "slug": "corrective-action-management",
+  "title": "Corrective Action Management",
+  "category": "Compliance",
+  "level": "Intermediate",
+  "flagship": false,
+  "summary": "Contain problems, find root causes without blame, set actions that last and prove that they worked.",
+  "audience": "Process owners, quality and security leads, supervisors and internal auditors.",
+  "minutes": 28,
+  "priceGBP": 34.99,
+  "passMark": 70,
+  "refresherMonths": 24,
+  "reviewedOn": "2026-12-24",
+  "objectives": [
+    "Separate correction from corrective action",
+    "Analyse causes using evidence",
+    "Define actions and verify their effectiveness"
+  ],
+  "lessons": [
+    {
+      "slug": "contain",
+      "title": "Contain and describe",
+      "minutes": 9,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "When something goes wrong, three different things may be needed. A **correction** fixes the immediate problem: resend the right invoice. **Containment** stops further harm: hold the other invoices in that batch. A **corrective action** removes the cause so that it does not happen again. Clause 10.2 of ISO 9001 and ISO/IEC 27001 expects organisations to react and then consider causes.\n\nStart with a clear **problem statement**: what happened, where, when, how often and what the effect was. Leave out guesses and names. \"Between 3 and 14 November, 6 of 80 orders were dispatched to a previous address\" can be investigated. \"Dispatch keeps messing up\" cannot.\n\nCheck the **extent**. If six are known, could there be others? Look at the same period, system and team.\n\nProportion matters. A single trivial slip may need only correction and a note. A repeated, serious or customer-affecting problem deserves a proper cause analysis. Decide using agreed criteria, not the volume of the complaint."
+        },
+        {
+          "type": "demo",
+          "title": "The first response",
+          "steps": [
+            {
+              "title": "Stop the spread",
+              "detail": "Hold affected items or pause the step."
+            },
+            {
+              "title": "Correct",
+              "detail": "Fix what has reached customers or records."
+            },
+            {
+              "title": "Describe",
+              "detail": "Write facts: what, where, when, how many."
+            },
+            {
+              "title": "Assign",
+              "detail": "Name an owner for the analysis and a date."
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "quiz": {
+            "question": "Resending a correct invoice is an example of what?",
+            "options": [
+              "A root cause",
+              "A correction",
+              "An audit criterion",
+              "A management review"
+            ],
+            "answer": 1,
+            "explanation": "It fixes this instance but does not prevent the next."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "cause",
+      "title": "Finding the cause",
+      "minutes": 10,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Go and look. Watch the task, read the records and ask the people who do it how it normally goes, including the difficult days.\n\n**Five whys** asks \"why?\" repeatedly until you reach something in the system that can be changed. Stop when further answers are speculation; the number five is not magic. A **fishbone diagram** groups possible causes such as people, method, equipment, materials, measurement and environment. Test each idea against evidence.\n\n\"**Human error**\" is where analysis starts, not where it ends. Ask what made the error easy and why it was not caught: two similar buttons, an interrupted task, an out-of-date list, no second check.\n\nFor the address problem: orders went to old addresses because the warehouse label used a weekly export, because the two systems are not linked, because nobody owned data updates after the software changed. That last cause is something a business can fix.\n\nBlame shuts down information. Fair investigations get better facts."
+        },
+        {
+          "type": "scenario",
+          "title": "Retrain and close",
+          "setup": "A new starter saved a client file in the wrong folder. The draft action is 'remind staff to be careful'.",
+          "choices": [
+            {
+              "text": "Record the reminder as complete and close the action the same day",
+              "outcome": "Nothing about the system has changed, so it is likely to happen again.",
+              "best": false
+            },
+            {
+              "text": "Investigate why the wrong folder was easy to choose and change that",
+              "outcome": "A clearer structure, template or permission can prevent the error by anyone.",
+              "best": true
+            },
+            {
+              "text": "Give the new starter a written warning so that others take notice",
+              "outcome": "People become less willing to report, and the design problem remains.",
+              "best": false
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "title": "Several causes",
+          "md": "Problems often have more than one contributing cause. Address the ones that matter most."
+        }
+      ]
+    },
+    {
+      "slug": "verify",
+      "title": "Actions and effectiveness",
+      "minutes": 9,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "A good action is specific: **what will change, who owns it, by when and how success will be judged**. Stronger actions change the design: remove a step, automate a transfer, make the wrong choice impossible. Weaker ones rely on memory: reminders, emails and \"take more care\". Training helps when the cause really is missing knowledge.\n\nConsider side effects. An extra approval may stop errors but delay urgent orders.\n\n**Completion is not effectiveness.** Set a check for later: for example, no wrong-address dispatches in the next 200 orders or 8 weeks, verified from records. If the problem returns, reopen and revisit the cause.\n\nThen **spread the learning**: update the procedure, tell other teams with similar processes, adjust the risk register and include trends in management review. Keep records of the nonconformity, actions and results. A log showing problems found, fixed and checked is a sign of a healthy organisation, not a weak one."
+        },
+        {
+          "type": "check",
+          "quiz": {
+            "question": "Which best shows that an action worked?",
+            "options": [
+              "The problem stays absent in later sampled records",
+              "The action was marked complete on the due date",
+              "An email about the change was sent to all staff",
+              "The owner says they feel confident about it now"
+            ],
+            "answer": 0,
+            "explanation": "Only later records show the problem has stopped; completion and confidence do not prove that."
+          }
+        },
+        {
+          "type": "callout",
+          "title": "Set the measure first",
+          "md": "Deciding the success test before acting stops the bar moving afterwards."
+        }
+      ]
+    }
+  ],
+  "assessment": [
+    {
+      "question": "What is containment?",
+      "options": [
+        "Stopping further harm quickly",
+        "Proving the root cause",
+        "Closing the action log",
+        "Writing next year's improvement plan"
+      ],
+      "answer": 0,
+      "explanation": "Containment limits the damage while the cause is still being worked out; it does not remove the cause."
+    },
+    {
+      "question": "Which is the best problem statement?",
+      "options": [
+        "Dispatch is always careless with our orders",
+        "6 of 80 November orders went to old addresses",
+        "Addresses are a bit of a pain at the moment",
+        "Someone clearly needs to try much harder"
+      ],
+      "answer": 1,
+      "explanation": "It gives numbers, a period and a specific effect, so it can be investigated and later re-measured."
+    },
+    {
+      "question": "Why check the extent?",
+      "options": [
+        "It delays the need to act",
+        "Other items may be affected",
+        "It identifies who to blame",
+        "It replaces cause analysis"
+      ],
+      "answer": 1,
+      "explanation": "The same cause may have affected other items that nobody has noticed yet, and they need containing too."
+    },
+    {
+      "question": "When should the five whys stop?",
+      "options": [
+        "At a changeable cause supported by evidence",
+        "At exactly five answers, whatever they say",
+        "At the first person who can be named",
+        "At the first answer that seems convenient"
+      ],
+      "answer": 0,
+      "explanation": "Stop at a cause you can change and can support with evidence; counting to five is only a prompt."
+    },
+    {
+      "question": "How should 'human error' be treated?",
+      "options": [
+        "As a complete and sufficient final root cause",
+        "As proof that no action is needed",
+        "As a reason to hide the incident",
+        "As a prompt to ask why it was possible"
+      ],
+      "answer": 3,
+      "explanation": "Errors usually follow from design, workload or information, and those are what an action can change."
+    },
+    {
+      "question": "Which action is generally strongest?",
+      "options": [
+        "Send an email asking people to be careful",
+        "Put a poster above the desks in the office",
+        "Change the design so the error cannot occur",
+        "Mention it once at the next team meeting"
+      ],
+      "answer": 2,
+      "explanation": "A design change works even when people are tired or new, unlike reminders that depend on memory."
+    },
+    {
+      "question": "When is training an appropriate action?",
+      "options": [
+        "Whenever any problem of any kind has been found",
+        "When the system has a design fault",
+        "When missing knowledge or skill is the cause",
+        "When nobody wants to investigate"
+      ],
+      "answer": 2,
+      "explanation": "Training fills a gap in knowledge; it cannot fix a confusing screen, a missing check or poor data."
+    },
+    {
+      "question": "Who owns a corrective action?",
+      "options": [
+        "A named person with authority",
+        "The whole company jointly",
+        "The customer who complained",
+        "The external auditor"
+      ],
+      "answer": 0,
+      "explanation": "Someone with authority and a name is accountable for delivery; shared ownership tends to stall."
+    },
+    {
+      "question": "What if the problem recurs after closure?",
+      "options": [
+        "Lower the success target",
+        "Reopen and re-examine the cause",
+        "Delete the earlier record and begin again",
+        "Treat it as unrelated"
+      ],
+      "answer": 1,
+      "explanation": "Recurrence shows the action was insufficient."
+    },
+    {
+      "question": "Why report trends to management review?",
+      "options": [
+        "It removes the owner's responsibility",
+        "It hides individual problems from view",
+        "It ends the need to keep records",
+        "Leaders can act on patterns and resources"
+      ],
+      "answer": 3,
+      "explanation": "Repeated problems across areas may need money, staff or policy changes that only leaders can approve."
+    }
+  ],
+  "resources": [
+    {
+      "slug": "capa-template",
+      "title": "Corrective action record",
+      "md": "## Corrective action record\n\n| Field | Entry |\n|---|---|\n| Reference and date | |\n| Problem statement | |\n| Containment and correction | |\n| Extent checked | |\n| Causes and evidence | |\n| Action, owner, due | |\n| Success measure and check date | |\n| Result | |\n| Documents and risks updated | |"
+    }
+  ],
+  "sources": [
+    {
+      "title": "ISO 9001:2026: what businesses need to know",
+      "publisher": "ISO",
+      "url": "https://www.iso.org/quality-management/iso-9001-2026",
+      "version": "ISO 9001:2026, published 16 September 2026",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "ISO/IEC 27001 Information security management systems",
+      "publisher": "ISO",
+      "url": "https://www.iso.org/standard/27001",
+      "version": "ISO/IEC 27001:2022, with Amendment 1:2024",
+      "accessed": "2026-12-24"
+    }
+  ]
+}
