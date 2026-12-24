@@ -16,9 +16,11 @@ Nothing is deployed. Publishing, domains and paid services wait for your approva
 
 A small server running Node and PostgreSQL also works and may cost less, but you would run backups and updates yourself.
 
-## Known limit on Vercel
+## Large files
 
-Vercel functions limit request size to about 4.5 MB, and the app allows 25 MB uploads. Before using Vercel, either lower `MAX_FILE` or add direct-to-storage uploads. A normal Node host has no such limit. Confirm the current figure.
+Hosts limit the size of one request. [Vercel's limit](https://vercel.com/docs/functions/limitations) is 4.5 MB, for requests and for responses that are not streamed. The browser therefore sends any file over 3 MB in 3 MB parts, and downloads are streamed. No setting is needed. The limits are in `src/lib/upload-limits.ts`.
+
+The scheduled job deletes parts older than a day left by forms that were never saved, so `/api/cron` must be running. This has been tested on a Node host with local storage, not yet on Vercel or Supabase.
 
 ## Steps
 

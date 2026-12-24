@@ -11,7 +11,7 @@
 | Sessions | Hashed tokens, HttpOnly and SameSite cookies, `__Host-` prefix on HTTPS, revocation, sign out everywhere |
 | Requests | Origin checks from Next.js server actions, Zod and field validation, parameterised SQL |
 | Browser | Per-request script nonce, no framing, HSTS, `nosniff`, tight permissions policy |
-| Files | Type checked by content, no macros, SVG or HTML, 25 MB limit, random keys, short-lived signed links, download only |
+| Files | Type checked by content, no macros, SVG or HTML, 25 MB limit, random keys, short-lived signed links, download only. Large files arrive in parts that only the sender can see, are checked once joined, and are deleted after a day if unused |
 | Malware | Scanner connection (`MALWARE_SCAN_URL`). Without one, files say "not scanned" |
 | Secrets | Environment only. Integration tokens encrypted with a key from `APP_SECRET` |
 | Audit | Append-only log of changes, exports, sign-ins and consultant access |

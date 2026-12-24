@@ -16,7 +16,7 @@
 - [ ] Independent penetration test, and HawkScan
 - [ ] Malware scanner
 - [ ] Test every live integration with a real test account
-- [ ] Uploads over 4.5 MB if hosting on Vercel
+- [ ] Try a 25 MB upload and download on the chosen host and storage
 - [ ] Screen reader, Safari, Firefox and real phone checks
 - [ ] Processor agreement, subprocessor list, impact assessment
 

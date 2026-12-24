@@ -4,8 +4,8 @@ Last full run: 24 December 2026.
 
 | Suite | Result | Command |
 |---|---|---|
-| Unit and integration, real PostgreSQL | 63 of 63 | `npm test` |
-| Browser, production build | 40 of 40 | `npm run test:e2e` |
+| Unit and integration, real PostgreSQL | 71 of 71 | `npm test` |
+| Browser, production build | 46 of 46 | `npm run test:e2e` |
 | Content rules | 87 files, 0 problems | `npm run content:check` |
 | Types and lint | 0 errors, 1 lint warning | `npm run typecheck`, `npm run lint` |
 | Dependency audit | 0 known issues | `npm audit` |
@@ -18,6 +18,7 @@ Last full run: 24 December 2026.
 - Isolation through database, pages, exports, files and assistant
 - Scoring, blockers, risk, finance and ROI calculations
 - Risk record from creation to restore, evidence upload including a disguised file
+- Large uploads: 24 MB unchanged after download, small requests only, retry after a dropped connection, refusals, privacy and clean-up
 - Policy approval, course to certificate, reports in four formats, support tickets with internal notes
 - Simulated payment, booking, contact, free check with and without consent
 - Migrations from an empty database, deletion after 30 days

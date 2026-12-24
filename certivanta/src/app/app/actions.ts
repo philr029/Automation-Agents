@@ -9,6 +9,7 @@ import { moduleByKey, type Module } from "@/lib/modules";
 import { checkRules, getRecord, isId, parseForm, saveRecord, setArchived, UserError } from "@/lib/records";
 import { managers } from "@/lib/roles";
 import { storeFile } from "@/lib/storage";
+import { formFile } from "@/lib/uploads";
 import { emit } from "@/lib/workflows";
 
 const mod = (key: string): Module => { const m = moduleByKey("org", key); if (!m) throw new UserError("Unknown register."); return m; };
@@ -21,6 +22,7 @@ export async function save(key: string, id: string | null, f: FormData): Promise
     const view = employee ? { ...m, owner: false, fields: m.fields.map((x) => (x.group || x.name === "regulator_assessed" ? { ...x, type: "text" as const, required: false } : x)) } : m;
     if (employee) for (const x of m.fields) if (x.group || x.name === "regulator_assessed") f.delete(x.name);
     const { values, errors } = parseForm(view, f); if (employee) { delete values.regulator_assessed; values.status = "reported"; } if (Object.keys(errors).length) return { errors };
+    const up = key === "evidence" ? await formFile({ userId: s.userId, orgId: s.org.id }, f) : null;
     const out = await dbFor(s, async (q) => {
       const before = id ? await getRecord(q, m, id) : null; if (id && !before) throw new UserError("That record was not found.");
       const seen = Number(f.get("_seen")); if (before && seen && new Date(before.updated_at).getTime() !== seen) throw new UserError("Someone else changed this while you were editing. Copy anything you need, then refresh the page.");
@@ -28,11 +30,11 @@ export async function save(key: string, id: string | null, f: FormData): Promise
       if (key === "findings" && values.status === "closed" && before?.status !== "closed") Object.assign(values, { closed_by: s.userId, closed_at: new Date() });
       if (key === "actions" && values.status === "verified" && before?.status !== "verified") { const [me] = await q("select id from people where user_id = $1", [s.userId]); if (values.owner_id && me?.id === values.owner_id) return { errors: { status: "Someone other than the owner should verify this" } }; values.verified_by = s.userId; }
       if (key === "incidents" && values.status === "closed") values.closed_at = before?.closed_at ?? new Date();
-      const file = f.get("file"); if (key === "evidence" && file instanceof File && file.size) values.file_id = (await storeFile(q, s.org.id, s.userId, file)).id;
+      if (up?.file) values.file_id = (await storeFile(q, s.org.id, s.userId, up.file)).id;
       if (key === "findings" && !id) { const a = str(f, "audit_id"); if (isId(a)) values.audit_id = a; }
       const r = await saveRecord(q, m, s.org.id, s.userId, values, id ?? undefined); await audit(q, s, `${key}.${id ? "updated" : "created"}`, key, r.id, { ref: r.ref }); return { id: r.id };
     });
-    if ("errors" in out) return { errors: out.errors }; const k = emits(key); if (k) await emit(k, out.id); redirect(`/app/${key}/${out.id}?saved=1`);
+    if ("errors" in out) return { errors: out.errors }; await up?.done(); const k = emits(key); if (k) await emit(k, out.id); redirect(`/app/${key}/${out.id}?saved=1`);
   });
 }
 export async function archive(key: string, id: string, on: boolean, _f: FormData): Promise<FormState> { return run(async () => { const m = mod(key), s = await requireOrg(m.write.filter((r) => r !== "employee")); await dbFor(s, async (q) => { await setArchived(q, m, id, on); await audit(q, s, `${key}.${on ? "archived" : "restored"}`, key, id); }); return { ok: on ? "Archived. You can restore it at any time." : "Restored." }; }); }

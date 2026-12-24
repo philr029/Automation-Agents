@@ -23,7 +23,7 @@ Run `npm run docs` after a migration.
 
 <!-- generated below by npm run docs -->
 
-## Tables (68)
+## Tables (70)
 
 RLS with no policy means the restricted role can read nothing.
 
@@ -92,6 +92,8 @@ RLS with no policy means the restricted role can read nothing.
 | ticket_messages | on | 2 | id, ticket_id, author_id, author_name, internal, body, file_id, created_at |
 | tickets | on | 3 | id, ref, org_id, requester_id, requester_email, type, subject, priority, status, assignee_id, first_response_due, first_response_at, resolved_at, created_at, updated_at |
 | training_seats | on | 3 | id, org_id, course_slug, quantity, source, invoice_id, created_at |
+| upload_parts | on | 2 | upload_id, org_id, n, storage_key |
+| uploads | on | 3 | id, org_id, user_id, name, size, created_at |
 | user_identities | on | 0 | provider, subject, user_id, created_at |
 | users | on | 1 | id, email, name, password_hash, platform_role, mfa_secret, mfa_enabled, mfa_last_step, recovery_codes, email_verified_at, failed_logins, locked_until, created_at, disabled_at |
 | webhook_events | on | 0 | id, provider, type, received_at |

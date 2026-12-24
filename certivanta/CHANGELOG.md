@@ -16,6 +16,7 @@ First complete build. Not deployed.
 - Tests, encrypted backups, restore drill, CI
 
 ### Fixed during testing
+- Files over 10 MB failed to upload on any host, although the app promised 25 MB. Large files now go in small parts, with progress and retries
 - Backups made with PostgreSQL tools newer than the server could not be restored to it. The scripts now say so
 - Hero and price rows were wider than small screens
 - A deletion promise had no code behind it. The scheduled job now erases organisations after 30 days

@@ -2,24 +2,25 @@
 import { Menu, Monitor, Moon, Sun, X } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
 import { createContext, useContext, useEffect, useId, useRef, useState, useTransition, type FormEvent, type ReactNode } from "react";
+import { sendLargeFiles, UploadError } from "./upload";
 
 export type FormState = { ok?: string; error?: string; errors?: Record<string, string | undefined>; data?: unknown; reset?: boolean } | null | void;
 export type FormAction = (form: FormData) => Promise<FormState>;
 const Errors = createContext<Record<string, string | undefined>>({});
 /** Submits to a server action, keeps what was typed, and moves focus to the problem when there is one. */
 export function ActionForm({ action, children, submit = "Save", kind = "primary", confirm: ask, className, inline, onDone, hideOk, compact }: { action: FormAction; children?: ReactNode; submit?: ReactNode; kind?: "primary" | "secondary" | "quiet" | "danger"; confirm?: string; className?: string; inline?: boolean; onDone?: (s: Exclude<FormState, null | void>) => void; hideOk?: boolean; compact?: boolean }) {
-  const [state, set] = useState<FormState>(null), [busy, start] = useTransition(), box = useRef<HTMLDivElement>(null), ref = useRef<HTMLFormElement>(null), router = useRouter();
+  const [state, set] = useState<FormState>(null), [sending, progress] = useState<number | null>(null), [busy, start] = useTransition(), box = useRef<HTMLDivElement>(null), ref = useRef<HTMLFormElement>(null), router = useRouter();
   const send = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault(); if (busy || (ask && !window.confirm(ask))) return;
     const fd = new FormData(e.currentTarget, (e.nativeEvent as SubmitEvent).submitter);
-    start(async () => { let r: FormState; try { r = await action(fd); } catch (err) { if (String((err as { digest?: string })?.digest).startsWith("NEXT_")) throw err; r = { error: navigator.onLine ? "Something went wrong and nothing was saved. Try again." : "You are offline. Nothing was saved. Try again when you are connected." }; } start(() => { set(r); if (r && !r.error && !r.errors) { if (r.reset) ref.current?.reset(); router.refresh(); onDone?.(r); } }); });
+    start(async () => { let r: FormState; try { await sendLargeFiles(fd, progress); progress(null); r = await action(fd); } catch (err) { progress(null); if (String((err as { digest?: string })?.digest).startsWith("NEXT_")) throw err; r = { error: err instanceof UploadError ? err.message : navigator.onLine ? "Something went wrong and nothing was saved. Try again." : "You are offline. Nothing was saved. Try again when you are connected." }; } start(() => { set(r); if (r && !r.error && !r.errors) { if (r.reset) ref.current?.reset(); router.refresh(); onDone?.(r); } }); });
   };
   const errs = Object.entries((state && state.errors) || {}).filter(([, v]) => v), bad = !!state && (!!state.error || errs.length > 0);
   useEffect(() => { if (bad) box.current?.focus(); }, [state, bad]);
   return <Errors.Provider value={(state && state.errors) || {}}><form ref={ref} method="post" onSubmit={send} noValidate className={className ?? (inline ? "inline-flex flex-wrap items-center gap-2" : "grid gap-5")}>
     {bad && <div ref={box} tabIndex={-1} role="alert" className="col-span-full w-full rounded-panel border-2 border-danger bg-danger-soft p-4 text-[0.95rem]"><p className="font-display font-semibold">{state!.error ?? "Please check these before saving"}</p>{errs.length > 0 && <ul className="mt-1 list-disc pl-5">{errs.map(([k, v]) => <li key={k}><a className="link" href={`#f-${k}`} onClick={(e) => { e.preventDefault(); document.getElementById(`f-${k}`)?.focus(); }}>{v}</a></li>)}</ul>}</div>}
     {children}
-    <div className={inline || compact ? "" : "col-span-full flex flex-wrap items-center gap-3"}><button className={`btn btn-${kind}`} disabled={busy} aria-disabled={busy}>{busy ? "Working" : submit}</button></div>
+    <div className={inline || compact ? "" : "col-span-full flex flex-wrap items-center gap-3"}><button className={`btn btn-${kind}`} disabled={busy} aria-disabled={busy}>{busy ? (sending === null ? "Working" : `Uploading ${sending}%`) : submit}</button></div>
     <p role="status" className={state && state.ok && !hideOk ? "col-span-full rounded-panel bg-success-soft px-4 py-3 text-ink" : "sr-only"}>{state && state.ok && !hideOk ? state.ok : ""}</p>
   </form></Errors.Provider>;
 }

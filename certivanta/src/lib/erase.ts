@@ -5,7 +5,7 @@ const registers = ["findings", "audits", "evidence", "controls", "risks", "actio
 /** Erases organisations and accounts that belonged only to them. Returns the stored file keys, to be removed after the transaction commits. */
 export async function eraseOrganisations(q: Query, ids: string[], accounts = true) {
   if (!ids.length) return [];
-  const keys = (await q("select storage_key from files where org_id = any($1::uuid[])", [ids])).map((x) => x.storage_key as string), users = (await q("select user_id from memberships where org_id = any($1::uuid[])", [ids])).map((x) => x.user_id as string);
+  const keys = (await q("select storage_key from files where org_id = any($1::uuid[]) union all select storage_key from upload_parts where org_id = any($1::uuid[])", [ids])).map((x) => x.storage_key as string), users = (await q("select user_id from memberships where org_id = any($1::uuid[])", [ids])).map((x) => x.user_id as string);
   await q("delete from subscriptions where org_id = any($1::uuid[])", [ids]);
   for (const t of registers) await q(`delete from ${t} where org_id = any($1::uuid[])`, [ids]);
   await q("delete from organisations where id = any($1::uuid[])", [ids]);

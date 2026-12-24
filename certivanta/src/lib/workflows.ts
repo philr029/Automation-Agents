@@ -7,6 +7,7 @@ import { nextId } from "./ids";
 import { loadAssessment } from "./assessments";
 import { buildReport, saveReport } from "./reports/data";
 import { removeObject } from "./storage";
+import { purgeUploads } from "./uploads";
 import { sendHook } from "./webhooks";
 
 export const triggers = {
@@ -83,7 +84,7 @@ export async function runScheduled() {
     return { workflowsRun: ran, refreshersCreated: refreshed.length, ...purged };
   });
   for (const k of files) await removeObject(k);
-  return done;
+  return { ...done, uploadsPurged: await purgeUploads() };
 }
 /** Applies the retention periods set out in PRIVACY.md. */
 async function purge(q: Query) {
