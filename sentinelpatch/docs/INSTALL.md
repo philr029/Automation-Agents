@@ -9,7 +9,12 @@ msiexec /i sentinelpatch-agent-windows-amd64.msi /qn
 & "$env:ProgramFiles\SentinelPatch\sentinelpatch-agent.exe" enrol --server https://your-service
 ```
 
-The agent is listed as **SentinelPatch Agent** in Installed apps. Its service runs as Local Service, not as an administrator. Its log is `C:\ProgramData\SentinelPatch\agent.log`.
+The agent is listed as **SentinelPatch Agent** in Installed apps. It has two services:
+
+- **SentinelPatch Agent** runs as Local Service, not as an administrator. It is the only part that uses the network.
+- **SentinelPatch Update Check** runs as the system, because Windows Update answers only administrators. It asks which updates are missing, every four hours, and saves the list under `HKLM\SOFTWARE\SentinelPatch`, which the agent can only read. It makes no connections of its own, takes no instructions and installs nothing.
+
+ The log is `C:\ProgramData\SentinelPatch\agent.log`.
 
 Remove it from Installed apps, or:
 

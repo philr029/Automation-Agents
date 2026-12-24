@@ -1,7 +1,7 @@
 import "server-only";
 import { asService, type Query } from "../db";
 import { key } from "../match/version";
-import { CVE, parseCveRecord, parseKev, parseMsrc, parseNvd, severityOf, type Advisory } from "./parse";
+import { CVE, msrcDue, parseCveRecord, parseKev, parseMsrc, parseNvd, severityOf, type Advisory } from "./parse";
 
 const RAW = "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves";
 export const feeds = {
@@ -23,7 +23,10 @@ async function getJson(url: string, headers: Record<string, string> = {}, tries 
   }
 }
 /** Merges by source. A vendor score beats an NVD score, and one source's product rows never overwrite another's. */
-export async function saveAdvisories(q: Query, list: Advisory[]) {
+export async function saveAdvisories(q: Query, all: Advisory[]) {
+  const once = new Map<string, Advisory>(); // Microsoft sometimes lists one CVE twice in a document
+  for (const a of all) { const had = once.get(a.cveId); once.set(a.cveId, had ? { ...a, title: a.title ?? had.title, refs: [...had.refs, ...a.refs], products: [...had.products, ...a.products] } : a); }
+  const list = [...once.values()];
   if (!list.length) return;
   await q(`insert into advisories as a (cve_id, title, description, cvss, severity, vector, score_source, published_at, modified_at, refs, solution, sources, rejected)
     select x.cve_id, x.title, x.description, x.cvss, x.severity, x.vector, x.score_source, x.published_at, x.modified_at, x.refs, x.solution, array[x.source], x.rejected
@@ -80,9 +83,9 @@ async function nvd(cursor: string | null): Promise<Outcome> {
   }
 }
 async function msrc(cursor: string | null): Promise<Outcome> {
-  const d = await getJson("https://api.msrc.microsoft.com/cvrf/v3.0/updates"), all: any[] = d?.value ?? [], due = all.filter((u) => !cursor || u.CurrentReleaseDate > cursor).sort((a, b) => (a.CurrentReleaseDate < b.CurrentReleaseDate ? 1 : -1)).slice(0, 6); let records = 0;
+  const d = await getJson("https://api.msrc.microsoft.com/cvrf/v3.0/updates"), due = msrcDue(d?.value ?? [], cursor); let records = 0;
   for (const u of due) { const list = parseMsrc(await getJson(`https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/${encodeURIComponent(u.ID)}`)); await asService((q) => saveAdvisories(q, list)); records += list.length; }
-  return { records, cursor: due[0]?.CurrentReleaseDate ?? cursor ?? undefined };
+  return { records, cursor: due.map((u) => u.CurrentReleaseDate).sort().at(-1) ?? cursor ?? undefined };
 }
 const runners: Record<Feed, (c: string | null) => Promise<Outcome>> = { kev, cve, nvd, msrc };
 export async function runFeed(feed: Feed) {

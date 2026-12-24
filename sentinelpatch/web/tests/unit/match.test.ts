@@ -32,6 +32,14 @@ describe("records that looked like matches but were not", () => {
 });
 describe("Windows matching", () => {
   const os = { platform: "windows", name: "Windows 11 Pro", build: "10.0.22631.3737", arch: "amd64", server: false }, row = (p: string, hi: string, lo = "10.0.22631.0", platforms = ["x64-based Systems"]) => adv("Microsoft", p, [{ version: lo, lessThan: hi, status: "affected" }], { platforms });
+  it("does not accuse a hotpatched computer", () => {
+    const usual = row("Windows 11 Version 23H2", "10.0.22631.4000"), hot = { ...usual, source: "msrc", versions: { rows: [{ version: "10.0.22631.0", lessThan: "10.0.22631.3900", status: "affected", hotpatch: true }] } }, at = (build: string) => matchOs({ ...os, build }, [usual, hot]);
+    expect(at("10.0.22631.3900")).toEqual([]); expect(at("10.0.22631.4000")).toEqual([]); // either fix is enough
+    expect(at("10.0.22631.3800")[0]).toMatchObject({ confidence: "confirmed", fixed: "10.0.22631.4000" });
+    expect(at("10.0.22631.3950")).toMatchObject([{ confidence: "potential", fixed: "10.0.22631.4000" }]);
+    expect(matchOs({ ...os, build: "10.0.22631.3950" }, [usual, hot, { ...row("Windows 11 Version 23H2", "10.0.22631.3950"), source: "msrc", cve_id: "CVE-2099-7777" }])[0]!.confidence).toBe("confirmed"); // a known ordinary build cannot be a hotpatch
+    const server = { ...hot, product: "Windows Server 2025", versions: { rows: [{ version: "10.0.22631.0", lessThan: "10.0.22631.100", status: "affected" }] } }; expect(matchOs({ ...os, build: "10.0.22631.3800" }, [usual, server])[0]!.confidence).toBe("confirmed"); // a server's fix says nothing about a laptop
+  });
   it("confirms against the exact build and names the fixed build", () => expect(matchOs(os, [row("Windows 11 Version 23H2", "10.0.22631.3880")])[0]).toMatchObject({ confidence: "confirmed", fixed: "10.0.22631.3880", softwareKey: "os" }));
   it("ignores other builds, servers, processor types and patched systems", () => { expect(matchOs(os, [row("Windows 10 Version 22H2", "10.0.19045.4651", "10.0.0"), row("Windows 11 Version 24H2", "10.0.26100.1000", "10.0.0"), row("Windows Server 2022, 23H2 Edition", "10.0.22631.9999"), row("Windows 11 Version 23H2", "10.0.22631.3880", "10.0.22631.0", ["ARM64-based Systems"])])).toEqual([]); expect(matchOs({ ...os, build: "10.0.22631.3880" }, [row("Windows 11 Version 23H2", "10.0.22631.3880")])).toEqual([]); });
 });

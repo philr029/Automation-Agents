@@ -28,6 +28,8 @@ export function parseNvd(d: any): Advisory[] {
       products: list.map((x: any) => { const p = String(x.criteria).split(/(?<!\\):/).map((y) => y.replace(/\\(.)/g, "$1")), v = p[5]!; return { source: "nvd", vendor: p[3]!, product: p[4]!, platforms: [], versions: { rows: [{ version: x.versionStartIncluding ?? (v === "*" ? "0" : v), status: "affected", lessThan: x.versionEndExcluding, lessThanOrEqual: x.versionEndIncluding }] }, skip: !!x.versionStartExcluding || p[2] === "h" }; }).filter((x: any) => !x.skip).map(({ skip: _s, ...x }: any) => x) } satisfies Advisory;
   });
 }
+/** Which monthly documents to read. Microsoft re-dates old months almost daily, so "recent" goes by the month itself. The first run takes a year, later runs take whatever changed in the last two years. */
+export const msrcDue = (all: any[], cursor: string | null, now = Date.now()): any[] => all.filter((u) => /^\d{4}-[A-Z][a-z]{2}$/.test(u.ID) && +new Date(u.InitialReleaseDate) > now - (cursor ? 730 : 365) * 86400_000 && (!cursor || u.CurrentReleaseDate > cursor)).sort((a, b) => +new Date(b.InitialReleaseDate) - +new Date(a.InitialReleaseDate));
 /** Microsoft Security Response Center monthly document (CVRF 3.0, JSON). Gives the fixed build and KB article for each product. */
 export function parseMsrc(d: any): Advisory[] {
   const names = new Map<string, string>((d?.ProductTree?.FullProductName ?? []).map((p: any) => [String(p.ProductID), String(p.Value)]));
@@ -36,7 +38,7 @@ export function parseMsrc(d: any): Advisory[] {
     for (const r of v.Remediations ?? []) {
       const url = safeUrl(r.URL), kb = /^\d{6,8}$/.test(r.Description?.Value ?? "") ? `KB${r.Description.Value}` : undefined; if (url && kb) refs.set(url, { url, name: kb, tags: ["patch"] });
       if (!/^\d+(\.\d+)+$/.test(r.FixedBuild ?? "")) continue;
-      for (const id of r.ProductID ?? []) { const full = names.get(String(id)); if (!full) continue; const plat = full.match(/ for (x64-based|ARM64-based|32-bit) Systems.*$/i), win = r.FixedBuild.match(/^10\.0\.(\d+)\.\d+$/); products.push({ source: "msrc", vendor: "Microsoft", product: full.replace(/ for (x64-based|ARM64-based|32-bit) Systems.*$/i, ""), platforms: plat ? [`${plat[1]} Systems`] : [], versions: { rows: [{ version: win ? `10.0.${win[1]}.0` : "0", status: "affected", lessThan: r.FixedBuild }] } }); }
+      for (const id of r.ProductID ?? []) { const full = names.get(String(id)); if (!full) continue; const plat = full.match(/ for (x64-based|ARM64-based|32-bit) Systems.*$/i), win = r.FixedBuild.match(/^10\.0\.(\d+)\.\d+$/); products.push({ source: "msrc", vendor: "Microsoft", product: full.replace(/ for (x64-based|ARM64-based|32-bit) Systems.*$/i, ""), platforms: plat ? [`${plat[1]} Systems`] : [], versions: { rows: [{ version: win ? `10.0.${win[1]}.0` : "0", status: "affected", lessThan: r.FixedBuild, ...(/hotpatch/i.test(r.SubType ?? "") && { hotpatch: true }) }] } }); }
     }
     const best = [...(v.CVSSScoreSets ?? [])].sort((a: any, b: any) => b.BaseScore - a.BaseScore)[0];
     return { cveId: v.CVE, title: v.Title?.Value ?? null, description: "", cvss: best?.BaseScore ?? null, vector: best?.Vector ?? null, scoreSource: best ? "Microsoft" : null, published: null, modified: null, refs: [...refs.values()].slice(0, 40), solution: null, rejected: false, source: "msrc", products };

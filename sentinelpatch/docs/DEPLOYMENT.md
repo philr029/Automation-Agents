@@ -85,3 +85,7 @@ Backups are kept for 30 days. Practise this before launch.
 - `/api/health` checks the database.
 - **Advisory sources** in the app shows when each source last worked.
 - Set alerts for failed jobs, failed health checks and database storage above 80%.
+
+## Behind a company proxy
+
+If the service reaches the internet through a proxy, set `HTTPS_PROXY` and `NODE_USE_ENV_PROXY=1` for the web app and the jobs. Without the second setting Node ignores the proxy and the advisory feeds fail.

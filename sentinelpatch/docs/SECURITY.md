@@ -11,7 +11,7 @@ An inventory says which computers have which weaknesses. It is sensitive custome
 | A copied device request | Each request is signed over its method, path, time, one-time value and body. A repeat is refused. |
 | A cloned or stolen device | A lost device can be cut off at once. Certificates last 90 days and renew themselves. |
 | A compromised web server pushing a bad agent | Releases are signed with an Ed25519 key kept offline. The server has no signing key. The agent refuses unsigned, altered or older versions. |
-| Taking over the agent on a computer | It has no command channel. It runs as a limited account. Its folder is closed to ordinary users. |
+| Taking over the agent on a computer | It has no command channel. It runs as a limited account. Its folder is closed to ordinary users. On Windows, the one job that needs system rights, asking Windows Update what is missing, is a separate service with no input and no link to our server. |
 | Guessed or stolen passwords | scrypt hashes, attempt limits, two-step sign-in (required for administrators), sessions that end after an hour without use. |
 | Script injection | A content security policy with a fresh value for each request. |
 | AI leaking customer data | Off by default. Names, emails, addresses and serial numbers are replaced before sending. The assistant has no tools and cannot change anything. |
