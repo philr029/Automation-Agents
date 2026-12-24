@@ -204,11 +204,11 @@ class TestPipelines(unittest.TestCase):
 
 
 class TestExpandedLibrary(unittest.TestCase):
-    def test_all_twelve_agents_build(self) -> None:
+    def test_all_thirteen_agents_build(self) -> None:
         from agents import get_spec, list_names
 
         names = list_names()
-        self.assertEqual(len(names), 12)
+        self.assertEqual(len(names), 13)
         for name in names:
             spec = get_spec(name)
             registry = ToolRegistry()
