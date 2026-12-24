@@ -4,7 +4,7 @@ A small, readable framework for building AI agents that do real work on a
 schedule — organising files, triaging messages, watching web pages, pulling
 data out of documents, summarising repositories.
 
-Seven agents ship with it. The engine underneath is about 300 lines, and
+Thirteen agents ship with it. The engine underneath is about 300 lines, and
 adding your own agent is roughly ten.
 
 ---
@@ -47,6 +47,7 @@ nothing until you add `--apply`. Get in the habit of reading the dry run first.
 | `daily-digest` | Pulls watched pages and new files into one short briefing and delivers it. |
 | `spreadsheet-cleaner` | Cleans a messy CSV: finds the real header, normalises formats, quarantines bad rows. |
 | `repurposer` | Turns one long document into an exec summary, a detailed summary, social posts and an email. |
+| `fliply` | Judges whether an item is worth buying to resell, writes the listing, and tracks stock and profit. |
 
 Give any of them a custom task as the second argument:
 
@@ -54,6 +55,38 @@ Give any of them a custom task as the second argument:
 python main.py triage "Only the messages from this week, and be strict about urgency"
 python main.py extractor --apply --workspace ~/invoices
 ```
+
+---
+
+## Fliply: the reselling assistant
+
+Give it an item, the asking price and what similar ones have **sold** for:
+
+```bash
+python main.py fliply "Dyson V8, asking £45. Similar ones sold for £90, £95 and £100 on eBay. Postage £8."
+python main.py fliply "I bought the Dyson for £45" --apply
+python main.py fliply "Write an eBay listing for it: used, works, scratched handle" --apply
+python main.py fliply "The Dyson sold for £95 on eBay, postage £8" --apply
+python main.py fliply                      # stock report
+```
+
+You get BUY, HAGGLE or SKIP, plus the most you should pay. The sums are done
+in Python, not by the model. With fewer than three sold prices it gives no
+verdict, and it never buys, posts or messages anyone.
+
+Each command starts fresh, so include the details every time.
+
+**Check the fees before you rely on a verdict.** The built-in rates (eBay 12.8%
++ £0.30, Vinted and Facebook free) are only estimates, and yours depend on your
+account, category and country. This creates `fliply/settings.json` in your
+workspace, where you can change fees and profit targets:
+
+```bash
+python main.py fliply "Create my settings file" --apply
+```
+
+Your stock list is `fliply/stock.csv`, which opens in any spreadsheet. Keep the
+dates as YYYY-MM-DD.
 
 ---
 
@@ -256,7 +289,7 @@ Widen the allowlist by adding entries to it — never by removing the check.
 python -m unittest discover -s tests -v
 ```
 
-49 tests covering schema generation, the sandbox, argument injection, the
+81 tests covering schema generation, the sandbox, argument injection, the
 agent loop itself (via a scripted fake client), document parsing, and the
 delivery tools' safety behaviour. They never touch the network and need no
 API key, so they run in well under a second and cost nothing.
