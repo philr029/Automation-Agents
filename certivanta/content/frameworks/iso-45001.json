@@ -1,0 +1,512 @@
+{
+  "code": "iso-45001",
+  "name": "ISO 45001 Occupational health and safety management systems",
+  "shortName": "ISO 45001",
+  "version": "ISO 45001:2018 with Amendment 1:2024",
+  "effectiveDate": "2018-03",
+  "summary": "ISO 45001 provides a structure for preventing work-related injury and ill health by finding hazards, controlling risks and involving workers in the decisions that affect them.",
+  "who": "Employers of any size that want a systematic approach to safety and health, particularly where clients or contractors ask for evidence.",
+  "kind": "iso",
+  "verifiedOn": "2026-12-24",
+  "stages": [
+    {
+      "title": "Scope and gap review",
+      "detail": "Agree what the system covers, buy the current edition of the standard, and compare present practice with it so that the work is sized honestly."
+    },
+    {
+      "title": "Find hazards and duties",
+      "detail": "Involve workers in identifying hazards, assess risks to physical and mental health, and confirm the legal duties that apply."
+    },
+    {
+      "title": "Control and involve",
+      "detail": "Apply controls in order of effectiveness, manage contractors, prepare for emergencies and keep workers taking part."
+    },
+    {
+      "title": "Check and correct",
+      "detail": "Run the system for long enough to generate records, then complete an internal audit and a management review and act on what they find."
+    },
+    {
+      "title": "External audit",
+      "detail": "An independent certification body normally audits in two stages: first readiness and documentation, then how the system works in practice. Surveillance audits follow."
+    }
+  ],
+  "disclaimer": "This is an internal advisory readiness indicator based on your own answers. It is not a certification, an audit result or a statement of conformity with ISO 45001. Certification decisions are made only by independent certification bodies, and we recommend choosing one accredited by UKAS. The questions are our own wording and do not replace the published standard, which you should buy and read.",
+  "keyFacts": [
+    {
+      "label": "Current edition",
+      "value": "ISO 45001:2018, published March 2018, read together with Amendment 1:2024 on climate change."
+    },
+    {
+      "label": "Revision under way",
+      "value": "A second edition has reached Draft International Standard stage. ISO plans it as ISO 45001:2027, but the publication date and transition period are not confirmed."
+    },
+    {
+      "label": "What to do now",
+      "value": "Certification continues against the 2018 edition. Keep watch on the revision, but do not rebuild your system around draft text."
+    },
+    {
+      "label": "UK law",
+      "value": "The standard does not replace duties under UK health and safety law. Certification is voluntary and does not prove legal compliance."
+    }
+  ],
+  "sources": [
+    {
+      "title": "ISO 45001:2018 Occupational health and safety management systems",
+      "publisher": "ISO",
+      "url": "https://www.iso.org/standard/45001",
+      "version": "2018-03",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "ISO/DIS 45001 (revision project)",
+      "publisher": "ISO",
+      "url": "https://www.iso.org/standard/89698.html",
+      "version": "Edition 2, under development",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "ISO 45001 revision reaches Draft International Standard ballot stage",
+      "publisher": "ISO/TC 283",
+      "url": "https://committee.iso.org/sites/tc283/home/news/content-left-area/news-and-updates/news.html",
+      "version": "2026",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "ISO 45001:2018/Amd 1:2024 Climate action changes",
+      "publisher": "ISO",
+      "url": "https://www.iso.org/standard/88428.html",
+      "version": "2024-02",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Joint ISO-IAF communique on climate change amendments to management system standards",
+      "publisher": "ISO and IAF",
+      "url": "https://committee.iso.org/files/live/sites/jtcg/files/news/Joint%20ISO-IAF%20Communique%20re%20Climate%20Change%20Amds%20to%20ISO%20MSS%20Feb%202024a.pdf",
+      "version": "February 2024",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Accreditation: certification bodies",
+      "publisher": "UKAS",
+      "url": "https://www.ukas.com/wp-content/uploads/2022/06/UKAS-Accreditation-Certification.pdf",
+      "version": "June 2022 (from file path)",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "questions": [
+    {
+      "id": "OH45-CONTEXT",
+      "section": "Context and scope",
+      "text": "Have you identified the factors and expectations that influence health and safety, including those of workers and contractors?",
+      "help": "Consider working patterns, hybrid work, an ageing building, workload and heat. Record whether climate change is relevant.",
+      "reference": "Clauses 4.1 and 4.2",
+      "evidence": [
+        "Context and interested party analysis",
+        "Review record"
+      ],
+      "weight": 3,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Review the safety context",
+        "detail": "Discuss influences and expectations with managers and worker representatives, and record those that the system needs to address.",
+        "priority": "medium",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "OH45-SCOPE",
+      "section": "Context and scope",
+      "text": "Is there a written scope covering the workplaces, activities and people under your control or influence?",
+      "help": "Include home workers, visitors and work on client sites where relevant. Leaving out high risk work undermines the system.",
+      "reference": "Clause 4.3",
+      "evidence": [
+        "Approved scope statement",
+        "List of workplaces and activities"
+      ],
+      "weight": 5,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Define the safety scope",
+        "detail": "List all workplaces, activities and worker groups, set the boundary and obtain approval from top management.",
+        "priority": "critical",
+        "effortDays": 0.5
+      }
+    },
+    {
+      "id": "OH45-LEAD",
+      "section": "Leadership",
+      "text": "Do top managers accept overall accountability for preventing harm and show this through decisions, visits and resources?",
+      "help": "Leaders can delegate tasks but not accountability. Protection for people who report concerns should be explicit.",
+      "reference": "Clauses 5.1 and 5.3",
+      "evidence": [
+        "Leadership safety visits or minutes",
+        "Assigned responsibilities"
+      ],
+      "weight": 4,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Make safety leadership visible",
+        "detail": "Set out director responsibilities, plan regular workplace visits and record the action taken on concerns.",
+        "priority": "high",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "OH45-POLICY",
+      "section": "Leadership",
+      "text": "Is there an approved health and safety policy that commits to safe conditions, removing hazards and consulting workers?",
+      "help": "In the UK, employers with five or more employees need a written policy. Check that it also covers the commitments the standard looks for.",
+      "reference": "Clause 5.2",
+      "evidence": [
+        "Approved safety policy",
+        "Communication record"
+      ],
+      "weight": 4,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Update the safety policy",
+        "detail": "Align your existing policy with your risks and commitments, have it approved, and make it available to workers and contractors.",
+        "priority": "high",
+        "effortDays": 0.5
+      }
+    },
+    {
+      "id": "OH45-PARTIC",
+      "section": "Leadership",
+      "text": "Are workers at all levels consulted and able to take part in hazard identification, investigations and decisions about controls?",
+      "help": "Listening after the decision is not consultation. Remove barriers such as shift patterns, language or fear of blame.",
+      "reference": "Clause 5.4",
+      "evidence": [
+        "Safety committee or consultation records",
+        "Examples of changes made after worker input"
+      ],
+      "weight": 4,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Strengthen worker participation",
+        "detail": "Agree a consultation route with worker representatives, provide time to take part, and report back on what changed.",
+        "priority": "high",
+        "effortDays": 1.5
+      }
+    },
+    {
+      "id": "OH45-HAZARD",
+      "section": "Risks and opportunities",
+      "text": "Do you have a proactive process for finding hazards and assessing risks across routine, unusual and emergency work?",
+      "help": "Include how work is organised, workload, bullying and other psychosocial hazards along with physical ones.",
+      "reference": "Clause 6.1.2",
+      "evidence": [
+        "Hazard register",
+        "Current risk assessments with worker input"
+      ],
+      "weight": 5,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Complete hazard and risk assessment",
+        "detail": "Observe real work with the people who do it, record hazards and existing controls, and prioritise further action.",
+        "priority": "critical",
+        "effortDays": 4
+      }
+    },
+    {
+      "id": "OH45-LEGAL",
+      "section": "Risks and opportunities",
+      "text": "Do you know which health and safety laws and other requirements apply, and how you comply with each?",
+      "help": "Useful UK topics include risk assessment, fire, first aid, equipment, display screens and incident reporting under RIDDOR.",
+      "reference": "Clause 6.1.3",
+      "evidence": [
+        "Legal register",
+        "Process for tracking legal changes"
+      ],
+      "weight": 4,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Create a safety legal register",
+        "detail": "List applicable duties by activity, record how each is met and who owns it, and monitor HSE updates.",
+        "priority": "high",
+        "effortDays": 2
+      }
+    },
+    {
+      "id": "OH45-OBJ",
+      "section": "Objectives and KPIs",
+      "text": "Are there measurable health and safety objectives with owners, plans and leading as well as lagging indicators?",
+      "help": "Accident rates alone may hide under-reporting. Add measures such as completed actions, inspections or near miss quality.",
+      "reference": "Clause 6.2",
+      "evidence": [
+        "Safety objectives and plan",
+        "Leading and lagging KPI report"
+      ],
+      "weight": 3,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Set balanced safety objectives",
+        "detail": "Choose objectives based on the largest risks, consult workers on them, and track both prevention activity and results.",
+        "priority": "medium",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "OH45-COMP",
+      "section": "Resources, competence and awareness",
+      "text": "Are workers competent for the risks they face, and do they know they can leave a situation of serious danger without penalty?",
+      "help": "Check temporary staff and contractors too. Refresh training when equipment, tasks or legal duties change.",
+      "reference": "Clauses 7.2 and 7.3",
+      "evidence": [
+        "Training matrix and certificates",
+        "Induction content and records"
+      ],
+      "weight": 4,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Close safety competence gaps",
+        "detail": "Match training to risk assessments, verify practical ability and include the right to withdraw from danger in every induction.",
+        "priority": "high",
+        "effortDays": 2
+      }
+    },
+    {
+      "id": "OH45-DOC",
+      "section": "Documented information",
+      "text": "Are safety documents current, protected and available where the work is done, with sensitive health information restricted?",
+      "help": "A risk assessment in an office folder does not help a mobile worker. Health surveillance records need tighter access.",
+      "reference": "Clause 7.5",
+      "evidence": [
+        "Controlled document register",
+        "Access arrangements for health records"
+      ],
+      "weight": 3,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Improve control of safety records",
+        "detail": "Give each document an owner and review date, provide mobile access where needed and restrict personal health data.",
+        "priority": "medium",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "OH45-CONTROL",
+      "section": "Operation",
+      "text": "Are risks controlled by removing or reducing the hazard first, with protective equipment used as the last line of defence?",
+      "help": "Ask whether the hazard could be removed, replaced or engineered out before writing another rule or issuing equipment.",
+      "reference": "Clause 8.1",
+      "evidence": [
+        "Risk control plans",
+        "Workplace inspection results"
+      ],
+      "weight": 5,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Strengthen risk controls",
+        "detail": "Review the highest risks, move controls towards elimination and engineering, and inspect whether they work in practice.",
+        "priority": "critical",
+        "effortDays": 4
+      }
+    },
+    {
+      "id": "OH45-CHANGE",
+      "section": "Operation",
+      "text": "Are planned and temporary changes to premises, equipment, staffing or work methods assessed for safety before they happen?",
+      "help": "Temporary change is easily missed. Unintended results should be reviewed after the change as well.",
+      "reference": "Clause 8.1.3",
+      "evidence": [
+        "Change risk assessment",
+        "Post-change check"
+      ],
+      "weight": 3,
+      "mandatory": false,
+      "allowNa": false,
+      "condition": {
+        "questionId": "OH45-HAZARD",
+        "in": [
+          "yes",
+          "partial"
+        ]
+      },
+      "remediation": {
+        "title": "Control safety changes",
+        "detail": "Add a safety assessment and worker consultation step to change approval, and repeat the check soon after the change.",
+        "priority": "medium",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "OH45-CONTR",
+      "section": "Operation",
+      "text": "Do you check contractors and purchased goods for safety, and coordinate risks when several employers share a workplace?",
+      "help": "Selection paperwork is only the start. Agree who controls the site, share risks and monitor the work.",
+      "reference": "Clause 8.1.4",
+      "evidence": [
+        "Contractor assessment records",
+        "Site induction and permit records"
+      ],
+      "weight": 4,
+      "mandatory": false,
+      "allowNa": true,
+      "remediation": {
+        "title": "Manage contractors and purchases",
+        "detail": "Set selection criteria, exchange risk information before work starts, supervise according to risk and review performance.",
+        "priority": "high",
+        "effortDays": 2
+      }
+    },
+    {
+      "id": "OH45-EMERG",
+      "section": "Operation",
+      "text": "Are emergency plans in place for foreseeable events, with trained people, equipment and regular drills?",
+      "help": "Include first aid, fire, violence, severe weather and lone working. Consider people who need help to evacuate.",
+      "reference": "Clause 8.2",
+      "evidence": [
+        "Emergency plans and responder list",
+        "Drill records with lessons"
+      ],
+      "weight": 4,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Test emergency readiness",
+        "detail": "Review credible scenarios for each workplace, train responders, run drills and update the plan with lessons learned.",
+        "priority": "high",
+        "effortDays": 1.5
+      }
+    },
+    {
+      "id": "OH45-MONITOR",
+      "section": "Monitoring and compliance",
+      "text": "Do you monitor health and safety performance and regularly check that legal and other requirements are met?",
+      "help": "Combine inspections, incident trends, health information and a recorded compliance check.",
+      "reference": "Clause 9.1",
+      "evidence": [
+        "Inspection and performance reports",
+        "Legal compliance evaluation"
+      ],
+      "weight": 4,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Monitor safety and compliance",
+        "detail": "Create an annual monitoring plan, evaluate each legal duty and report exceptions to leadership without delay.",
+        "priority": "high",
+        "effortDays": 1.5
+      }
+    },
+    {
+      "id": "OH45-AUDIT",
+      "section": "Internal audit",
+      "text": "Has an impartial internal audit tested the whole safety system, with relevant results shared with workers?",
+      "help": "Interview workers and observe tasks. Results should reach worker representatives as well as managers.",
+      "reference": "Clause 9.2",
+      "evidence": [
+        "Audit programme and report",
+        "Evidence that results were shared"
+      ],
+      "weight": 5,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Audit the safety system",
+        "detail": "Schedule full coverage, use a competent auditor independent of the area, report the results and track actions.",
+        "priority": "critical",
+        "effortDays": 3
+      }
+    },
+    {
+      "id": "OH45-REVIEW",
+      "section": "Management review",
+      "text": "Has top management reviewed safety performance, worker input, risks, incidents and resources and recorded actions?",
+      "help": "The results should be communicated to workers. Check that the review leads to decisions, not only information.",
+      "reference": "Clause 9.3",
+      "evidence": [
+        "Management review minutes",
+        "Communication of outcomes to workers"
+      ],
+      "weight": 5,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Hold a safety management review",
+        "detail": "Gather performance, consultation, audit and incident data, meet with top management and communicate the decisions.",
+        "priority": "critical",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "OH45-INCID",
+      "section": "Nonconformity and corrective action",
+      "text": "Are incidents, near misses and nonconformities reported, investigated with worker involvement and followed by effective action?",
+      "help": "Look for causes in the way work is designed. Check whether an incident must be reported to HSE.",
+      "reference": "Clause 10.2",
+      "evidence": [
+        "Incident and near miss log",
+        "Investigation and action records"
+      ],
+      "weight": 5,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Improve incident investigation",
+        "detail": "Make reporting easy, train investigators to look beyond human error, involve workers and verify that actions worked.",
+        "priority": "high",
+        "effortDays": 2
+      }
+    },
+    {
+      "id": "OH45-LEARN",
+      "section": "Nonconformity and corrective action",
+      "text": "Are lessons from investigations shared and applied to similar tasks or sites?",
+      "help": "The same hazard often exists elsewhere. Share a short summary without naming the injured person.",
+      "reference": "Clause 10.2",
+      "evidence": [
+        "Lessons learned bulletin",
+        "Updated risk assessments"
+      ],
+      "weight": 2,
+      "mandatory": false,
+      "allowNa": false,
+      "condition": {
+        "questionId": "OH45-INCID",
+        "in": [
+          "yes",
+          "partial"
+        ]
+      },
+      "remediation": {
+        "title": "Share safety lessons",
+        "detail": "After each investigation, issue a short summary, identify similar work and confirm that its risk assessment was reviewed.",
+        "priority": "low",
+        "effortDays": 0.5
+      }
+    },
+    {
+      "id": "OH45-EXT",
+      "section": "External audit preparation",
+      "text": "Are audit dates, scope, site access and evidence agreed, and is someone tracking the planned revision of the standard?",
+      "help": "You can certify to the 2018 edition now. Expect a transition once the new edition is published, and budget for it.",
+      "reference": "External audit preparation",
+      "evidence": [
+        "Audit plan and evidence index",
+        "Record of revision monitoring"
+      ],
+      "weight": 2,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Prepare the safety audit",
+        "detail": "Choose a body with suitable UKAS accreditation, prepare evidence and interviewees, and assign someone to watch for the new edition.",
+        "priority": "low",
+        "effortDays": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+#!/bin/sh
+# Creates the limited account the agent runs as, then starts it.
+set -e
+D="/Library/Application Support/SentinelPatch"
+if ! dscl . -read /Users/_sentinelpatch >/dev/null 2>&1; then
+  id=400; while dscl . -list /Users UniqueID | awk '{print $2}' | grep -qx "$id" || dscl . -list /Groups PrimaryGroupID | awk '{print $2}' | grep -qx "$id"; do id=$((id + 1)); done
+  dscl . -create /Groups/_sentinelpatch PrimaryGroupID "$id"
+  dscl . -create /Users/_sentinelpatch UniqueID "$id"
+  dscl . -create /Users/_sentinelpatch PrimaryGroupID "$id"
+  dscl . -create /Users/_sentinelpatch UserShell /usr/bin/false
+  dscl . -create /Users/_sentinelpatch NFSHomeDirectory /var/empty
+  dscl . -create /Users/_sentinelpatch RealName "SentinelPatch Agent"
+  dscl . -create /Users/_sentinelpatch IsHidden 1
+fi
+mkdir -p "$D"; chown _sentinelpatch:_sentinelpatch "$D"; chmod 700 "$D"
+launchctl bootout system/com.sentinelpatch.agent >/dev/null 2>&1 || true
+launchctl bootstrap system /Library/LaunchDaemons/com.sentinelpatch.agent.plist

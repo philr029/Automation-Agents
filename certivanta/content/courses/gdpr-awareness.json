@@ -1,0 +1,285 @@
+{
+  "slug": "gdpr-awareness",
+  "title": "UK GDPR Awareness",
+  "category": "Compliance",
+  "level": "Foundation",
+  "flagship": false,
+  "summary": "The UK GDPR as amended by the Data (Use and Access) Act 2025: principles, lawful bases, rights, accountability, complaints and breaches.",
+  "audience": "Managers, administrators, marketers and anyone who decides how personal data is used.",
+  "minutes": 29,
+  "priceGBP": 34.99,
+  "passMark": 70,
+  "refresherMonths": 12,
+  "reviewedOn": "2026-12-24",
+  "objectives": [
+    "Apply the principles and choose a lawful basis",
+    "Recognise rights requests and complaint duties",
+    "Meet accountability and breach obligations"
+  ],
+  "lessons": [
+    {
+      "slug": "framework",
+      "title": "Principles and lawful basis",
+      "minutes": 10,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "The **UK GDPR** and **Data Protection Act 2018** were amended by the **Data (Use and Access) Act 2025**, with changes commenced in stages. The regulator became the **Information Commission** on 30 September 2026 and is still known as the ICO.\n\nA **controller** decides why and how personal data is used. A **processor** acts on the controller's instructions.\n\nEvery use needs a **lawful basis**: consent, contract, legal obligation, vital interests, public task, legitimate interests, or the newer **recognised legitimate interests** for certain listed public-interest purposes, in force since February 2026. Special category data needs an additional condition.\n\nChoose before you start and record why. Consent must be freely given, specific, informed, unambiguous and as easy to withdraw as to give; it is a poor choice where people cannot really refuse. Ordinary **legitimate interests** needs a balancing assessment.\n\nA florist uses contract to deliver an order. Sending later offers also involves the electronic marketing rules under PECR, not only UK GDPR."
+        },
+        {
+          "type": "demo",
+          "title": "Recording a use",
+          "steps": [
+            {
+              "title": "Purpose",
+              "detail": "Say what you are doing and why."
+            },
+            {
+              "title": "Basis",
+              "detail": "Choose and justify a lawful basis."
+            },
+            {
+              "title": "Data and people",
+              "detail": "List categories and whose they are."
+            },
+            {
+              "title": "Sharing and retention",
+              "detail": "Record recipients and deletion period."
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "quiz": {
+            "question": "Who is the controller?",
+            "options": [
+              "Whoever physically types in the information",
+              "The one deciding why and how data is used",
+              "Any supplier that stores a copy for backup",
+              "The person whose details are being recorded"
+            ],
+            "answer": 1,
+            "explanation": "Control of purposes and means defines the role."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "rights",
+      "title": "Rights and complaints",
+      "minutes": 10,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "People can ask for **access**, **rectification**, **erasure**, **restriction**, **portability** and to **object**, though not every right applies in every case. Objection to direct marketing must be honoured.\n\nA **subject access request** generally needs a response within **one month**. Complex or numerous requests can justify an extension, and the clock may pause while you reasonably need clarification. Searches should be **reasonable and proportionate**. Verify identity where in doubt, without creating obstacles.\n\nThe 2025 Act also changed rules on significant decisions made solely by **automated** means, allowing them more widely but with safeguards, including being able to contest them and obtain human involvement. Stricter limits remain for special category data.\n\nSince **19 June 2026**, controllers must help people make **data protection complaints**, acknowledge them within **30 days**, investigate without undue delay, keep people informed and give the outcome. A small clinic can meet this with a named inbox, a log and dated standard acknowledgements."
+        },
+        {
+          "type": "scenario",
+          "title": "The awkward request",
+          "setup": "A former employee in a dispute asks for all personal data held about them, including emails that mention them.",
+          "choices": [
+            {
+              "text": "Log it, run a proportionate search and apply exemptions with advice",
+              "outcome": "The legal duty is met, with other people's information protected and decisions recorded.",
+              "best": true
+            },
+            {
+              "text": "Refuse it because the request is clearly connected to the dispute",
+              "outcome": "A dispute does not by itself remove the right of access.",
+              "best": false
+            },
+            {
+              "text": "Delete the difficult emails first and then answer the request fully",
+              "outcome": "Deliberately destroying data to avoid disclosure can be a criminal offence.",
+              "best": false
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "title": "Start the clock properly",
+          "md": "Log the date of receipt. Do not wait for a particular form."
+        }
+      ]
+    },
+    {
+      "slug": "accountability",
+      "title": "Accountability and breaches",
+      "minutes": 9,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "**Accountability** means being able to demonstrate compliance. Depending on your size and processing, this includes clear **privacy information**, a **record of processing**, **processor contracts**, a **retention schedule**, security measures, staff training and a named lead. Some organisations must appoint a data protection officer. Most organisations processing personal data must also pay the **data protection fee** unless exempt.\n\nDo a **data protection impact assessment** before processing likely to create high risk, such as large-scale health data or new monitoring of staff.\n\n**International transfers** need a permitted route, so check where suppliers store and access data.\n\nFor a **breach**, assess quickly. If it is likely to risk people's rights and freedoms, notify the ICO without undue delay and, where feasible, within **72 hours**. If the risk is high, inform the people affected. Record every breach and your reasoning, including those not reported.\n\nA lost encrypted laptop with a strong, uncompromised key presents far less risk than an unprotected memory stick of patient details."
+        },
+        {
+          "type": "check",
+          "quiz": {
+            "question": "When must affected individuals be told about a breach?",
+            "options": [
+              "When it is likely to pose a high risk to them",
+              "Whenever any internal policy is not followed",
+              "Only when a journalist asks about the matter",
+              "Never, provided the ICO has been informed"
+            ],
+            "answer": 0,
+            "explanation": "High risk triggers communication to individuals without undue delay."
+          }
+        },
+        {
+          "type": "callout",
+          "title": "Design it in",
+          "md": "Decide what to collect, who sees it and when it is deleted before the system is bought."
+        }
+      ]
+    }
+  ],
+  "assessment": [
+    {
+      "question": "Which Act amended UK data protection law in 2025?",
+      "options": [
+        "Companies (Audit and Reporting) Act",
+        "Data (Use and Access) Act",
+        "Equality Act",
+        "Consumer Rights Act"
+      ],
+      "answer": 1,
+      "explanation": "The Data (Use and Access) Act 2025 changes parts of the UK GDPR and DPA 2018 but does not replace them."
+    },
+    {
+      "question": "What must exist before processing?",
+      "options": [
+        "A signed form in every case",
+        "A foreign server",
+        "A lawful basis",
+        "A marketing plan"
+      ],
+      "answer": 2,
+      "explanation": "Every use needs a lawful basis, and consent is just one of several; it is not always the right one."
+    },
+    {
+      "question": "Which feature does valid consent require?",
+      "options": [
+        "It is assumed from a pre-ticked box",
+        "It is bundled with the terms of service",
+        "It can be withdrawn as easily as given",
+        "It lasts for ever once it is collected"
+      ],
+      "answer": 2,
+      "explanation": "Consent must be a genuine, reversible choice."
+    },
+    {
+      "question": "What does a processor do?",
+      "options": [
+        "Decides the purposes independently",
+        "Acts on the controller's instructions",
+        "Owns all the data it receives",
+        "Regulates the data controller"
+      ],
+      "answer": 1,
+      "explanation": "A processor, such as a payroll provider, handles data on instructions and does not decide the purpose."
+    },
+    {
+      "question": "What is the usual response time for access requests?",
+      "options": [
+        "72 hours",
+        "30 weeks",
+        "One year",
+        "One month"
+      ],
+      "answer": 3,
+      "explanation": "The general limit is one month, with an extension only for complex or numerous requests."
+    },
+    {
+      "question": "How should access searches be conducted?",
+      "options": [
+        "Reasonably and proportionately",
+        "Only in one named folder",
+        "Only if a fee is paid first",
+        "By the requester themselves"
+      ],
+      "answer": 0,
+      "explanation": "A genuine search of likely locations is required, without going to disproportionate lengths."
+    },
+    {
+      "question": "Within what time must a complaint be acknowledged?",
+      "options": [
+        "72 days",
+        "30 days",
+        "One year",
+        "Six months"
+      ],
+      "answer": 1,
+      "explanation": "Since 19 June 2026 a controller must acknowledge a data protection complaint within 30 days."
+    },
+    {
+      "question": "When is an impact assessment required?",
+      "options": [
+        "For every email sent by a member of staff",
+        "Only after a breach has been reported",
+        "Only by organisations with 500 staff",
+        "Where processing is likely to be high risk"
+      ],
+      "answer": 3,
+      "explanation": "The assessment has to come before high-risk processing, so that risks can still be designed out."
+    },
+    {
+      "question": "What should be recorded about an unreported breach?",
+      "options": [
+        "The facts and why it was not reported",
+        "Nothing, as no report was made to anyone",
+        "Only the name of the staff member involved",
+        "Only the date the matter was forgotten"
+      ],
+      "answer": 0,
+      "explanation": "All breaches are recorded with the reasoning, so the organisation can show how it decided."
+    },
+    {
+      "question": "Which rules also apply to marketing emails?",
+      "options": [
+        "PECR",
+        "PAYE",
+        "RIDDOR",
+        "COSHH"
+      ],
+      "answer": 0,
+      "explanation": "The Privacy and Electronic Communications Regulations govern electronic marketing."
+    }
+  ],
+  "resources": [
+    {
+      "slug": "processing-record",
+      "title": "Processing and request log template",
+      "md": "## Processing record\n\n| Purpose | Lawful basis | Data | People | Recipients | Location | Retention | Security |\n|---|---|---|---|---|---|---|---|\n| | | | | | | | |\n\n## Requests and complaints log\n\n| Received | Type | Acknowledged | Due | Actions | Outcome sent |\n|---|---|---|---|---|---|\n| | | | | | |"
+    }
+  ],
+  "sources": [
+    {
+      "title": "A guide to subject access",
+      "publisher": "Information Commissioner's Office",
+      "url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/subject-access-requests/a-guide-to-subject-access/",
+      "version": "updated 16 July 2026",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "New data protection complaints law now in force",
+      "publisher": "Information Commissioner's Office",
+      "url": "https://ico.org.uk/about-the-ico/media-centre/news-and-blogs/2026/06/new-data-protection-complaints-law-now-in-force/",
+      "version": "June 2026",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Personal data breaches: a guide",
+      "publisher": "Information Commissioner's Office",
+      "url": "https://ico.org.uk/for-organisations/report-a-breach/personal-data-breach/personal-data-breaches-a-guide/",
+      "version": "not stated",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Information Commission succeeds the ICO as UK's data protection regulator",
+      "publisher": "GOV.UK",
+      "url": "https://www.gov.uk/government/news/information-commission-succeeds-the-ico-as-uks-data-protection-regulator",
+      "version": "September 2026",
+      "accessed": "2026-12-24"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+﻿Section,Column 1,Column 2,Column 3,Column 4,Column 5,Column 6,Column 7
+Executive summary,"Most accounts were handled correctly. One leaver kept mailbox access for 23 days, and administrator accounts are also used for email."
+Executive summary,Measure,Value
+Executive summary,Major,1
+Executive summary,Minor,1
+Executive summary,Observations,1
+Executive summary,Improvements,0
+Executive summary,No conclusion has been recorded yet.
+"Objective, scope and criteria","Objective: Check that access is granted, changed and removed on time."
+"Objective, scope and criteria",Scope: Head office accounts created or closed in the last six months.
+"Objective, scope and criteria","Criteria: Access control policy and joiner, mover and leaver procedure"
+"Objective, scope and criteria",Dates: 12 Dec 2026 to 14 Dec 2026. Lead auditor: Amira Khan.
+"Objective, scope and criteria",The auditor confirmed they do not manage or perform the work audited.
+Findings,F-001: Administrators use one account for everything,Major. Requirement: Access control policy. Both IT staff use their administrator account for email and browsing.
+Findings,Root cause: No standard existed for administrator accounts when the team was set up.. Owner: Liam Frost. Due: 7 Jan 2027. Status: Action planned.
+Findings,F-002: A leaver kept mailbox access for 23 days,Minor. Requirement: Access control policy. The leaver form did not reach IT.
+Findings,Root cause: to be established. Owner: Liam Frost. Due: 18 Jan 2027. Status: Open.
+Findings,F-003: Access reviews do not name the reviewer,Observation. Requirement: Access control policy. Add the reviewer's name to the sheet.
+Findings,Root cause: to be established. Owner: Liam Frost. Due: 23 Dec 2026. Status: Closed.
+Checklist and evidence,Reference,Question,Result,Notes and evidence
+Checklist and evidence,Access control policy,Are new accounts approved before they are created?,Conforms,Six of six sampled had approval. Evidence: Tickets 201 to 206 Spoke to: IT support engineer
+Checklist and evidence,Leaver procedure,Are leavers' accounts disabled on their last day?,Minor,One of five kept mailbox access for 23 days. Evidence: Account export Spoke to: IT support engineer
+Checklist and evidence,Access control policy,Do administrators use separate accounts?,Major,Both IT staff use one account for admin work and email. Evidence: Sign-in log sample Spoke to: IT support engineer
+Checklist and evidence,Access control policy,Is access reviewed every quarter?,Observation,"Done, but the reviewer is not recorded. Evidence: Review sheet Spoke to: IT support engineer"
+Limitations,An audit looks at samples. Not finding a problem does not prove that none exists.
+Limitations,"This is an advisory readiness report based on information supplied by the organisation on the date shown. It is not a certificate, an accredited audit or legal advice. Only an accredited or licensed certification body can make a certification decision."
+Limitations,"The work did not include intrusive testing, and answers without evidence have not been independently confirmed. Conditions may have changed since the date of this report."

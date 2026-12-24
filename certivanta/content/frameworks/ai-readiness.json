@@ -1,0 +1,441 @@
+{
+  "code": "ai-readiness",
+  "name": "AI Readiness Assessment",
+  "shortName": "AI Readiness",
+  "kind": "ai",
+  "version": "1.0",
+  "effectiveDate": "December 2026",
+  "verifiedOn": "2026-12-24",
+  "summary": "A practical check of whether your organisation has the purpose, data, skills, controls and support needed to start using AI, before money is committed to tools or a wider rollout.",
+  "who": "UK organisations that are planning their first structured use of AI, or moving from informal experiments to an approved pilot.",
+  "stages": [
+    {
+      "title": "Choose the problem",
+      "detail": "Pick a specific task or process with a clear owner. Avoid starting with a product and searching for a use."
+    },
+    {
+      "title": "Check the foundations",
+      "detail": "Confirm that data, access, security and legal checks are good enough for the intended pilot."
+    },
+    {
+      "title": "Run a limited pilot",
+      "detail": "Use a small group, agreed measures and a fixed end date. Keep a person responsible for results."
+    },
+    {
+      "title": "Decide with evidence",
+      "detail": "Expand, change or stop based on measured results, staff feedback and the risks found."
+    }
+  ],
+  "disclaimer": "This is an internal advisory indicator based on your own answers. It is not a certification, an audit opinion or legal advice, and it does not confirm compliance with any law or standard. Take qualified advice on decisions that affect legal obligations.",
+  "keyFacts": [
+    {
+      "label": "Best time to use it",
+      "value": "Before buying licences or starting a pilot"
+    },
+    {
+      "label": "Typical first scope",
+      "value": "One process, one team and a pilot of 6 to 12 weeks"
+    },
+    {
+      "label": "UK data protection",
+      "value": "UK GDPR duties apply to a pilot that uses personal data, even when it is small"
+    },
+    {
+      "label": "EU only if in scope",
+      "value": "The EU AI Act can reach UK firms whose AI or AI output is used in the EU"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Guidance on AI and data protection",
+      "publisher": "Information Commissioner's Office",
+      "url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/guidance-on-ai-and-data-protection/",
+      "version": "Under review following the Data (Use and Access) Act 2025",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Data (Use and Access) Act 2025: plans for commencement",
+      "publisher": "GOV.UK",
+      "url": "https://www.gov.uk/guidance/data-use-and-access-act-2025-plans-for-commencement",
+      "version": "Main data protection provisions in force 5 February 2026",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "ISO/IEC 42001:2023 AI management systems",
+      "publisher": "ISO",
+      "url": "https://www.iso.org/standard/42001",
+      "version": "Edition 1, December 2023",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "OWASP Top 10 for LLM Applications 2026",
+      "publisher": "OWASP GenAI Security Project",
+      "url": "https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/",
+      "version": "2026 edition, published 4 August 2026",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Timeline for the implementation of the EU AI Act",
+      "publisher": "European Commission AI Act Service Desk",
+      "url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/timeline/timeline-implementation-eu-ai-act",
+      "version": "not stated",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "questions": [
+    {
+      "id": "AIR-01",
+      "section": "Purpose",
+      "text": "Can you name the specific task or problem that AI should improve?",
+      "help": "Good starting points are frequent, time-consuming tasks where mistakes are easy to spot and correct.",
+      "reference": "Adoption planning",
+      "evidence": [
+        "Problem statement",
+        "Process description"
+      ],
+      "weight": 5,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Define one starting problem",
+        "detail": "Interview the team, map the current steps and write a short statement of the problem, who has it and why it matters.",
+        "priority": "high",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "AIR-02",
+      "section": "Purpose",
+      "text": "Have you considered whether a simpler fix would solve the problem?",
+      "help": "A template, better form, workflow rule or existing software feature may be cheaper and more predictable than AI.",
+      "reference": "Adoption planning",
+      "evidence": [
+        "Options comparison",
+        "Decision record"
+      ],
+      "weight": 3,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Compare simpler options",
+        "detail": "List at least two alternatives, including no change, and compare cost, reliability, effort and risk.",
+        "priority": "medium",
+        "effortDays": 0.5
+      }
+    },
+    {
+      "id": "AIR-03",
+      "section": "Purpose",
+      "text": "Have you set measures that will show whether the pilot worked?",
+      "help": "Use a few measures such as time, error rate, response time or satisfaction. Include time spent checking output.",
+      "reference": "Adoption planning",
+      "evidence": [
+        "Success measures",
+        "Baseline results"
+      ],
+      "weight": 4,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Agree pilot measures",
+        "detail": "Set a baseline, target, minimum acceptable quality and stop point before the pilot starts.",
+        "priority": "high",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "AIR-04",
+      "section": "Leadership and budget",
+      "text": "Has a senior sponsor agreed to support the pilot and act on its results?",
+      "help": "The sponsor should resolve obstacles, protect staff time and be prepared to stop the work if results are poor.",
+      "reference": "Leadership",
+      "evidence": [
+        "Sponsor approval",
+        "Pilot terms of reference"
+      ],
+      "weight": 4,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Confirm a pilot sponsor",
+        "detail": "Agree the sponsor, decision rights, review dates and what evidence they need to decide the next step.",
+        "priority": "high",
+        "effortDays": 0.5
+      }
+    },
+    {
+      "id": "AIR-05",
+      "section": "Leadership and budget",
+      "text": "Does the budget include training, setup, checking and ongoing support?",
+      "help": "Licence price is only part of the cost. Usage-based charges can also rise as adoption grows.",
+      "reference": "Budget",
+      "evidence": [
+        "Pilot budget",
+        "Supplier pricing notes"
+      ],
+      "weight": 3,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Prepare a full pilot budget",
+        "detail": "Estimate licences, usage, integration, staff time, training and support for the pilot and the first year.",
+        "priority": "medium",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "AIR-06",
+      "section": "Data and process",
+      "text": "Is the information needed for the pilot available, accurate and permitted for this use?",
+      "help": "Check quality, ownership, copyright, confidentiality and personal data before connecting or uploading anything.",
+      "reference": "UK GDPR Article 5",
+      "evidence": [
+        "Data source checklist",
+        "Data owner approval"
+      ],
+      "weight": 5,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Check pilot data before connection",
+        "detail": "Sample the data for errors, confirm permission to use it and remove information the pilot does not need.",
+        "priority": "high",
+        "effortDays": 3
+      }
+    },
+    {
+      "id": "AIR-07",
+      "section": "Data and process",
+      "text": "Is the current process documented well enough to test improvement?",
+      "help": "AI added to an unclear process often makes confusion faster. A one-page process map is normally enough.",
+      "reference": "Process readiness",
+      "evidence": [
+        "Process map",
+        "List of common exceptions"
+      ],
+      "weight": 3,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Document the current process",
+        "detail": "Walk through real examples with the team, record exceptions and agree the correct outcome for each.",
+        "priority": "medium",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "AIR-08",
+      "section": "Data and process",
+      "text": "Have you reviewed who can access the files and systems AI would use?",
+      "help": "AI search can make overshared information easier to find. Correct excessive access before connecting a tool.",
+      "reference": "Access control",
+      "evidence": [
+        "Access review",
+        "Corrected sharing settings"
+      ],
+      "weight": 4,
+      "mandatory": false,
+      "allowNa": true,
+      "remediation": {
+        "title": "Review access before connecting AI",
+        "detail": "Check broad groups, public links, former staff and sensitive folders, then remove access without a current need.",
+        "priority": "high",
+        "effortDays": 3
+      }
+    },
+    {
+      "id": "AIR-09",
+      "section": "Skills and people",
+      "text": "Have you chosen pilot users who understand the work and have time to take part?",
+      "help": "Include supportive and sceptical users. They must know enough to recognise a poor result.",
+      "reference": "People readiness",
+      "evidence": [
+        "Pilot user list",
+        "Manager agreement on time"
+      ],
+      "weight": 3,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Select a representative pilot group",
+        "detail": "Choose 5 to 15 people across experience levels, agree protected time and explain how feedback will be used.",
+        "priority": "medium",
+        "effortDays": 0.5
+      }
+    },
+    {
+      "id": "AIR-10",
+      "section": "Skills and people",
+      "text": "Will pilot users receive training before they start?",
+      "help": "Cover approved data, writing instructions, checking facts, recognising bias and reporting problems.",
+      "reference": "ISO/IEC 42001 Clause 7.2",
+      "evidence": [
+        "Training plan",
+        "Attendance record"
+      ],
+      "weight": 4,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Train users before access is granted",
+        "detail": "Run a short practical session using the real pilot task and make access dependent on attendance.",
+        "priority": "high",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "AIR-11",
+      "section": "Skills and people",
+      "text": "Have staff been told how AI may and may not affect their roles?",
+      "help": "Be honest about what is known and undecided. Unanswered questions can damage trust and adoption.",
+      "reference": "People readiness",
+      "evidence": [
+        "Staff briefing",
+        "Question and answer record"
+      ],
+      "weight": 3,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Hold an open staff briefing",
+        "detail": "Explain the purpose, limits, checking duties and employment questions, then follow up on points that cannot be answered immediately.",
+        "priority": "medium",
+        "effortDays": 0.5
+      }
+    },
+    {
+      "id": "AIR-12",
+      "section": "Security and legal checks",
+      "text": "Has the proposed tool passed a security and data protection check?",
+      "help": "Confirm account controls, training use, retention, location, subprocessors and contract terms for the exact plan you will buy.",
+      "reference": "UK GDPR Articles 28 and 32",
+      "evidence": [
+        "Supplier assessment",
+        "Contract and data processing terms"
+      ],
+      "weight": 5,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Assess the pilot tool",
+        "detail": "Complete the AI supplier questionnaire, record unresolved points and use only an approved business plan.",
+        "priority": "critical",
+        "effortDays": 2
+      }
+    },
+    {
+      "id": "AIR-13",
+      "section": "Security and legal checks",
+      "text": "Have you screened the pilot for a DPIA and automated decision-making?",
+      "help": "UK: decide whether personal data creates high risk, or whether AI alone would make significant decisions about people.",
+      "reference": "UK GDPR Articles 22A to 22D and 35",
+      "evidence": [
+        "DPIA screening form",
+        "Data protection advice"
+      ],
+      "weight": 5,
+      "mandatory": false,
+      "allowNa": true,
+      "remediation": {
+        "title": "Complete legal screening before launch",
+        "detail": "Record the data, people affected and human role. Carry out a DPIA or choose a safer use if high risk is likely.",
+        "priority": "critical",
+        "effortDays": 2
+      }
+    },
+    {
+      "id": "AIR-14",
+      "section": "Security and legal checks",
+      "text": "Are interim rules in place for what users may enter into the tool?",
+      "help": "Short rules are enough for a pilot. Name approved accounts, permitted data, prohibited uses and the reporting contact.",
+      "reference": "Acceptable use",
+      "evidence": [
+        "Pilot rules",
+        "User acknowledgement"
+      ],
+      "weight": 4,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Issue pilot rules",
+        "detail": "Give users a one-page rule sheet and ask them to acknowledge it before receiving access.",
+        "priority": "high",
+        "effortDays": 0.5
+      }
+    },
+    {
+      "id": "AIR-15",
+      "section": "Pilot and scale",
+      "text": "Is there a test plan with realistic, difficult and misleading examples?",
+      "help": "Include cases with missing facts, ambiguous wording and hostile instructions. Decide the correct answers first.",
+      "reference": "OWASP Top 10 for LLM Applications 2026",
+      "evidence": [
+        "Test set",
+        "Test results"
+      ],
+      "weight": 4,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Create a pilot test set",
+        "detail": "Collect 20 to 50 representative examples, remove unnecessary personal data and agree scoring with an experienced reviewer.",
+        "priority": "high",
+        "effortDays": 2
+      }
+    },
+    {
+      "id": "AIR-16",
+      "section": "Pilot and scale",
+      "text": "Do test results lead to a recorded decision to expand, change or stop?",
+      "help": "Set the decision date in advance. Include quality, risk, cost and user feedback, not enthusiasm alone.",
+      "reference": "Adoption planning",
+      "evidence": [
+        "Decision template",
+        "Planned review meeting"
+      ],
+      "weight": 3,
+      "mandatory": false,
+      "allowNa": false,
+      "condition": {
+        "questionId": "AIR-15",
+        "in": [
+          "yes",
+          "partial"
+        ]
+      },
+      "remediation": {
+        "title": "Plan the pilot decision",
+        "detail": "Book the review, agree decision criteria and state who can approve expansion or end the pilot.",
+        "priority": "medium",
+        "effortDays": 0.5
+      }
+    },
+    {
+      "id": "AIR-17",
+      "section": "Pilot and scale",
+      "text": "Is there a support plan if the pilot is expanded?",
+      "help": "Cover onboarding, access, supplier contact, monitoring, content upkeep and a manual alternative during an outage.",
+      "reference": "Adoption planning",
+      "evidence": [
+        "Support model",
+        "Fallback procedure"
+      ],
+      "weight": 3,
+      "mandatory": false,
+      "allowNa": false,
+      "condition": {
+        "questionId": "AIR-04",
+        "in": [
+          "yes",
+          "partial"
+        ]
+      },
+      "remediation": {
+        "title": "Define support for wider use",
+        "detail": "Name service and business owners, set support routes and test how work continues without the AI tool.",
+        "priority": "medium",
+        "effortDays": 1
+      }
+    }
+  ]
+}

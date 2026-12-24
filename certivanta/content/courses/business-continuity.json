@@ -1,0 +1,271 @@
+{
+  "slug": "business-continuity",
+  "title": "Business Continuity Essentials",
+  "category": "Compliance",
+  "level": "Intermediate",
+  "flagship": false,
+  "summary": "Identify critical activities, set recovery targets, prepare workable plans and exercise them, with reference to ISO 22301.",
+  "audience": "Owners, operations managers and staff with a role in keeping services running.",
+  "minutes": 28,
+  "priceGBP": 39.99,
+  "passMark": 70,
+  "refresherMonths": 24,
+  "reviewedOn": "2026-12-24",
+  "objectives": [
+    "Run a simple business impact analysis",
+    "Set recovery time and recovery point targets",
+    "Write, exercise and improve a continuity plan"
+  ],
+  "lessons": [
+    {
+      "slug": "impact",
+      "title": "Knowing what matters",
+      "minutes": 10,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "**Business continuity** is the ability to keep delivering important products and services at an acceptable level during disruption. **ISO 22301:2019**, amended in 2024, sets requirements for a continuity management system.\n\nBegin with a **business impact analysis**. List activities, then ask what happens if each stops for an hour, a day or a week: harm to people, legal duties, money and reputation. Identify what each depends on: staff, premises, systems, data, suppliers and utilities.\n\nTwo targets help. **Recovery time objective (RTO)** is how quickly an activity should resume. **Recovery point objective (RPO)** is how much recent data you could bear to lose, measured in time.\n\nA home care provider might decide that today's visit schedule must be available within one hour, using a printed copy if necessary, while monthly marketing can wait two weeks. That difference directs money and effort. Without it, everything is called urgent and nothing is prioritised."
+        },
+        {
+          "type": "demo",
+          "title": "A short impact analysis",
+          "steps": [
+            {
+              "title": "List activities",
+              "detail": "Name what the business actually delivers."
+            },
+            {
+              "title": "Time the harm",
+              "detail": "Note when a stoppage becomes unacceptable."
+            },
+            {
+              "title": "Map dependencies",
+              "detail": "People, systems, suppliers and places."
+            },
+            {
+              "title": "Set targets",
+              "detail": "Agree RTO and RPO with the owner."
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "quiz": {
+            "question": "What does a recovery point objective describe?",
+            "options": [
+              "How fast a building must be rebuilt",
+              "How much recent data loss is tolerable",
+              "How many staff attend the exercise",
+              "How often the plan is printed out"
+            ],
+            "answer": 1,
+            "explanation": "It drives how frequently data must be backed up."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "plan",
+      "title": "Writing a usable plan",
+      "minutes": 10,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "A plan is used by tired, worried people, so keep it short and practical. Include:\n\n- **Who decides** to activate it, with deputies\n- **Contact list** for staff, key suppliers, customers and insurers\n- **First-hour actions** for likely disruptions: no premises, no systems, no key supplier, staff absence\n- **Workarounds**, such as paper forms, another site or manual payments\n- **Recovery order** and dependencies\n- **Communication** messages and who sends them\n\nKeep copies that survive the event: a printed pack and an offline or separate cloud copy. **Backups** should be separated from live systems so that ransomware cannot reach them all, and restoration must be tested.\n\nPlan for **loss of people** too. If only one person can run payroll, document the steps and train a second. A dental practice that keeps tomorrow's appointment list and patient phone numbers available securely offline can cancel or rearrange even when its booking system is down."
+        },
+        {
+          "type": "scenario",
+          "title": "The internet is down",
+          "setup": "An online retailer's office loses its connection on a busy Monday. Orders are in a cloud system and the provider gives no repair time.",
+          "choices": [
+            {
+              "text": "Wait for the provider to fix the fault before deciding on anything",
+              "outcome": "Orders pile up and the recovery target passes while nobody acts.",
+              "best": false
+            },
+            {
+              "text": "Activate the plan: use the backup connection and tell customers of delays",
+              "outcome": "Work resumes on a tested route and customers hear from you early.",
+              "best": true
+            },
+            {
+              "text": "Ask staff to use any open network nearby to carry on processing",
+              "outcome": "Customer data may be exposed, turning a disruption into a security incident.",
+              "best": false
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "title": "Cloud is not continuity",
+          "md": "A cloud provider may be resilient, yet you still need a plan for lost access, deleted data and supplier failure."
+        }
+      ]
+    },
+    {
+      "slug": "exercise",
+      "title": "Exercise and improve",
+      "minutes": 8,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "An untested plan is a hope. Exercises show what is missing while the cost is small.\n\n- **Walkthrough**: read through roles and contacts\n- **Tabletop**: talk through a scenario with decisions and timings\n- **Technical test**: restore files or switch to a backup connection\n- **Live exercise**: operate from the alternative arrangement for a period\n\nStart small. A one-hour tabletop for a nursery might ask: \"The boiler has failed, it is 7am and it is freezing. Who decides to close? How are parents told? Where are contact details?\" Note where people hesitated.\n\nRecord **what worked, what did not, actions, owners and dates**. Update the plan after exercises, real disruption, staff changes and new suppliers. Check contact numbers at least every quarter; they go stale fastest.\n\nAfter a real event, hold a calm review. People may have improvised something better than the plan, and that knowledge should not be lost."
+        },
+        {
+          "type": "check",
+          "quiz": {
+            "question": "What shows that a backup can be relied on?",
+            "options": [
+              "A green tick from last night's job",
+              "A large amount of spare storage",
+              "An invoice from the backup supplier",
+              "A successful test restoration"
+            ],
+            "answer": 3,
+            "explanation": "Only restoring proves the data is usable and recoverable in time."
+          }
+        },
+        {
+          "type": "callout",
+          "title": "Keep people first",
+          "md": "Safety of staff, customers and visitors comes before restoring any service."
+        }
+      ]
+    }
+  ],
+  "assessment": [
+    {
+      "question": "What is the aim of business continuity?",
+      "options": [
+        "Prevent every disruption from ever occurring",
+        "Keep priority services going through disruption",
+        "Replace the need for any form of insurance",
+        "Record the history of the organisation"
+      ],
+      "answer": 1,
+      "explanation": "It manages disruption rather than assuming it away."
+    },
+    {
+      "question": "What is a business impact analysis for?",
+      "options": [
+        "Finding which activities matter and how soon",
+        "Calculating each employee's annual holiday entitlement",
+        "Designing the company logo",
+        "Choosing the cheapest energy tariff"
+      ],
+      "answer": 0,
+      "explanation": "It ranks activities by how quickly stopping them causes harm, so effort goes to the right places first."
+    },
+    {
+      "question": "What does RTO mean?",
+      "options": [
+        "Target time to resume an activity",
+        "Total cost of the incident",
+        "Total number of files held in a backup",
+        "Date the plan was printed"
+      ],
+      "answer": 0,
+      "explanation": "RTO is the recovery time objective: the point by which an activity should be running again."
+    },
+    {
+      "question": "Where should the plan be kept?",
+      "options": [
+        "Only on the main office server",
+        "Somewhere reachable if systems fail",
+        "Only in one manager's inbox",
+        "In a locked office drawer with no other copy"
+      ],
+      "answer": 1,
+      "explanation": "The event that triggers the plan may also take down the office or server, so the plan must survive it."
+    },
+    {
+      "question": "Why separate backups from live systems?",
+      "options": [
+        "So they take longer to create",
+        "So nobody can ever restore them",
+        "So one attack cannot destroy both",
+        "So live systems need no security"
+      ],
+      "answer": 2,
+      "explanation": "If ransomware or an error can reach the backups too, there is nothing clean to recover from."
+    },
+    {
+      "question": "What is a tabletop exercise?",
+      "options": [
+        "A full shutdown of every system",
+        "A visit to a furniture supplier",
+        "A pressure test of every fire extinguisher on site",
+        "A discussion-based run through a scenario"
+      ],
+      "answer": 3,
+      "explanation": "Talking through a scenario exposes unclear roles and missing contacts without disrupting live work."
+    },
+    {
+      "question": "What reduces single-person dependency?",
+      "options": [
+        "Documented steps and a trained deputy",
+        "A longer, stronger password for that one person",
+        "A rule that they never take leave",
+        "A second monitor on their desk"
+      ],
+      "answer": 0,
+      "explanation": "If only one person knows the steps, their absence becomes a disruption of its own."
+    },
+    {
+      "question": "What comes first in any disruption?",
+      "options": [
+        "Sales targets",
+        "People's safety",
+        "Social media posts",
+        "Insurance paperwork"
+      ],
+      "answer": 1,
+      "explanation": "No service or record is worth a person's safety, so protect people before restoring anything."
+    },
+    {
+      "question": "When should the plan be updated?",
+      "options": [
+        "Only every ten years",
+        "Never, to keep it stable",
+        "After exercises, events and changes",
+        "Only after a certification audit"
+      ],
+      "answer": 2,
+      "explanation": "People, suppliers and systems change, and an out-of-date plan fails exactly when it is needed."
+    },
+    {
+      "question": "Which standard covers continuity management systems?",
+      "options": [
+        "ISO 19011",
+        "ISO 42001",
+        "ISO 31000",
+        "ISO 22301:2019"
+      ],
+      "answer": 3,
+      "explanation": "ISO 22301 sets the requirements; the other numbers cover auditing, AI management and risk guidance."
+    }
+  ],
+  "resources": [
+    {
+      "slug": "continuity-plan",
+      "title": "One page continuity plan",
+      "md": "## One page continuity plan\n\n- Decision maker and deputy:\n- Critical activities, RTO and RPO:\n- Emergency contacts location:\n- No premises:\n- No IT or internet:\n- Key supplier failure:\n- Key person absent:\n- Customer message and sender:\n- Last exercise and actions:"
+    }
+  ],
+  "sources": [
+    {
+      "title": "ISO 22301 Business continuity management systems",
+      "publisher": "ISO",
+      "url": "https://www.iso.org/standard/22301",
+      "version": "ISO 22301:2019, with Amendment 1:2024",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Small Business Guide: Response and Recovery",
+      "publisher": "National Cyber Security Centre",
+      "url": "https://www.ncsc.gov.uk/collection/small-business-guidance--response-and-recovery",
+      "version": "not stated",
+      "accessed": "2026-12-24"
+    }
+  ]
+}

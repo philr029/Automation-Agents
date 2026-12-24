@@ -1,0 +1,38 @@
+[Unit]
+Description=SentinelPatch Agent (reads this computer's security state and reports it)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=sentinelpatch
+Group=sentinelpatch
+ExecStart=/usr/bin/sentinelpatch-agent run
+Restart=on-failure
+RestartSec=60
+StateDirectory=sentinelpatch
+StateDirectoryMode=0700
+Nice=10
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

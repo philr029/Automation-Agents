@@ -1,0 +1,264 @@
+{
+  "slug": "risk-management",
+  "title": "Risk Management Essentials",
+  "category": "Compliance",
+  "level": "Foundation",
+  "flagship": false,
+  "summary": "Identify, assess, treat and review risks in plain language, using a register that drives decisions and not just a yearly spreadsheet.",
+  "audience": "Managers, team leaders and anyone who owns or contributes to a risk register.",
+  "minutes": 29,
+  "priceGBP": 39.99,
+  "passMark": 70,
+  "refresherMonths": 24,
+  "reviewedOn": "2026-12-24",
+  "objectives": [
+    "Write clear risk statements",
+    "Assess likelihood and impact consistently",
+    "Choose treatments, owners and review triggers"
+  ],
+  "lessons": [
+    {
+      "slug": "describe",
+      "title": "Describing risk",
+      "minutes": 10,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Risk is the **effect of uncertainty on objectives**. **ISO 31000:2018** offers principles and a process: establish context, identify, analyse, evaluate, treat, then monitor and communicate. It is guidance, not a certification standard.\n\nStart with objectives. A bakery wants to deliver morning orders on time. What could get in the way?\n\nA useful statement links **cause, event and consequence**: \"Because one ageing oven does all bread baking, a failure could stop production, leading to lost wholesale contracts.\" Compare that with \"equipment\", which tells nobody what to do.\n\nLook widely: people, suppliers, money, technology, premises, law and reputation. Ask staff what nearly went wrong last month. Look at complaints and near misses. Uncertainty can also bring **opportunity**, such as a new contract that would stretch capacity.\n\nDistinguish a **risk** (might happen) from an **issue** (is happening now). The broken oven this morning needs action today; the register is where you consider the next failure."
+        },
+        {
+          "type": "demo",
+          "title": "Turning a worry into a risk",
+          "steps": [
+            {
+              "title": "State the objective",
+              "detail": "What are you trying to achieve?"
+            },
+            {
+              "title": "Name the event",
+              "detail": "What might happen that would affect it?"
+            },
+            {
+              "title": "Add the cause",
+              "detail": "Why could it happen?"
+            },
+            {
+              "title": "Add the effect",
+              "detail": "What would follow for customers, money or people?"
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "quiz": {
+            "question": "Which is the best risk statement?",
+            "options": [
+              "Suppliers are a worry for the business at present",
+              "Supplier risk in general should be kept in mind",
+              "Single supplier failure could halt orders and lose clients",
+              "Our main supplier stopped delivering to us this morning"
+            ],
+            "answer": 2,
+            "explanation": "It names a cause and effect. A current failure is an issue rather than a risk."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "assess",
+      "title": "Assessing and prioritising",
+      "minutes": 10,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Agree scales before scoring, so that \"high\" means the same to everyone. A simple five-point scale works if each point is defined. Impact might be: 1, under 500 pounds or an hour's delay; 3, a lost customer or a day's closure; 5, injury, major legal breach or loss that threatens the business.\n\nScore **likelihood** and **impact**, considering controls that are actually working. Multiplying them gives a rough order, not a measurement. A rare but catastrophic risk deserves attention even when its number is modest.\n\nSet a **risk appetite** or acceptance line: what the business will tolerate, and who may accept more. A charity may accept some risk in trying a new fundraising event but almost none with safeguarding.\n\nTest controls honestly. \"We have backups\" counts for little if nobody has restored a file. Record **current** and **target** scores so that progress is visible, and note the confidence behind each estimate. Discussion matters more than decimal places."
+        },
+        {
+          "type": "scenario",
+          "title": "The optimistic score",
+          "setup": "A manager rates the chance of losing data as 1 out of 5 because backups run nightly. No restore has ever been tested.",
+          "choices": [
+            {
+              "text": "Accept the score because the manager runs that part of the business",
+              "outcome": "Confidence is not evidence, and the risk may be badly understated.",
+              "best": false
+            },
+            {
+              "text": "Delete the risk since backups mean that loss can no longer happen",
+              "outcome": "Backups reduce impact but can fail, be incomplete or be attacked.",
+              "best": false
+            },
+            {
+              "text": "Ask for a restore test and score on current evidence meanwhile",
+              "outcome": "The score reflects what is known and the gap becomes an action.",
+              "best": true
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "title": "Numbers inform, people decide",
+          "md": "Use scores to start a conversation about priorities, then record the decision."
+        }
+      ]
+    },
+    {
+      "slug": "treat",
+      "title": "Treating and reviewing",
+      "minutes": 9,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Four broad responses cover most decisions: **avoid** the activity, **reduce** likelihood or impact, **share** some consequence through contract or insurance, or **accept** it knowingly. Acceptance needs a named person with authority.\n\nEach treatment needs an **owner, action, date and expected effect**. Weigh cost against benefit: a small joiner may not buy a second saw, but can agree hire terms with a local firm in advance.\n\n**Review** on a timetable, and also when triggers occur: an incident or near miss, a new supplier, a law change, staff departures or fast growth. Consider **leading indicators**, such as overdue maintenance or the number of staff able to run payroll.\n\nKeep the register short enough to use. Ten well-owned risks discussed monthly beat eighty that nobody reads. Report the top items to leadership with what has changed, what decision is needed and by when. A risk that never changes, never gets actioned and never prompts a question deserves challenge."
+        },
+        {
+          "type": "check",
+          "quiz": {
+            "question": "Buying insurance for equipment damage is mainly which response?",
+            "options": [
+              "Avoiding the activity altogether",
+              "Ignoring the chance of damage",
+              "Removing the cause of damage",
+              "Sharing part of the consequence"
+            ],
+            "answer": 3,
+            "explanation": "Insurance transfers some financial effect; disruption and accountability remain."
+          }
+        },
+        {
+          "type": "callout",
+          "title": "Name a person",
+          "md": "A risk owned by 'the team' is often owned by nobody."
+        }
+      ]
+    }
+  ],
+  "assessment": [
+    {
+      "question": "What is risk, in ISO 31000 terms?",
+      "options": [
+        "Any event that has already happened",
+        "Effect of uncertainty on objectives",
+        "A list of insurance policies held",
+        "A cost shown in last year's accounts"
+      ],
+      "answer": 1,
+      "explanation": "The definition centres on objectives and uncertainty, so effects can be harmful or beneficial."
+    },
+    {
+      "question": "Which is an issue rather than a risk?",
+      "options": [
+        "The server may fail next year",
+        "A supplier might raise prices",
+        "Staff could leave in summer",
+        "The server is down now"
+      ],
+      "answer": 3,
+      "explanation": "An outage happening now is an issue to manage; a risk is something that might still happen."
+    },
+    {
+      "question": "Why define scoring scales?",
+      "options": [
+        "So every risk scores the same",
+        "So no discussion is needed",
+        "So people rate consistently",
+        "So registers can be longer"
+      ],
+      "answer": 2,
+      "explanation": "Defined scales mean two people's 'high' means the same, so priorities can be compared fairly."
+    },
+    {
+      "question": "How should a rare but catastrophic risk be treated?",
+      "options": [
+        "Ignore it because it seldom happens",
+        "Remove it from the register to save space",
+        "Score it as certain to make it stand out",
+        "Give it attention despite its modest score"
+      ],
+      "answer": 3,
+      "explanation": "A low score can hide a consequence the business could not survive, so judge severity separately."
+    },
+    {
+      "question": "What makes a control credible?",
+      "options": [
+        "Evidence that it works",
+        "A supplier's brochure",
+        "A line in an old plan",
+        "General optimism"
+      ],
+      "answer": 0,
+      "explanation": "Only evidence shows a control operates; a claim or plan may not work when needed."
+    },
+    {
+      "question": "Who should accept a significant residual risk?",
+      "options": [
+        "A named person with authority",
+        "Whoever happened to notice it first",
+        "Any external contractor",
+        "The newest recruit"
+      ],
+      "answer": 0,
+      "explanation": "Accepting a risk commits the organisation, so it needs a named person with that authority."
+    },
+    {
+      "question": "Which should prompt an early review?",
+      "options": [
+        "A new colour for the logo",
+        "A near miss or major change",
+        "A public holiday weekend",
+        "A tidy stationery cupboard"
+      ],
+      "answer": 1,
+      "explanation": "A near miss or major change shows the old scoring may no longer reflect reality."
+    },
+    {
+      "question": "What is a leading indicator?",
+      "options": [
+        "A total of all of last year's losses",
+        "The name of the risk owner",
+        "An early sign that risk is rising",
+        "A certificate on the wall"
+      ],
+      "answer": 2,
+      "explanation": "A leading indicator moves before the loss happens, giving time to act, unlike loss totals."
+    },
+    {
+      "question": "Which response is avoidance?",
+      "options": [
+        "Buying insurance for the work",
+        "Declining work you cannot do safely",
+        "Adding an extra check during the work",
+        "Accepting the work as planned"
+      ],
+      "answer": 1,
+      "explanation": "Declining the activity removes the exposure; insurance and checks only change its effect or chance."
+    },
+    {
+      "question": "What makes a register useful?",
+      "options": [
+        "Owned actions that are reviewed",
+        "The highest possible number of rows",
+        "Wording that only experts follow",
+        "An annual filing with no discussion"
+      ],
+      "answer": 0,
+      "explanation": "A register is useful when it leads to owned actions and decisions, not when it is merely long."
+    }
+  ],
+  "resources": [
+    {
+      "slug": "risk-register",
+      "title": "Risk register template",
+      "md": "## Risk register template\n\n| Ref | Cause, event, consequence | Owner | Likelihood | Impact | Controls | Treatment and date | Target | Review |\n|---|---|---|---|---|---|---|---|---|\n| R1 | | | | | | | | |\n| R2 | | | | | | | | |\n\n**Impact scale:** 1 = ____ ; 3 = ____ ; 5 = ____"
+    }
+  ],
+  "sources": [
+    {
+      "title": "ISO 31000 Risk management",
+      "publisher": "ISO",
+      "url": "https://www.iso.org/iso-31000-risk-management.html",
+      "version": "ISO 31000:2018",
+      "accessed": "2026-12-24"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+import { ActionForm } from "@/components/client";
+import { Empty, Head, Note, Panel, Status } from "@/components/ui";
+import { WorkflowForm } from "@/components/workflow-form";
+import { dbFor, requireOrg } from "@/lib/auth";
+import { fmtDateTime } from "@/lib/format";
+import { managers } from "@/lib/roles";
+import { steps, triggers, type Step, type Trigger } from "@/lib/workflows";
+import { archiveWorkflow, saveWorkflow, toggleWorkflow } from "../settings/actions";
+export const metadata = { title: "Workflows" };
+export default async function Page({ searchParams }: { searchParams: Promise<{ saved?: string }> }) {
+  const s = await requireOrg(managers), d = await dbFor(s, async (q) => ({ list: await q("select w.*, (select count(*) from workflow_runs r where r.workflow_id = w.id) as runs from workflows w where archived_at is null order by created_at, name"), runs: await q("select r.*, w.name from workflow_runs r join workflows w on w.id = r.workflow_id order by r.at desc limit 15") }));
+  return <><Head title="Workflows" crumbs={[{ href: "/app/settings", label: "Settings" }, { label: "Workflows" }]} intro="Let routine reminders and follow-ups happen without anyone having to remember." /><div className="grid gap-6">{(await searchParams).saved && <Note tone="good" role="status">Workflow saved.</Note>}
+    {d.list.length ? <ul className="panel divide-y">{d.list.map((w) => <li key={w.id} className="p-5"><div className="flex flex-wrap items-start justify-between gap-3"><div><p className="font-display text-lg font-medium">{w.name}</p><p className="text-[0.95rem]">{triggers[w.trigger as Trigger]}{w.condition.days ? `, ${w.condition.days} days before` : ""}{w.condition.severity ? `, ${w.condition.severity} only` : ""}. Then: {(w.steps as Step[]).map((x) => steps[x].toLowerCase()).join(", then ")}.</p><p className="small">Run {w.runs} times</p></div><Status tone={w.enabled ? "good" : "neutral"}>{w.enabled ? "On" : "Paused"}</Status></div><div className="mt-3 flex flex-wrap gap-2"><ActionForm inline kind="secondary" hideOk action={toggleWorkflow.bind(null, w.id, !w.enabled)} submit={<>{w.enabled ? "Pause" : "Turn on"}<span className="sr-only"> {w.name}</span></>} /><ActionForm inline kind="quiet" hideOk action={archiveWorkflow.bind(null, w.id)} submit={<>Remove<span className="sr-only"> {w.name}</span></>} confirm="Remove this workflow?" /></div><details className="mt-3"><summary className="link min-h-6">Edit<span className="sr-only"> {w.name}</span></summary><div className="mt-4"><WorkflowForm action={saveWorkflow.bind(null, w.id)} triggers={triggers} steps={steps} initial={w as never} /></div></details></li>)}</ul> : <Empty title="No workflows yet">Create one below.</Empty>}
+    <Panel title="Create a workflow"><WorkflowForm action={saveWorkflow.bind(null, null)} triggers={triggers} steps={steps} /></Panel>
+    <Panel title="Recent runs">{d.runs.length ? <ul className="divide-y">{d.runs.map((r) => <li key={r.id} className="py-3 first:pt-0"><p><span className="font-display font-medium">{r.name}</span>: {r.summary}</p><p className="small">{fmtDateTime(r.at)}. {(r.outcome as string[]).join(". ")}.</p></li>)}</ul> : <p className="text-muted">Nothing has run yet. Date-based workflows run once a day.</p>}</Panel></div></>;
+}

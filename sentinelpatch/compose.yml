@@ -1,0 +1,28 @@
+# Development only. The database trusts connections, so it is not published outside this network.
+name: sentinelpatch
+x-app: &app
+  build: ./web
+  image: sentinelpatch-web:dev
+  volumes: ["config:/config"]
+services:
+  db:
+    image: postgres:16-alpine
+    environment: { POSTGRES_USER: sentinelpatch_owner, POSTGRES_DB: sentinelpatch, POSTGRES_HOST_AUTH_METHOD: trust }
+    volumes: ["db:/var/lib/postgresql/data"]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U sentinelpatch_owner -d sentinelpatch"], interval: 3s, retries: 20 }
+  prepare:
+    <<: *app
+    depends_on: { db: { condition: service_healthy } }
+    environment: { SETUP_FILE: /config/env, DATABASE_URL: "postgres://sentinelpatch_app@db/sentinelpatch", DATABASE_SERVICE_URL: "postgres://sentinelpatch_owner@db/sentinelpatch", DEMO_MODE: "true" }
+    command: sh -c "node scripts/setup.mjs && node --env-file=/config/env scripts/migrate.mjs && node --env-file=/config/env scripts/seed.mjs"
+    healthcheck: { disable: true }
+  web:
+    <<: *app
+    depends_on: { prepare: { condition: service_completed_successfully } }
+    command: node --env-file=/config/env server.js
+    ports: ["127.0.0.1:3000:3000"]
+    read_only: true
+    tmpfs: ["/tmp", "/app/.next/cache"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+volumes: { db: {}, config: {} }

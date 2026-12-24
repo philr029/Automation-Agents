@@ -1,0 +1,285 @@
+{
+  "slug": "data-protection",
+  "title": "Data Protection at Work",
+  "category": "Cybersecurity",
+  "level": "Foundation",
+  "flagship": false,
+  "summary": "Practical handling of personal data: the principles, safe sharing and retention, people's requests and what to do when something goes wrong.",
+  "audience": "All staff who handle customer, employee, pupil, patient or supplier information.",
+  "minutes": 27,
+  "priceGBP": 29.99,
+  "passMark": 80,
+  "refresherMonths": 12,
+  "reviewedOn": "2026-12-24",
+  "objectives": [
+    "Recognise personal and special category data",
+    "Apply the data protection principles to everyday tasks",
+    "Spot requests, complaints and breaches and pass them on in time"
+  ],
+  "lessons": [
+    {
+      "slug": "basics",
+      "title": "What counts and what the law expects",
+      "minutes": 9,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "**Personal data** is information about an identified or identifiable living person. It includes names, contact details, online identifiers, photographs, call recordings and opinions recorded about someone. **Special category data**, such as health, ethnicity, religious belief, biometrics used for identification or trade union membership, needs extra care and an extra legal condition.\n\nThe UK GDPR and Data Protection Act 2018, as amended by the **Data (Use and Access) Act 2025**, set principles. In everyday terms:\n\n- Use data **lawfully, fairly and openly**\n- Collect it for a **clear purpose** and do not drift into unrelated uses\n- Take only what is **necessary**\n- Keep it **accurate**\n- Keep it **no longer than needed**\n- Keep it **secure**\n- Be able to **show** how you comply\n\nA gym collecting a date of birth to check age limits has a purpose. Collecting passport numbers \"just in case\" does not. Your organisation decides the lawful basis; your job is to follow its notices and procedures and to ask when a new use is suggested."
+        },
+        {
+          "type": "demo",
+          "title": "Testing a new form",
+          "steps": [
+            {
+              "title": "State the purpose",
+              "detail": "Write one sentence saying why the information is collected."
+            },
+            {
+              "title": "Check each field",
+              "detail": "Remove any field that the purpose does not need."
+            },
+            {
+              "title": "Tell people",
+              "detail": "Link the privacy information where they complete the form."
+            },
+            {
+              "title": "Set retention",
+              "detail": "Decide when and how the responses will be deleted."
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "quiz": {
+            "question": "Which is special category data?",
+            "options": [
+              "A member's home postcode",
+              "A member's membership number",
+              "A member's preferred class time",
+              "A record of a member's asthma"
+            ],
+            "answer": 3,
+            "explanation": "Health information is special category data and needs additional conditions and safeguards."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "handling",
+      "title": "Sharing, storing and deleting",
+      "minutes": 9,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Most breaches are ordinary mistakes: the wrong recipient, an exposed address list, a file left on a shared drive for everyone, or papers in the wrong bin.\n\nBefore **sharing**, confirm who the recipient is, that they are entitled to the information, and that you are sending only the necessary part. Use named-person links with expiry dates. Organisations that process data for you, such as payroll providers or cloud software, need a written contract with data protection terms; do not sign up to a new tool with real personal data on your own initiative.\n\nFor **storage**, use approved systems with access limited by role. A nursery's safeguarding notes should not sit in the same folder as the lunch menu.\n\nFor **deletion**, follow the retention schedule. Keeping everything increases the damage from any breach and makes requests harder to answer. Remember copies: downloads, attachments, paper printouts and exports to spreadsheets. When a retention date arrives, delete securely and record it where your procedure requires."
+        },
+        {
+          "type": "scenario",
+          "title": "The helpful spreadsheet",
+          "setup": "A neighbouring club asks a volunteer for your members' email addresses so it can advertise a joint event.",
+          "choices": [
+            {
+              "text": "Send it, because the event is likely to interest the members",
+              "outcome": "Members did not expect their addresses to be handed to another body. This may breach data protection and marketing rules.",
+              "best": false
+            },
+            {
+              "text": "Send it with a note asking them to delete it after the event",
+              "outcome": "A request to delete does not make the disclosure lawful, and you lose control of the data.",
+              "best": false
+            },
+            {
+              "text": "Do not send the list; offer to email the event details to members yourselves",
+              "outcome": "Members' details stay with the organisation they gave them to, and marketing rules can be checked.",
+              "best": true
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "title": "Minimise first",
+          "md": "If a task can be done with initials, a reference number or totals, do not use full records."
+        }
+      ]
+    },
+    {
+      "slug": "rights-breaches",
+      "title": "Requests, complaints and breaches",
+      "minutes": 9,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "People have rights, including to **see** their data, correct it, object to some uses and, in certain cases, have it erased. A **subject access request** can be made in any words, to any member of staff, by email, phone or social media. Pass it on the same day: the organisation generally has **one month** to respond and usually cannot charge.\n\nSince **19 June 2026**, organisations must also give people a clear way to make a **data protection complaint**, acknowledge it within **30 days**, investigate and tell them the outcome. Treat \"you have my information wrong and I am unhappy\" as something to route, not to argue.\n\nA **personal data breach** is a security incident leading to loss, alteration, unauthorised disclosure or access to personal data. It includes losing the only copy. Report it internally **immediately**. Where it is likely to risk people's rights and freedoms, the organisation must notify the ICO, where feasible within **72 hours**, and tell affected people without undue delay if the risk is high. The regulator became the **Information Commission** on 30 September 2026 and continues to use the name ICO."
+        },
+        {
+          "type": "check",
+          "quiz": {
+            "question": "A customer says by phone, 'Send me everything you hold on me.' What is this?",
+            "options": [
+              "Nothing until it is put in writing",
+              "A valid access request to pass on today",
+              "A request only a solicitor may make",
+              "A complaint that can safely be ignored"
+            ],
+            "answer": 1,
+            "explanation": "No special wording or format is required. Delay eats into the response period."
+          }
+        },
+        {
+          "type": "callout",
+          "title": "Record what you decide",
+          "md": "Keep a note of breaches, including those not reported to the ICO, and the reasons for the decision."
+        }
+      ]
+    }
+  ],
+  "assessment": [
+    {
+      "question": "What is personal data?",
+      "options": [
+        "Information relating to an identifiable living person",
+        "Only information that is kept on a computer",
+        "Only information that has been formally marked confidential",
+        "Only information about paying customers"
+      ],
+      "answer": 0,
+      "explanation": "Format, label and relationship do not matter; identifiability does."
+    },
+    {
+      "question": "Which reflects data minimisation?",
+      "options": [
+        "Collecting extra details in case of future use",
+        "Keeping duplicate copies in several folders",
+        "Collecting only what the stated purpose needs",
+        "Sharing widely so that nothing is ever lost"
+      ],
+      "answer": 2,
+      "explanation": "Data you never collect cannot be breached, need not be kept accurate and never has to be searched."
+    },
+    {
+      "question": "How long should personal data be kept?",
+      "options": [
+        "Forever, because storage is inexpensive",
+        "Exactly one year in every case",
+        "Until somebody asks for deletion",
+        "No longer than the purpose requires"
+      ],
+      "answer": 3,
+      "explanation": "Retention depends on purpose and legal duties, and should be set in a schedule."
+    },
+    {
+      "question": "Who can receive a subject access request?",
+      "options": [
+        "Only the named data protection officer",
+        "Only the finance team by recorded post",
+        "Only the chief executive in person",
+        "Any member of staff, by any route"
+      ],
+      "answer": 3,
+      "explanation": "Requests are valid however they arrive, so all staff need to recognise them."
+    },
+    {
+      "question": "What is the usual time to respond to an access request?",
+      "options": [
+        "72 hours",
+        "One month",
+        "One year",
+        "Seven working years"
+      ],
+      "answer": 1,
+      "explanation": "The general period is one month, with limited provision for extension or clarification."
+    },
+    {
+      "question": "Within how long must a data protection complaint be acknowledged?",
+      "options": [
+        "30 days",
+        "Six months",
+        "Two years",
+        "90 minutes"
+      ],
+      "answer": 0,
+      "explanation": "The duty in force from June 2026 requires acknowledgement within 30 days."
+    },
+    {
+      "question": "Which is a personal data breach?",
+      "options": [
+        "Deleting an empty spreadsheet template",
+        "A printer running out of blank paper",
+        "Losing the only copy of client records",
+        "Changing the office opening hours"
+      ],
+      "answer": 2,
+      "explanation": "Loss of availability of personal data counts, as well as disclosure."
+    },
+    {
+      "question": "When must the ICO normally be told of a notifiable breach?",
+      "options": [
+        "At the end of the organisation's financial year",
+        "Where feasible within 72 hours of awareness",
+        "Only after an internal disciplinary has finished",
+        "Within 30 working days of the next board meeting"
+      ],
+      "answer": 1,
+      "explanation": "Delay must be explained, so internal reporting needs to be immediate."
+    },
+    {
+      "question": "What is needed before a new supplier processes personal data for you?",
+      "options": [
+        "Approval and a written contract with data terms",
+        "A verbal promise from the sales representative",
+        "A free trial using the live customer database",
+        "Nothing, if the supplier is based in the UK"
+      ],
+      "answer": 0,
+      "explanation": "The controller must use processors under contract with suitable guarantees."
+    },
+    {
+      "question": "You find a folder of HR files open to all staff. What do you do?",
+      "options": [
+        "Read a few files to judge how serious it is",
+        "Do not browse it; report it so access is fixed",
+        "Copy it somewhere private for safe keeping",
+        "Tell colleagues so they know to avoid it"
+      ],
+      "answer": 1,
+      "explanation": "Looking further or copying creates more unauthorised processing."
+    }
+  ],
+  "resources": [
+    {
+      "slug": "handling-checklist",
+      "title": "Personal data handling checklist",
+      "md": "## Personal data handling checklist\n\n- [ ] I know why I am using this information\n- [ ] I am using the minimum needed\n- [ ] The recipient is verified and entitled to it\n- [ ] Sharing is by approved system or named-person link\n- [ ] Retention date is known\n- [ ] Requests and complaints are passed to the data protection lead today\n- [ ] Breaches and near misses are reported immediately"
+    }
+  ],
+  "sources": [
+    {
+      "title": "A guide to subject access",
+      "publisher": "Information Commissioner's Office",
+      "url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/subject-access-requests/a-guide-to-subject-access/",
+      "version": "updated 16 July 2026",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "New data protection complaints law now in force",
+      "publisher": "Information Commissioner's Office",
+      "url": "https://ico.org.uk/about-the-ico/media-centre/news-and-blogs/2026/06/new-data-protection-complaints-law-now-in-force/",
+      "version": "June 2026",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Personal data breaches: a guide",
+      "publisher": "Information Commissioner's Office",
+      "url": "https://ico.org.uk/for-organisations/report-a-breach/personal-data-breach/personal-data-breaches-a-guide/",
+      "version": "not stated",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Information Commission succeeds the ICO as UK's data protection regulator",
+      "publisher": "GOV.UK",
+      "url": "https://www.gov.uk/government/news/information-commission-succeeds-the-ico-as-uks-data-protection-regulator",
+      "version": "September 2026",
+      "accessed": "2026-12-24"
+    }
+  ]
+}

@@ -1,0 +1,538 @@
+{
+  "code": "iso-20000-1",
+  "name": "ISO/IEC 20000-1 IT service management systems",
+  "shortName": "ISO/IEC 20000-1",
+  "version": "ISO/IEC 20000-1:2018 with Amendment 1:2024",
+  "effectiveDate": "2018-09",
+  "summary": "ISO/IEC 20000-1 covers the management system behind reliable services, including service levels, incidents, changes, capacity, suppliers and continuity.",
+  "who": "IT service providers, managed service companies and internal IT teams that need to show customers a disciplined approach to running services.",
+  "kind": "iso",
+  "verifiedOn": "2026-12-24",
+  "stages": [
+    {
+      "title": "Scope and gap review",
+      "detail": "Agree what the system covers, buy the current edition of the standard, and compare present practice with it so that the work is sized honestly."
+    },
+    {
+      "title": "Define services and plan",
+      "detail": "Agree which services are covered, publish the catalogue, set service levels and plan the resources and controls needed."
+    },
+    {
+      "title": "Run the service processes",
+      "detail": "Operate incident, change, release, configuration, supplier and reporting processes together and keep evidence from live work."
+    },
+    {
+      "title": "Check and correct",
+      "detail": "Run the system for long enough to generate records, then complete an internal audit and a management review and act on what they find."
+    },
+    {
+      "title": "External audit",
+      "detail": "An independent certification body normally audits in two stages: first readiness and documentation, then how the system works in practice. Surveillance audits follow."
+    }
+  ],
+  "disclaimer": "This is an internal advisory readiness indicator based on your own answers. It is not a certification, an audit result or a statement of conformity with ISO/IEC 20000-1. Certification decisions are made only by independent certification bodies, and we recommend choosing one accredited by UKAS. The questions are our own wording and do not replace the published standard, which you should buy and read.",
+  "keyFacts": [
+    {
+      "label": "Current edition",
+      "value": "ISO/IEC 20000-1:2018, third edition, published September 2018, read together with Amendment 1:2024 on climate change."
+    },
+    {
+      "label": "Review status",
+      "value": "ISO states that the 2018 edition was reviewed and confirmed in 2023 and remains current."
+    },
+    {
+      "label": "Transition",
+      "value": "There is no transition in progress. We found no published project for a replacement edition when we checked in December 2026."
+    },
+    {
+      "label": "Works with ITIL",
+      "value": "ITIL is guidance and individual qualification. This standard is what an organisation can be certified against. You do not need to use ITIL."
+    }
+  ],
+  "sources": [
+    {
+      "title": "ISO/IEC 20000-1:2018 Service management system requirements",
+      "publisher": "ISO",
+      "url": "https://www.iso.org/standard/70636.html",
+      "version": "Edition 3, 2018-09; confirmed 2023",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "ISO/IEC 20000-1:2018/Amd 1:2024 Climate action changes",
+      "publisher": "ISO",
+      "url": "https://www.iso.org/standard/88434.html",
+      "version": "2024-02",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Joint ISO-IAF communique on climate change amendments to management system standards",
+      "publisher": "ISO and IAF",
+      "url": "https://committee.iso.org/files/live/sites/jtcg/files/news/Joint%20ISO-IAF%20Communique%20re%20Climate%20Change%20Amds%20to%20ISO%20MSS%20Feb%202024a.pdf",
+      "version": "February 2024",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Accreditation: certification bodies",
+      "publisher": "UKAS",
+      "url": "https://www.ukas.com/wp-content/uploads/2022/06/UKAS-Accreditation-Certification.pdf",
+      "version": "June 2022 (from file path)",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "questions": [
+    {
+      "id": "SM20-CONTEXT",
+      "section": "Context and scope",
+      "text": "Have you identified the business, technology and customer factors that affect your services, and what each customer group needs?",
+      "help": "Consider contract terms, cloud dependency, regulation, skill shortages and whether climate change could affect service.",
+      "reference": "Clauses 4.1 and 4.2",
+      "evidence": [
+        "Context analysis",
+        "Customer and stakeholder requirements register"
+      ],
+      "weight": 3,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Record the service context",
+        "detail": "List factors and requirements with service owners, note their effect on services and review them yearly.",
+        "priority": "medium",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "SM20-SCOPE",
+      "section": "Context and scope",
+      "text": "Is there an approved scope naming the services, customers and locations covered and the parties that help to deliver them?",
+      "help": "You must stay in control of the overall service even when others provide parts of it.",
+      "reference": "Clause 4.3",
+      "evidence": [
+        "Approved scope statement",
+        "List of services and contributing parties"
+      ],
+      "weight": 5,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Define the service scope",
+        "detail": "Name the services and organisational units covered, show the role of suppliers and approve the wording.",
+        "priority": "critical",
+        "effortDays": 0.5
+      }
+    },
+    {
+      "id": "SM20-LEAD",
+      "section": "Leadership",
+      "text": "Do leaders support service management with an approved policy, clear roles and decisions on resources?",
+      "help": "Look for a leader who will resolve conflict between speed, cost and service stability.",
+      "reference": "Clauses 5.1 to 5.3",
+      "evidence": [
+        "Approved service management policy",
+        "Role and responsibility matrix"
+      ],
+      "weight": 4,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Establish service leadership",
+        "detail": "Approve a service management policy, name the system owner and process owners, and review performance at leadership level.",
+        "priority": "high",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "SM20-RISK",
+      "section": "Risks and opportunities",
+      "text": "Have you assessed risks and opportunities affecting both the services and the service management system?",
+      "help": "Include supplier failure, technical debt, security and loss of key staff, with agreed acceptance limits.",
+      "reference": "Clause 6.1",
+      "evidence": [
+        "Service risk register",
+        "Treatment actions"
+      ],
+      "weight": 4,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Assess service risks",
+        "detail": "Review each service with its owner, score risks consistently, decide treatment and link actions to the service plan.",
+        "priority": "high",
+        "effortDays": 1.5
+      }
+    },
+    {
+      "id": "SM20-OBJ",
+      "section": "Objectives and KPIs",
+      "text": "Do you have measurable service management objectives and a plan covering the resources, methods and responsibilities to reach them?",
+      "help": "The plan should explain how the parts of the system fit together and how improvement will be measured.",
+      "reference": "Clauses 6.2 and 6.3",
+      "evidence": [
+        "Service management plan",
+        "Objectives with targets"
+      ],
+      "weight": 4,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Write a service management plan",
+        "detail": "Set objectives from policy and customer needs, then document resources, responsibilities, technology, risks and measurement.",
+        "priority": "high",
+        "effortDays": 2
+      }
+    },
+    {
+      "id": "SM20-COMP",
+      "section": "Resources, competence and awareness",
+      "text": "Are service staff competent and aware of the policy, their responsibilities and the effect of poor practice on customers?",
+      "help": "Check that service desk, engineering and supplier staff understand how handovers work.",
+      "reference": "Clauses 7.2 and 7.3",
+      "evidence": [
+        "Skills matrix",
+        "Training and briefing records"
+      ],
+      "weight": 3,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Develop service skills",
+        "detail": "Define skills by role, assess gaps, provide training and use service reviews to reinforce expected practice.",
+        "priority": "medium",
+        "effortDays": 1.5
+      }
+    },
+    {
+      "id": "SM20-DOC",
+      "section": "Documented information",
+      "text": "Are service documents, records and knowledge articles controlled, current and available to the people who need them?",
+      "help": "Old troubleshooting notes can cause harm. Give each important article an owner and a review date.",
+      "reference": "Clauses 7.5 and 7.6",
+      "evidence": [
+        "Controlled document list",
+        "Knowledge base with review dates"
+      ],
+      "weight": 3,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Improve service knowledge",
+        "detail": "Set ownership and review rules, remove duplicates and link knowledge articles to incident and problem work.",
+        "priority": "medium",
+        "effortDays": 1.5
+      }
+    },
+    {
+      "id": "SM20-CATALOG",
+      "section": "Operation",
+      "text": "Is there a current service catalogue that tells customers what is offered, what results to expect and what each service depends on?",
+      "help": "Use customer language for the public view and keep technical dependencies in an internal view.",
+      "reference": "Clause 8.2",
+      "evidence": [
+        "Service catalogue",
+        "Service dependency records"
+      ],
+      "weight": 4,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Publish the service catalogue",
+        "detail": "Agree a description, owner, users, hours, dependencies and support route for each service, then publish and maintain it.",
+        "priority": "high",
+        "effortDays": 2
+      }
+    },
+    {
+      "id": "SM20-CONFIG",
+      "section": "Operation",
+      "text": "Do you maintain accurate records of the service assets and configuration items needed to manage incidents, changes and risk?",
+      "help": "Record only what you will use. Accuracy matters more than the number of fields.",
+      "reference": "Clauses 8.2.5 and 8.2.6",
+      "evidence": [
+        "Configuration records",
+        "Accuracy check or reconciliation"
+      ],
+      "weight": 3,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Clean up configuration records",
+        "detail": "Decide which items and links are useful, reconcile them with discovery data and update them through change control.",
+        "priority": "medium",
+        "effortDays": 3
+      }
+    },
+    {
+      "id": "SM20-SLA",
+      "section": "Operation",
+      "text": "Are service targets agreed with customers, reported against and reviewed at planned intervals?",
+      "help": "A target nobody accepted is not an agreement. Discuss trends and workload as well as single breaches.",
+      "reference": "Clause 8.3.3",
+      "evidence": [
+        "Agreed service level documents",
+        "Service review minutes and reports"
+      ],
+      "weight": 5,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Agree and review service levels",
+        "detail": "Define achievable targets with customers, automate measurement where possible and hold regular reviews with recorded actions.",
+        "priority": "high",
+        "effortDays": 2
+      }
+    },
+    {
+      "id": "SM20-SUPP",
+      "section": "Operation",
+      "text": "Do you control suppliers and other parties that deliver part of the service, with targets that support your commitments to customers?",
+      "help": "Compare supplier targets with your own. A four hour promise cannot rest on an eight hour supplier response.",
+      "reference": "Clauses 8.2.3 and 8.3.4",
+      "evidence": [
+        "Supplier contracts and service targets",
+        "Supplier review records"
+      ],
+      "weight": 4,
+      "mandatory": false,
+      "allowNa": true,
+      "remediation": {
+        "title": "Align supplier commitments",
+        "detail": "Map suppliers to services, compare targets, close gaps through contract or design and review performance.",
+        "priority": "high",
+        "effortDays": 2
+      }
+    },
+    {
+      "id": "SM20-CAPACITY",
+      "section": "Operation",
+      "text": "Do you budget for services and forecast demand and capacity so that shortages are handled before customers notice?",
+      "help": "Include people and licences as well as technology. Review forecasts when new customers join.",
+      "reference": "Clause 8.4",
+      "evidence": [
+        "Service budget and actuals",
+        "Capacity plan or demand forecast"
+      ],
+      "weight": 3,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Plan demand and capacity",
+        "detail": "Collect usage trends, forecast demand, compare it with technical and staff capacity and agree actions with finance.",
+        "priority": "medium",
+        "effortDays": 2
+      }
+    },
+    {
+      "id": "SM20-CHANGE",
+      "section": "Operation",
+      "text": "Are service changes recorded, assessed, approved and reviewed, with a defined route for emergencies?",
+      "help": "Low risk, repeat changes can be approved in advance. High risk changes need testing and a way back.",
+      "reference": "Clause 8.5.1",
+      "evidence": [
+        "Change policy and records",
+        "Post-change review and failure rate"
+      ],
+      "weight": 5,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Establish change control",
+        "detail": "Define change types, authority and risk checks, use one record for every change and review failures monthly.",
+        "priority": "critical",
+        "effortDays": 2
+      }
+    },
+    {
+      "id": "SM20-RELEASE",
+      "section": "Operation",
+      "text": "Are new or changed services designed, tested against agreed criteria and released with support teams ready?",
+      "help": "Include training, documentation, monitoring, security and removal of the old service.",
+      "reference": "Clauses 8.5.2 and 8.5.3",
+      "evidence": [
+        "Service design and acceptance criteria",
+        "Release plan and test results"
+      ],
+      "weight": 3,
+      "mandatory": false,
+      "allowNa": true,
+      "condition": {
+        "questionId": "SM20-CHANGE",
+        "in": [
+          "yes",
+          "partial"
+        ]
+      },
+      "remediation": {
+        "title": "Introduce release readiness checks",
+        "detail": "Create a release checklist for acceptance, support, rollback and communication, and require sign-off before launch.",
+        "priority": "medium",
+        "effortDays": 1.5
+      }
+    },
+    {
+      "id": "SM20-INC",
+      "section": "Operation",
+      "text": "Are incidents and service requests recorded, prioritised, escalated and resolved within agreed times?",
+      "help": "Major incidents need a separate route with leadership contact and customer updates.",
+      "reference": "Clauses 8.6.1 and 8.6.2",
+      "evidence": [
+        "Incident and request records",
+        "Major incident procedure"
+      ],
+      "weight": 5,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Improve incident handling",
+        "detail": "Set priority rules, response targets, escalation and communication steps, then rehearse a major incident.",
+        "priority": "critical",
+        "effortDays": 2
+      }
+    },
+    {
+      "id": "SM20-PROBLEM",
+      "section": "Operation",
+      "text": "Do you study incident patterns to find underlying causes and reduce repeat failures?",
+      "help": "Problem management asks why incidents keep occurring. Record workarounds while a permanent fix is prepared.",
+      "reference": "Clause 8.6.3",
+      "evidence": [
+        "Problem records with causes",
+        "Known error or workaround list"
+      ],
+      "weight": 3,
+      "mandatory": false,
+      "allowNa": false,
+      "condition": {
+        "questionId": "SM20-INC",
+        "in": [
+          "yes",
+          "partial"
+        ]
+      },
+      "remediation": {
+        "title": "Start problem management",
+        "detail": "Review incident trends monthly, open problem records for repeat or major events and track permanent fixes.",
+        "priority": "medium",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "SM20-ASSURE",
+      "section": "Operation",
+      "text": "Are availability, continuity and information security requirements defined for each service, and are the arrangements tested?",
+      "help": "Match targets to business need. A backup or failover design should be proven under controlled conditions.",
+      "reference": "Clause 8.7",
+      "evidence": [
+        "Availability and continuity plans",
+        "Recovery test and security control records"
+      ],
+      "weight": 5,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Test service assurance",
+        "detail": "Agree requirements with customers, assess gaps in resilience and security, and test recovery at least yearly.",
+        "priority": "high",
+        "effortDays": 3
+      }
+    },
+    {
+      "id": "SM20-MONITOR",
+      "section": "Monitoring and measurement",
+      "text": "Do service reports show performance, trends, breaches and satisfaction, and lead to decisions?",
+      "help": "A report should tell the reader what changed and what action is needed.",
+      "reference": "Clauses 9.1 and 9.4",
+      "evidence": [
+        "Service performance reports",
+        "Decision or action records"
+      ],
+      "weight": 3,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Improve service reporting",
+        "detail": "Agree the purpose and audience of each report, include trends and exceptions, and record resulting actions.",
+        "priority": "medium",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "SM20-AUDIT",
+      "section": "Internal audit",
+      "text": "Has an impartial internal audit covered the service management system and all service processes?",
+      "help": "Follow a sample change or incident from start to finish to see how well the processes join up.",
+      "reference": "Clause 9.2",
+      "evidence": [
+        "Audit programme",
+        "Audit reports and actions"
+      ],
+      "weight": 5,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Audit service management",
+        "detail": "Plan coverage of every process, choose auditors who do not run the area and report findings to management.",
+        "priority": "critical",
+        "effortDays": 2.5
+      }
+    },
+    {
+      "id": "SM20-REVIEW",
+      "section": "Management review",
+      "text": "Has top management reviewed service performance, risks, customer feedback and improvement needs and recorded decisions?",
+      "help": "A monthly service review alone may be too narrow. Cover the management system as well.",
+      "reference": "Clause 9.3",
+      "evidence": [
+        "Management review minutes",
+        "Improvement decisions"
+      ],
+      "weight": 5,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Hold a service management review",
+        "detail": "Prepare inputs on services, customers, suppliers, audits and risk, and record decisions on resources and improvement.",
+        "priority": "critical",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "SM20-CAPA",
+      "section": "Nonconformity and corrective action",
+      "text": "Are process failures and audit findings corrected at their cause, and are improvement ideas ranked and tracked?",
+      "help": "Separate a missed process step from a technical incident. Both can lead to improvement, but the causes may differ.",
+      "reference": "Clause 10",
+      "evidence": [
+        "Corrective action log",
+        "Service improvement register"
+      ],
+      "weight": 4,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Manage corrections and improvement",
+        "detail": "Keep linked logs for corrective actions and improvement ideas, rank them by value and check the results.",
+        "priority": "high",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "SM20-EXT",
+      "section": "External audit preparation",
+      "text": "Is the scope agreed with a suitable certification body, with evidence from live services and suppliers ready to sample?",
+      "help": "Fewer bodies offer this standard, so check accreditation and availability early.",
+      "reference": "External audit preparation",
+      "evidence": [
+        "Certification body proposal",
+        "Evidence index by process"
+      ],
+      "weight": 2,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Prepare the service audit",
+        "detail": "Check for UKAS accreditation covering this standard, agree scope wording and gather recent records for every process.",
+        "priority": "low",
+        "effortDays": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,306 @@
+{
+ "slug": "ai-for-hr",
+ "title": "AI for HR",
+ "category": "Artificial Intelligence",
+ "level": "Intermediate",
+ "flagship": false,
+ "summary": "Use AI in HR without unfairness: safe drafting, recruitment risks, automated decision-making under UK GDPR, Equality Act duties and transparent practice.",
+ "audience": "HR professionals, recruiters and people managers in UK organisations.",
+ "minutes": 60,
+ "priceGBP": 39.99,
+ "passMark": 70,
+ "refresherMonths": 24,
+ "reviewedOn": "2026-12-24",
+ "objectives": [
+  "Separate low-risk HR drafting from high-risk decisions about people",
+  "Identify Equality Act 2010 risks in AI-assisted recruitment",
+  "Apply UK GDPR rules on automated decision-making and employee data",
+  "Design meaningful review and candidate transparency"
+ ],
+ "lessons": [
+  {
+   "slug": "safe-support-tasks-and-risky-decisions",
+   "title": "Safe support tasks and risky decisions",
+   "minutes": 20,
+   "blocks": [
+    {
+     "type": "text",
+     "md": "HR work splits into two groups. **Support tasks** produce text that a person checks: job advert drafts, interview question banks, policy summaries in plain English, onboarding plans. **Decisions about people** include sifting applications, scoring interviews, performance ratings, promotion, discipline and dismissal. The second group is high risk.\n\nWorked example: ask an assistant, \"Rewrite this advert in plain English. List any requirement that might deter applicants without being necessary for the role.\" It may flag \"digital native\", which can suggest an age preference, or \"full time only\" where flexibility could work. You decide, based on what the job actually needs.\n\nEmployee records often contain **special category data** such as health, ethnicity, religion, sexual orientation or trade union membership. Do not put them into general AI tools. Use an approved system with a documented lawful basis, a special category condition and a DPIA where the risk is likely to be high.\n\nFor policy questions, give the assistant your actual policy and ask it to quote the clause. A general answer about employment law may be out of date or from another country."
+    },
+    {
+     "type": "demo",
+     "title": "Check an advert for unnecessary barriers",
+     "steps": [
+      {
+       "title": "Paste the draft",
+       "detail": "Use only the advert, with no personal information."
+      },
+      {
+       "title": "Ask for a barrier review",
+       "detail": "Request phrases that might deter particular groups, with reasons."
+      },
+      {
+       "title": "Test each requirement",
+       "detail": "Keep only what you can justify for doing the job."
+      },
+      {
+       "title": "Add adjustment information",
+       "detail": "State how applicants can ask for reasonable adjustments."
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "quiz": {
+      "question": "Which HR use carries the highest risk?",
+      "options": [
+       "Suggesting headings for a guide that HR will write itself",
+       "Rewording an internal notice about a new car park layout",
+       "Automatically rejecting applicants based on a model's score",
+       "Drafting an agenda for a team away day that staff can edit"
+      ],
+      "answer": 2,
+      "explanation": "It determines access to work with no human judgement."
+     }
+    }
+   ]
+  },
+  {
+   "slug": "equality-and-fairness-in-recruitment",
+   "title": "Equality and fairness in recruitment",
+   "minutes": 20,
+   "blocks": [
+    {
+     "type": "text",
+     "md": "The **Equality Act 2010** protects nine characteristics: age, disability, gender reassignment, marriage and civil partnership, pregnancy and maternity, race, religion or belief, sex and sexual orientation. It covers **direct** and **indirect** discrimination. Indirect discrimination arises where a rule applied to everyone puts a protected group at a disadvantage and cannot be justified as a proportionate means of a legitimate aim. Employers also have a duty to make **reasonable adjustments** for disabled applicants.\n\nA screening tool trained on past hires can copy past preferences. It may penalise career breaks, which can relate to pregnancy, caring or illness. Video or voice scoring can disadvantage disabled people and people with particular accents.\n\nWorked example: of 200 applicants, a tool shortlists 30 of 100 men and 15 of 100 women, rates of 30 and 15 per cent. These illustrative figures do not prove discrimination by themselves, but they demand investigation before anyone is rejected. Collect diversity data only with a lawful basis, keep it apart from decision makers and monitor outcomes at each stage."
+    },
+    {
+     "type": "scenario",
+     "title": "The interview scoring tool",
+     "setup": "A recruiter proposes video software that scores candidates' facial expressions and tone to save time on first interviews.",
+     "choices": [
+      {
+       "text": "Use it for all candidates, because applying the same test to everyone is automatically fair",
+       "outcome": "A uniform test can still disadvantage a protected group, which is indirect discrimination.",
+       "best": false
+      },
+      {
+       "text": "Use it quietly and tell candidates only if they ask how they were assessed",
+       "outcome": "Hidden processing breaches transparency duties and damages trust.",
+       "best": false
+      },
+      {
+       "text": "Decline unless it can be shown valid, necessary and fair, and offer adjustments and alternatives",
+       "outcome": "Such scoring has serious equality and data protection risks, so the bar for any use is high.",
+       "best": true
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "title": "Vendor contracts do not move liability",
+     "md": "An employer remains responsible for its recruitment decisions even when a supplier built the tool."
+    }
+   ]
+  },
+  {
+   "slug": "automated-decisions-and-transparency",
+   "title": "Automated decisions and transparency",
+   "minutes": 20,
+   "blocks": [
+    {
+     "type": "text",
+     "md": "The Data (Use and Access) Act 2025 reformed the UK GDPR rules on automated decision-making. Significant decisions based **solely** on automated processing are permitted in more circumstances than before, but safeguards apply: tell the person about the decision, let them make representations, provide human intervention and let them contest it. Tighter limits apply where special category data is involved. The ICO published final guidance in December 2026 as reported at the time of review; read it before designing a process.\n\nA decision is not rescued by a token human. The reviewer must look at the case, have relevant information, competence and authority to change the result, and act before the decision takes effect. Scoring and ranking can form part of automated decision-making.\n\nTell candidates in plain words where AI is used, what it assesses, who decides and how to ask for another route or a review. Keep records of criteria, versions, outcomes and overrides. Be ready for subject access requests, which can cover notes and scores about the individual.\n\nConsult staff or their representatives before introducing monitoring, and use the least intrusive method that meets a real need."
+    },
+    {
+     "type": "check",
+     "quiz": {
+      "question": "A manager approves every automated rejection in a batch without opening them. Is this meaningful human involvement?",
+      "options": [
+       "Yes; a manager's name appears on each decision, so a person was involved",
+       "No; the person has not considered the cases or used real authority to change them",
+       "Yes; batch approval is faster and therefore fairer to all of the applicants",
+       "Only if the manager is senior enough to sign for the whole department"
+      ],
+      "answer": 1,
+      "explanation": "Rubber-stamping leaves the decision effectively automated."
+     }
+    },
+    {
+     "type": "demo",
+     "title": "Write a candidate notice",
+     "steps": [
+      {
+       "title": "State the use",
+       "detail": "Say where AI is used and at which stage of recruitment."
+      },
+      {
+       "title": "Explain the effect",
+       "detail": "Describe what it assesses and who makes the decision."
+      },
+      {
+       "title": "Offer routes",
+       "detail": "Give a contact for adjustments, alternatives and review."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "assessment": [
+  {
+   "question": "How many protected characteristics does the Equality Act 2010 list?",
+   "options": [
+    "Twelve, including salary level, postcode and educational history",
+    "Nine, including age, disability, race, religion or belief and sex",
+    "Three, limited to sex, race and disability for job applicants",
+    "Five, and only once a person has been employed for a full year"
+   ],
+   "answer": 1,
+   "explanation": "The Act sets out nine, and protection covers applicants."
+  },
+  {
+   "question": "What is indirect discrimination?",
+   "options": [
+    "Any decision that a rejected candidate personally feels was unfair",
+    "An openly stated refusal to hire a person because of their religion",
+    "A general rule that disadvantages a protected group without proportionate justification",
+    "A mistake made by a recruiter when typing the name of an applicant"
+   ],
+   "answer": 2,
+   "explanation": "It concerns the effect of apparently neutral rules."
+  },
+  {
+   "question": "Which data needs particular care under UK GDPR?",
+   "options": [
+    "Health, ethnicity, religion, sexual orientation and trade union membership",
+    "Published office opening hours and the address of the head office",
+    "The wording of a job advert that appears on the public careers page",
+    "Job titles, start dates and the name of the department an employee joins"
+   ],
+   "answer": 0,
+   "explanation": "These are special category data with extra conditions."
+  },
+  {
+   "question": "A tool disadvantages applicants with career gaps. Why is this a concern?",
+   "options": [
+    "Gaps make it technically impossible to process an application form",
+    "Recruiters are forbidden from reading anything about previous jobs",
+    "Career gaps are themselves a protected characteristic listed in the Act",
+    "Gaps can relate to protected characteristics such as pregnancy or disability"
+   ],
+   "answer": 3,
+   "explanation": "Proxy effects can produce indirect or disability discrimination."
+  },
+  {
+   "question": "Before high-risk processing of applicant data, you should:",
+   "options": [
+    "wait to see whether anyone makes a complaint",
+    "complete a data protection impact assessment",
+    "ask the supplier to accept all legal duties",
+    "delete the privacy notice to avoid confusion"
+   ],
+   "answer": 1,
+   "explanation": "A DPIA identifies and reduces risk before processing."
+  },
+  {
+   "question": "Which safeguard applies to significant solely automated decisions?",
+   "options": [
+    "The decision is final once the software has recorded a score",
+    "The person must pay a fee before any review can be considered",
+    "The employer can refuse to explain that automation was involved",
+    "The person can contest the decision and obtain human intervention"
+   ],
+   "answer": 3,
+   "explanation": "UK GDPR sets these safeguards."
+  },
+  {
+   "question": "What should an interview question drafted by AI be checked for?",
+   "options": [
+    "Relevance to the role and avoidance of protected characteristics",
+    "Whether the candidate has probably heard it at another company",
+    "Whether it is long enough to fill the whole interview session",
+    "Whether it was produced on the first attempt without any edits"
+   ],
+   "answer": 0,
+   "explanation": "Questions must be job related and lawful."
+  },
+  {
+   "question": "Who is responsible if a supplier's screening tool discriminates?",
+   "options": [
+    "The candidate, for agreeing to apply through an online system",
+    "Nobody, since software cannot hold any intention to discriminate",
+    "The employer remains responsible for its recruitment decisions",
+    "Only the supplier, because it wrote the underlying program"
+   ],
+   "answer": 2,
+   "explanation": "Outsourcing a tool does not remove employer duties."
+  },
+  {
+   "question": "Where should reasonable adjustment information appear?",
+   "options": [
+    "Nowhere, because AI assessments cannot be adjusted for anyone",
+    "Only after a candidate has failed an assessment the first time",
+    "In the advert and invitations, with a clear way to request them",
+    "In an internal document that applicants are not able to view"
+   ],
+   "answer": 2,
+   "explanation": "Adjustments must be available in time to matter."
+  },
+  {
+   "question": "Why record overrides of AI recommendations?",
+   "options": [
+    "They show whether human review is real and where the tool errs",
+    "They replace the need to monitor outcomes between groups",
+    "They are needed to train staff to agree with every suggestion",
+    "They allow managers to be penalised for disagreeing with it"
+   ],
+   "answer": 0,
+   "explanation": "Override data evidences oversight and reveals problems."
+  }
+ ],
+ "resources": [
+  {
+   "slug": "ai-in-recruitment-checklist",
+   "title": "AI in recruitment checklist",
+   "md": "# Before using AI in recruitment\n- [ ] Purpose and necessity written down\n- [ ] DPIA completed; lawful basis and special category condition identified\n- [ ] Criteria are job related\n- [ ] Outcome testing by group planned, data kept separate\n- [ ] Reasonable adjustments and an alternative route offered\n- [ ] Human reviewer named, trained and able to overrule\n- [ ] Candidate notice published with review contact\n- [ ] Supplier evidence, retention and review date recorded"
+  }
+ ],
+ "sources": [
+  {
+   "title": "Equality Act 2010",
+   "publisher": "legislation.gov.uk",
+   "url": "https://www.legislation.gov.uk/ukpga/2010/15/contents",
+   "version": "2010 c. 15",
+   "accessed": "2026-12-24"
+  },
+  {
+   "title": "Guidance on AI and data protection",
+   "publisher": "Information Commissioner's Office",
+   "url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/guidance-on-ai-and-data-protection/",
+   "version": "not stated",
+   "accessed": "2026-12-24"
+  },
+  {
+   "title": "Automated decision-making and profiling",
+   "publisher": "Information Commissioner's Office",
+   "url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/individual-rights/automated-decision-making-and-profiling/",
+   "version": "Final guidance reported as published 9 December 2026",
+   "accessed": "2026-12-24"
+  },
+  {
+   "title": "Data (Use and Access) Act 2025",
+   "publisher": "legislation.gov.uk",
+   "url": "https://www.legislation.gov.uk/ukpga/2025/18/contents",
+   "version": "2025 c. 18",
+   "accessed": "2026-12-24"
+  },
+  {
+   "title": "A pro-innovation approach to AI regulation (white paper)",
+   "publisher": "GOV.UK",
+   "url": "https://www.gov.uk/government/publications/ai-regulation-a-pro-innovation-approach/white-paper",
+   "version": "March 2023",
+   "accessed": "2026-12-24"
+  }
+ ]
+}

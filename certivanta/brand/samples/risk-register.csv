@@ -1,0 +1,37 @@
+﻿Section,Column 1,Column 2,Column 3,Column 4,Column 5,Column 6,Column 7
+Summary,Measure,Value
+Summary,Open risks,10
+Summary,Scoring 15 or more,3
+Summary,Accepted,0
+Summary,Overdue for review,1
+Risk after controls,Likelihood,Impact 1,Impact 2,Impact 3,Impact 4,Impact 5
+Risk after controls,1,0,0,0,1,0
+Risk after controls,2,0,0,1,1,2
+Risk after controls,3,0,1,0,1,1
+Risk after controls,4,0,0,0,2,0
+Risk after controls,5,0,0,0,0,0
+Register,Ref,Risk,Before,After,Treatment,Owner,Review
+Register,R-001,Unsupported warehouse terminals are compromised and stop dispatch,20,16,Reduce,Liam Frost,7 Jan 2027
+Register,R-002,Staff paste customer addresses into unapproved AI tools,20,16,Reduce,Tom Ellery,14 Jan 2027
+Register,R-003,A phishing email leads to a fraudulent supplier payment,20,15,Reduce,Daniel Reyes,23 Jan 2027
+Register,R-004,The transport planning system fails during peak season,15,12,Reduce,Owen Price,18 Dec 2026
+Register,R-007,Route optimisation gives unsafe driving schedules without a human check,15,10,Reduce,Owen Price,2 Feb 2027
+Register,R-010,Backups cannot be restored when needed,15,10,Reduce,Liam Frost,3 Jan 2027
+Register,R-005,The payroll supplier suffers a data breach,12,8,Transfer,Daniel Reyes,22 Feb 2027
+Register,R-006,A leaver keeps access to shared mailboxes,12,6,Reduce,Sofia Marsh,7 Feb 2027
+Register,R-008,Loss of the ISO project lead delays the programme,9,6,Accept,Priya Nair,24 Mar 2027
+Register,R-009,A diesel spill at the east depot,8,4,Reduce,Owen Price,23 Apr 2027
+Treatment plans,Ref,Existing controls,Plan
+Treatment plans,R-001,See linked controls.,"Replace nine terminals with supported devices. Until then, keep them on a separate network."
+Treatment plans,R-002,See linked controls.,Publish the approved tool list and train every team.
+Treatment plans,R-003,See linked controls.,Call back on a known number for every bank detail change.
+Treatment plans,R-004,See linked controls.,
+Treatment plans,R-007,See linked controls.,A transport planner approves every generated schedule.
+Treatment plans,R-010,See linked controls.,"Quarterly restore test, with results recorded."
+Treatment plans,R-005,See linked controls.,Contract terms reviewed. Ask for an annual security summary.
+Treatment plans,R-006,See linked controls.,Monthly reconciliation between the people list and active accounts.
+Treatment plans,R-008,See linked controls.,Deputy named. Notes kept in the shared workspace.
+Treatment plans,R-009,See linked controls.,Spill kits checked monthly.
+Methodology,Risks are scored from 1 to 5 for likelihood and for impact. The two are multiplied. Before means before controls. After means with the listed controls working.
+Limitations,"This is an advisory readiness report based on information supplied by the organisation on the date shown. It is not a certificate, an accredited audit or legal advice. Only an accredited or licensed certification body can make a certification decision."
+Limitations,"The work did not include intrusive testing, and answers without evidence have not been independently confirmed. Conditions may have changed since the date of this report."

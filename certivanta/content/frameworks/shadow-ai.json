@@ -1,0 +1,321 @@
+{
+  "code": "shadow-ai",
+  "name": "Shadow AI Assessment",
+  "shortName": "Shadow AI",
+  "kind": "ai",
+  "version": "1.0",
+  "effectiveDate": "December 2026",
+  "verifiedOn": "2026-12-24",
+  "summary": "A focused review of unapproved AI use, helping you discover which tools people rely on, what information may have been entered and how to provide a safer approved route.",
+  "who": "UK organisations that suspect staff use personal or unapproved AI accounts, or that have not yet asked the question.",
+  "stages": [
+    {
+      "title": "Set a fair tone",
+      "detail": "Tell staff the aim is to understand and support safe use. Fear of punishment hides the information you need."
+    },
+    {
+      "title": "Discover current use",
+      "detail": "Combine staff conversations with expenses, app sign-ins, browser extensions and network information."
+    },
+    {
+      "title": "Sort by risk",
+      "detail": "Act first on sensitive data, connected accounts and decisions about people. Low-risk use may be easy to approve."
+    },
+    {
+      "title": "Offer a safe route",
+      "detail": "Provide approved tools, clear rules and a quick request process, then repeat discovery regularly."
+    }
+  ],
+  "disclaimer": "This is an internal advisory indicator based on your own answers. It is not a certification, an audit opinion or legal advice, and it does not confirm compliance with any law or standard. Take qualified advice on decisions that affect legal obligations.",
+  "keyFacts": [
+    {
+      "label": "Meaning",
+      "value": "Shadow AI is use of AI tools, features or accounts without the organisation knowing or approving them"
+    },
+    {
+      "label": "Main concern",
+      "value": "Loss of control over data, accounts, decisions and records"
+    },
+    {
+      "label": "UK monitoring",
+      "value": "Monitoring staff must be necessary, proportionate, transparent and assessed for data protection risk"
+    },
+    {
+      "label": "Practical aim",
+      "value": "Move useful work to approved tools and stop unacceptable risk"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Prevent data leak to shadow AI: block access to unsanctioned AI apps",
+      "publisher": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/purview/deploymentmodels/depmod-data-leak-shadow-ai-step2",
+      "version": "not stated",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Audit logs for Copilot and AI applications",
+      "publisher": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/purview/audit-copilot",
+      "version": "not stated",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Guidance on AI and data protection",
+      "publisher": "Information Commissioner's Office",
+      "url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/guidance-on-ai-and-data-protection/",
+      "version": "Under review following the Data (Use and Access) Act 2025",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "OWASP Top 10 for LLM Applications 2026",
+      "publisher": "OWASP GenAI Security Project",
+      "url": "https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/",
+      "version": "2026 edition, published 4 August 2026",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "questions": [
+    {
+      "id": "SHA-01",
+      "section": "Discovery",
+      "text": "Have you asked teams which AI tools they use, including personal accounts?",
+      "help": "Use a short, blame-free survey or team discussion. Ask about tasks and data as well as product names.",
+      "reference": "Shadow AI discovery",
+      "evidence": [
+        "Survey results",
+        "Interview notes"
+      ],
+      "weight": 5,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Run a blame-free AI survey",
+        "detail": "Explain the purpose, allow honest reporting, ask about tools, tasks and data, and publish what will happen next.",
+        "priority": "high",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "SHA-02",
+      "section": "Discovery",
+      "text": "Have expenses, app sign-ins and software lists been checked for AI products?",
+      "help": "Look for card purchases, single sign-on consent, desktop apps and browser extensions. One source rarely gives the full picture.",
+      "reference": "Shadow AI discovery",
+      "evidence": [
+        "Expense search",
+        "App consent and extension report"
+      ],
+      "weight": 4,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Search records for unapproved AI",
+        "detail": "Compare finance, identity and device records with the approved list and investigate differences with the business owner.",
+        "priority": "high",
+        "effortDays": 2
+      }
+    },
+    {
+      "id": "SHA-03",
+      "section": "Discovery",
+      "text": "Is network or cloud discovery used in a proportionate and transparent way?",
+      "help": "UK: assess privacy impact and tell staff before monitoring. Existing Defender or web filter reports may already help.",
+      "reference": "UK GDPR; Defender for Cloud Apps",
+      "evidence": [
+        "Monitoring notice",
+        "Cloud discovery report"
+      ],
+      "weight": 3,
+      "mandatory": false,
+      "allowNa": true,
+      "remediation": {
+        "title": "Introduce proportionate AI discovery",
+        "detail": "Check existing tools, complete a privacy assessment, tell staff what is monitored and limit access to results.",
+        "priority": "medium",
+        "effortDays": 2
+      }
+    },
+    {
+      "id": "SHA-04",
+      "section": "Risk and data",
+      "text": "Do you know whether personal or confidential information was entered into unapproved tools?",
+      "help": "Ask about customer lists, HR files, contracts, code and meeting recordings. Treat likely exposure as a possible incident.",
+      "reference": "UK GDPR Articles 32 and 33",
+      "evidence": [
+        "Risk review of discovered tools",
+        "Incident assessment"
+      ],
+      "weight": 5,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Assess past data exposure",
+        "detail": "Identify data and account type, request deletion where possible, change exposed credentials and assess notification duties promptly.",
+        "priority": "critical",
+        "effortDays": 2
+      }
+    },
+    {
+      "id": "SHA-05",
+      "section": "Risk and data",
+      "text": "Are discovered tools ranked by data, access and effect on people?",
+      "help": "Give urgent attention to tools connected to mailboxes or drives, and to tools used in decisions about individuals.",
+      "reference": "Risk assessment",
+      "evidence": [
+        "Ranked shadow AI list",
+        "Decisions and owners"
+      ],
+      "weight": 4,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Rank unapproved AI tools",
+        "detail": "Apply a simple high, medium or low rating, decide whether to approve, replace or block, and assign an owner.",
+        "priority": "high",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "SHA-06",
+      "section": "Policy and approved tools",
+      "text": "Do staff know which AI tools and accounts they may use?",
+      "help": "A policy that says only “do not use AI” gives no safe option. Name the approved tools and permitted data.",
+      "reference": "Acceptable use",
+      "evidence": [
+        "Approved tools list",
+        "AI acceptable use policy"
+      ],
+      "weight": 5,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Publish approved tools and data rules",
+        "detail": "Provide a short list with examples of permitted and prohibited information, then link it from places staff already use.",
+        "priority": "high",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "SHA-07",
+      "section": "Policy and approved tools",
+      "text": "Is there an approved tool that meets the most common staff needs?",
+      "help": "People often use unapproved tools because official options are missing, slow or hard to access.",
+      "reference": "Adoption planning",
+      "evidence": [
+        "Needs analysis",
+        "Approved tool access"
+      ],
+      "weight": 4,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Provide a suitable approved tool",
+        "detail": "Match common tasks to an assessed business product and give affected teams access and practical training.",
+        "priority": "high",
+        "effortDays": 3
+      }
+    },
+    {
+      "id": "SHA-08",
+      "section": "Policy and approved tools",
+      "text": "Can staff request a new AI tool and receive a decision within a stated time?",
+      "help": "A target of 5 to 10 working days for low-risk requests is realistic for many SMEs.",
+      "reference": "Approval process",
+      "evidence": [
+        "Request form",
+        "Decision log and response times"
+      ],
+      "weight": 3,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Create a quick AI request process",
+        "detail": "Use a one-page form, set a response target and define a shorter route for low-risk uses without sensitive data.",
+        "priority": "medium",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "SHA-09",
+      "section": "Controls",
+      "text": "Are high-risk AI sites, apps, extensions and account connections restricted?",
+      "help": "Block or remove tools with unacceptable terms or broad access. Remember that personal devices may bypass network controls.",
+      "reference": "Access control",
+      "evidence": [
+        "Block list",
+        "App consent policy",
+        "Extension controls"
+      ],
+      "weight": 4,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Restrict high-risk AI tools",
+        "detail": "Limit user consent, remove risky extensions and block selected services after offering a workable alternative.",
+        "priority": "high",
+        "effortDays": 2
+      }
+    },
+    {
+      "id": "SHA-10",
+      "section": "Controls",
+      "text": "Are leavers and role changes handled for AI accounts?",
+      "help": "Include shared chats, custom assistants, API keys and subscriptions paid by individuals.",
+      "reference": "Access control",
+      "evidence": [
+        "Leaver checklist",
+        "AI account list"
+      ],
+      "weight": 3,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Add AI accounts to the leaver process",
+        "detail": "Transfer business content, revoke keys and access, cancel subscriptions and record completion.",
+        "priority": "medium",
+        "effortDays": 0.5
+      }
+    },
+    {
+      "id": "SHA-11",
+      "section": "Culture and review",
+      "text": "Have staff been trained on why unapproved AI creates risk?",
+      "help": "Use realistic examples such as pasting a complaint, uploading a contract or recording a meeting without permission.",
+      "reference": "Training",
+      "evidence": [
+        "Training content",
+        "Completion records"
+      ],
+      "weight": 3,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Deliver short shadow AI training",
+        "detail": "Show common mistakes, safer alternatives and the reporting route. Repeat it for new starters.",
+        "priority": "medium",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "SHA-12",
+      "section": "Culture and review",
+      "text": "Is AI discovery repeated at least twice a year?",
+      "help": "New features and tools appear often. Track whether approved use rises and high-risk use falls.",
+      "reference": "Monitoring",
+      "evidence": [
+        "Discovery schedule",
+        "Trend summary"
+      ],
+      "weight": 3,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Schedule repeat discovery",
+        "detail": "Set two review dates a year, repeat the same sources and report changes and actions to leadership.",
+        "priority": "low",
+        "effortDays": 0.5
+      }
+    }
+  ]
+}

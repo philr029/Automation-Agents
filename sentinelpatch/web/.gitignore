@@ -1,0 +1,13 @@
+node_modules/
+.next/
+.env
+.env.local
+.data/
+next-env.d.ts
+*.tsbuildinfo
+test-results/
+playwright-report/
+backups/
+public/downloads/*
+!public/downloads/.gitkeep
+dist/

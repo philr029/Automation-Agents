@@ -1,0 +1,264 @@
+{
+  "slug": "iso-9001-awareness",
+  "title": "ISO 9001:2026 Awareness",
+  "category": "Compliance",
+  "level": "Foundation",
+  "flagship": false,
+  "summary": "What a quality management system does, what the 2026 edition of ISO 9001 emphasises and how everyday work supports consistent results.",
+  "audience": "All staff in organisations implementing, holding or moving to ISO 9001:2026.",
+  "minutes": 26,
+  "priceGBP": 34.99,
+  "passMark": 70,
+  "refresherMonths": 24,
+  "reviewedOn": "2026-12-24",
+  "objectives": [
+    "Explain the purpose of a quality management system",
+    "Recognise the emphasis of ISO 9001:2026 and the transition timetable",
+    "Apply process thinking and report nonconformity"
+  ],
+  "lessons": [
+    {
+      "slug": "qms",
+      "title": "Quality as a system",
+      "minutes": 9,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "**ISO 9001** sets requirements for a **quality management system** (QMS): the way an organisation consistently meets customer and legal requirements and improves. Quality here does not mean luxury. A basic cleaning service that arrives when agreed and completes the agreed tasks is delivering quality.\n\nThe structure runs from **Clause 4** (context and scope) through leadership (5), planning (6), support (7), operation (8), performance evaluation (9) and improvement (10).\n\nThink in **processes**: each has inputs, activities, outputs, an owner and a way of knowing whether it works. At a small joinery firm, \"quote to installation\" includes measuring, pricing, ordering, making, fitting and snagging. Problems often appear at the hand-offs, such as a changed dimension that reaches the office but not the workshop.\n\nThe **Plan, Do, Check, Act** cycle keeps the system alive: decide what should happen, do it, check results against expectations and act on what you learn. The system should describe how work really happens. A manual nobody uses helps neither customers nor auditors."
+        },
+        {
+          "type": "demo",
+          "title": "Mapping one process",
+          "steps": [
+            {
+              "title": "Name it",
+              "detail": "Choose one process, such as handling a customer order."
+            },
+            {
+              "title": "Trace inputs and outputs",
+              "detail": "Record what starts it and what the customer receives."
+            },
+            {
+              "title": "Mark hand-offs",
+              "detail": "Show where information passes between people."
+            },
+            {
+              "title": "Choose a measure",
+              "detail": "Pick something like the share of orders right first time."
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "quiz": {
+            "question": "What does quality mean in ISO 9001 terms?",
+            "options": [
+              "Selling only the most expensive goods",
+              "Never changing how any work is done",
+              "Consistently meeting requirements",
+              "Producing the longest possible manual"
+            ],
+            "answer": 2,
+            "explanation": "The focus is on meeting customer and applicable requirements and improving."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "2026",
+      "title": "The 2026 edition",
+      "minutes": 9,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "**ISO 9001:2026** was published on **16 September 2026**. Organisations certified to the 2015 edition have about **three years** to move across; certificates to ISO 9001:2015 are expected to cease to be valid after September 2029. Confirm your own dates with your certification body and do not leave the transition to the last surveillance visit.\n\nThe revision is widely described as an **evolution rather than a rewrite**. Published summaries highlight:\n\n- A stronger expression of **leadership**, including a culture of quality and ethical behaviour\n- Clearer treatment of **risks and opportunities**\n- Closer attention to **planning and managing changes** to the system\n- Consideration of whether **climate change** is relevant to the organisation's context\n- Expanded explanatory guidance\n\nA sensible first step is a **gap review** using a purchased copy of the standard: what already works, what needs adjusting, who owns it and by when. A printing company might find that process changes are discussed in the workshop but never recorded or checked afterwards. That is worth fixing whatever the edition."
+        },
+        {
+          "type": "scenario",
+          "title": "Planning the transition",
+          "setup": "A certified facilities firm has its surveillance audit in spring and recertification in 2028. A manager suggests changing nothing until then.",
+          "choices": [
+            {
+              "text": "Wait until the month before recertification and update the manual wording",
+              "outcome": "Staff will not be using the changes, and there may be no time to correct findings.",
+              "best": false
+            },
+            {
+              "text": "Run a gap review now, agree actions and timing with the certification body",
+              "outcome": "Changes are spread sensibly and there is time to gather evidence that they work.",
+              "best": true
+            },
+            {
+              "text": "Cancel the certificate and apply again once the transition period ends",
+              "outcome": "Customers who require certification may be lost in the gap.",
+              "best": false
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "title": "Ask about your role",
+          "md": "Quality culture shows in small decisions: whether people raise a problem, or pass it along because the van is waiting."
+        }
+      ]
+    },
+    {
+      "slug": "daily",
+      "title": "Making it work daily",
+      "minutes": 8,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "You support the QMS when you know the **quality policy** in plain terms, follow the current method, record what matters and speak up when something is wrong.\n\nA **nonconformity** is a failure to meet a requirement. It might be a wrong delivery, a missed calibration check or a form signed without the check being done. First contain it: stop the faulty item reaching the customer, tell them if it already has. Then the organisation looks for the cause and takes corrective action.\n\n**Records** show what happened. Make them at the time, legibly and honestly. Never backfill a checklist.\n\n**Customer feedback** is evidence too. A caterer logging repeated comments that vegetarian meals arrive late can see a pattern that individual apologies hide.\n\nWhen you want to change a method, use the change route. Quiet improvements by one person can create differences between shifts, while a shared, checked change benefits everyone and keeps the documented method true."
+        },
+        {
+          "type": "check",
+          "quiz": {
+            "question": "A batch has been labelled wrongly but not yet sent. What comes first?",
+            "options": [
+              "Send it and correct the next one",
+              "Hold it, mark it and report it",
+              "Discard the record of the batch",
+              "Wait for a customer to complain"
+            ],
+            "answer": 1,
+            "explanation": "Containment stops the nonconforming output reaching the customer."
+          }
+        },
+        {
+          "type": "callout",
+          "title": "Records are evidence",
+          "md": "A blank box is better dealt with openly than filled in from memory later."
+        }
+      ]
+    }
+  ],
+  "assessment": [
+    {
+      "question": "What is ISO 9001 about?",
+      "options": [
+        "Quality management system requirements",
+        "Information security system requirements",
+        "Environmental emissions limits only",
+        "Personal data protection law"
+      ],
+      "answer": 0,
+      "explanation": "ISO 9001 sets requirements for how quality is managed; security, environment and privacy are separate."
+    },
+    {
+      "question": "When was ISO 9001:2026 published?",
+      "options": [
+        "September 2015",
+        "January 2024",
+        "April 2022",
+        "September 2026"
+      ],
+      "answer": 3,
+      "explanation": "The new edition was published on 16 September 2026, which started the transition period."
+    },
+    {
+      "question": "About how long is the transition from the 2015 edition?",
+      "options": [
+        "Three weeks",
+        "Three years",
+        "Ten years",
+        "There is none"
+      ],
+      "answer": 1,
+      "explanation": "Certificates to 2015 are expected to lapse after September 2029."
+    },
+    {
+      "question": "Where do process problems often arise?",
+      "options": [
+        "At hand-offs between people",
+        "Only in the accounts office",
+        "Only during external audits",
+        "In the printing of the manual"
+      ],
+      "answer": 0,
+      "explanation": "Details get lost or assumed when work passes between people, so check those points closely."
+    },
+    {
+      "question": "Which is a sensible first transition step?",
+      "options": [
+        "Replacing all staff job titles",
+        "Deleting all of the existing procedures",
+        "Waiting for a customer to ask",
+        "A gap review against the new edition"
+      ],
+      "answer": 3,
+      "explanation": "Comparing current practice with the new edition shows what really needs work before changing anything."
+    },
+    {
+      "question": "What is a nonconformity?",
+      "options": [
+        "A suggestion for a new product",
+        "A scheduled management meeting",
+        "Failure to meet a requirement",
+        "A positive customer comment"
+      ],
+      "answer": 2,
+      "explanation": "It is the gap between what was required and what happened."
+    },
+    {
+      "question": "How should records be completed?",
+      "options": [
+        "Accurately, when the activity happens",
+        "Neatly from memory at month end",
+        "By whoever is nearest, ahead of time",
+        "Only when an auditor is expected"
+      ],
+      "answer": 0,
+      "explanation": "Contemporaneous records are trustworthy evidence."
+    },
+    {
+      "question": "Which climate question does the standard now include?",
+      "options": [
+        "Whether the firm has reached zero emissions",
+        "Whether it is relevant to the organisation",
+        "Whether all vehicles are fully electric",
+        "Whether a separate certificate is held"
+      ],
+      "answer": 1,
+      "explanation": "Organisations consider relevance to their context."
+    },
+    {
+      "question": "What makes a process measure useful?",
+      "options": [
+        "It is easy to present in a bright colour",
+        "It shows whether the intended result occurs",
+        "It never changes from one year to the next",
+        "It is known only to the quality manager"
+      ],
+      "answer": 1,
+      "explanation": "A measure earns its place by showing whether the intended result happens, so you can act."
+    },
+    {
+      "question": "How should you introduce a better working method?",
+      "options": [
+        "Use it privately on your own shift",
+        "Alter records to match the old method",
+        "Propose it through the change route",
+        "Wait until you leave the organisation"
+      ],
+      "answer": 2,
+      "explanation": "Controlled change keeps work consistent and documented."
+    }
+  ],
+  "resources": [
+    {
+      "slug": "gap-review",
+      "title": "ISO 9001:2026 gap review worksheet",
+      "md": "## ISO 9001:2026 gap review worksheet\n\nUse alongside a licensed copy of the standard. Record your own notes, not copied text.\n\n| Clause | Current practice | Gap or change needed | Owner | Due | Evidence |\n|---|---|---|---|---|---|\n| 4 Context | | | | | |\n| 5 Leadership | | | | | |\n| 6 Planning | | | | | |\n| 7 Support | | | | | |\n| 8 Operation | | | | | |\n| 9 Evaluation | | | | | |\n| 10 Improvement | | | | | |"
+    }
+  ],
+  "sources": [
+    {
+      "title": "ISO 9001:2026: what businesses need to know",
+      "publisher": "ISO",
+      "url": "https://www.iso.org/quality-management/iso-9001-2026",
+      "version": "ISO 9001:2026, published 16 September 2026",
+      "accessed": "2026-12-24"
+    }
+  ]
+}

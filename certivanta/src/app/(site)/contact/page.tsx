@@ -1,0 +1,6 @@
+import Link from "next/link";
+import { PageHead } from "@/components/site";
+import { ContactForm } from "@/components/site-forms";
+import { meta } from "@/lib/site";
+export const generateMetadata = () => meta("Contact", "Ask a question about Cyber Essentials, ISO, AI, training or software.", "/contact");
+export default async function Page({ searchParams }: { searchParams: Promise<{ topic?: string }> }) { const { topic } = await searchParams; return <><PageHead crumbs={[{ label: "Contact" }]} title="Ask us something" intro="A sentence or two is plenty. We aim to reply within one working day." /><div className="border-t bg-surface py-14"><div className="wrap grid gap-14 lg:grid-cols-[1.5fr_1fr]"><ContactForm topic={topic?.slice(0, 160)} /><aside className="grid content-start gap-7"><div><h2 className="!text-xl">Rather talk?</h2><p className="mt-1"><Link className="link" href="/book">Choose a time for a call</Link></p></div><div><h2 className="!text-xl">Already a customer?</h2><p className="mt-1"><Link className="link" href="/support">Go to support</Link></p></div><div><h2 className="!text-xl">Found a security problem?</h2><p className="mt-1"><Link className="link" href="/security#report">Tell us safely</Link></p></div></aside></div></div></>; }

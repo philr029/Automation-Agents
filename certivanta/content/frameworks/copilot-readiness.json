@@ -1,0 +1,446 @@
+{
+  "code": "copilot-readiness",
+  "name": "Microsoft Copilot Readiness Assessment",
+  "shortName": "Copilot Readiness",
+  "kind": "ai",
+  "version": "1.0",
+  "effectiveDate": "December 2026",
+  "verifiedOn": "2026-12-24",
+  "summary": "A readiness check for Microsoft Copilot, formerly named Microsoft 365 Copilot, covering licences, SharePoint permissions, sensitivity labels, data loss prevention, auditing, pilot design and staff training.",
+  "who": "UK organisations using Microsoft 365 that are considering Copilot licences or want to check an existing rollout.",
+  "stages": [
+    {
+      "title": "Confirm technical eligibility",
+      "detail": "Check base licences, Entra accounts, Exchange Online mailboxes, apps, network access and the correct Copilot plan."
+    },
+    {
+      "title": "Fix oversharing first",
+      "detail": "Review SharePoint, Teams and OneDrive access. Copilot follows existing permissions, including permissions that are too broad."
+    },
+    {
+      "title": "Set protective controls",
+      "detail": "Use labels, data loss prevention, audit, retention and web search settings that match your licence and risk."
+    },
+    {
+      "title": "Pilot, train and decide",
+      "detail": "Train a small group, measure real tasks and expand only when access and quality checks are satisfactory."
+    }
+  ],
+  "disclaimer": "This is an internal advisory indicator based on your own answers. It is not a certification, an audit opinion or legal advice, and it does not confirm compliance with any law or standard. Take qualified advice on decisions that affect legal obligations.",
+  "keyFacts": [
+    {
+      "label": "Current name",
+      "value": "Microsoft now calls the product Microsoft Copilot. Many admin pages and contracts still use Microsoft 365 Copilot"
+    },
+    {
+      "label": "Licensing",
+      "value": "Usually an add-on to an eligible Microsoft 365 plan and included in Microsoft 365 E7. Copilot Business supports up to 300 users"
+    },
+    {
+      "label": "Permissions",
+      "value": "Copilot can use content the signed-in user is already allowed to access"
+    },
+    {
+      "label": "DLP licence point",
+      "value": "Microsoft states that an E5 licence is required for the label-based DLP control and the block on web searches with sensitive prompts"
+    },
+    {
+      "label": "Oversharing tools",
+      "value": "SharePoint Advanced Management is included with the Microsoft Copilot licence"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Microsoft Copilot requirements",
+      "publisher": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
+      "version": "not stated",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "License options for Microsoft Copilot",
+      "publisher": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/copilot/plan/copilot-license-options",
+      "version": "not stated",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Get ready for Microsoft Copilot and agents with SharePoint Advanced Management",
+      "publisher": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/sharepoint/get-ready-copilot-sharepoint-advanced-management",
+      "version": "not stated",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Data protection and auditing for Microsoft Copilot",
+      "publisher": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing",
+      "version": "not stated",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Data Loss Prevention for Microsoft 365 Copilot, Copilot Chat and Cowork",
+      "publisher": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/purview/dlp-microsoft365-copilot-location-learn-about",
+      "version": "not stated",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Audit logs for Copilot and AI applications",
+      "publisher": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/purview/audit-copilot",
+      "version": "not stated",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Claude models from Anthropic in Microsoft Online Services",
+      "publisher": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
+      "version": "not stated",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Guidance on AI and data protection",
+      "publisher": "Information Commissioner's Office",
+      "url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/guidance-on-ai-and-data-protection/",
+      "version": "Under review following the Data (Use and Access) Act 2025",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "questions": [
+    {
+      "id": "COP-01",
+      "section": "Licensing and technical fit",
+      "text": "Have you confirmed that every pilot user has an eligible base licence and the right Copilot licence?",
+      "help": "Check current Microsoft terms before purchase. Copilot Business is limited to 300 users and eligible Business plans.",
+      "reference": "Microsoft Copilot licensing",
+      "evidence": [
+        "Licence report",
+        "Current Microsoft licence comparison"
+      ],
+      "weight": 5,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Verify Copilot licence eligibility",
+        "detail": "Export assigned licences, compare them with Microsoft Learn and Product Terms, then confirm price and commitment with your reseller.",
+        "priority": "high",
+        "effortDays": 0.5
+      }
+    },
+    {
+      "id": "COP-02",
+      "section": "Licensing and technical fit",
+      "text": "Do pilot users have Entra accounts, supported apps and Exchange Online mailboxes where needed?",
+      "help": "Email and calendar features depend on an Exchange Online mailbox. Some apps and networks may need updating.",
+      "reference": "Microsoft Copilot requirements",
+      "evidence": [
+        "Technical requirements checklist",
+        "App version report"
+      ],
+      "weight": 4,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Complete the technical checks",
+        "detail": "Test one user on each device type, update unsupported apps and confirm that required network endpoints are reachable.",
+        "priority": "high",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "COP-03",
+      "section": "Licensing and technical fit",
+      "text": "Do all Copilot users and administrators sign in with multi-factor authentication?",
+      "help": "A stolen account could use Copilot to find information quickly. Prefer passkeys or other phishing-resistant methods for administrators.",
+      "reference": "Access control",
+      "evidence": [
+        "Conditional Access policy",
+        "MFA registration report"
+      ],
+      "weight": 5,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Enforce MFA before Copilot access",
+        "detail": "Require MFA for all users, remove legacy sign-in methods and give administrators separate, strongly protected accounts.",
+        "priority": "critical",
+        "effortDays": 2
+      }
+    },
+    {
+      "id": "COP-04",
+      "section": "Permissions and oversharing",
+      "text": "Have you reviewed SharePoint and OneDrive for content shared too widely?",
+      "help": "Look for Anyone links, Everyone groups, large audiences, public sites and broken inheritance on sensitive content.",
+      "reference": "SharePoint access",
+      "evidence": [
+        "Data access governance reports",
+        "Site access review results"
+      ],
+      "weight": 5,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Find and correct overshared content",
+        "detail": "Run available SharePoint reports, start with HR, finance and leadership sites, and ask owners to remove unnecessary access.",
+        "priority": "critical",
+        "effortDays": 5
+      }
+    },
+    {
+      "id": "COP-05",
+      "section": "Permissions and oversharing",
+      "text": "Have high-risk sites been restricted while permanent fixes are made?",
+      "help": "Restricted Content Discovery reduces visibility in search and Copilot. It does not change permissions, so access still needs correction.",
+      "reference": "SharePoint Advanced Management",
+      "evidence": [
+        "List of restricted sites",
+        "Remediation dates"
+      ],
+      "weight": 4,
+      "mandatory": false,
+      "allowNa": true,
+      "condition": {
+        "questionId": "COP-04",
+        "in": [
+          "yes",
+          "partial"
+        ]
+      },
+      "remediation": {
+        "title": "Apply temporary site restrictions",
+        "detail": "Use discovery or access restrictions on the highest-risk sites, record why and set a date to correct underlying permissions.",
+        "priority": "high",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "COP-06",
+      "section": "Permissions and oversharing",
+      "text": "Does every active SharePoint site and Team have a current owner?",
+      "help": "Owners are needed to judge who should have access. Inactive and ownerless spaces often contain forgotten information.",
+      "reference": "SharePoint lifecycle",
+      "evidence": [
+        "Site owner report",
+        "Archive or deletion decisions"
+      ],
+      "weight": 4,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Assign owners and retire old sites",
+        "detail": "Give active spaces two owners, archive inactive spaces where retention allows and review the list twice a year.",
+        "priority": "high",
+        "effortDays": 3
+      }
+    },
+    {
+      "id": "COP-07",
+      "section": "Information protection",
+      "text": "Are sensitivity labels defined, published and understood?",
+      "help": "Keep the set small and give everyday examples. Copilot respects labels and encryption, but unlabeled content needs separate attention.",
+      "reference": "Microsoft Purview sensitivity labels",
+      "evidence": [
+        "Label policy",
+        "Staff labelling guide"
+      ],
+      "weight": 4,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Publish a small label set",
+        "detail": "Agree three to five labels, test encryption with key apps, publish to a small group and then extend with short training.",
+        "priority": "high",
+        "effortDays": 4
+      }
+    },
+    {
+      "id": "COP-08",
+      "section": "Information protection",
+      "text": "Are labels applied to your most sensitive content and checked for accuracy?",
+      "help": "Focus on payroll, health, legal, merger, customer and security records. Automatic labelling may need extra licensing.",
+      "reference": "Microsoft Purview sensitivity labels",
+      "evidence": [
+        "Label coverage report",
+        "Sample check results"
+      ],
+      "weight": 4,
+      "mandatory": false,
+      "allowNa": false,
+      "condition": {
+        "questionId": "COP-07",
+        "in": [
+          "yes",
+          "partial"
+        ]
+      },
+      "remediation": {
+        "title": "Label priority content",
+        "detail": "Label the highest-risk libraries first, sample results with content owners and correct mistakes before wider rollout.",
+        "priority": "high",
+        "effortDays": 4
+      }
+    },
+    {
+      "id": "COP-09",
+      "section": "Information protection",
+      "text": "Is there a data loss prevention policy for Copilot suited to your licence?",
+      "help": "Label-based blocking needs E5 according to Microsoft. DLP does not inspect the contents of files uploaded directly into a prompt.",
+      "reference": "Microsoft Purview DLP",
+      "evidence": [
+        "Copilot DLP policy",
+        "Simulation and test results"
+      ],
+      "weight": 5,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Configure Copilot DLP or a documented alternative",
+        "detail": "Check licence and preview status, test rules in simulation, then block agreed data. Record compensating controls where features are unavailable.",
+        "priority": "high",
+        "effortDays": 3
+      }
+    },
+    {
+      "id": "COP-10",
+      "section": "Information protection",
+      "text": "Have web search, external models, agents and connectors been reviewed by an administrator?",
+      "help": "Settings and processing locations change. Check Claude and other subprocessor settings, flex routing and any UK or EU residency needs.",
+      "reference": "Copilot data processing",
+      "evidence": [
+        "Admin settings export",
+        "Subprocessor and processing review"
+      ],
+      "weight": 4,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Review Copilot processing settings",
+        "detail": "Decide which models, web search features, agents and connectors are allowed, record defaults and review Message Center monthly.",
+        "priority": "high",
+        "effortDays": 2
+      }
+    },
+    {
+      "id": "COP-11",
+      "section": "Audit and compliance",
+      "text": "Is Purview Audit switched on and tested for Copilot activity?",
+      "help": "Audit records show the user, time and resources used, but not the prompt or response text. Other tools are needed to view that text.",
+      "reference": "Microsoft Purview Audit",
+      "evidence": [
+        "Audit setting",
+        "Test audit search"
+      ],
+      "weight": 4,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Enable and test Copilot audit",
+        "detail": "Confirm audit status, generate a test interaction, find the record and limit who may search activity.",
+        "priority": "high",
+        "effortDays": 0.5
+      }
+    },
+    {
+      "id": "COP-12",
+      "section": "Audit and compliance",
+      "text": "Have you set and documented retention for Copilot prompts and responses?",
+      "help": "Prompts and responses are stored in the user mailbox and follow configured Purview retention policies.",
+      "reference": "Microsoft Purview retention",
+      "evidence": [
+        "Retention policy",
+        "Updated retention schedule"
+      ],
+      "weight": 3,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Set Copilot retention",
+        "detail": "Choose a period based on business and legal need, include Copilot in the schedule and test eDiscovery access.",
+        "priority": "medium",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "COP-13",
+      "section": "Audit and compliance",
+      "text": "Has a DPIA screening been completed for the Copilot rollout?",
+      "help": "UK: consider staff monitoring, special category data, wide search and any decisions about people. Record the reason if no DPIA is needed.",
+      "reference": "UK GDPR Article 35",
+      "evidence": [
+        "DPIA screening or DPIA",
+        "Privacy notice update"
+      ],
+      "weight": 5,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Complete Copilot data protection screening",
+        "detail": "Document purposes, data, access and safeguards, consult affected staff where suitable and approve the result before launch.",
+        "priority": "critical",
+        "effortDays": 2
+      }
+    },
+    {
+      "id": "COP-14",
+      "section": "Pilot and value",
+      "text": "Is there a time-limited pilot with chosen roles, tasks and measures?",
+      "help": "Include several job types and compare time and quality with current work. Do not judge success from log-in counts alone.",
+      "reference": "Adoption planning",
+      "evidence": [
+        "Pilot plan",
+        "Baseline and measures"
+      ],
+      "weight": 4,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Plan a measured Copilot pilot",
+        "detail": "Choose 10 to 30 users, define three tasks per role, capture a baseline and set a decision date after 6 to 12 weeks.",
+        "priority": "medium",
+        "effortDays": 2
+      }
+    },
+    {
+      "id": "COP-15",
+      "section": "Training and support",
+      "text": "Will users be trained before they receive a Copilot licence?",
+      "help": "Teach practical prompting, source checking, permission awareness, meeting etiquette and what information must not be entered.",
+      "reference": "Training",
+      "evidence": [
+        "Training plan",
+        "Attendance or completion records"
+      ],
+      "weight": 4,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Link licence access to training",
+        "detail": "Deliver a role-based session, check understanding and assign the licence only after completion.",
+        "priority": "high",
+        "effortDays": 2
+      }
+    },
+    {
+      "id": "COP-16",
+      "section": "Training and support",
+      "text": "Do users know how to report wrong, sensitive or unexpected Copilot results?",
+      "help": "Seeing a file that should be private is an access incident. It should be reported quickly and not forwarded.",
+      "reference": "Incident reporting",
+      "evidence": [
+        "Copilot reporting guide",
+        "Test report"
+      ],
+      "weight": 4,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Create a Copilot reporting route",
+        "detail": "Publish one contact, explain what to capture without spreading sensitive content and route access problems to site owners.",
+        "priority": "high",
+        "effortDays": 0.5
+      }
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { Matcher } from "@/components/matcher";
+import { demoProducts } from "@/lib/demo-advisories";
+export const metadata: Metadata = { title: "Demonstration" };
+export default function Demo() { return <div className="py-12"><h1>Try it</h1><p className="mt-3 max-w-2xl text-lg text-muted">Choose a program and a version to see how a finding is made. Then sign in to a fictional company and look around.</p><div className="mt-10 grid items-start gap-10 lg:grid-cols-[1.1fr_1fr]"><Matcher products={demoProducts()} /><div><h2 className="text-2xl!">Look around the full product</h2><p className="mt-3 text-muted">Three fictional organisations with 20 computers. You can change anything, and it is reset from time to time.</p><ol className="mt-5 grid list-decimal gap-3 pl-5"><li>Sign in as the organisation administrator and open the first vulnerability under &quot;Known to be exploited&quot;.</li><li>Create a task from it, then find it under Remediation tasks.</li><li>Open Reports and download the executive summary.</li><li>Sign in as the managed service provider to see several customers at once.</li></ol><Link className="btn btn-primary mt-7" href="/login">Choose a demonstration account</Link></div></div></div>; }

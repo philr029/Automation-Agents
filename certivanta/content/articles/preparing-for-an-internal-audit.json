@@ -1,0 +1,51 @@
+{
+  "slug": "preparing-for-an-internal-audit",
+  "title": "Preparing for an internal audit without staging a performance",
+  "description": "Prepare by agreeing scope and criteria, gathering real records and briefing people to answer honestly. Includes a sample plan and finding.",
+  "category": "Risk and audit",
+  "published": "2026-12-24",
+  "reviewBy": "2027-06-24",
+  "readMinutes": 4,
+  "body": "Prepare for an internal audit by knowing what is being audited against what, having real records to hand and asking people to describe how they actually work. An internal audit is meant to find problems while you can still fix them cheaply, so hiding them defeats the purpose.\n\nFor management system standards such as ISO 9001 and ISO 27001, internal audit is a requirement. ISO 19011, updated in 2026, gives general guidance on auditing management systems, including managing an audit programme, auditor competence and remote methods.\n\n## Settle scope and criteria first\n\nThe scope says which processes, sites and period are covered. The criteria say what you compare them with: the relevant standard, your own procedures, contracts or legal duties. An audit without criteria turns into one person's opinions.\n\nPlan a programme across the year or certification cycle and give more time to areas that are risky, recently changed or had problems before.\n\n## Choose an auditor who can be objective\n\nAuditors should not audit their own work. In a small organisation, swap across departments or use someone external. They need to understand the criteria, ask open questions and write findings clearly. Courtesy matters: people share more with an auditor who is not trying to catch them out.\n\n## A sample one-day plan\n\nThe following is for Orchard Vale Training, a fictional training provider of 35 staff preparing its first ISO 9001 internal audit.\n\n| Time | Area | Who | Records to sample |\n|---|---|---|---|\n| 09:00 | Opening meeting | Directors | Scope and criteria |\n| 09:30 | Enquiries and bookings | Admin lead | Five recent bookings and any changes |\n| 11:00 | Course delivery | Two trainers | Lesson plans, attendance, feedback |\n| 13:30 | Complaints and improvement | Operations manager | Complaint log and actions |\n| 14:30 | Competence | HR | Trainer qualifications and expiry dates |\n| 15:30 | Objectives and review | Managing director | Measures and management review minutes |\n| 16:30 | Closing meeting | All | Findings agreed for accuracy |\n\n## Get evidence ready, but do not manufacture it\n\nPull together the policy and objectives, the process descriptions people use, the previous audit report and action status, risk register, complaints and incidents, training records and management review minutes. Let the auditor choose samples. Never backdate a signature or write a record after the event and present it as contemporaneous. If something was missed, say so and record when you noticed.\n\n## Brief the people being audited\n\nTen minutes is enough. Tell them why the audit is happening, that they should answer from their own experience, that \"I don't know, but I would ask Sam\" is a fine answer and that findings are about the system, not personal blame.\n\n## Write findings that lead to action\n\nA useful finding states the requirement, the evidence and the gap. For example:\n\n- **Requirement:** the booking procedure says changes are confirmed to the client in writing.\n- **Evidence:** of five bookings sampled, two date changes had no written confirmation.\n- **Gap:** the procedure is not consistently followed, so trainers could arrive on the wrong date.\n\nThen handle cause and action:\n\n| Step | Orchard Vale example |\n|---|---|\n| Immediate correction | Confirm both bookings in writing |\n| Cause | Changes taken by phone have nowhere to be logged |\n| Corrective action | Booking system prompts a confirmation when a date changes |\n| Owner and date | Admin lead, end of next month |\n| Effectiveness check | Sample ten changes after three months |\n\n\"Remind staff\" is rarely a sufficient corrective action. Ask what made the mistake easy.\n\n## Report honestly and follow through\n\nNote what works as well as what does not. Grade findings consistently, agree actions with owners and take results to management review. An internal audit with no findings at all, especially a first one, usually means the sampling was too thin. A certification auditor will look at whether your own audit was real and whether actions were closed.\n\n## Remote and hybrid audits need a little planning\n\nMany audits now include video calls and shared screens. Agree how evidence will be shown, give the auditor only the access they need and remove it afterwards, and avoid emailing sensitive records around. Screen sharing a live system is often better than a prepared export, because it shows what is actually there. Keep a note of what was sampled so that another person could follow the trail.\n\n## Follow an example from start to finish\n\nOne of the most revealing techniques is to pick a real transaction and trace it. For a training provider, take one booking: the enquiry, the confirmation, any change, the trainer allocation, attendance, feedback and invoice. Handovers between people are where steps go missing, and a trace exposes them far better than asking each department whether it follows its own procedure.\n\nPlan time between interviews for the auditor to write notes while details are fresh. A packed timetable produces vague findings.\n\n## Close the loop before the next audit\n\nKeep one action log for findings from internal audits, certification visits, complaints and incidents, so that owners see a single list. Review it at management meetings, challenge overdue items and record why any action has been changed or dropped. Closing an action means showing that it worked, not only that someone marked it done. Start the next audit by sampling previous corrective actions: a repeat finding is a strong sign that the real cause was never addressed, and deserves a deeper look than the first time.\n\n## Your next steps\n\n1. Write down scope, criteria and dates.\n2. Appoint an auditor independent of the work.\n3. Check the status of earlier actions.\n4. Send the plan to participants a week ahead.\n5. Hold the audit, agree findings and assign actions.\n6. Verify later that actions worked.\n\nSee [preparing for ISO 9001](/blog/preparing-for-iso-9001) and [preparing for ISO 27001](/blog/preparing-for-iso-27001), our [ISO services](/iso), and [software](/software) for tracking findings and actions.",
+  "faqs": [
+    {
+      "q": "Can we audit our own management system?",
+      "a": "Yes, using your own staff, provided auditors are competent and do not audit their own work. External help is useful where the team is too small for that separation."
+    },
+    {
+      "q": "How often should internal audits happen?",
+      "a": "At planned intervals set by your audit programme, commonly covering the whole system at least across a year or certification cycle, with higher-risk areas looked at more often."
+    },
+    {
+      "q": "What happens if the audit finds a serious problem?",
+      "a": "Contain it, find the cause, agree corrective action and tell management. Finding and addressing it yourself is evidence that the system works."
+    }
+  ],
+  "relatedServices": [
+    "iso",
+    "software"
+  ],
+  "sources": [
+    {
+      "title": "ISO 19011:2026 Guidelines for auditing management systems",
+      "publisher": "ISO",
+      "url": "https://www.iso.org/standard/19011",
+      "version": "Fourth edition, May 2026",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "ISO 9001:2026: What businesses need to know",
+      "publisher": "ISO",
+      "url": "https://www.iso.org/quality-management/iso-9001-2026",
+      "version": "ISO 9001:2026, published 16 September 2026",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "ISO/IEC 27001:2022 Information security management systems",
+      "publisher": "ISO",
+      "url": "https://www.iso.org/standard/27001",
+      "version": "Edition 3, October 2022",
+      "accessed": "2026-12-24"
+    }
+  ]
+}

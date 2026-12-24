@@ -1,0 +1,44 @@
+{
+  "slug": "preparing-for-iso-9001",
+  "title": "Preparing for ISO 9001 now that the 2026 edition is out",
+  "description": "ISO 9001:2026 was published on 16 September 2026. What to build, how the transition to September 2029 works, and how to choose your route.",
+  "category": "ISO standards",
+  "published": "2026-12-24",
+  "reviewBy": "2027-06-24",
+  "readMinutes": 5,
+  "body": "If you are starting now, build your quality management system to ISO 9001:2026, and check that your chosen certification body is ready to certify it with accreditation. If you already hold ISO 9001:2015, your certificate remains usable during the transition, which ends on 30 September 2029, but plan the move well before then.\n\nISO published the 2026 edition on 16 September 2026. It is an evolution rather than a rewrite: the management system approach is familiar, with more weight on leadership, a clearer treatment of risks and opportunities, the climate change considerations first added by amendment, and a new annex explaining intent and terms. Certification is carried out by certification bodies. Certivanta helps you prepare.\n\n## Start with how work really gets done\n\nISO 9001 asks you to manage quality as a system: understand your context and customers, set direction, plan, resource the work, control delivery, measure results and improve. The fastest way to a system that staff ignore is to write documents first.\n\nMap your core process from enquiry to delivery and follow-up. For each stage, note who owns it, what goes in, what comes out, what can go wrong and what record shows it was done. Much of what you need will already exist in job sheets, emails, ticket systems and meeting notes.\n\n## The transition dates that matter\n\n| Situation | What it means | Action |\n|---|---|---|\n| New to ISO 9001 | Certification to 2015 is being phased out | Build to 2026 |\n| Certified to 2015 | Certificate remains valid during transition | Agree a transition audit date with your certification body |\n| Certification body not yet transitioned | It cannot present a 2026 certificate as accredited until UKAS has granted its transition | Ask where it stands before booking |\n| After 30 September 2029 | 2015 certificates no longer count | Finish well before summer 2029 |\n\nUKAS is moving accredited certification bodies across during 2027, and new certifications to the 2015 edition stop being available from around March 2028. Confirm exact cut-off dates with your certification body, as published timetables have differed by a few weeks.\n\n## A worked example: gap analysis for a fictional firm\n\nAshcombe Facilities is a fictional 30-person maintenance contractor. It wants certification because two clients now ask for it.\n\n| Area | What exists | Gap | Next action |\n|---|---|---|---|\n| Customer requirements | Quotes and emails | Changes to jobs agreed by phone and not recorded | Add a change field to the job system |\n| Competence | Trade certificates in a folder | No view of what expires when | One competence matrix with dates |\n| Supplier control | A list of favoured subcontractors | No criteria or review | Agree criteria, review twice a year |\n| Nonconformity | Complaints handled well informally | No cause analysis | A short log with cause and fix |\n| Leadership | Monthly operations meeting | No quality objectives | Three measurable objectives with owners |\n\nNote how little of this is new paperwork. Most actions change something the business already does.\n\n## Set objectives you would care about anyway\n\nChoose a small number of measures tied to what customers notice: jobs completed on the agreed date, first-time fix rate, repeat complaints. Record a baseline before setting a target. An objective with no owner and no data will be obvious at audit.\n\n## Keep documents proportionate\n\nThe standard expects certain documented information, but it does not require a thick manual or a procedure for everything. Write down what people need in order to do work consistently, and keep records that show results. Buy a copy of the standard from ISO or BSI and work from it directly. Summaries, including this one, are not a substitute.\n\n## Run the system before you are audited\n\nInitial certification is normally a two-stage audit: the first checks your readiness and documentation, the second looks at whether the system operates. Before that you need evidence of real use, including an internal audit and a management review. A few months of records is far more convincing than a set of documents dated last week. Our guide to [preparing for an internal audit](/blog/preparing-for-an-internal-audit) covers the first of those.\n\n## Choose an accredited certification body\n\nIn the UK, look for certification bodies accredited by UKAS, and check the scope of accreditation covers ISO 9001 for your sector. Customers and public buyers often require accredited certification, and a certificate from an unaccredited body may not be accepted. Get quotes from more than one, and ask how audit days are calculated, what surveillance visits cost and how the 2026 transition is handled.\n\n## Leadership involvement is visible in small ways\n\nThe 2026 edition gives leadership more prominence, but the practical test has not changed much: do the people running the organisation use the system? An auditor will learn more from how a managing director talks about last month's missed deadlines than from a signed policy. Put quality measures on the agenda of a meeting that already happens, record the decisions and give actions names. Avoid appointing one person as \"the quality manager\" and leaving them to carry it alone.\n\n## Moving from 2015 to 2026\n\nIf you hold a current certificate, treat the transition as a focused gap analysis rather than a rebuild. Buy the new edition and compare it with your system section by section. Review how you consider risks and, separately, opportunities; how climate change has been considered where relevant; how you plan changes; and whether leadership and quality culture show up in practice. Brief your internal auditors before they audit against the new text, run one internal audit and management review that cover it, and then take the transition audit. Keep a short record of what you changed and why. It gives the certification auditor a clear starting point and helps new staff understand the system.\n\n## Your next steps\n\n1. Ask which clients require certification, by when and with what scope.\n2. Buy ISO 9001:2026 and read it with your process map beside it.\n3. Do a gap analysis like the one above and give every action an owner.\n4. Set two or three objectives and start collecting data now.\n5. Schedule your internal audit and management review.\n6. Approach certification bodies and confirm their 2026 status.\n\nSee our [ISO 9001](/iso/iso-9001) support, our wider [ISO services](/iso), or try a [readiness assessment](/assessments).",
+  "faqs": [
+    {
+      "q": "Do we have to move to ISO 9001:2026 immediately?",
+      "a": "No. Certified organisations have until 30 September 2029. Planning the transition alongside a scheduled surveillance or recertification audit usually avoids extra disruption."
+    },
+    {
+      "q": "Is certification compulsory to use ISO 9001?",
+      "a": "No. You can use the standard to improve how you work without being audited. Certification matters when customers, tenders or your own board want independent confirmation."
+    },
+    {
+      "q": "How long does preparation take?",
+      "a": "It varies with size, complexity and how consistent your processes already are. Allow enough time to run the system and collect records, complete an internal audit and hold a management review before the certification audit."
+    }
+  ],
+  "relatedServices": [
+    "iso",
+    "software"
+  ],
+  "sources": [
+    {
+      "title": "ISO 9001:2026: What businesses need to know",
+      "publisher": "ISO",
+      "url": "https://www.iso.org/quality-management/iso-9001-2026",
+      "version": "ISO 9001:2026, published 16 September 2026",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Quality Management Systems (QMS) ISO 9001:2026 Transition",
+      "publisher": "UKAS",
+      "url": "https://www.ukas.com/resources/technical-bulletins/qms-iso-9001-2026-transition/",
+      "version": "not stated",
+      "accessed": "2026-12-24"
+    }
+  ]
+}

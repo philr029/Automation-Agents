@@ -1,0 +1,46 @@
+name: certivanta
+on:
+  push: { branches: [main], paths: ["certivanta/**", ".github/workflows/certivanta.yml"] }
+  pull_request: { paths: ["certivanta/**", ".github/workflows/certivanta.yml"] }
+permissions: { contents: read }
+concurrency: { group: "certivanta-${{ github.ref }}", cancel-in-progress: true }
+defaults: { run: { working-directory: certivanta } }
+env: { TEST_DATABASE_HOST: "127.0.0.1:5432", NEXT_TELEMETRY_DISABLED: "1" }
+jobs:
+  static:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: certivanta/package-lock.json }
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm run content:check
+      - run: npm audit --audit-level=high
+  test:
+    runs-on: ubuntu-24.04 # its PostgreSQL tools are version 16, matching the server below
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:16
+        env: { POSTGRES_USER: certivanta_owner, POSTGRES_HOST_AUTH_METHOD: trust, POSTGRES_DB: certivanta_test }
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U certivanta_owner" --health-interval 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: certivanta/package-lock.json }
+      - run: npm ci
+      - run: psql -h 127.0.0.1 -U certivanta_owner certivanta_test -c "create role certivanta_app login nosuperuser nobypassrls nocreatedb nocreaterole"
+      - run: npm test
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build
+        env: { DATABASE_URL: "postgres://certivanta_app@127.0.0.1:5432/certivanta_test", DATABASE_SERVICE_URL: "postgres://certivanta_owner@127.0.0.1:5432/certivanta_test", APP_SECRET: ci-only-secret-ci-only-secret-ci-only-secret, APP_URL: "http://localhost:3100" }
+      - run: npm run test:e2e
+      - name: Backup and restore drill
+        run: |
+          file=$(npm run -s db:backup)
+          npm run -s db:restore-test -- "$file"
+        env: { DATABASE_SERVICE_URL: "postgres://certivanta_owner@127.0.0.1:5432/certivanta_e2e", BACKUP_PASSPHRASE: ci-only }

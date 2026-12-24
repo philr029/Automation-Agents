@@ -1,0 +1,334 @@
+{
+  "code": "training-needs",
+  "name": "Training Needs Assessment",
+  "shortName": "Training Needs",
+  "kind": "training",
+  "version": "1.0",
+  "effectiveDate": "December 2026",
+  "verifiedOn": "2026-12-24",
+  "summary": "A practical review of how your organisation identifies, delivers, records and evaluates workplace learning, with particular attention to security, data protection, AI and role-specific skills.",
+  "who": "UK organisations that want to plan training by role and risk, and keep records suitable for audits, customers and managers.",
+  "stages": [
+    {
+      "title": "Define required skills",
+      "detail": "List the knowledge each role needs because of its duties, risks, contracts and access."
+    },
+    {
+      "title": "Find the gaps",
+      "detail": "Compare requirements with records, incidents, manager feedback and staff views."
+    },
+    {
+      "title": "Plan and deliver",
+      "detail": "Give priority to gaps that could cause harm, then choose training that suits the job and the learner."
+    },
+    {
+      "title": "Check the effect",
+      "detail": "Look for safer behaviour and better work, not only course completion."
+    }
+  ],
+  "disclaimer": "This is an internal advisory indicator based on your own answers. It is not a certification, an audit opinion or legal advice, and it does not confirm compliance with any law or standard. Take qualified advice on decisions that affect legal obligations.",
+  "keyFacts": [
+    {
+      "label": "Typical review",
+      "value": "At least once a year and after major role, system or legal changes"
+    },
+    {
+      "label": "Core topics",
+      "value": "Security awareness, data protection, AI use, health and safety, and role-specific duties"
+    },
+    {
+      "label": "Records",
+      "value": "Keep who was trained, what was covered, the date, result and refresher date"
+    },
+    {
+      "label": "Legal position",
+      "value": "Specific training duties vary by sector, role and activity"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Top Tips for Staff: free online cyber security training",
+      "publisher": "National Cyber Security Centre",
+      "url": "https://www.ncsc.gov.uk/information/top-tips-for-staff",
+      "version": "Reviewed 19 May 2025",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "10 Steps to Cyber Security: engagement and training",
+      "publisher": "National Cyber Security Centre",
+      "url": "https://www.ncsc.gov.uk/collection/10-steps/engagement-and-training",
+      "version": "not stated",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Regulation (EU) 2026/1744 amending the EU AI Act (Digital Omnibus on AI)",
+      "publisher": "EUR-Lex",
+      "url": "https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng",
+      "version": "Published 24 July 2026, in force 27 July 2026",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Guidance on AI and data protection",
+      "publisher": "Information Commissioner's Office",
+      "url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/guidance-on-ai-and-data-protection/",
+      "version": "Under review following the Data (Use and Access) Act 2025",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "ISO/IEC 42001:2023 AI management systems",
+      "publisher": "ISO",
+      "url": "https://www.iso.org/standard/42001",
+      "version": "Edition 1, December 2023",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "questions": [
+    {
+      "id": "TRN-01",
+      "section": "Planning",
+      "text": "Is there a list of the knowledge and skills each role needs?",
+      "help": "Start with groups of similar roles. Include duties created by law, contracts, equipment, systems and data access.",
+      "reference": "Role competence",
+      "evidence": [
+        "Skills matrix",
+        "Job descriptions"
+      ],
+      "weight": 4,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Create a role skills matrix",
+        "detail": "List roles across one side and required topics across the other, then mark each topic as essential or useful.",
+        "priority": "high",
+        "effortDays": 2
+      }
+    },
+    {
+      "id": "TRN-02",
+      "section": "Planning",
+      "text": "Are training priorities based on risk, incidents and business plans?",
+      "help": "Use audit findings, near misses, customer feedback and planned system changes, as well as requests from staff.",
+      "reference": "Training planning",
+      "evidence": [
+        "Annual training plan",
+        "Priority assessment"
+      ],
+      "weight": 3,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Set risk-based training priorities",
+        "detail": "Review the last year of issues with managers and rank training gaps by likelihood and effect.",
+        "priority": "medium",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "TRN-03",
+      "section": "Planning",
+      "text": "Do managers review training needs with staff at least once a year?",
+      "help": "The discussion should cover current duties, confidence, planned changes and any barriers to learning.",
+      "reference": "Training planning",
+      "evidence": [
+        "Review form",
+        "Individual learning plan"
+      ],
+      "weight": 3,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Add learning to regular reviews",
+        "detail": "Give managers three standard questions and agree one or two specific learning actions for each person.",
+        "priority": "medium",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "TRN-04",
+      "section": "Essential topics",
+      "text": "Do all staff receive security awareness training at induction and at least yearly?",
+      "help": "Cover phishing, passwords and passkeys, devices, reporting and payment fraud. Short, regular sessions often work well.",
+      "reference": "Security awareness",
+      "evidence": [
+        "Induction checklist",
+        "Security training records"
+      ],
+      "weight": 5,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Introduce security awareness training",
+        "detail": "Assign a short course within the first week, set an annual refresher and use realistic examples throughout the year.",
+        "priority": "high",
+        "effortDays": 2
+      }
+    },
+    {
+      "id": "TRN-05",
+      "section": "Essential topics",
+      "text": "Do staff who handle personal data receive data protection training suited to their duties?",
+      "help": "Include access requests, complaints, breaches, sharing and retention. HR and marketing usually need extra depth.",
+      "reference": "UK GDPR Articles 32 and 39",
+      "evidence": [
+        "Data protection training records",
+        "Role-specific materials"
+      ],
+      "weight": 5,
+      "mandatory": false,
+      "allowNa": true,
+      "remediation": {
+        "title": "Deliver role-based data protection training",
+        "detail": "Provide a common foundation and extra modules for HR, marketing, customer service and system administrators.",
+        "priority": "high",
+        "effortDays": 2
+      }
+    },
+    {
+      "id": "TRN-06",
+      "section": "Essential topics",
+      "text": "Are AI users trained in approved use, checking results and protecting data?",
+      "help": "EU only if you are in scope: the amended AI Act asks providers and deployers to take measures that support AI literacy.",
+      "reference": "AI literacy",
+      "evidence": [
+        "AI training records",
+        "Practical exercise results"
+      ],
+      "weight": 4,
+      "mandatory": false,
+      "allowNa": true,
+      "remediation": {
+        "title": "Provide practical AI training",
+        "detail": "Use tasks from each role, show common errors and require users to check facts and data rules.",
+        "priority": "medium",
+        "effortDays": 2
+      }
+    },
+    {
+      "id": "TRN-07",
+      "section": "Essential topics",
+      "text": "Do people with specialist duties hold the training or qualification their work requires?",
+      "help": "Examples include first aid, equipment, finance, safeguarding, internal audit and system administration.",
+      "reference": "Role competence",
+      "evidence": [
+        "Certificates",
+        "Expiry and renewal tracker"
+      ],
+      "weight": 5,
+      "mandatory": false,
+      "allowNa": true,
+      "remediation": {
+        "title": "Verify specialist competence",
+        "detail": "Identify regulated or high-risk duties, check evidence and restrict unsupervised work where required training is missing.",
+        "priority": "critical",
+        "effortDays": 2
+      }
+    },
+    {
+      "id": "TRN-08",
+      "section": "Delivery and access",
+      "text": "Do staff have paid working time and suitable access to complete training?",
+      "help": "Consider shift workers, disability, language, digital confidence and people without a company computer.",
+      "reference": "Inclusive learning",
+      "evidence": [
+        "Protected training time",
+        "Accessible formats"
+      ],
+      "weight": 3,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Remove barriers to training",
+        "detail": "Schedule time, offer accessible formats and ask staff privately what adjustments they need.",
+        "priority": "medium",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "TRN-09",
+      "section": "Delivery and access",
+      "text": "Are contractors and temporary workers included where their work creates risk?",
+      "help": "Access to sites, systems or data matters more than employment status. Requirements can also be set in contracts.",
+      "reference": "Training scope",
+      "evidence": [
+        "Contractor induction",
+        "Access conditions"
+      ],
+      "weight": 3,
+      "mandatory": false,
+      "allowNa": true,
+      "remediation": {
+        "title": "Extend training to contractors",
+        "detail": "Define the minimum induction for each access level and check completion before access starts.",
+        "priority": "medium",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "TRN-10",
+      "section": "Records and effect",
+      "text": "Are completion, results and refresher dates recorded in one place?",
+      "help": "Records should be searchable by person, topic and date, and protected from unauthorised changes.",
+      "reference": "Training records",
+      "evidence": [
+        "Training register",
+        "Overdue report"
+      ],
+      "weight": 4,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Centralise training records",
+        "detail": "Move records into one register, remove duplicates and set reminders before refresher dates.",
+        "priority": "high",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "TRN-11",
+      "section": "Records and effect",
+      "text": "Do overdue courses lead to reminders and a clear manager decision?",
+      "help": "Set a reasonable limit. For important topics, continued access may need to depend on completion.",
+      "reference": "Training records",
+      "evidence": [
+        "Reminder log",
+        "Escalation record"
+      ],
+      "weight": 3,
+      "mandatory": false,
+      "allowNa": false,
+      "condition": {
+        "questionId": "TRN-10",
+        "in": [
+          "yes",
+          "partial"
+        ]
+      },
+      "remediation": {
+        "title": "Set an overdue training process",
+        "detail": "Send reminders before and after the due date, escalate after 14 days and agree when access should be limited.",
+        "priority": "medium",
+        "effortDays": 0.5
+      }
+    },
+    {
+      "id": "TRN-12",
+      "section": "Records and effect",
+      "text": "Do you check whether training changed behaviour or improved work?",
+      "help": "Use observations, incident trends, short follow-up questions or work samples. A satisfaction form alone says little.",
+      "reference": "Training evaluation",
+      "evidence": [
+        "Evaluation results",
+        "Changes made to training"
+      ],
+      "weight": 3,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Evaluate priority training",
+        "detail": "Choose one behaviour to measure before and three months after each important course, then improve weak content.",
+        "priority": "medium",
+        "effortDays": 1
+      }
+    }
+  ]
+}

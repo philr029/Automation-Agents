@@ -1,0 +1,299 @@
+{
+ "slug": "business-process-automation",
+ "title": "Business Process Automation",
+ "category": "Productivity",
+ "level": "Intermediate",
+ "flagship": false,
+ "summary": "Choose and improve processes before automating them: mapping, measuring, redesigning, building the business case, controls, testing and ownership.",
+ "audience": "Operations leads, managers and owners planning automation in any toolset.",
+ "minutes": 60,
+ "priceGBP": 34.99,
+ "passMark": 70,
+ "refresherMonths": 24,
+ "reviewedOn": "2026-12-24",
+ "objectives": [
+  "Map a process including exceptions and handovers",
+  "Remove waste before automating and choose a suitable method",
+  "Build an honest business case with full costs",
+  "Design controls, testing, rollout and ownership"
+ ],
+ "lessons": [
+  {
+   "slug": "map-and-measure",
+   "title": "Map and measure",
+   "minutes": 20,
+   "blocks": [
+    {
+     "type": "text",
+     "md": "A process turns a trigger into an outcome through steps, people and systems. Watch it happen and talk to those who do it, because the written procedure and reality often differ.\n\nCapture: trigger, steps, who does each, systems used, handovers, waiting time, rework and **exceptions**. Separate **touch time** (effort) from **elapsed time** (start to finish).\n\nMeasure volume, time per case and error rate for a representative fortnight.\n\nWorked example: onboarding a new starter takes eight working days elapsed but only 70 minutes of effort. The delay is waiting for a manager to say which equipment is needed. Automating the account creation saves a few minutes. Asking for equipment on the offer form removes days. Mapping showed which fix matters.\n\nDraw it simply: boxes for steps, diamonds for decisions, lanes for roles. If two colleagues draw different maps, that disagreement is a finding to resolve first.\n\nCheck what personal data moves at each step, since automation can spread it further."
+    },
+    {
+     "type": "demo",
+     "title": "Map one process",
+     "steps": [
+      {
+       "title": "Set boundaries",
+       "detail": "Name the start trigger and the finished outcome."
+      },
+      {
+       "title": "Walk a real case",
+       "detail": "Follow one recent example and note every step and wait."
+      },
+      {
+       "title": "List exceptions",
+       "detail": "Ask what goes wrong and how often."
+      },
+      {
+       "title": "Measure",
+       "detail": "Record volume, touch time, elapsed time and rework."
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "quiz": {
+      "question": "A process has 20 minutes of effort but takes six days. Where should you look first?",
+      "options": [
+       "At replacing every step with a custom-built system",
+       "At the waiting and handovers between the steps",
+       "At the colour and layout of the form being used",
+       "At the typing speed of the people doing each step"
+      ],
+      "answer": 1,
+      "explanation": "Elapsed time is dominated by waiting."
+     }
+    }
+   ]
+  },
+  {
+   "slug": "redesign-and-choose-the-method",
+   "title": "Redesign and choose the method",
+   "minutes": 20,
+   "blocks": [
+    {
+     "type": "text",
+     "md": "Before automating, ask in order: can we **remove** the step, **simplify** it, **combine** steps or **standardise** input? Only then **automate**. Automating a muddle produces faster muddle.\n\nChoose the lightest method that works:\n\n- A **form** and required fields to stop bad input.\n- A **built-in feature** of software you already pay for.\n- A **low-code workflow** connecting systems through supported interfaces.\n- **Desktop automation** where a system has no interface, accepting that screen changes can break it.\n- **Custom development** for complex or core needs.\n- **AI** only for unstructured input, with validation and review.\n\nWorked example: a team retypes web enquiries into a CRM. Before building anything, check whether the CRM's own web form can write records directly. It can remove the step and the typing errors without a workflow to maintain.\n\nKeep **separation of duties**. The same automation should not create a supplier, approve its invoice and pay it without independent checks."
+    },
+    {
+     "type": "scenario",
+     "title": "Automate the approval chain",
+     "setup": "A purchase requires five sign-offs, and a director asks you to automate the reminders to speed it up.",
+     "choices": [
+      {
+       "text": "Automate reminders for all five and send them every hour until each person responds",
+       "outcome": "Delay and noise remain, and people may approve without reading.",
+       "best": false
+      },
+      {
+       "text": "Ask which approvals manage a real risk, remove or set thresholds, then automate the rest",
+       "outcome": "Fewer, meaningful approvals cut delay and keep control.",
+       "best": true
+      },
+      {
+       "text": "Set the workflow to approve automatically if nobody responds within one day",
+       "outcome": "Silence is not authorisation and this removes the control.",
+       "best": false
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "title": "Keep a manual route",
+     "md": "Know how to run the process by hand when the automation or a supplier is unavailable."
+    }
+   ]
+  },
+  {
+   "slug": "business-case-launch-and-ownership",
+   "title": "Business case, launch and ownership",
+   "minutes": 20,
+   "blocks": [
+    {
+     "type": "text",
+     "md": "Count all costs: licences, build, testing, training, support, change and the manual handling of exceptions.\n\nWorked example with illustrative figures: 300 cases a month at 12 minutes is 60 hours. Automation handles 80 per cent with 1 minute of checking, 4 hours, and the other 60 cases still take 12 minutes, 12 hours. New effort is 16 hours, saving 44. At 20 pounds an hour that is 880 pounds a month. With 150 pounds running cost and a 4,400 pound build, payback is 4,400 divided by 730, about six months. Test how it changes if only 50 per cent automate.\n\nTest normal, edge and failure cases. Pilot with a small group, run in parallel where errors would be costly, and agree **acceptance criteria** beforehand.\n\nName a **process owner** and a technical owner. Document it, monitor failures and exceptions, control changes and review annually or when systems change. Retire automations that no longer serve a purpose."
+    },
+    {
+     "type": "check",
+     "quiz": {
+      "question": "Which belongs in an honest business case?",
+      "options": [
+       "Support, training and time spent handling exceptions",
+       "Savings from staff tasks that were never measured",
+       "Only the licence price quoted on a supplier's page",
+       "The hours saved if every single case ran perfectly"
+      ],
+      "answer": 0,
+      "explanation": "Hidden costs often decide whether it pays."
+     }
+    },
+    {
+     "type": "demo",
+     "title": "Plan the launch",
+     "steps": [
+      {
+       "title": "Agree criteria",
+       "detail": "Define what must be true before go-live."
+      },
+      {
+       "title": "Pilot",
+       "detail": "Run with a small group and compare results."
+      },
+      {
+       "title": "Hand over",
+       "detail": "Confirm owners, documentation and fallback."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "assessment": [
+  {
+   "question": "What should come before automating?",
+   "options": [
+    "Writing custom code for every single task",
+    "Removing and simplifying unnecessary steps",
+    "Buying the largest platform that is available",
+    "Switching off the manual way of working"
+   ],
+   "answer": 1,
+   "explanation": "Improve the process first, then automate what remains."
+  },
+  {
+   "question": "What is elapsed time?",
+   "options": [
+    "The number of years the process has been in use",
+    "The minutes of effort spent by one member of staff",
+    "The total time from start to finish, including waiting",
+    "The time the server takes to run one instruction"
+   ],
+   "answer": 2,
+   "explanation": "Elapsed time includes waiting, unlike touch time."
+  },
+  {
+   "question": "When is desktop automation a reasonable choice?",
+   "options": [
+    "A system offers no suitable interface and the risk of change is managed",
+    "Nobody understands what the current screens do",
+    "A supported API exists that does exactly what is required",
+    "The process is about to be replaced next week"
+   ],
+   "answer": 0,
+   "explanation": "It is fragile but sometimes necessary."
+  },
+  {
+   "question": "Why record exceptions during mapping?",
+   "options": [
+    "They only matter after the system has gone live",
+    "They are the responsibility of the software vendor",
+    "They can be ignored because they are uncommon",
+    "They drive design, cost and manual handling effort"
+   ],
+   "answer": 3,
+   "explanation": "Exceptions often dominate effort."
+  },
+  {
+   "question": "Which keeps separation of duties?",
+   "options": [
+    "Different people or checks for creating, approving and paying",
+    "One shared login used by everyone in the finance team",
+    "One automation that performs all three steps unattended",
+    "Approval given by whoever submitted the request"
+   ],
+   "answer": 0,
+   "explanation": "Independent checks reduce the risk of fraud and error."
+  },
+  {
+   "question": "What is an acceptance criterion?",
+   "options": [
+    "A marketing claim made by the supplier of a tool",
+    "A condition agreed in advance that must be met to go live",
+    "The number of licences held by the organisation",
+    "A note written after users have complained"
+   ],
+   "answer": 1,
+   "explanation": "It sets an objective release test."
+  },
+  {
+   "question": "What should happen if the automation is unavailable?",
+   "options": [
+    "Staff guess the steps from memory",
+    "Work stops until the vendor responds",
+    "A documented manual fallback is used",
+    "Cases are deleted to avoid a backlog"
+   ],
+   "answer": 2,
+   "explanation": "Work must continue safely, so plan the fallback in advance."
+  },
+  {
+   "question": "Payback period is found by dividing the:",
+   "options": [
+    "licence price by the number of steps",
+    "monthly saving by the number of staff",
+    "total cases by the elapsed days",
+    "upfront cost by the net monthly saving"
+   ],
+   "answer": 3,
+   "explanation": "It shows months to recover cost."
+  },
+  {
+   "question": "Who owns an automated process?",
+   "options": [
+    "Nobody, because it now runs by itself",
+    "A named business owner supported by a technical owner",
+    "The person who last edited the flow by accident",
+    "The supplier of the software used to build it"
+   ],
+   "answer": 1,
+   "explanation": "Ownership keeps it correct and relevant."
+  },
+  {
+   "question": "Why test the case where only half of items automate?",
+   "options": [
+    "To avoid measuring the process at all",
+    "To make the estimate look more impressive",
+    "To see whether the business case still holds",
+    "Because half of all items always fail anyway"
+   ],
+   "answer": 2,
+   "explanation": "Sensitivity testing exposes fragile assumptions."
+  }
+ ],
+ "resources": [
+  {
+   "slug": "process-discovery-and-business-case-sheet",
+   "title": "Process discovery and business case sheet",
+   "md": "# Process\n- Trigger and outcome:\n- Volume, touch time, elapsed time, error rate:\n- Exceptions:\n- Remove / simplify / standardise ideas:\n\n# Case\n| Item | Amount |\n|---|---|\n| Current hours per month | |\n| New hours including exceptions | |\n| Running cost per month | |\n| Build and training | |\n| Payback months (and at 50 per cent automation) | |\n\nOwners, fallback, review date:"
+  }
+ ],
+ "sources": [
+  {
+   "title": "Use robust error handling",
+   "publisher": "Microsoft Learn",
+   "url": "https://learn.microsoft.com/power-automate/guidance/coding-guidelines/error-handling",
+   "version": "not stated",
+   "accessed": "2026-12-24"
+  },
+  {
+   "title": "Get started with approvals",
+   "publisher": "Microsoft Learn",
+   "url": "https://learn.microsoft.com/power-automate/get-started-approvals",
+   "version": "not stated",
+   "accessed": "2026-12-24"
+  },
+  {
+   "title": "Data loss prevention policies",
+   "publisher": "Microsoft Learn",
+   "url": "https://learn.microsoft.com/power-platform/admin/wp-data-loss-prevention",
+   "version": "not stated",
+   "accessed": "2026-12-24"
+  },
+  {
+   "title": "Power Automate licensing FAQ",
+   "publisher": "Microsoft Learn",
+   "url": "https://learn.microsoft.com/power-platform/admin/power-automate-licensing/faqs",
+   "version": "not stated",
+   "accessed": "2026-12-24"
+  }
+ ]
+}

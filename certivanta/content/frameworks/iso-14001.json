@@ -1,0 +1,512 @@
+{
+  "code": "iso-14001",
+  "name": "ISO 14001 Environmental management systems",
+  "shortName": "ISO 14001",
+  "version": "ISO 14001:2026 (fourth edition)",
+  "effectiveDate": "2026-04-15",
+  "summary": "ISO 14001 describes a system for understanding how an organisation affects the environment, meeting its environmental obligations and improving performance over time.",
+  "who": "Organisations whose activities, products or supply chain affect the environment, and suppliers asked by customers to show credible environmental management.",
+  "kind": "iso",
+  "verifiedOn": "2026-12-24",
+  "stages": [
+    {
+      "title": "Scope and gap review",
+      "detail": "Agree what the system covers, buy the current edition of the standard, and compare present practice with it so that the work is sized honestly."
+    },
+    {
+      "title": "Assess impacts and obligations",
+      "detail": "Identify environmental aspects across the life cycle, the legal duties that apply, and the risks and opportunities that need action."
+    },
+    {
+      "title": "Control and monitor",
+      "detail": "Put operational and emergency controls in place, engage suppliers, and collect reliable environmental data."
+    },
+    {
+      "title": "Check and correct",
+      "detail": "Run the system for long enough to generate records, then complete an internal audit and a management review and act on what they find."
+    },
+    {
+      "title": "External audit",
+      "detail": "An independent certification body normally audits in two stages: first readiness and documentation, then how the system works in practice. Surveillance audits follow."
+    }
+  ],
+  "disclaimer": "This is an internal advisory readiness indicator based on your own answers. It is not a certification, an audit result or a statement of conformity with ISO 14001. Certification decisions are made only by independent certification bodies, and we recommend choosing one accredited by UKAS. The questions are our own wording and do not replace the published standard, which you should buy and read.",
+  "keyFacts": [
+    {
+      "label": "Current edition",
+      "value": "ISO 14001:2026, fourth edition, published on 15 April 2026. ISO lists the 2015 edition as withdrawn."
+    },
+    {
+      "label": "Transition deadline",
+      "value": "UKAS gives certification bodies until 30 April 2029 to move certified customers to the 2026 edition. Some bodies quote mid April 2029, so confirm the date in your contract."
+    },
+    {
+      "label": "What moved",
+      "value": "There is a new clause on planning changes, a separate subclause for risks and opportunities, and broader wording on externally provided processes, products and services."
+    },
+    {
+      "label": "Scale of change",
+      "value": "ISO and UKAS describe the revision as mostly modest, but certified organisations still need a gap check and a transition audit."
+    }
+  ],
+  "sources": [
+    {
+      "title": "ISO 14001:2026 Environmental management systems",
+      "publisher": "ISO",
+      "url": "https://www.iso.org/standard/14001",
+      "version": "Edition 4, 2026-04",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "ISO 14001:2026 published",
+      "publisher": "ISO",
+      "url": "https://www.iso.org/news/2026/04/iso-14001-2026-published",
+      "version": "April 2026",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "ISO 14001:2026: What has changed and what it means for your business",
+      "publisher": "ISO",
+      "url": "https://www.iso.org/climate-change/iso-14001-2026",
+      "version": "not stated",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Technical Bulletin: EMS ISO 14001:2026 transition",
+      "publisher": "UKAS",
+      "url": "https://www.ukas.com/resources/technical-bulletins/ems-iso-14001-2026-transition/",
+      "version": "Revision 2, 7 October 2026",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "New edition of ISO 14001 published",
+      "publisher": "DNV",
+      "url": "https://www.dnv.com/news/2026/new-edition-of-iso-14001-published/",
+      "version": "April 2026",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Accreditation: certification bodies",
+      "publisher": "UKAS",
+      "url": "https://www.ukas.com/wp-content/uploads/2022/06/UKAS-Accreditation-Certification.pdf",
+      "version": "June 2022 (from file path)",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "questions": [
+    {
+      "id": "EN14-CONTEXT",
+      "section": "Context and scope",
+      "text": "Have you considered how environmental conditions such as climate, pollution, biodiversity and resource use affect you, and what interested parties expect?",
+      "help": "The relationship runs both ways. Consider your effect on local conditions and how changing conditions could disrupt you.",
+      "reference": "Clauses 4.1 and 4.2",
+      "evidence": [
+        "Environmental context analysis",
+        "Interested party register"
+      ],
+      "weight": 3,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Complete an environmental context review",
+        "detail": "List relevant local and wider conditions, the expectations of regulators, neighbours and customers, and why each matters to the system.",
+        "priority": "medium",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "EN14-SCOPE",
+      "section": "Context and scope",
+      "text": "Is the environmental scope written down, covering the sites, activities and services that you control or can influence?",
+      "help": "Do not leave out a site or activity because it performs badly. The scope should be honest and available to outsiders.",
+      "reference": "Clause 4.3",
+      "evidence": [
+        "Approved scope statement",
+        "Site and activity list"
+      ],
+      "weight": 5,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Define the environmental scope",
+        "detail": "List sites, activities, products and services, decide the boundary using control and influence, and publish an approved statement.",
+        "priority": "critical",
+        "effortDays": 0.5
+      }
+    },
+    {
+      "id": "EN14-LEAD",
+      "section": "Leadership",
+      "text": "Do leaders take responsibility for environmental results, provide resources and assign clear roles?",
+      "help": "Look for environmental factors in purchasing, investment and strategy, along with named responsibilities.",
+      "reference": "Clauses 5.1 and 5.3",
+      "evidence": [
+        "Leadership minutes",
+        "Environmental responsibility matrix"
+      ],
+      "weight": 3,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Assign environmental leadership",
+        "detail": "Name a director as sponsor, set responsibilities for each site and add environmental performance to leadership meetings.",
+        "priority": "medium",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "EN14-POLICY",
+      "section": "Leadership",
+      "text": "Is there an environmental policy approved by top management that commits to protecting the environment, meeting obligations and improving?",
+      "help": "Make it specific to your main impacts. The policy also needs to be available to people outside the organisation.",
+      "reference": "Clause 5.2",
+      "evidence": [
+        "Approved environmental policy",
+        "Published copy or website link"
+      ],
+      "weight": 4,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Approve an environmental policy",
+        "detail": "Write a short policy that reflects your real impacts and commitments, approve it, brief staff and make it publicly available.",
+        "priority": "high",
+        "effortDays": 0.5
+      }
+    },
+    {
+      "id": "EN14-ASPECT",
+      "section": "Risks and opportunities",
+      "text": "Have you identified how your activities, products and services affect the environment and decided which effects are significant?",
+      "help": "Include normal work, unusual conditions and emergencies. Look up and down the life cycle, from purchasing to disposal.",
+      "reference": "Clause 6.1.2",
+      "evidence": [
+        "Aspects and impacts register",
+        "Criteria used to decide significance"
+      ],
+      "weight": 5,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Build the aspects register",
+        "detail": "Walk each site, list inputs, emissions, waste and life cycle effects, apply consistent significance criteria and agree the results with managers.",
+        "priority": "critical",
+        "effortDays": 3
+      }
+    },
+    {
+      "id": "EN14-LEGAL",
+      "section": "Risks and opportunities",
+      "text": "Do you keep a current list of environmental laws, permits and other commitments, with an explanation of how each applies to you?",
+      "help": "In the UK this can include waste duty of care, permits, packaging and water discharge. Requirements vary between UK nations.",
+      "reference": "Clause 6.1.3",
+      "evidence": [
+        "Compliance obligations register",
+        "Copies of permits, licences and waste carrier checks"
+      ],
+      "weight": 5,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Create a legal obligations register",
+        "detail": "List the requirements relevant to each site, record what you must do, assign an owner and set up a way to receive legal updates.",
+        "priority": "critical",
+        "effortDays": 3
+      }
+    },
+    {
+      "id": "EN14-RISK",
+      "section": "Risks and opportunities",
+      "text": "Have you decided which environmental risks and opportunities need action, using your impacts, obligations and context?",
+      "help": "Opportunities might include lower energy use, reuse of material or new services. Record your reasoning as well as the action.",
+      "reference": "Clause 6.1.4",
+      "evidence": [
+        "Environmental risk and opportunity register",
+        "Action plan"
+      ],
+      "weight": 4,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Assess risks and opportunities",
+        "detail": "Use the aspects and obligations registers to list risks and opportunities, rank them and link the important ones to objectives or controls.",
+        "priority": "high",
+        "effortDays": 1.5
+      }
+    },
+    {
+      "id": "EN14-OBJ",
+      "section": "Objectives and KPIs",
+      "text": "Are there measurable environmental objectives with baselines, actions, owners and dates?",
+      "help": "Link objectives to significant impacts. Absolute figures and figures relative to activity can tell different stories, so consider both.",
+      "reference": "Clause 6.2",
+      "evidence": [
+        "Objectives and programme",
+        "KPI data against baseline"
+      ],
+      "weight": 4,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Set environmental objectives",
+        "detail": "Choose two to five significant impacts, establish a baseline, set realistic targets and assign funded actions.",
+        "priority": "high",
+        "effortDays": 1.5
+      }
+    },
+    {
+      "id": "EN14-CHANGE",
+      "section": "Objectives and KPIs",
+      "text": "Are planned changes, such as new sites, equipment or services, checked for environmental consequences before they go ahead?",
+      "help": "Planned change has its own clause in the 2026 edition. Early checks can avoid costly redesign or a breach of permit.",
+      "reference": "Clause 6.3",
+      "evidence": [
+        "Change assessment form",
+        "Updated aspects register after a change"
+      ],
+      "weight": 3,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Add environmental checks to change",
+        "detail": "Include aspects, obligations, emergency arrangements and communication in the approval form for projects and purchases.",
+        "priority": "medium",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "EN14-COMP",
+      "section": "Resources, competence and awareness",
+      "text": "Are people whose work can affect the environment competent and aware of the impacts, controls and emergency steps relevant to them?",
+      "help": "Include contractors, cleaners and maintenance staff if they handle waste, chemicals or drainage.",
+      "reference": "Clauses 7.2 and 7.3",
+      "evidence": [
+        "Training matrix",
+        "Briefing or toolbox talk records"
+      ],
+      "weight": 3,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Train people on key impacts",
+        "detail": "Identify roles linked to significant aspects, define the required training and check understanding through observation.",
+        "priority": "medium",
+        "effortDays": 1.5
+      }
+    },
+    {
+      "id": "EN14-DOC",
+      "section": "Documented information",
+      "text": "Are environmental records such as waste notes, permits and monitoring data controlled, complete and easy to retrieve?",
+      "help": "Check legal retention periods. Missing waste paperwork can be a legal matter as well as an audit finding.",
+      "reference": "Clause 7.5",
+      "evidence": [
+        "Document register and retention rules",
+        "Sample waste transfer records"
+      ],
+      "weight": 3,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Organise environmental records",
+        "detail": "Create one indexed location for permits, waste records and data, define retention and check completeness each quarter.",
+        "priority": "medium",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "EN14-OPS",
+      "section": "Operation",
+      "text": "Are the activities linked to significant impacts carried out under defined controls that staff follow in practice?",
+      "help": "Controls may be physical, such as bunding, or procedural, such as waste segregation. Observe the work to confirm.",
+      "reference": "Clause 8.1",
+      "evidence": [
+        "Operating procedures or control plans",
+        "Inspection records"
+      ],
+      "weight": 5,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Implement operational controls",
+        "detail": "For each significant aspect, define the preferred control, the operating limits and the check, then verify use on site.",
+        "priority": "critical",
+        "effortDays": 3
+      }
+    },
+    {
+      "id": "EN14-SUPP",
+      "section": "Operation",
+      "text": "Do you set environmental expectations for suppliers and contractors and take life cycle effects into account when you buy or design?",
+      "help": "The 2026 edition broadens attention to what others provide. Focus on the areas where you have real influence.",
+      "reference": "Clause 8.1",
+      "evidence": [
+        "Environmental purchasing criteria",
+        "Contractor requirements and checks"
+      ],
+      "weight": 3,
+      "mandatory": false,
+      "allowNa": false,
+      "condition": {
+        "questionId": "EN14-ASPECT",
+        "in": [
+          "yes",
+          "partial"
+        ]
+      },
+      "remediation": {
+        "title": "Extend control to suppliers",
+        "detail": "Identify suppliers with notable impacts, add relevant terms and questions to purchasing, and review the results during contract meetings.",
+        "priority": "medium",
+        "effortDays": 2
+      }
+    },
+    {
+      "id": "EN14-EMERG",
+      "section": "Operation",
+      "text": "Have you prepared for environmental emergencies such as spills, fire water or flooding, and tested the response?",
+      "help": "Think about where drains lead and who must be told. A spill kit only helps if staff know where it is and how to use it.",
+      "reference": "Clause 8.2",
+      "evidence": [
+        "Emergency response plan",
+        "Drill or exercise report"
+      ],
+      "weight": 4,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Plan and rehearse emergencies",
+        "detail": "Identify credible scenarios, provide equipment and contacts, train responders and test at least one scenario each year.",
+        "priority": "high",
+        "effortDays": 2
+      }
+    },
+    {
+      "id": "EN14-MONITOR",
+      "section": "Monitoring and compliance",
+      "text": "Do you measure environmental performance using reliable data and compare it with your objectives?",
+      "help": "Record where the data comes from, such as meters, invoices or estimates, and correct known gaps.",
+      "reference": "Clause 9.1",
+      "evidence": [
+        "Energy, waste, water or emissions data",
+        "Performance review"
+      ],
+      "weight": 3,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Improve environmental data",
+        "detail": "Define each measure, source, owner and quality check, then report trends quarterly with explanations.",
+        "priority": "medium",
+        "effortDays": 1.5
+      }
+    },
+    {
+      "id": "EN14-COMPL",
+      "section": "Monitoring and compliance",
+      "text": "Have you checked at planned intervals that you are actually meeting each environmental obligation and recorded the outcome?",
+      "help": "This differs from having a legal register. It asks for evidence that you compared practice with each duty.",
+      "reference": "Clause 9.1.2",
+      "evidence": [
+        "Completed compliance evaluation",
+        "Actions for any gap"
+      ],
+      "weight": 4,
+      "mandatory": false,
+      "allowNa": false,
+      "condition": {
+        "questionId": "EN14-LEGAL",
+        "in": [
+          "yes",
+          "partial"
+        ]
+      },
+      "remediation": {
+        "title": "Evaluate legal compliance",
+        "detail": "Test each obligation against current evidence, record the result and date, and act promptly on any breach or doubt.",
+        "priority": "high",
+        "effortDays": 2
+      }
+    },
+    {
+      "id": "EN14-AUDIT",
+      "section": "Internal audit",
+      "text": "Has the full environmental system been audited internally by someone impartial?",
+      "help": "Include a site walk and conversations with operators, not only a review of documents.",
+      "reference": "Clause 9.2",
+      "evidence": [
+        "Audit programme",
+        "Audit report and actions"
+      ],
+      "weight": 5,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Complete an environmental audit",
+        "detail": "Plan an audit of all clauses and sites using a competent, independent auditor, then report and follow up the findings.",
+        "priority": "critical",
+        "effortDays": 3
+      }
+    },
+    {
+      "id": "EN14-REVIEW",
+      "section": "Management review",
+      "text": "Has top management reviewed environmental performance, obligations, risks and resources and recorded its decisions?",
+      "help": "A combined review with quality or safety is fine if the environmental topics receive proper attention.",
+      "reference": "Clause 9.3",
+      "evidence": [
+        "Management review minutes",
+        "Action tracker"
+      ],
+      "weight": 5,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Hold an environmental review",
+        "detail": "Prepare performance, compliance, audit and risk inputs, meet with top management and record decisions with owners.",
+        "priority": "critical",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "EN14-CAPA",
+      "section": "Nonconformity and corrective action",
+      "text": "Are environmental incidents, breaches and audit findings contained, investigated and prevented from recurring?",
+      "help": "Deal with the immediate harm first, then look for the underlying cause and similar weak points elsewhere.",
+      "reference": "Clause 10",
+      "evidence": [
+        "Incident and corrective action log",
+        "Effectiveness review"
+      ],
+      "weight": 4,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Establish corrective action",
+        "detail": "Use one log for incidents and findings, record the cause and action, and check afterwards that the result has lasted.",
+        "priority": "high",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "EN14-EXT",
+      "section": "External audit preparation",
+      "text": "Is there a dated plan for certification or transition to the 2026 edition, agreed with a suitable certification body?",
+      "help": "Certified organisations should do a gap check early. Others should confirm that the body can audit against the 2026 edition.",
+      "reference": "External audit preparation",
+      "evidence": [
+        "Transition or certification plan",
+        "Certification body proposal with accreditation details"
+      ],
+      "weight": 3,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Plan certification or transition",
+        "detail": "Complete a gap check against the 2026 edition, confirm UKAS accreditation and dates, and schedule the audit well before the deadline.",
+        "priority": "medium",
+        "effortDays": 1
+      }
+    }
+  ]
+}

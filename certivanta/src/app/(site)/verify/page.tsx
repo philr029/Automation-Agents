@@ -1,0 +1,5 @@
+import { redirect } from "next/navigation";
+import { PageHead } from "@/components/site";
+import { meta } from "@/lib/site";
+export const generateMetadata = () => meta("Check a certificate", "Confirm that a Certivanta course completion certificate is genuine.", "/verify");
+export default async function Page({ searchParams }: { searchParams: Promise<{ code?: string }> }) { const { code } = await searchParams; if (code) redirect(`/verify/${encodeURIComponent(code.trim().toUpperCase().slice(0, 40))}`); return <PageHead crumbs={[{ label: "Check a certificate" }]} title="Check a certificate" intro="Enter the code printed at the bottom of the certificate. It starts with CV."><form className="flex w-full max-w-lg flex-wrap items-end gap-2"><label className="flex-1 basis-64"><span className="small">Certificate code</span><input name="code" required className="control font-mono uppercase" placeholder="CV-XXXX-XXXX-XXXX" autoComplete="off" /></label><button className="btn btn-primary">Check</button></form></PageHead>; }

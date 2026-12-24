@@ -1,0 +1,286 @@
+{
+ "slug": "ai-for-managers",
+ "title": "AI for Managers",
+ "category": "Artificial Intelligence",
+ "level": "Foundation",
+ "flagship": false,
+ "summary": "Lead AI adoption in a team: choose worthwhile use cases, set clear rules, redesign work fairly, measure real benefit and keep accountability where it belongs.",
+ "audience": "Line managers, department heads and owners of small organisations.",
+ "minutes": 55,
+ "priceGBP": 34.99,
+ "passMark": 70,
+ "refresherMonths": 24,
+ "reviewedOn": "2026-12-24",
+ "objectives": [
+  "Prioritise use cases by value and risk",
+  "Write team rules that staff can follow",
+  "Involve staff and address concerns about roles honestly",
+  "Measure benefit including review time and quality"
+ ],
+ "lessons": [
+  {
+   "slug": "choosing-work-worth-changing",
+   "title": "Choosing work worth changing",
+   "minutes": 18,
+   "blocks": [
+    {
+     "type": "text",
+     "md": "Managers add most value by choosing the right problems. Ask your team for tasks that are repetitive, text-heavy and easy to check, then look at the whole process, not only the slow step.\n\nScore each on value, frequency, checkability and risk. Pick one or two. A short list that gets finished beats a long one that fades.\n\nWorked example: a service desk manager hears that \"writing handover notes\" takes too long. Watching two shifts shows that half the time is spent finding information across three systems. A drafting assistant would help a little. A shared handover template and one agreed place for updates would help more. AI can then draft from that single source.\n\nPut a number on the current state before changing it: items per week, minutes each, rework rate and the complaints or errors linked to the task. Without that you will be left arguing about impressions. Also ask who loses if the output is wrong, because that person should have a say in the design."
+    },
+    {
+     "type": "demo",
+     "title": "A 30-minute use case workshop",
+     "steps": [
+      {
+       "title": "Collect tasks",
+       "detail": "Each person writes three repetitive tasks on separate notes."
+      },
+      {
+       "title": "Sort by checkability",
+       "detail": "Move those that a colleague could verify in minutes to one side."
+      },
+      {
+       "title": "Mark sensitive data",
+       "detail": "Flag any task involving personal or confidential information."
+      },
+      {
+       "title": "Choose one",
+       "detail": "Agree a single pilot with an owner and a date to report back."
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "quiz": {
+      "question": "What should a manager do before buying a tool for a slow process?",
+      "options": [
+       "Map the whole process to find where the time and errors actually arise",
+       "Ask the supplier to describe how much time its other customers saved",
+       "Automate the slowest step without watching how the work is really done",
+       "Give everyone a licence immediately and decide its purpose afterwards"
+      ],
+      "answer": 0,
+      "explanation": "The bottleneck may be elsewhere, and a simpler fix may be better."
+     }
+    }
+   ]
+  },
+  {
+   "slug": "rules-roles-and-people",
+   "title": "Rules, roles and people",
+   "minutes": 18,
+   "blocks": [
+    {
+     "type": "text",
+     "md": "Staff use whatever helps them. If there is no approved route, work material can end up in personal accounts, often called **shadow AI**. Give people an approved tool and short rules they can remember:\n\n- Which tool and account.\n- What data is never entered.\n- What must be checked before use, and by whom.\n- When to tell customers or colleagues that AI helped.\n- Where to report a mistake, without blame for reporting promptly.\n\nTalk openly about jobs. Say what you know, what you do not yet know and how people will be consulted. Changes to roles may involve formal consultation duties and should go through HR. Vague reassurance damages trust faster than a plain \"we have not decided\".\n\nSkills matter. Allow time to practise on real, safe tasks. Pair a confident user with a hesitant one. Protect the learning of junior staff: if an assistant writes every first draft, decide how new people will still learn to write and judge one."
+    },
+    {
+     "type": "scenario",
+     "title": "Unapproved tool discovered",
+     "setup": "You learn that a capable team member has been summarising client files in a free personal AI account to keep up with workload.",
+     "choices": [
+      {
+       "text": "Stop the practice, report possible exposure, and provide an approved route with coaching",
+       "outcome": "This deals with the data risk and the workload pressure that caused it, and encourages honesty.",
+       "best": true
+      },
+      {
+       "text": "Discipline the person publicly so that the rest of the team learns to avoid AI",
+       "outcome": "Public blame drives use underground and discourages reporting.",
+       "best": false
+      },
+      {
+       "text": "Ignore it because the summaries are accurate and the clients have not complained",
+       "outcome": "The data may already be exposed, and others may copy the habit.",
+       "best": false
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "title": "Model the behaviour",
+     "md": "Use the approved tool openly yourself and show how you check its output. Teams copy what managers do more than what they announce."
+    }
+   ]
+  },
+  {
+   "slug": "measuring-and-leading",
+   "title": "Measuring and leading",
+   "minutes": 18,
+   "blocks": [
+    {
+     "type": "text",
+     "md": "Measure four things: **time** (including prompting and checking), **quality** (errors found, rework), **experience** (staff and customer feedback) and **cost** (licences, training, support, review).\n\nWorked example with illustrative figures: a team of eight drafts 160 reports a month. Each took 45 minutes. With AI drafting and checking, the average is 33. That is 12 minutes, or 32 hours a month. If licences and support cost the equivalent of 10 hours, the net gain is about 22 hours. Now ask where those hours go: faster turnaround, fewer late evenings or new work. Saved time that is not planned for tends to vanish.\n\nReview monthly at first. Stop uses that do not pay their way. You remain accountable for your team's output, so never accept \"the system said so\" as an explanation, and do not let performance targets push people to skip checks.\n\nFor decisions about people, such as performance ratings, AI should not decide. Human judgement, evidence and fair process are required."
+    },
+    {
+     "type": "callout",
+     "title": "Targets shape checking",
+     "md": "If you only count volume, staff will check less. Count quality as well."
+    },
+    {
+     "type": "check",
+     "quiz": {
+      "question": "Which measure gives the fairest view of time saved?",
+      "options": [
+       "The number of licences that have been activated by team members",
+       "Total handling time including prompting, checking and correction",
+       "The number of seconds the tool takes to produce its first draft",
+       "The supplier's published estimate for a typical organisation"
+      ],
+      "answer": 1,
+      "explanation": "Real savings are measured across the whole task."
+     }
+    }
+   ]
+  }
+ ],
+ "assessment": [
+  {
+   "question": "What is shadow AI?",
+   "options": [
+    "A report that the manager writes to hide a failed pilot project",
+    "Use of AI tools for work outside what the organisation has approved",
+    "An assistant that only operates while nobody is looking at the screen",
+    "A backup model that takes over when the main one is unavailable"
+   ],
+   "answer": 1,
+   "explanation": "Unapproved use bypasses controls. An approved alternative and clear rules reduce it."
+  },
+  {
+   "question": "Which task makes the best early pilot?",
+   "options": [
+    "Unreviewed replies to legal claims sent straight to claimants",
+    "Automatic dismissal warnings based on attendance patterns",
+    "Frequent, easy to check drafting with no sensitive personal data",
+    "A rare strategic decision that nobody can evaluate afterwards"
+   ],
+   "answer": 2,
+   "explanation": "Low consequence and quick verification allow safe learning."
+  },
+  {
+   "question": "How should a manager discuss effects on roles?",
+   "options": [
+    "By asking the AI tool to announce the plans so it feels more neutral",
+    "By promising that nothing will ever change for anybody in the team",
+    "By avoiding the subject until a final restructure has been decided",
+    "Honestly, stating what is known, what is not and how people are consulted"
+   ],
+   "answer": 3,
+   "explanation": "Trust depends on candour and proper process."
+  },
+  {
+   "question": "Why protect junior staff learning?",
+   "options": [
+    "Judgement is built by doing the work, which assistants can short-circuit",
+    "Junior staff are not permitted by law to use any AI tool at work",
+    "Senior staff cannot read drafts that a junior has produced by hand",
+    "AI tools stop working when a new employee signs in for the first time"
+   ],
+   "answer": 0,
+   "explanation": "Deliberate practice keeps the future ability to check output."
+  },
+  {
+   "question": "A team member reports their own AI mistake. Best response?",
+   "options": [
+    "Tell them to check harder and take no further action about it",
+    "Record nothing, since a single mistake is not worth any attention",
+    "Thank them, fix the harm, and improve the process that allowed it",
+    "Remove their access for good so that others learn to be careful"
+   ],
+   "answer": 2,
+   "explanation": "A no-blame response to prompt reporting surfaces problems early."
+  },
+  {
+   "question": "What belongs in short team rules?",
+   "options": [
+    "The full technical design of the model the supplier is using",
+    "A list of every possible prompt anyone might want to type",
+    "A statement that staff alone carry all of the legal liability",
+    "Approved tool, banned data, checking duties and reporting route"
+   ],
+   "answer": 3,
+   "explanation": "Rules people can recall are more likely to be followed."
+  },
+  {
+   "question": "Saved hours are reported, but nothing improves. What was likely missing?",
+   "options": [
+    "A plan for how the released time would be used",
+    "A faster computer for each of the team members",
+    "A larger number of licences for the same team",
+    "A rule that forbids anyone to check the drafts"
+   ],
+   "answer": 0,
+   "explanation": "Benefit needs a destination, or time is absorbed."
+  },
+  {
+   "question": "May AI produce a performance rating on its own?",
+   "options": [
+    "Yes, because software has no opinions about employees",
+    "No; people must judge with evidence and a fair process",
+    "Only for staff who joined during the last twelve months",
+    "Yes, provided the employee is not told how it was made"
+   ],
+   "answer": 1,
+   "explanation": "Significant decisions about people need accountable human judgement and legal safeguards."
+  },
+  {
+   "question": "Why watch the work before choosing a tool?",
+   "options": [
+    "The real delay may lie in steps that a drafting tool cannot fix",
+    "The tool learns by observing staff through the office camera",
+    "Watching replaces the need to measure time and error rates",
+    "Observation is required before any software can be installed"
+   ],
+   "answer": 0,
+   "explanation": "Process problems need process fixes."
+  },
+  {
+   "question": "Which target risks unsafe behaviour?",
+   "options": [
+    "A quality target measured on sampled outputs",
+    "A record of which tasks were tried and stopped",
+    "A review of staff feedback held every month",
+    "A volume target that ignores errors and rework"
+   ],
+   "answer": 3,
+   "explanation": "Volume alone rewards skipping checks."
+  }
+ ],
+ "resources": [
+  {
+   "slug": "team-ai-rules-and-pilot-tracker",
+   "title": "Team AI rules and pilot tracker",
+   "md": "# Our team AI rules\n1. Approved tool and account:\n2. Never enter:\n3. Check before use:\n4. Tell people AI helped when:\n5. Report mistakes to:\n\n# Pilot tracker\n| Use | Owner | Baseline min | Now min (incl. checking) | Errors found | Cost | Decision date |\n|---|---|---|---|---|---|---|"
+  }
+ ],
+ "sources": [
+  {
+   "title": "A pro-innovation approach to AI regulation (white paper)",
+   "publisher": "GOV.UK",
+   "url": "https://www.gov.uk/government/publications/ai-regulation-a-pro-innovation-approach/white-paper",
+   "version": "March 2023",
+   "accessed": "2026-12-24"
+  },
+  {
+   "title": "Guidance on AI and data protection",
+   "publisher": "Information Commissioner's Office",
+   "url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/guidance-on-ai-and-data-protection/",
+   "version": "not stated",
+   "accessed": "2026-12-24"
+  },
+  {
+   "title": "Automated decision-making and profiling",
+   "publisher": "Information Commissioner's Office",
+   "url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/individual-rights/automated-decision-making-and-profiling/",
+   "version": "Final guidance reported as published 9 December 2026",
+   "accessed": "2026-12-24"
+  },
+  {
+   "title": "Guidelines for secure AI system development",
+   "publisher": "National Cyber Security Centre",
+   "url": "https://www.ncsc.gov.uk/collection/guidelines-secure-ai-system-development",
+   "version": "November 2023",
+   "accessed": "2026-12-24"
+  }
+ ]
+}

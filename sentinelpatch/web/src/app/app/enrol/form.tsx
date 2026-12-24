@@ -1,0 +1,8 @@
+"use client";
+import { createCode } from "@/app/actions";
+import { ActionForm, Copy } from "@/components/form";
+import { Input, Select } from "@/components/ui";
+export function CodeForm({ groups }: { groups: [string, string][] }) {
+  return <ActionForm action={createCode} submit="Create code" done={(s) => { const { token, server } = s.data, cmds: [string, string][] = [["Windows, in an administrator PowerShell", `& "$env:ProgramFiles\\SentinelPatch\\sentinelpatch-agent.exe" enrol --server ${server}`], ["macOS", `sudo /usr/local/bin/sentinelpatch-agent enrol --server ${server}`], ["Linux", `sudo -u sentinelpatch sentinelpatch-agent enrol --server ${server}`]]; return <div className="grid gap-4 rounded-[10px] bg-raised p-4"><div><p className="text-sm font-medium">Enrolment code</p><p className="mt-1 break-all font-mono text-sm" data-testid="code">{token}</p><div className="mt-2"><Copy text={token} label="Copy code" /></div></div><p className="text-sm">Run the command for your system, then paste the code when it asks.</p>{cmds.map(([l, c]) => <div key={l}><p className="text-sm font-medium">{l}</p><pre tabIndex={0} className="mt-1 overflow-x-auto rounded-lg border border-line bg-panel p-3 font-mono text-xs">{c}</pre></div>)}</div>; }}>
+    <Input label="Label" name="label" placeholder="Finance laptops" maxLength={80} /><div className="grid gap-4 sm:grid-cols-3"><Input label="Number of devices" name="uses" type="number" min={1} max={5000} defaultValue={1} /><Select label="Works for" name="days" defaultValue="7" options={[["1", "1 day"], ["7", "7 days"], ["30", "30 days"]]} /><Select label="Group" name="group" options={[["", "None"], ...groups]} /></div></ActionForm>;
+}

@@ -1,0 +1,292 @@
+{
+  "slug": "incident-reporting",
+  "title": "Incident Reporting",
+  "category": "Cybersecurity",
+  "level": "Foundation",
+  "flagship": false,
+  "summary": "Know what to report, how quickly and to whom, preserve useful evidence and understand the external deadlines that may apply.",
+  "audience": "All staff, plus managers who receive and triage incident reports.",
+  "minutes": 24,
+  "priceGBP": 24.99,
+  "passMark": 80,
+  "refresherMonths": 12,
+  "reviewedOn": "2026-12-24",
+  "objectives": [
+    "Recognise security incidents and near misses",
+    "Make a clear first report without destroying evidence",
+    "Understand escalation and external reporting routes"
+  ],
+  "lessons": [
+    {
+      "slug": "what",
+      "title": "What to report",
+      "minutes": 8,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Report anything that **has harmed or could harm** information, systems, money or people. You do not need to be certain.\n\nExamples include: a clicked link or entered password; an unexpected MFA prompt; a lost laptop, phone or paper file; an email sent to the wrong person; a locked or renamed set of files; antivirus alerts; a payment to an unfamiliar account; a stranger in a restricted area; and a supplier telling you they have been breached.\n\nA **near miss** is an event that could have caused harm but did not, such as noticing a wrong recipient just before sending. Near misses show where processes are weak, without the cost of a real incident.\n\nAt a small catering firm, a chef finds that the office tablet with staff rota and phone numbers has gone from the van. It may turn up. It is still an incident today, because the data can be accessed now and the firm needs to lock the device and assess the risk.\n\nOver-reporting costs a few minutes. Under-reporting can cost the business far more."
+        },
+        {
+          "type": "demo",
+          "title": "A good first report",
+          "steps": [
+            {
+              "title": "What",
+              "detail": "Say what you saw, in plain words, without guessing at the cause."
+            },
+            {
+              "title": "When",
+              "detail": "Give the time it happened and the time you noticed."
+            },
+            {
+              "title": "Where",
+              "detail": "Name the device, account, system or location."
+            },
+            {
+              "title": "Actions",
+              "detail": "Say what you clicked, typed, sent or did afterwards."
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "quiz": {
+            "question": "Which of these is a near miss?",
+            "options": [
+              "Spotting a wrong recipient before pressing send",
+              "Sending payroll details to a former employee",
+              "Having files encrypted by malicious software",
+              "Losing a laptop that held client information"
+            ],
+            "answer": 0,
+            "explanation": "Nothing was harmed, but it shows how harm could happen and is worth learning from."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "first-actions",
+      "title": "First actions",
+      "minutes": 8,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "The aim in the first minutes is to **stop harm spreading and keep the facts**.\n\n- Tell your incident contact by phone if email or chat may be compromised\n- For suspected ransomware or active malware, **disconnect the device from networks**; do not wipe it\n- Do not delete suspicious messages or files unless told to; report them\n- Do not contact an attacker or pay anything\n- If money has moved, ring the bank immediately\n\nKeep a **timeline**: times, actions, who was told. Take a photograph of an on-screen message with your phone. These notes help IT, insurers and, where needed, the police and regulator.\n\nKnow the route before you need it. Print the contact details, since a locked computer cannot show you the incident plan. Name a **deputy** for the incident lead. A two-partner surveying firm should decide in advance who calls the IT provider, who speaks to clients and who holds the insurer's policy number."
+        },
+        {
+          "type": "scenario",
+          "title": "The ransom note",
+          "setup": "You arrive early and find files renamed and a note demanding payment on your screen. Your manager is not yet in.",
+          "choices": [
+            {
+              "text": "Disconnect the computer, ring the incident contact and note the time",
+              "outcome": "Spread is limited, evidence is kept and the people with authority can start recovery.",
+              "best": true
+            },
+            {
+              "text": "Switch it off and on several times to see if the note disappears",
+              "outcome": "Restarting can destroy useful evidence and will not decrypt files.",
+              "best": false
+            },
+            {
+              "text": "Wait for your manager, since it is not your decision to take",
+              "outcome": "Other machines and backups may be reached while you wait.",
+              "best": false
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "title": "No blame",
+          "md": "Thank people for reporting, including when they caused the problem."
+        }
+      ]
+    },
+    {
+      "slug": "external",
+      "title": "Escalation and outside reporting",
+      "minutes": 8,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "The incident lead decides who else must know, and works to deadlines that start before the investigation is finished.\n\n- **ICO**: notifiable personal data breaches, where feasible within **72 hours** of becoming aware; high-risk breaches also require telling affected people without undue delay\n- **Report Fraud** (which replaced Action Fraud): cyber crime and fraud in England, Wales and Northern Ireland, 0300 123 2040; in Scotland, Police Scotland on 101\n- **Phishing**: forward to report@phishing.gov.uk; texts to 7726\n- **Others**: bank, insurer, affected clients, and sector regulators or contractual notification where they apply\n\nContracts often set shorter deadlines than the law, sometimes 24 hours, so keep a list. Where facts are incomplete, the ICO accepts information **in phases**.\n\nAfter recovery, hold a short review: what happened, what worked, what will change, who owns it and by when. A clinic that had a misdirected letter might respond by adding an address check, not simply by telling staff to be careful."
+        },
+        {
+          "type": "check",
+          "quiz": {
+            "question": "Facts are still incomplete and the 72-hour point is near. What should the lead do?",
+            "options": [
+              "Submit what is known and add more later",
+              "Wait until every question has an answer",
+              "Report only if a customer complains first",
+              "Delete the log so no deadline applies"
+            ],
+            "answer": 0,
+            "explanation": "Phased reporting is accepted, and the clock runs from awareness."
+          }
+        },
+        {
+          "type": "callout",
+          "title": "Near misses count",
+          "md": "Log them and review them monthly to find patterns."
+        }
+      ]
+    }
+  ],
+  "assessment": [
+    {
+      "question": "When should an incident be reported?",
+      "options": [
+        "As soon as it is noticed",
+        "At the end of the week",
+        "After you have fixed it",
+        "Only if money is lost"
+      ],
+      "answer": 0,
+      "explanation": "Early action limits harm and protects the time available for any external deadline."
+    },
+    {
+      "question": "What should you do with a suspected ransomware machine?",
+      "options": [
+        "Reinstall it yourself at once",
+        "Email its files to a colleague",
+        "Disconnect it from the network",
+        "Pay the demand to unlock it"
+      ],
+      "answer": 2,
+      "explanation": "Isolation limits spread while preserving evidence."
+    },
+    {
+      "question": "Why keep a timeline?",
+      "options": [
+        "It replaces the need to tell anyone",
+        "It supports investigation and reporting",
+        "It is used to decide who is to blame",
+        "It automatically restores lost files"
+      ],
+      "answer": 1,
+      "explanation": "Accurate times matter for containment and deadlines."
+    },
+    {
+      "question": "Why hold printed contact details?",
+      "options": [
+        "Printed numbers are legally required in full",
+        "It stops phishing from reaching the office",
+        "It removes the need to name a deputy",
+        "Systems may be unavailable during an incident"
+      ],
+      "answer": 3,
+      "explanation": "A plan stored only on an affected system may be unreachable."
+    },
+    {
+      "question": "What is the usual ICO deadline for notifiable breaches?",
+      "options": [
+        "72 days from the event",
+        "Seven hours from recovery",
+        "One month from closure",
+        "72 hours from awareness"
+      ],
+      "answer": 3,
+      "explanation": "The clock runs from when the organisation becomes aware."
+    },
+    {
+      "question": "Where is fraud reported in Scotland?",
+      "options": [
+        "Police Scotland on 101",
+        "Report Fraud webchat only",
+        "Companies House",
+        "The Scottish Parliament"
+      ],
+      "answer": 0,
+      "explanation": "Report Fraud covers England, Wales and Northern Ireland."
+    },
+    {
+      "question": "A supplier says it has been breached. What should you do?",
+      "options": [
+        "Ignore it because it is not your own system",
+        "Report it internally and assess your exposure",
+        "Post the news publicly to warn everyone",
+        "Cancel every contract before reading details"
+      ],
+      "answer": 1,
+      "explanation": "Your data or access may be affected, and you may have duties."
+    },
+    {
+      "question": "What can contracts add?",
+      "options": [
+        "Permission to ignore the law",
+        "Automatic insurance cover",
+        "Shorter notification deadlines",
+        "Exemption from reporting"
+      ],
+      "answer": 2,
+      "explanation": "Client agreements may require notice within hours."
+    },
+    {
+      "question": "What is the purpose of a post-incident review?",
+      "options": [
+        "To identify one person to discipline",
+        "To agree changes with owners and dates",
+        "To prove that nothing could be done",
+        "To remove the incident from records"
+      ],
+      "answer": 1,
+      "explanation": "Learning is only useful when it leads to owned actions."
+    },
+    {
+      "question": "A file of pupil details is left on a bus and recovered an hour later. What now?",
+      "options": [
+        "Still report it so the risk can be assessed",
+        "Say nothing because it has been recovered",
+        "Destroy the file so there is no evidence",
+        "Report it only if the file looks damaged"
+      ],
+      "answer": 0,
+      "explanation": "Recovery reduces risk but someone may have read it; the organisation decides and records."
+    }
+  ],
+  "resources": [
+    {
+      "slug": "incident-log",
+      "title": "Incident and near miss log",
+      "md": "## Incident and near miss log\n\n| Field | Entry |\n|---|---|\n| Reference | |\n| Reported by and time | |\n| Time of event | |\n| What happened | |\n| Systems, data and people affected | |\n| Containment actions | |\n| Personal data involved (yes/no/unsure) | |\n| ICO decision, time and reason | |\n| Others notified | |\n| Improvement actions, owner, due date | |"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Small Business Guide: Response and Recovery",
+      "publisher": "National Cyber Security Centre",
+      "url": "https://www.ncsc.gov.uk/collection/small-business-guidance--response-and-recovery",
+      "version": "not stated",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Personal data breaches: a guide",
+      "publisher": "Information Commissioner's Office",
+      "url": "https://ico.org.uk/for-organisations/report-a-breach/personal-data-breach/personal-data-breaches-a-guide/",
+      "version": "not stated",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Report Fraud service goes live",
+      "publisher": "Report Fraud, City of London Police",
+      "url": "https://www.reportfraud.police.uk/news/report-fraud-service-goes-live/",
+      "version": "December 2025",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Report a scam email",
+      "publisher": "National Cyber Security Centre",
+      "url": "https://www.ncsc.gov.uk/report-scam-email",
+      "version": "not stated",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Information Commission succeeds the ICO as UK's data protection regulator",
+      "publisher": "GOV.UK",
+      "url": "https://www.gov.uk/government/news/information-commission-succeeds-the-ico-as-uks-data-protection-regulator",
+      "version": "September 2026",
+      "accessed": "2026-12-24"
+    }
+  ]
+}

@@ -1,0 +1,271 @@
+{
+  "slug": "iso-42001-awareness",
+  "title": "ISO/IEC 42001 AI Management Awareness",
+  "category": "Compliance",
+  "level": "Intermediate",
+  "flagship": false,
+  "summary": "The purpose of an AI management system under ISO/IEC 42001:2023, assessing impacts and using AI responsibly at work.",
+  "audience": "Staff and leaders who use, buy, build or oversee AI tools.",
+  "minutes": 28,
+  "priceGBP": 44.99,
+  "passMark": 70,
+  "refresherMonths": 24,
+  "reviewedOn": "2026-12-24",
+  "objectives": [
+    "Explain what an AI management system covers",
+    "Distinguish organisational risk from impact on people",
+    "Use AI with human oversight and appropriate data care"
+  ],
+  "lessons": [
+    {
+      "slug": "aims",
+      "title": "What ISO/IEC 42001 is",
+      "minutes": 10,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "**ISO/IEC 42001:2023** sets requirements for an **AI management system**: how an organisation governs the AI it provides, develops or uses. Like other management system standards, it uses **Clauses 4 to 10**, with annexes that include a reference set of controls and guidance on them.\n\nThe first question is your **role**. Are you using a supplier's AI, building AI into a product, or both? Responsibilities differ. Then keep an **inventory** of AI uses, including features quietly added to software you already own.\n\nA recruitment agency may find three: a chatbot on its website, a tool that ranks CVs and a meeting summariser. They carry very different stakes. Ranking people can affect whether someone gets work.\n\nPolicy sets direction: what AI may be used for, what is prohibited, who approves new uses and who is accountable. Certification is optional and shows a management system was audited within a scope. It does not certify that any particular model is accurate or fair, and it is not the same as legal compliance."
+        },
+        {
+          "type": "demo",
+          "title": "Starting an AI inventory",
+          "steps": [
+            {
+              "title": "Ask teams",
+              "detail": "Include built-in assistants and free tools staff already use."
+            },
+            {
+              "title": "Describe the use",
+              "detail": "Record purpose, data used and who is affected."
+            },
+            {
+              "title": "Name an owner",
+              "detail": "Someone accountable for each use."
+            },
+            {
+              "title": "Rank concern",
+              "detail": "Flag uses that affect people's opportunities, money or safety."
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "quiz": {
+            "question": "Which is a sensible first step?",
+            "options": [
+              "Inventory the AI uses and their purposes",
+              "Buy the most advanced model available",
+              "Ban software updates across the business",
+              "Ask a supplier to take all accountability"
+            ],
+            "answer": 0,
+            "explanation": "You cannot govern uses you do not know about."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "impact",
+      "title": "Risk and impact",
+      "minutes": 10,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "The standard looks in two directions. **Risk assessment** asks what could affect the organisation and its objectives. An **AI system impact assessment** asks how a system could affect **individuals, groups and society**.\n\nConsider: who could be disadvantaged; how accurate it is for the people it will be used on; whether outputs can be explained; what happens when it is wrong; and whether someone can challenge a decision. Errors can be unevenly spread, so test with cases that reflect real users, including unusual ones.\n\nData protection law still applies. Where personal data is involved, a data protection impact assessment may be required, and there are safeguards around significant decisions made solely by automated means, which the Data (Use and Access) Act 2025 revised.\n\nA lettings firm using AI to prioritise repair requests should check that a message written in limited English about a gas smell is not ranked low. A rule that certain words always go straight to a person is a simple, testable control."
+        },
+        {
+          "type": "scenario",
+          "title": "The CV ranking tool",
+          "setup": "A supplier offers software that scores applicants and suggests rejecting the lowest half automatically.",
+          "choices": [
+            {
+              "text": "Turn on automatic rejection because the supplier says it is unbiased",
+              "outcome": "A supplier's claim is not evidence for your applicants, and unlawful discrimination remains your problem.",
+              "best": false
+            },
+            {
+              "text": "Assess impact and test it, keeping trained people reviewing decisions",
+              "outcome": "Bias and errors can be found, applicants have a route to challenge and accountability stays clear.",
+              "best": true
+            },
+            {
+              "text": "Use it quietly for a month and only tell anyone if complaints arrive",
+              "outcome": "People are affected before any assessment, and transparency obligations may be missed.",
+              "best": false
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "title": "Human oversight must be real",
+          "md": "A reviewer who approves every suggestion in seconds is not overseeing. They need time, information and authority to disagree."
+        }
+      ]
+    },
+    {
+      "slug": "use",
+      "title": "Responsible everyday use",
+      "minutes": 8,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "For most staff, responsible AI use comes down to a few habits.\n\n- Use **approved tools** and accounts\n- Do not enter personal, confidential or client information unless the tool is cleared for it\n- **Check outputs** against reliable sources; fluent text can be wrong or invented\n- Keep responsibility for what you send, publish or decide\n- Be open where people would expect to know AI was involved\n- Treat instructions hidden in documents or web pages with caution, since AI tools that read them can be misled\n- **Report incidents**: wrong advice given to a customer, exposed data or unfair results\n\nAn office administrator using an assistant to draft a letter about arrears should verify the amounts, dates and tone, and remove anything the tool has added that the business has not decided. \"The AI wrote it\" is not a defence a customer should ever hear.\n\nMonitoring continues after launch. Models and suppliers change, so set review dates and a way to switch a feature off."
+        },
+        {
+          "type": "check",
+          "quiz": {
+            "question": "An AI tool states a legal deadline confidently. What should you do?",
+            "options": [
+              "Trust it, as confidence signals accuracy",
+              "Repeat the question until it agrees twice",
+              "Verify it with an authoritative source",
+              "Send it on and correct it if challenged"
+            ],
+            "answer": 2,
+            "explanation": "Generated text can sound certain while being wrong or invented, so check the authoritative source."
+          }
+        },
+        {
+          "type": "callout",
+          "title": "Know the off switch",
+          "md": "Every important AI use needs someone who can pause it and a manual fallback."
+        }
+      ]
+    }
+  ],
+  "assessment": [
+    {
+      "question": "What does ISO/IEC 42001 set requirements for?",
+      "options": [
+        "A specific chatbot model",
+        "An AI management system",
+        "A type of computer chip",
+        "A national AI licence"
+      ],
+      "answer": 1,
+      "explanation": "It is about how an organisation governs AI, not about approving a particular model or device."
+    },
+    {
+      "question": "Which question belongs to impact assessment?",
+      "options": [
+        "What colour should the new product logo be?",
+        "How could this affect the people concerned?",
+        "How many meetings did the team hold?",
+        "Which desk should the server sit under?"
+      ],
+      "answer": 1,
+      "explanation": "Impact looks outward at individuals, groups and society."
+    },
+    {
+      "question": "Why record your role with each AI system?",
+      "options": [
+        "It removes the need for any human review",
+        "It decides the price paid for every AI subscription",
+        "It makes outputs automatically accurate",
+        "Responsibilities differ for users and providers"
+      ],
+      "answer": 3,
+      "explanation": "Obligations depend on what you do with the system."
+    },
+    {
+      "question": "What makes human oversight meaningful?",
+      "options": [
+        "Time, information and authority to disagree",
+        "A signature added after each batch is run",
+        "A banner saying the tool has been checked",
+        "A manager who never sees the outputs"
+      ],
+      "answer": 0,
+      "explanation": "A reviewer can only catch errors if they have the time, facts and authority to overrule the system."
+    },
+    {
+      "question": "Can certification prove a model is never biased?",
+      "options": [
+        "Yes, for every use of the model",
+        "No, it assesses the management system",
+        "Yes, for one year after the audit",
+        "Only if the model is built in Britain"
+      ],
+      "answer": 1,
+      "explanation": "Certification scope concerns management, not perfection."
+    },
+    {
+      "question": "What should not go into an unapproved AI tool?",
+      "options": [
+        "A request for ideas for a team social",
+        "A public sentence you want proofread",
+        "Client personal or confidential information",
+        "A general question about spreadsheet formulas"
+      ],
+      "answer": 2,
+      "explanation": "An unapproved tool may store or reuse what you type, outside your contracts and safeguards."
+    },
+    {
+      "question": "How can a prompt injection arise?",
+      "options": [
+        "A loose power cable somewhere behind the computer",
+        "An expired domain name on the website",
+        "A password that is too long to type",
+        "Hidden instructions in content the AI reads"
+      ],
+      "answer": 3,
+      "explanation": "Tools may treat text in documents as instructions."
+    },
+    {
+      "question": "Why test with varied real-world cases?",
+      "options": [
+        "Errors can fall unevenly on some groups",
+        "It guarantees the supplier's price falls",
+        "It means no monitoring is ever needed",
+        "It removes the need for an owner"
+      ],
+      "answer": 0,
+      "explanation": "Average accuracy can hide poor performance for some users."
+    },
+    {
+      "question": "What should happen after deployment?",
+      "options": [
+        "Ongoing monitoring and review",
+        "No further checks for five years",
+        "Removal of the named owner",
+        "Deletion of all assessment notes"
+      ],
+      "answer": 0,
+      "explanation": "Models, data and the way people use a tool change, so early test results do not stay valid."
+    },
+    {
+      "question": "Does following the standard replace data protection law?",
+      "options": [
+        "Yes, for certified organisations",
+        "Yes, if a supplier is used",
+        "No, legal duties still apply",
+        "Only for marketing activity"
+      ],
+      "answer": 2,
+      "explanation": "A voluntary standard helps manage duties but never removes legal ones such as UK GDPR."
+    }
+  ],
+  "resources": [
+    {
+      "slug": "ai-use-register",
+      "title": "AI use and impact register",
+      "md": "## AI use and impact register\n\n| Field | Entry |\n|---|---|\n| Use and purpose | |\n| Our role (user, provider, developer) | |\n| Data used | |\n| People affected | |\n| Possible harms | |\n| Human oversight and challenge route | |\n| Owner and approver | |\n| Fallback and off switch | |\n| Review date | |"
+    }
+  ],
+  "sources": [
+    {
+      "title": "ISO/IEC 42001 AI management systems",
+      "publisher": "ISO",
+      "url": "https://www.iso.org/standard/42001",
+      "version": "ISO/IEC 42001:2023",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "A guide to subject access",
+      "publisher": "Information Commissioner's Office",
+      "url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/subject-access-requests/a-guide-to-subject-access/",
+      "version": "updated 16 July 2026",
+      "accessed": "2026-12-24"
+    }
+  ]
+}

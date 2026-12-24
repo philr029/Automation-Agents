@@ -1,0 +1,280 @@
+{
+  "slug": "cyber-essentials-awareness",
+  "title": "Cyber Essentials Awareness",
+  "category": "Cybersecurity",
+  "level": "Intermediate",
+  "flagship": false,
+  "summary": "What Cyber Essentials covers under Requirements v3.3, how scope works, the five technical controls and how to prepare honestly.",
+  "audience": "Owners, office managers, IT leads and suppliers preparing for Cyber Essentials.",
+  "minutes": 30,
+  "priceGBP": 39.99,
+  "passMark": 80,
+  "refresherMonths": 12,
+  "reviewedOn": "2026-12-24",
+  "objectives": [
+    "Describe the purpose and levels of the scheme",
+    "Define scope including cloud services and personal devices",
+    "Explain the five technical controls and gather evidence"
+  ],
+  "lessons": [
+    {
+      "slug": "scheme",
+      "title": "The scheme and scope",
+      "minutes": 10,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "**Cyber Essentials** is a UK government-backed scheme, owned by the NCSC and delivered with IASME, that sets a baseline against common internet-based attacks. **Cyber Essentials** is a verified self-assessment. **Cyber Essentials Plus** adds independent technical testing. Certificates are renewed annually.\n\nApplications started from **27 April 2026** are assessed against **Requirements for IT Infrastructure v3.3**, with the Danzell question set.\n\n**Scope** should normally cover the whole organisation's IT. It includes devices and software that connect to the internet or access organisational data, including home workers' devices and personal devices used for work. **Cloud services cannot be excluded**: if your data sits in a cloud email, accounting or file service, it is in scope. A narrower scope must be clearly defined and properly separated.\n\nStart with an inventory: devices with operating system versions, software, cloud services, accounts, administrators and network boundaries. A twelve-person consultancy often discovers a forgotten file-transfer service and two old laptops. Better to find them now than during assessment.\n\nThis course teaches awareness; it does not certify anyone, and passing it is separate from assessment."
+        },
+        {
+          "type": "demo",
+          "title": "Scoping walk-through",
+          "steps": [
+            {
+              "title": "List people and devices",
+              "detail": "Include home, personal and mobile devices that reach work data."
+            },
+            {
+              "title": "List cloud services",
+              "detail": "Ask finance which subscriptions are being paid."
+            },
+            {
+              "title": "Mark boundaries",
+              "detail": "Identify routers and firewalls, including software firewalls."
+            },
+            {
+              "title": "Record exclusions",
+              "detail": "Justify and separate anything you propose to leave out."
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "quiz": {
+            "question": "Can a cloud accounting service holding company data be left out of scope?",
+            "options": [
+              "Yes, if a supplier hosts the software",
+              "Yes, if only the owner signs in to it",
+              "No, cloud services cannot be excluded",
+              "Yes, if it is paid for every month"
+            ],
+            "answer": 2,
+            "explanation": "Under v3.3 cloud services that hold or process organisational data are in scope."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "controls",
+      "title": "The five technical controls",
+      "minutes": 12,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "**Firewalls**: every in-scope device is protected by a correctly configured boundary or software firewall; change default passwords, block unauthenticated inbound connections unless justified.\n\n**Secure configuration**: remove unused accounts and software, change defaults, disable auto-run, and require a device unlock method. A PIN used only to unlock needs at least six characters.\n\n**Security update management**: software must be licensed and supported, and unsupported software removed or isolated from scope. High-risk and critical security updates are applied **within 14 days** of release.\n\n**User access control**: unique accounts, approval for access, prompt removal, separate administrator accounts, and **MFA on cloud services**. Passwords need technical controls: with MFA at least 8 characters; otherwise at least 12, or at least 8 with common passwords blocked. Protect against guessing by MFA, throttling or locking.\n\n**Malware protection**: anti-malware software kept current, or an approved application allow list.\n\nDo not force regular password expiry or complexity rules. Check the current NCSC document for exact wording before relying on any summary, including this one."
+        },
+        {
+          "type": "scenario",
+          "title": "The old server",
+          "setup": "A print shop has a PC running an operating system that no longer receives security updates. It drives an old but profitable cutting machine.",
+          "choices": [
+            {
+              "text": "Leave it on the main network and describe it as rarely used",
+              "outcome": "Unsupported software in scope fails the requirement and puts other devices at risk.",
+              "best": false
+            },
+            {
+              "text": "Say on the form that all software is supported because it still works",
+              "outcome": "A false declaration undermines the certificate and leaves the weakness in place.",
+              "best": false
+            },
+            {
+              "text": "Isolate it from the internet and other systems and define it out of scope",
+              "outcome": "A properly separated machine can be excluded, while the business plans its replacement.",
+              "best": true
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "quiz": {
+            "question": "How quickly must high-risk or critical security updates be applied?",
+            "options": [
+              "Within 90 days of release",
+              "Within 14 days of release",
+              "At the next annual renewal",
+              "Whenever a device is replaced"
+            ],
+            "answer": 1,
+            "explanation": "The 14-day limit is a core requirement of security update management."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "prepare",
+      "title": "Preparing with evidence",
+      "minutes": 8,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Treat preparation as fixing real things, not writing answers. A practical order:\n\n1. Build the **inventory** of devices, software, services and accounts\n2. Close **MFA** gaps first, since they are often quick and high impact\n3. Retire or isolate **unsupported** software\n4. Set and check **updating**, including mobile phones and router firmware\n5. Reduce **administrator** rights\n6. Record how each control is met and who checks it\n\nUseful evidence includes screenshots of MFA enforcement, device management reports showing versions, the user list with a leaver date, and router settings. Evidence shows the position on a date, so keep it current.\n\nThe declaration is signed by a senior person who is accountable for its truth. For Plus, testers check a sample of devices and configurations, so a tidy questionnaire without real controls will be found out. After certification, keep the routine: new starters, leavers, new apps and monthly update checks. A certificate reflects a point in time, not permanent security."
+        },
+        {
+          "type": "callout",
+          "title": "Watch for change",
+          "md": "New cloud services bought on a company card are a common gap. Route purchases through one person who updates the inventory."
+        },
+        {
+          "type": "check",
+          "quiz": {
+            "question": "What best demonstrates a control is working?",
+            "options": [
+              "Current records showing the actual settings",
+              "A policy stating that staff will be careful",
+              "A supplier brochure describing its product",
+              "A note that no attack has happened so far"
+            ],
+            "answer": 0,
+            "explanation": "Evidence should show the real configuration, not intention or luck."
+          }
+        }
+      ]
+    }
+  ],
+  "assessment": [
+    {
+      "question": "What is the main purpose of Cyber Essentials?",
+      "options": [
+        "A full certification of all security risks",
+        "A licence to process personal data",
+        "A replacement for data protection law",
+        "A baseline against common internet attacks"
+      ],
+      "answer": 3,
+      "explanation": "It targets common attacks; it does not cover every risk."
+    },
+    {
+      "question": "What does Plus add?",
+      "options": [
+        "A second paper questionnaire",
+        "Independent technical testing",
+        "Permanent validity",
+        "Cover for physical theft only"
+      ],
+      "answer": 1,
+      "explanation": "Plus verifies controls through hands-on testing."
+    },
+    {
+      "question": "Which version applies to new applications from 27 April 2026?",
+      "options": [
+        "Requirements v2.0",
+        "Requirements v3.3",
+        "Requirements v3.0",
+        "Requirements v4.0"
+      ],
+      "answer": 1,
+      "explanation": "v3.3 is paired with the Danzell question set."
+    },
+    {
+      "question": "Which of these is a control theme in the scheme?",
+      "options": [
+        "Staff appraisal management",
+        "Annual financial planning",
+        "Security update management",
+        "Customer satisfaction surveys"
+      ],
+      "answer": 2,
+      "explanation": "The five themes are firewalls, secure configuration, update management, access control and malware protection."
+    },
+    {
+      "question": "Where MFA is not used, which password rule can meet the requirement?",
+      "options": [
+        "At least 12 characters with no maximum length",
+        "At least 4 characters, changed once every month",
+        "Exactly 8 characters including one symbol",
+        "Any length if staff memorise it well"
+      ],
+      "answer": 0,
+      "explanation": "Alternatively, 8 characters with a deny list of common passwords."
+    },
+    {
+      "question": "What should happen to unsupported software?",
+      "options": [
+        "Keep it and add a warning label",
+        "Use it only on Friday afternoons",
+        "Remove it or isolate it from scope",
+        "Ignore it if it has no antivirus alert"
+      ],
+      "answer": 2,
+      "explanation": "Unsupported software no longer receives security fixes, so its weaknesses stay open."
+    },
+    {
+      "question": "Are home workers' devices relevant to scope?",
+      "options": [
+        "No, homes are always outside the scheme",
+        "Yes, where they access organisational data",
+        "Only if the home has a business sign",
+        "Only for directors with shares"
+      ],
+      "answer": 1,
+      "explanation": "Scope follows access to organisational data and services, so a home device used for work counts."
+    },
+    {
+      "question": "Which is required for administrator activity?",
+      "options": [
+        "Separate accounts used only for administration",
+        "The same account used for email and browsing",
+        "A shared account with a memorable password",
+        "No account, to reduce the number of logins"
+      ],
+      "answer": 0,
+      "explanation": "Separation limits damage from everyday attacks."
+    },
+    {
+      "question": "Who is accountable for the accuracy of the declaration?",
+      "options": [
+        "The newest member of the admin team",
+        "The broadband provider",
+        "Nobody, as it is automated",
+        "A senior person in the organisation"
+      ],
+      "answer": 3,
+      "explanation": "A senior person signs the declaration and is accountable for the answers being true."
+    },
+    {
+      "question": "What does a certificate tell a customer?",
+      "options": [
+        "The baseline was assessed at a point in time",
+        "No breach can ever occur in the future",
+        "Every relevant law has been independently audited",
+        "All suppliers are certified as well"
+      ],
+      "answer": 0,
+      "explanation": "Controls must be maintained between renewals."
+    }
+  ],
+  "resources": [
+    {
+      "slug": "ce-prep",
+      "title": "Cyber Essentials preparation checklist",
+      "md": "## Cyber Essentials preparation checklist\n\n- [ ] Scope statement written; exclusions justified and separated\n- [ ] Device, software and cloud service inventory\n- [ ] Default passwords changed on routers and devices\n- [ ] Firewalls on boundaries and devices\n- [ ] Unused accounts and software removed\n- [ ] Unsupported software removed or isolated\n- [ ] High-risk and critical updates within 14 days\n- [ ] MFA on all cloud services, all users\n- [ ] Separate administrator accounts\n- [ ] Anti-malware or application allow list\n- [ ] Evidence dated and owners named"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Cyber Essentials Requirements for IT Infrastructure",
+      "publisher": "National Cyber Security Centre",
+      "url": "https://www.ncsc.gov.uk/files/cyber-essentials-requirements-for-it-infrastructure-v3-3.pdf",
+      "version": "v3.3, applies from 27 April 2026",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Passkeys: what you need to know",
+      "publisher": "National Cyber Security Centre",
+      "url": "https://www.ncsc.gov.uk/passkeys",
+      "version": "2026",
+      "accessed": "2026-12-24"
+    }
+  ]
+}

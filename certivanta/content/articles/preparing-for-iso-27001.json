@@ -1,0 +1,45 @@
+{
+  "slug": "preparing-for-iso-27001",
+  "title": "Preparing for ISO 27001: scope, risk and the Statement of Applicability",
+  "description": "ISO 27001 is a management system for information risk, not a checklist of tools. A practical route from scope to certification audit for UK firms.",
+  "category": "ISO standards",
+  "published": "2026-12-24",
+  "reviewBy": "2027-12-24",
+  "readMinutes": 4,
+  "body": "Prepare for ISO 27001 by defining a scope, assessing your information security risks, choosing controls that treat them and then running that system long enough to show it works. Buying security tools is only a small part; the standard is mainly about deciding, owning, checking and improving.\n\nThe current edition is ISO/IEC 27001:2022, with a 2024 amendment that asks organisations to consider whether climate change is relevant to their management system. Certification comes from certification bodies, ideally UKAS accredited. Certivanta helps you prepare for their audit.\n\n## A narrow, honest scope beats a vague one\n\nScope states which services, locations, people and systems the management system covers. A software company might scope \"the development, hosting and support of our booking platform\". Customers will read the scope on your certificate, so make sure it includes what they are relying on. Note dependencies such as hosting providers and outsourced IT: you can rely on suppliers, but you remain accountable for managing that reliance.\n\n## Risk assessment drives everything else\n\nDefine how you will score likelihood and impact, what level of risk you will accept and who can accept it. Then identify risks to the confidentiality, integrity and availability of information. Write risks as events with consequences, not as one-word topics.\n\n| Weak entry | Useful entry |\n|---|---|\n| Phishing | A finance user's mailbox is taken over and a supplier's bank details are changed, leading to a lost payment |\n| Laptops | An unencrypted laptop is stolen and client files are exposed, requiring breach assessment and notification |\n| Supplier | Our hosting provider fails for two days and customers cannot take bookings |\n\nOur guide to [creating a risk register](/blog/creating-a-business-risk-register) shows a simple structure you can extend.\n\n## The Statement of Applicability records your choices\n\nAnnex A of the 2022 edition lists 93 reference controls, grouped as organisational, people, physical and technological. You compare your chosen controls with that list so nothing necessary is overlooked, and record in a Statement of Applicability which apply, why, whether they are in place and why any are left out. Exclusions are allowed when justified. \"We have not got round to it\" is not a justification.\n\n## A worked example: one risk from start to evidence\n\nLumen Bay Analytics is a fictional 18-person data consultancy.\n\n- **Risk:** a former contractor keeps access to client data after the engagement ends.\n- **Score:** likelihood medium, impact high, above the acceptance level.\n- **Owner:** operations director.\n- **Treatment:** one leaver checklist covering contractors, single sign-on where possible, a quarterly access review.\n- **Evidence:** completed checklists, review records with names and dates, the list of accounts removed.\n- **Check:** the internal auditor samples five leavers and confirms removal dates.\n\nIf you can trace your important risks this way, you are in good shape. If documents exist but no thread connects them, the audit will expose it.\n\n## Operate before you certify\n\nThe certification audit is normally in two stages. Stage one reviews your design and readiness; stage two tests operation. Beforehand you should have:\n\n- an approved policy and measurable objectives\n- a completed risk assessment and treatment plan with risk owner approval\n- staff awareness activity with records\n- incident handling that has been used or exercised\n- a completed internal audit and management review\n- actions from both being followed up\n\nAfter certification there are surveillance audits, usually yearly, and recertification every three years. Budget for that ongoing effort, not only the first push.\n\n## How it relates to Cyber Essentials and data protection\n\nCyber Essentials checks a defined set of technical controls and is a sensible foundation; see [our Cyber Essentials page](/cyber-essentials). ISO 27001 is broader and about management. Neither certificate proves compliance with UK GDPR or the Data (Use and Access) Act 2025, although a working management system makes many data protection duties easier to evidence.\n\n## Common reasons projects stall\n\nThe work is given to IT alone, so business risks are missed and nobody senior decides. A document toolkit is bought and renamed without being changed. The scope grows mid-project. Evidence is gathered the week before the audit. Each is avoided by naming a senior owner, holding a short monthly meeting and collecting evidence as work happens.\n\n## Suppliers need their own attention\n\nMost organisations now keep their information with other companies. List the suppliers that hold or can reach your data, note what each does, what you rely on them for and how you have checked them. For a critical provider, review its security certifications and their scope, the contract terms on incidents and data return, and what you would do if it were unavailable. A certificate is useful only if its scope covers the service you actually buy.\n\n## Choose measures that tell you whether controls work\n\nThe system must be monitored, so pick a handful of indicators: the percentage of devices patched within your target, the days taken to remove a leaver's access, the number of restore tests passed, incidents reported and overdue actions. Review them at a set meeting and act when they drift. A measure nobody would act on should be dropped. These figures also give your management review something concrete to discuss, and they show an auditor that the system is being steered rather than filed.\n\n## Your next steps\n\n1. Write one paragraph describing the scope and test it with your most demanding customer's questions.\n2. Name a senior sponsor and a day-to-day owner with protected time.\n3. Buy the standard from ISO or BSI.\n4. Run a first risk workshop with people from operations, finance, HR and IT.\n5. Draft the Statement of Applicability and a treatment plan.\n6. Get quotes from accredited certification bodies early, as audit diaries fill.\n\nOur [ISO 27001](/iso/iso-27001) service supports each stage, and our [software](/software) can hold risks, controls and evidence in one place.",
+  "faqs": [
+    {
+      "q": "Do we need all 93 Annex A controls?",
+      "a": "Not necessarily. You select the controls your risks and obligations call for, compare them with Annex A, and justify any exclusions in the Statement of Applicability."
+    },
+    {
+      "q": "Can a small business achieve ISO 27001?",
+      "a": "Yes. The standard applies to organisations of any size. A small firm can keep the system lean, provided risks are genuinely assessed, controls operate and someone senior takes ownership."
+    },
+    {
+      "q": "Does ISO 27001 replace Cyber Essentials?",
+      "a": "No. Some contracts require Cyber Essentials specifically, whatever else you hold. Many organisations keep both, using Cyber Essentials as a technical baseline inside a wider management system."
+    }
+  ],
+  "relatedServices": [
+    "iso",
+    "cybersecurity",
+    "software"
+  ],
+  "sources": [
+    {
+      "title": "ISO/IEC 27001:2022 Information security management systems",
+      "publisher": "ISO",
+      "url": "https://www.iso.org/standard/27001",
+      "version": "Edition 3, October 2022",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "ISO/IEC 27001:2022/Amd 1:2024 Climate action changes",
+      "publisher": "ISO",
+      "url": "https://www.iso.org/standard/88435.html",
+      "version": "Amendment 1, February 2024",
+      "accessed": "2026-12-24"
+    }
+  ]
+}

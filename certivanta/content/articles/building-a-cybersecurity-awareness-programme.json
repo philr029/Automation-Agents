@@ -1,0 +1,66 @@
+{
+  "slug": "building-a-cybersecurity-awareness-programme",
+  "title": "Building a cyber security awareness programme that changes behaviour",
+  "description": "Effective awareness is short, regular, specific to roles and blame-free. A 12-month plan, useful measures and NCSC resources to start with.",
+  "category": "Cybersecurity",
+  "published": "2026-12-24",
+  "reviewBy": "2027-12-24",
+  "readMinutes": 4,
+  "body": "Build an awareness programme around a few behaviours you want, teach them in short regular sessions suited to each role, and make reporting easy and safe. An annual slideshow with a quiz shows that people attended, not that they would report a suspicious invoice.\n\nTraining is one layer. The NCSC's phishing guidance is clear that defences relying too heavily on users spotting malicious messages are not enough: you also need technical measures that stop messages arriving, limit what a successful attack can do and help you respond quickly.\n\n## Choose behaviours before content\n\nPick four or five that matter in your organisation:\n\n- report suspicious messages quickly, including after clicking\n- confirm payment or bank detail changes by a known route\n- use a password manager and MFA\n- lock devices and report lost ones at once\n- share files only with named people\n\nEvery piece of material should serve one of these. If it does not, leave it out.\n\n## Start with what is free\n\nThe NCSC offers free staff training that takes less than 30 minutes, needs no login and covers passwords, device security, phishing and reporting. It can also be loaded into a learning platform. It is a good foundation. Add your own details: who to tell, what your reporting button looks like, how your finance team checks payments.\n\n## Different roles face different risks\n\n| Role | Likely risk | What to practise |\n|---|---|---|\n| Finance | Fraudulent payment requests | Call-back verification, second approval |\n| Senior leaders and assistants | Impersonation and targeted messages | Challenging urgent requests |\n| HR | Malicious attachments from \"applicants\" | Safe handling of documents |\n| Front line and reception | Phone and in-person pretexts | Verifying identity before sharing |\n| IT and administrators | Account takeover with high privileges | Separate admin accounts, strong authentication |\n\n## A worked example: a 12-month plan\n\nKestrel Care Group is a fictional care provider with 60 staff, many without a desk.\n\n| Month | Activity | Format |\n|---|---|---|\n| 1 | Baseline survey and reporting route agreed | Team meetings |\n| 2 | NCSC staff training | Online, or in small groups on a shared tablet |\n| 4 | Payment and supplier fraud | 20-minute session for finance and managers |\n| 6 | Lost devices and resident information | Scenario at handover |\n| 8 | Phishing reporting refresher | Short message with a real, anonymised example |\n| 10 | Incident exercise | One-hour tabletop for leaders |\n| 12 | Review measures and plan next year | Management meeting |\n\nNew starters get the essentials in their first week, before they have access to sensitive systems wherever possible.\n\n## Make reporting safe\n\nPeople who fear blame stay quiet, and silence gives an attacker time. Thank reporters, tell them what happened next and never name and shame someone who clicked. Leaders set the tone here: the NCSC's Board Toolkit treats security culture as a board responsibility. A director who follows the call-back rule when in a hurry teaches more than any module.\n\n## Treat simulated phishing with caution\n\nSimulations can show whether reporting works, but the NCSC warns that they can damage trust between staff and the security team. If you use them, tell staff in advance that exercises happen, avoid cruel lures such as fake bonuses or redundancies, never punish and focus on reporting. No organisation should expect a click rate of zero.\n\n## Measure what helps you act\n\nUseful measures include the number of suspicious messages reported, the time from a message arriving to the first report, the proportion of starters trained in week one and the number of payment checks performed. Completion rates are worth recording for audit and insurance purposes, but on their own they say little. A rise in reports, including false alarms, is usually a good sign.\n\nFor context, the government's Cyber Security Breaches Survey 2025/2026 found that 43% of businesses identified a breach or attack in the previous 12 months. Use figures like that to explain why it matters, then talk about your own incidents and near misses, which people find far more persuasive.\n\n## Keep records without bureaucracy\n\nNote what was delivered, to whom, when and what changed as a result. This supports [Cyber Essentials](/cyber-essentials) preparation indirectly and is directly useful for [ISO 27001](/iso/iso-27001), which expects awareness to be managed.\n\n## Write material people can use at the moment of need\n\nA one-page card beside the finance desk helps more than a policy nobody can find. It might say: stop, do not use the contact details in the message, ring the supplier on the number already on file, ask a second person to approve. Make a similar card for lost devices and for suspicious phone calls. Use plain English, offer translated or large-print versions where needed and check that screen reader users can complete any online module.\n\n## Act on what staff tell you\n\nReports often reveal that the secure way is the awkward way. If people share passwords because a system has one licence, or email files to themselves because remote access is slow, training will not fix it. Log these, assign an owner and tell staff what changed. Visible fixes show that reporting is worthwhile and are frequently the most effective security improvement of the year. Where a problem cannot be fixed soon, say so and give a safe interim way of working rather than leaving people to invent one.\n\n## Your next steps\n\n1. Name an owner and a senior sponsor.\n2. Create one simple route for reporting and test it.\n3. Choose your priority behaviours.\n4. Get everyone through a short foundation course this quarter.\n5. Schedule role sessions across the year.\n6. Review measures with leaders every quarter.\n\nOur [academy](/academy) offers role-based courses, and our guide to [AI risks for small businesses](/blog/ai-risks-for-small-businesses) covers newer fraud methods worth including.",
+  "faqs": [
+    {
+      "q": "How often should staff have security training?",
+      "a": "Give the essentials at induction, then short refreshers several times a year. Frequent, relevant and brief tends to be retained better than one long annual session."
+    },
+    {
+      "q": "Should training be mandatory?",
+      "a": "Core training usually should be, with time allowed for it. Make it accessible to people without desks or with different language or access needs, or completion figures will hide the gaps."
+    },
+    {
+      "q": "What should someone do if they clicked a bad link?",
+      "a": "Report it immediately. Quick reporting lets IT reset passwords, revoke sessions and check other accounts. Staff should know they will not be punished for telling you."
+    }
+  ],
+  "relatedServices": [
+    "academy",
+    "cybersecurity",
+    "ai-training"
+  ],
+  "sources": [
+    {
+      "title": "Phishing attacks: defending your organisation",
+      "publisher": "NCSC",
+      "url": "https://www.ncsc.gov.uk/guidance/phishing",
+      "version": "not stated",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Free online cyber security training for small organisations",
+      "publisher": "NCSC",
+      "url": "https://www.ncsc.gov.uk/information/top-tips-for-staff",
+      "version": "not stated",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "10 Steps to Cyber Security: Engagement and training",
+      "publisher": "NCSC",
+      "url": "https://www.ncsc.gov.uk/collection/10-steps/engagement-and-training",
+      "version": "not stated",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Cyber Security Toolkit for Boards: Developing a positive cyber security culture",
+      "publisher": "NCSC",
+      "url": "https://www.ncsc.gov.uk/collection/board-toolkit/principle-c-people/developing-a-positive-cyber-security-culture",
+      "version": "not stated",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Cyber security breaches survey 2025/2026",
+      "publisher": "GOV.UK (DSIT and Home Office)",
+      "url": "https://www.gov.uk/government/statistics/cyber-security-breaches-survey-20252026",
+      "version": "Published 30 April 2026",
+      "accessed": "2026-12-24"
+    }
+  ]
+}

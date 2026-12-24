@@ -1,0 +1,4 @@
+dist/
+bin/
+*.key
+*.exe

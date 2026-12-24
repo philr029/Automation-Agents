@@ -1,0 +1,66 @@
+{
+  "slug": "introducing-microsoft-copilot",
+  "title": "Introducing Microsoft Copilot without exposing files you forgot about",
+  "description": "Copilot shows people what they already have permission to see. Fix oversharing, pilot with real tasks and measure results before buying more.",
+  "category": "AI governance",
+  "published": "2026-12-24",
+  "reviewBy": "2027-06-24",
+  "readMinutes": 4,
+  "body": "Before introducing Microsoft Copilot, check who can access what in your Microsoft 365 tenant, because Copilot can surface anything a user already has permission to view. Then pilot it with a small group doing specific tasks, train them, and decide on wider licensing from what you measure.\n\nA note on names: Microsoft's documentation now calls Microsoft 365 Copilot simply Microsoft Copilot, and the chat experience Microsoft Copilot Chat. They differ. The licensed product can draw on your emails, files, meetings and chats; Copilot Chat is grounded in web content unless a user brings work content into it.\n\n## Permissions are the first job\n\nMicrosoft states that Copilot only surfaces organisational data that the individual user has at least view access to, and that prompts, responses and data reached through Microsoft Graph are not used to train foundation models. Both are reassuring, and neither helps if a payroll spreadsheet was shared with \"everyone\" three years ago. Before Copilot, nobody may have found it. After, a simple question might.\n\nCheck for:\n\n- SharePoint sites and Teams open to the whole organisation\n- anonymous or organisation-wide sharing links\n- ownerless or abandoned sites\n- broad groups that have accumulated members\n- old versions of policies and price lists that could be quoted as current\n\nSharePoint Advanced Management includes assessment reports for overshared and inactive content, and Microsoft Purview offers labelling and retention controls. What you can use depends on your licences, so check before planning around a feature.\n\n## Check licensing and readiness\n\nCopilot is an add-on to eligible plans. Microsoft offers Copilot Business for organisations with up to 300 users on qualifying Microsoft 365 Business licences. The Microsoft 365 admin centre has a Copilot readiness report showing licence eligibility and technical blockers. Licence terms change, so confirm current eligibility and price with Microsoft or your reseller.\n\n## Pilot with tasks, not enthusiasm\n\nChoose eight to fifteen people across different roles, including at least one sceptic. Give each two or three tasks and record how long they take now.\n\nHere is a worked example. Fernley Housing Services is a fictional organisation running a six-week pilot.\n\n| Task | Baseline | With Copilot | Quality check |\n|---|---|---|---|\n| Summarise a tenants' panel meeting | 45 minutes | 15 minutes including correction | Chair confirms actions are right |\n| First draft of a repair delay letter | 20 minutes | 10 minutes | Manager checks dates and tone |\n| Find the current lone-working procedure | 15 minutes | 2 minutes | Twice returned an outdated copy |\n| Build a formula for an arrears report | 30 minutes | 25 minutes | Little benefit |\n\nThese figures are illustrative, not results you should expect. The point of the table is what it reveals: one strong use, one that exposed a document housekeeping problem and one not worth pursuing. Always include correction time.\n\n## Set rules and train people\n\nExtend your [AI acceptable use policy](/blog/developing-an-ai-acceptable-use-policy) to cover Copilot: what must be verified, when meeting transcription is appropriate and how participants are told, and what staff should do if Copilot shows them something they should not see. That last one matters. It should be reported as a permissions fault, without blame.\n\nTraining works best in short sessions on real documents: how to give context, ask for a particular format, check cited sources and notice when an answer is incomplete.\n\n## Do the data protection work\n\nCopilot processes personal data found in your content. Consider whether you need a data protection impact assessment, particularly if it will touch sensitive information or support judgements about people. Review how long Copilot interaction history is kept, since it can be searched and retained through Purview and may be relevant to subject access requests. Also check the web search and agent settings, as these can involve other data flows and terms.\n\n## Decide with evidence\n\nAt the end of the pilot, ask which tasks saved real time after checking, which introduced errors, what access problems appeared and whether people kept using it. Buy licences for roles where the case is clear. It is reasonable to licence some teams and not others.\n\n## A short access clean-up that pays for itself\n\nYou do not need to perfect every folder before a pilot. Prioritise the sites holding HR, payroll, finance, board and client material. For each, confirm the owner, list who has access, remove broad groups and old sharing links, and check inherited permissions on subfolders. Ask owners to confirm the result in writing and repeat the check every few months. This reduces risk whether or not you go on to buy licences.\n\nThen run a simple test with an ordinary pilot account: ask Copilot about salaries, redundancy, disciplinary matters and a sensitive client. If it returns something that person should not have, stop and fix the underlying permission. Passing this test does not prove there are no problems, because a few prompts cannot cover everything, but failing it tells you the work is not finished.\n\n## Watch for quiet failure\n\nSome pilots fade without complaint. Hold a short check-in every fortnight, collect one example of help and one of failure from each user, and share good prompts across the group.\n\n## Your next steps\n\n1. Run the readiness report and a sharing review.\n2. Fix organisation-wide access to sensitive sites and assign owners.\n3. Archive or remove superseded documents.\n4. Choose pilot users, tasks and baselines.\n5. Publish short usage rules and train the group.\n6. Review after six weeks and decide role by role.\n\nOur [AI consultancy](/ai-consultancy) helps plan rollouts and [AI training](/ai-training) covers practical use. Our guide to [AI risks for small businesses](/blog/ai-risks-for-small-businesses) covers wider concerns.",
+  "faqs": [
+    {
+      "q": "Can Copilot see files a user should not?",
+      "a": "It works within the user's existing permissions. The risk is that those permissions are often wider than anyone intended, which is why reviewing sharing comes before deployment."
+    },
+    {
+      "q": "Is our data used to train the models?",
+      "a": "Microsoft states that prompts, responses and data accessed through Microsoft Graph are not used to train foundation models. Check separate terms for any third-party agents you add."
+    },
+    {
+      "q": "Do we need licences for everyone?",
+      "a": "No. Licences can be assigned to particular users. Start with the roles where a pilot shows worthwhile benefit, and review usage reports before expanding."
+    }
+  ],
+  "relatedServices": [
+    "ai-consultancy",
+    "ai-training",
+    "automation"
+  ],
+  "sources": [
+    {
+      "title": "Data, Privacy, and Security for Microsoft Copilot",
+      "publisher": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
+      "version": "not stated",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Get ready for Microsoft 365 Copilot and agents with SharePoint Advanced Management",
+      "publisher": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/microsoft-365/copilot/get-ready-copilot-sharepoint-advanced-management",
+      "version": "not stated",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "License options for Microsoft Copilot",
+      "publisher": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/copilot/plan/copilot-license-options",
+      "version": "not stated",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Microsoft Copilot reporting options for admins",
+      "publisher": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/copilot/manage/copilot-admin-reports",
+      "version": "not stated",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "When do we need to do a DPIA?",
+      "publisher": "ICO",
+      "url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/accountability-and-governance/data-protection-impact-assessments-dpias/when-do-we-need-to-do-a-dpia/",
+      "version": "not stated",
+      "accessed": "2026-12-24"
+    }
+  ]
+}

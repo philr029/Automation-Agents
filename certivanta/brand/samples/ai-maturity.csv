@@ -1,0 +1,54 @@
+﻿Section,Column 1,Column 2,Column 3,Column 4,Column 5,Column 6,Column 7
+Executive summary,2 blockers: not ready,"The average is 42%, but 2 mandatory requirements are not in place. Fix these first."
+Executive summary,Measure,Value
+Executive summary,Readiness,42%
+Executive summary,Blockers,2
+Executive summary,Completeness,100%
+Executive summary,Confidence,0%
+Executive summary,"Readiness band: Early development. Assessment RA-007, status: Approved."
+Scope,All departments
+Scope,"Framework: AI Maturity Assessment, version 1.0. Requirements last researched on 24 Dec 2026."
+Results by section,Area,Score %,Note
+Results by section,Strategy,38,
+Results by section,Leadership,40,1 blocker
+Results by section,Data,46,
+Results by section,People,44,
+Results by section,Technology,50,
+Results by section,Governance,44,1 blocker
+Results by section,Value measurement,0,
+Blockers,Reference,Requirement,Answer,What to do
+Blockers,ISO/IEC 42001 Clause 5.3,Is a named senior person accountable for how AI is used?,Not in place,Appoint an accountable AI lead
+Blockers,ISO/IEC 42001 Clause 6.1,Is there an up-to-date register of AI uses with risk levels and owners?,Not in place,Create an AI use-case register
+Findings,ID,Section,Question,Answer,Note
+Findings,AIM-01,Strategy,Do you have a written statement of what your organisation wants AI to achieve?,Not in place,Known gap. Work is planned.
+Findings,AIM-02,Strategy,"Are AI initiatives chosen by comparing benefit, risk and effort?",Partly in place,Known gap. Work is planned.
+Findings,AIM-04,Leadership,Is a named senior person accountable for how AI is used?,Not in place,Known gap. Work is planned.
+Findings,AIM-05,Leadership,"Do leaders review AI progress, problems and risks at least quarterly?",Partly in place,Known gap. Work is planned.
+Findings,AIM-07,Data,Do you know which data sources each AI tool can read?,Not in place,Known gap. Work is planned.
+Findings,AIM-08,Data,"Is important business data accurate, current and owned by someone?",Partly in place,Known gap. Work is planned.
+Findings,AIM-10,People,Have staff who use AI been trained on safe use and checking results?,Not in place,Known gap. Work is planned.
+Findings,AIM-11,People,Can staff share working AI practices with colleagues?,Partly in place,Known gap. Work is planned.
+Findings,AIM-13,Technology,Is there an approved list of AI tools that staff can find easily?,Not in place,Known gap. Work is planned.
+Findings,AIM-14,Technology,Are AI tools protected by managed accounts and multi-factor authentication?,Partly in place,Known gap. Work is planned.
+Findings,AIM-16,Governance,Is there an up-to-date register of AI uses with risk levels and owners?,Not in place,Known gap. Work is planned.
+Findings,AIM-19,Value measurement,Do you record a baseline before introducing an AI use?,Not in place,Known gap. Work is planned.
+Recommendations,Priority,Action,Detail,Effort
+Recommendations,Blocker,Appoint an accountable AI lead,"Name a senior owner, record their authority to pause AI uses, and tell staff who the person is.",0.5 days
+Recommendations,Blocker,Create an AI use-case register,"Record purpose, owner, data, people affected, supplier, risk level and review date for each use, starting with customer-facing and HR uses.",3 days
+Recommendations,High,Write a one-page AI direction,"Hold a short leadership session, choose up to three business outcomes, list exclusions, and record who approved the result.",2 days
+Recommendations,High,Map AI tools to their data sources,"List each tool, its connections, the kinds of data reachable and the business reason. Remove connections nobody can justify.",2 days
+Recommendations,High,Publish an approved AI tools list,"Start from tools already in use, assess each one, then publish the approved version with clear limits on data.",2 days
+Recommendations,High,Move AI use to managed accounts,"Replace personal accounts with business accounts, enable MFA or passkeys, and add the tools to the leaver process.",2 days
+Recommendations,High,Deliver role-based AI training,"Start with a short course for all users, then add practical exercises for teams with higher-risk uses. Record completion.",3 days
+Recommendations,Medium,Introduce a simple AI use-case scoring sheet,"Score each idea for expected benefit, risk to people or data, and effort. Review the list monthly and keep the reasons for declined ideas.",1 day
+Recommendations,Medium,Add AI to the leadership agenda,"Create a one-page quarterly summary covering uses, benefits, incidents, risks and decisions needed, then minute the outcomes.",1 day
+Recommendations,Medium,Capture a baseline for each new use,"Choose one or two measures, collect a short sample before launch, and record how the measurement was taken.",1 day
+Recommendations,Medium,Assign owners to priority data,"Pick the three data sets that matter most, name an owner for each, agree quality checks and correct known problems.",5 days
+Recommendations,Low,Create a place to share AI practice,"Set up a shared page with tested examples, known limits and an owner who removes out-of-date entries.",1 day
+Evidence references,None recorded.
+Responsibilities and target dates,None recorded.
+Methodology,"Each question carries a weight from 1 to 5. In place earns the full weight, partly in place earns half, and not in place, not sure and unanswered earn nothing. Not applicable questions are left out. Scores round down."
+Methodology,"Some requirements are mandatory. If any mandatory requirement is not fully in place it is shown as a blocker, and the overall status is not ready, however high the score is."
+Methodology,"Confidence shows how much of the answer is proven: verified by a reviewer counts in full, current linked evidence counts for 60%, and an unsupported answer counts for nothing."
+Limitations,"This is an advisory readiness report based on information supplied by the organisation for AI Maturity Assessment on the date shown. It is not a certificate, an accredited audit or legal advice. Only an accredited or licensed certification body can make a certification decision."
+Limitations,"The work did not include intrusive testing, and answers without evidence have not been independently confirmed. Conditions may have changed since the date of this report."

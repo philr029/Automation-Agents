@@ -1,0 +1,24 @@
+﻿Section,Column 1,Column 2,Column 3,Column 4,Column 5,Column 6,Column 7
+Summary,Measure,Value
+Summary,Open actions,9
+Summary,Overdue,2
+Summary,Open findings,2
+Summary,Completed,2
+Findings and root causes,Ref,Finding,Root cause,Owner,Due,Status
+Findings and root causes,F-003,Access reviews do not name the reviewer,To be established,Liam Frost,23 Dec 2026,Closed
+Findings and root causes,F-001,Administrators use one account for everything,No standard existed for administrator accounts when the team was set up.,Liam Frost,7 Jan 2027,Action planned
+Findings and root causes,F-002,A leaver kept mailbox access for 23 days,To be established,Liam Frost,18 Jan 2027,Open
+Actions,Ref,Action,Owner,Priority,Due,Status
+Actions,A-008,Add bank detail call-back to the payment checklist,Daniel Reyes,High,4 Dec 2026,Done
+Actions,A-011,Complete monthly spill kit check,Owen Price,Low,10 Dec 2026,Verified
+Actions,A-006,Repeat the backup restore test,Liam Frost,High,15 Dec 2026,Open
+Actions,A-002,Create separate administrator accounts for IT staff,Liam Frost,Critical,20 Dec 2026,Open
+Actions,A-010,Review supplier access to the planning system,Tom Ellery,Medium,27 Dec 2026,Blocked
+Actions,A-003,Record a business reason for each open firewall rule,Liam Frost,High,30 Dec 2026,In progress
+Actions,A-007,Publish the approved AI tool list,Tom Ellery,High,2 Jan 2027,In progress
+Actions,A-001,Replace nine warehouse terminals running unsupported software,Liam Frost,Critical,5 Jan 2027,In progress
+Actions,A-005,Hold the first management review,Priya Nair,Medium,21 Jan 2027,Open
+Actions,A-004,Write the statement of applicability,Tom Ellery,High,28 Jan 2027,Open
+Actions,A-009,Update the visitor sign-in process,Owen Price,Low,12 Feb 2027,Open
+Limitations,"This is an advisory readiness report based on information supplied by the organisation on the date shown. It is not a certificate, an accredited audit or legal advice. Only an accredited or licensed certification body can make a certification decision."
+Limitations,"The work did not include intrusive testing, and answers without evidence have not been independently confirmed. Conditions may have changed since the date of this report."

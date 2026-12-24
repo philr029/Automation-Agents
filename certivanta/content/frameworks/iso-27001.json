@@ -1,0 +1,796 @@
+{
+  "code": "iso-27001",
+  "name": "ISO/IEC 27001 Information security management systems",
+  "shortName": "ISO/IEC 27001",
+  "version": "ISO/IEC 27001:2022 with Amendment 1:2024",
+  "effectiveDate": "2022-10",
+  "summary": "ISO/IEC 27001 sets out how to run an information security management system that finds the risks to information, chooses suitable controls and keeps both under review.",
+  "who": "Organisations that hold customer, personal or commercially sensitive information, or whose clients ask for independent evidence of security practice.",
+  "kind": "iso",
+  "verifiedOn": "2026-12-24",
+  "stages": [
+    {
+      "title": "Scope and gap review",
+      "detail": "Agree what the system covers, buy the current edition of the standard, and compare present practice with it so that the work is sized honestly."
+    },
+    {
+      "title": "Assess and treat risk",
+      "detail": "Identify information assets and risks, choose controls, and explain each choice in a Statement of Applicability."
+    },
+    {
+      "title": "Operate the controls",
+      "detail": "Put policies and technical controls to work, train staff, and collect evidence such as access reviews, logs and test results."
+    },
+    {
+      "title": "Check and correct",
+      "detail": "Run the system for long enough to generate records, then complete an internal audit and a management review and act on what they find."
+    },
+    {
+      "title": "External audit",
+      "detail": "An independent certification body normally audits in two stages: first readiness and documentation, then how the system works in practice. Surveillance audits follow."
+    }
+  ],
+  "disclaimer": "This is an internal advisory readiness indicator based on your own answers. It is not a certification, an audit result or a statement of conformity with ISO/IEC 27001. Certification decisions are made only by independent certification bodies, and we recommend choosing one accredited by UKAS. The questions are our own wording and do not replace the published standard, which you should buy and read.",
+  "keyFacts": [
+    {
+      "label": "Current edition",
+      "value": "ISO/IEC 27001:2022, third edition, published October 2022, read together with Amendment 1:2024 on climate change."
+    },
+    {
+      "label": "Transition",
+      "value": "The move from the 2013 edition has ended. UKAS set 31 October 2025 as the date for completing client transitions, so a 2013 certificate should no longer be relied on."
+    },
+    {
+      "label": "Control reference set",
+      "value": "Annex A of the 2022 edition lists 93 controls in four groups: organisational, people, physical and technological."
+    },
+    {
+      "label": "Revision status",
+      "value": "ISO/IEC 27001:2022 is listed by ISO as published. We found no project for a replacement edition when we checked in December 2026."
+    },
+    {
+      "label": "Related standard",
+      "value": "ISO/IEC 27701:2025 on privacy now stands alone and no longer depends on ISO/IEC 27001 certification."
+    }
+  ],
+  "sources": [
+    {
+      "title": "ISO/IEC 27001:2022 Information security management systems",
+      "publisher": "ISO",
+      "url": "https://www.iso.org/standard/27001",
+      "version": "Edition 3, 2022-10",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "ISO/IEC 27001:2022/Amd 1:2024 Climate action changes",
+      "publisher": "ISO",
+      "url": "https://www.iso.org/standard/88435.html",
+      "version": "2024-02",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Technical Bulletin: Transition to ISO/IEC 27001:2022",
+      "publisher": "UKAS",
+      "url": "https://www.ukas.com/wp-content/uploads/2022/12/2022.12.19-Technical-Bulletin-Transition-to-ISO-IEC-27001-2022.pdf",
+      "version": "19 December 2022",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Transition to the ISO/IEC 27001:2022 standard",
+      "publisher": "BSI",
+      "url": "https://www.bsigroup.com/en-GB/insights-and-media/insights/blogs/transition-to-the-iso-iec-27001-2022-standard/",
+      "version": "not stated",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Joint ISO-IAF communique on climate change amendments to management system standards",
+      "publisher": "ISO and IAF",
+      "url": "https://committee.iso.org/files/live/sites/jtcg/files/news/Joint%20ISO-IAF%20Communique%20re%20Climate%20Change%20Amds%20to%20ISO%20MSS%20Feb%202024a.pdf",
+      "version": "February 2024",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Accreditation: certification bodies",
+      "publisher": "UKAS",
+      "url": "https://www.ukas.com/wp-content/uploads/2022/06/UKAS-Accreditation-Certification.pdf",
+      "version": "June 2022 (from file path)",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "questions": [
+    {
+      "id": "IS27-CONTEXT",
+      "section": "Context and scope",
+      "text": "Have you identified the business, technical and external factors that shape your information security risks, including whether climate change is relevant?",
+      "help": "Consider hosting, remote work, client expectations and threat trends. Extreme weather may matter for offices or data centres.",
+      "reference": "Clause 4.1",
+      "evidence": [
+        "Context analysis with review date",
+        "Record of the climate relevance decision"
+      ],
+      "weight": 3,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Record the security context",
+        "detail": "Workshop the internal and external factors with leadership and IT, record why each matters, and review the result each year.",
+        "priority": "medium",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "IS27-PARTIES",
+      "section": "Context and scope",
+      "text": "Have you listed the legal, regulatory and contractual security requirements placed on you by clients, regulators and others?",
+      "help": "Client contracts often contain incident reporting times or encryption terms that delivery teams have never seen.",
+      "reference": "Clause 4.2",
+      "evidence": [
+        "Register of interested parties and obligations",
+        "Extracts of client security clauses"
+      ],
+      "weight": 3,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Build an obligations register",
+        "detail": "Review major contracts and applicable law, list each security obligation with an owner, and decide how the system will meet it.",
+        "priority": "medium",
+        "effortDays": 2
+      }
+    },
+    {
+      "id": "IS27-SCOPE",
+      "section": "Context and scope",
+      "text": "Is there an approved scope for the security system that states the services, locations, teams and technology covered and the points where others take over?",
+      "help": "Clients may read the scope printed on a certificate. A narrow scope that leaves out the service they buy will cause problems.",
+      "reference": "Clause 4.3",
+      "evidence": [
+        "Approved scope document",
+        "Diagram of boundaries and dependencies"
+      ],
+      "weight": 5,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Define the security scope",
+        "detail": "Name the services, people, sites and platforms in scope, draw the interfaces with suppliers and other teams, and obtain leadership approval.",
+        "priority": "critical",
+        "effortDays": 1.5
+      }
+    },
+    {
+      "id": "IS27-LEAD",
+      "section": "Leadership",
+      "text": "Do senior leaders fund, sponsor and take part in information security decisions?",
+      "help": "Look for decisions on budget and risk acceptance made at the right level, not simply passed to the IT team.",
+      "reference": "Clause 5.1",
+      "evidence": [
+        "Security steering or board minutes",
+        "Approved security budget or resources"
+      ],
+      "weight": 4,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Establish leadership oversight",
+        "detail": "Nominate a director as sponsor and hold a quarterly security meeting that decides on risk, resources and priorities.",
+        "priority": "high",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "IS27-POLICY",
+      "section": "Leadership",
+      "text": "Is there an information security policy approved by top management and communicated to everyone who needs it?",
+      "help": "The main policy sets direction. Detailed rules on access, devices or suppliers can sit in supporting documents.",
+      "reference": "Clause 5.2",
+      "evidence": [
+        "Approved information security policy",
+        "Staff acknowledgement or communication record"
+      ],
+      "weight": 5,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Approve the security policy",
+        "detail": "Write a concise policy that states intent, responsibilities and commitment to improvement, approve it, and collect acknowledgements.",
+        "priority": "critical",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "IS27-ROLES",
+      "section": "Leadership",
+      "text": "Are security roles assigned, including who owns the system, who owns risks and who reports performance to leaders?",
+      "help": "In small firms one person may hold several roles, but conflicts such as approving their own access should be avoided.",
+      "reference": "Clause 5.3",
+      "evidence": [
+        "Security responsibility matrix",
+        "Role descriptions"
+      ],
+      "weight": 3,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Assign security roles",
+        "detail": "Document the system owner, risk owners, asset owners and incident lead, with a deputy for each essential role.",
+        "priority": "medium",
+        "effortDays": 0.5
+      }
+    },
+    {
+      "id": "IS27-RISKM",
+      "section": "Risks and opportunities",
+      "text": "Is there a documented method for assessing security risk that defines scoring, acceptance limits and who owns each risk?",
+      "help": "The purpose is repeatability. Two people using the method on the same risk should reach broadly similar results.",
+      "reference": "Clause 6.1.2",
+      "evidence": [
+        "Risk assessment method",
+        "Approved risk acceptance criteria"
+      ],
+      "weight": 4,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Document the risk method",
+        "detail": "Define likelihood and impact scales, the acceptance threshold, ownership and review triggers, then test the method on five sample risks.",
+        "priority": "high",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "IS27-RISKA",
+      "section": "Risks and opportunities",
+      "text": "Have you completed an information security risk assessment covering the full scope and recorded the results?",
+      "help": "Cover loss of confidentiality, integrity and availability. Include people, suppliers and cloud services as well as systems.",
+      "reference": "Clause 6.1.2",
+      "evidence": [
+        "Completed risk register",
+        "Record of assessment date and participants"
+      ],
+      "weight": 5,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Complete the risk assessment",
+        "detail": "Work through key information, systems and suppliers with their owners, record scenarios, score them, and identify those above the threshold.",
+        "priority": "critical",
+        "effortDays": 4
+      }
+    },
+    {
+      "id": "IS27-SOA",
+      "section": "Risks and opportunities",
+      "text": "Do you have a treatment plan and a Statement of Applicability that explains which controls you use, which you leave out and why?",
+      "help": "Compare your chosen controls with all of Annex A so that nothing important is missed. Give real reasons, not only yes or no.",
+      "reference": "Clause 6.1.3",
+      "evidence": [
+        "Current Statement of Applicability",
+        "Risk treatment plan approved by risk owners"
+      ],
+      "weight": 5,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Prepare the Statement of Applicability",
+        "detail": "Link each significant risk to controls, compare the list with the Annex A set, record reasons and status, and have risk owners approve the plan.",
+        "priority": "critical",
+        "effortDays": 4
+      }
+    },
+    {
+      "id": "IS27-OBJ",
+      "section": "Objectives and KPIs",
+      "text": "Have you set security objectives that can be measured and that have owners, dates and regular reporting?",
+      "help": "Good examples include time to remove leavers, patching time or phishing report rate. Avoid measures that no one can influence.",
+      "reference": "Clause 6.2",
+      "evidence": [
+        "Security objectives and plan",
+        "KPI report"
+      ],
+      "weight": 4,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Set security objectives",
+        "detail": "Choose a handful of measures linked to the highest risks, record baseline, target, owner and date, and report them to leadership.",
+        "priority": "high",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "IS27-CHANGEM",
+      "section": "Objectives and KPIs",
+      "text": "Are changes to the security management system itself planned rather than made in reaction to events?",
+      "help": "Examples include widening the scope, replacing the risk tool or merging with another management system.",
+      "reference": "Clause 6.3",
+      "evidence": [
+        "Plan for a recent system change",
+        "Updated documents after the change"
+      ],
+      "weight": 2,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Plan system changes",
+        "detail": "Record the reason, impact, owner and timetable for each major change to the management system and approve it before work starts.",
+        "priority": "low",
+        "effortDays": 0.5
+      }
+    },
+    {
+      "id": "IS27-COMP",
+      "section": "Resources, competence and awareness",
+      "text": "Do people with security duties have the necessary skills, with evidence of training, experience or qualifications?",
+      "help": "Include developers, administrators, risk owners and internal auditors, as well as the security lead.",
+      "reference": "Clause 7.2",
+      "evidence": [
+        "Security skills matrix",
+        "Training certificates or assessed experience"
+      ],
+      "weight": 3,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Close security skill gaps",
+        "detail": "Define the skills each security role needs, assess present ability and arrange training or outside support for the gaps.",
+        "priority": "medium",
+        "effortDays": 2
+      }
+    },
+    {
+      "id": "IS27-AWARE",
+      "section": "Resources, competence and awareness",
+      "text": "Do all staff receive security awareness training at induction and regularly afterwards, with completion followed up?",
+      "help": "Cover phishing, passwords, reporting and the policies relevant to the role. Short and frequent sessions work better than one long one.",
+      "reference": "Clause 7.3 and Annex A 6.3",
+      "evidence": [
+        "Training completion report",
+        "Course content and test results"
+      ],
+      "weight": 4,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Launch security awareness training",
+        "detail": "Assign induction and annual training, add short reminders during the year, chase non-completion and adjust topics using incident data.",
+        "priority": "high",
+        "effortDays": 2
+      }
+    },
+    {
+      "id": "IS27-DOC",
+      "section": "Documented information",
+      "text": "Are security documents and records approved, version controlled, access restricted and easy to retrieve?",
+      "help": "Some security records are sensitive in their own right, so apply suitable access rules to risk registers and test reports.",
+      "reference": "Clause 7.5",
+      "evidence": [
+        "Document register",
+        "Access settings for security records"
+      ],
+      "weight": 3,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Control security documents",
+        "detail": "Use one repository with owners, versions, review dates and restricted access, and remove outdated copies from other locations.",
+        "priority": "medium",
+        "effortDays": 1.5
+      }
+    },
+    {
+      "id": "IS27-ASSET",
+      "section": "Operation",
+      "text": "Do you keep an up to date inventory of information, systems, devices and cloud services with a named owner for each?",
+      "help": "You cannot protect what you do not know about. Include software subscriptions bought by individual teams.",
+      "reference": "Annex A 5.9",
+      "evidence": [
+        "Asset and cloud service inventory",
+        "Record of the last reconciliation"
+      ],
+      "weight": 4,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Create an asset inventory",
+        "detail": "Combine device management, finance and cloud records into one list, name owners, mark importance and reconcile it quarterly.",
+        "priority": "high",
+        "effortDays": 3
+      }
+    },
+    {
+      "id": "IS27-CLASS",
+      "section": "Operation",
+      "text": "Is information classified by sensitivity, with clear rules for labelling, sharing and disposal?",
+      "help": "Three or four levels are normally enough. Staff should be able to choose the right level without asking for help.",
+      "reference": "Annex A 5.12",
+      "evidence": [
+        "Classification and handling guide",
+        "Examples of labelled information"
+      ],
+      "weight": 3,
+      "mandatory": false,
+      "allowNa": false,
+      "condition": {
+        "questionId": "IS27-ASSET",
+        "in": [
+          "yes",
+          "partial"
+        ]
+      },
+      "remediation": {
+        "title": "Introduce simple classification",
+        "detail": "Define a small number of levels with handling examples, apply default labels in document tools and brief staff.",
+        "priority": "medium",
+        "effortDays": 2
+      }
+    },
+    {
+      "id": "IS27-ACCESS",
+      "section": "Operation",
+      "text": "Is access granted on business need, reviewed regularly and removed promptly when people move or leave?",
+      "help": "Test this by choosing recent leavers and checking when each account was disabled, including accounts on third party services.",
+      "reference": "Annex A 5.15 and 5.18",
+      "evidence": [
+        "Access request and approval records",
+        "Access review and leaver records"
+      ],
+      "weight": 5,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Tighten the access lifecycle",
+        "detail": "Define joiner, mover and leaver steps with HR, require owner approval, review sensitive access quarterly and record removals.",
+        "priority": "high",
+        "effortDays": 3
+      }
+    },
+    {
+      "id": "IS27-AUTH",
+      "section": "Operation",
+      "text": "Is multi-factor authentication used for remote, cloud and administrator access, with administrator rights kept separate and limited?",
+      "help": "Prioritise email, remote access and administration consoles. People should not use an administrator account for everyday work.",
+      "reference": "Annex A 8.5 and 8.2",
+      "evidence": [
+        "MFA enforcement report",
+        "List of privileged accounts with justification"
+      ],
+      "weight": 5,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Enforce strong authentication",
+        "detail": "Turn on multi-factor authentication for all users, create separate administrator accounts, remove unused privileges and review exceptions.",
+        "priority": "high",
+        "effortDays": 3
+      }
+    },
+    {
+      "id": "IS27-SUPP",
+      "section": "Operation",
+      "text": "Do you assess the security of suppliers and cloud providers, set requirements in contracts and review them over time?",
+      "help": "Focus on suppliers that hold your data or could stop your service. Read the scope of any certificate they provide.",
+      "reference": "Annex A 5.19 to 5.23",
+      "evidence": [
+        "Supplier risk assessments",
+        "Contracts with security terms"
+      ],
+      "weight": 4,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Introduce supplier assurance",
+        "detail": "Tier suppliers by data and dependency, assess the highest tier, add security and incident terms to contracts, and set review dates.",
+        "priority": "high",
+        "effortDays": 4
+      }
+    },
+    {
+      "id": "IS27-HR",
+      "section": "Operation",
+      "text": "Are suitable pre-employment checks, confidentiality terms and leaving steps applied to staff and contractors?",
+      "help": "Checks should be lawful and proportionate to the role. Contractors with similar access need similar treatment.",
+      "reference": "Annex A 6.1 to 6.6",
+      "evidence": [
+        "Screening records or confirmation",
+        "Signed confidentiality terms and leaver checklist"
+      ],
+      "weight": 3,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Standardise people controls",
+        "detail": "Agree role-based checks with HR, include security duties in contracts and use one checklist for everyone who leaves.",
+        "priority": "medium",
+        "effortDays": 2
+      }
+    },
+    {
+      "id": "IS27-PHYS",
+      "section": "Operation",
+      "text": "Are offices, equipment and paper records protected against unauthorised entry, theft and environmental damage?",
+      "help": "Fully remote organisations still need rules for home working, device storage and disposal of equipment.",
+      "reference": "Annex A 7",
+      "evidence": [
+        "Site access records or site risk assessment",
+        "Equipment disposal certificates"
+      ],
+      "weight": 3,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Improve physical protection",
+        "detail": "Walk through each site and home working arrangement, record weaknesses, and set rules for visitors, storage and secure disposal.",
+        "priority": "medium",
+        "effortDays": 2
+      }
+    },
+    {
+      "id": "IS27-MALWARE",
+      "section": "Operation",
+      "text": "Are all relevant devices protected from malware, with alerts seen and acted on by someone?",
+      "help": "Coverage matters. Compare the number of protected devices with the asset inventory, including mobile and server systems.",
+      "reference": "Annex A 8.7",
+      "evidence": [
+        "Protection coverage report",
+        "Alert response records"
+      ],
+      "weight": 4,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Close malware protection gaps",
+        "detail": "Match protection coverage to the inventory, enable central alerts and name the person who responds.",
+        "priority": "high",
+        "effortDays": 1.5
+      }
+    },
+    {
+      "id": "IS27-VULN",
+      "section": "Operation",
+      "text": "Do you find technical vulnerabilities and fix them within times set according to severity?",
+      "help": "Include cloud settings, network equipment and applications. Record any exception with a reason, an owner and an end date.",
+      "reference": "Annex A 8.8",
+      "evidence": [
+        "Vulnerability scan results",
+        "Patch compliance and exception records"
+      ],
+      "weight": 5,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Run vulnerability management",
+        "detail": "Schedule scans, set fixing times by severity, automate updates where possible and report overdue items to leadership.",
+        "priority": "high",
+        "effortDays": 3
+      }
+    },
+    {
+      "id": "IS27-BACKUP",
+      "section": "Operation",
+      "text": "Are important data and systems backed up, protected from tampering and proven by regular restore tests?",
+      "help": "A successful backup message is not proof of recovery. Keep at least one copy that an attacker with administrator access cannot delete.",
+      "reference": "Annex A 8.13",
+      "evidence": [
+        "Backup configuration and reports",
+        "Restore test record"
+      ],
+      "weight": 5,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Prove backup recovery",
+        "detail": "List critical data, set backup frequency and retention, protect a separate copy, and carry out and record a restore test.",
+        "priority": "high",
+        "effortDays": 2
+      }
+    },
+    {
+      "id": "IS27-LOG",
+      "section": "Operation",
+      "text": "Are security events logged, protected and reviewed so that unusual activity can be noticed?",
+      "help": "Begin with sign-in, administrator and key application events. Decide who looks at alerts and how quickly.",
+      "reference": "Annex A 8.15 and 8.16",
+      "evidence": [
+        "Log source list and retention settings",
+        "Alert review records"
+      ],
+      "weight": 4,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Establish logging and review",
+        "detail": "Collect logs from identity, email, endpoints and critical systems, set retention, tune useful alerts and assign daily review.",
+        "priority": "high",
+        "effortDays": 3
+      }
+    },
+    {
+      "id": "IS27-DEV",
+      "section": "Operation",
+      "text": "Where you build or customise software, is security included in design, coding, testing and release?",
+      "help": "This also applies to low-code work and contractors. Use not applicable only when no software is developed or customised.",
+      "reference": "Annex A 8.25 to 8.29",
+      "evidence": [
+        "Secure development standard",
+        "Code review and security test records"
+      ],
+      "weight": 4,
+      "mandatory": false,
+      "allowNa": true,
+      "remediation": {
+        "title": "Adopt secure development steps",
+        "detail": "Add security requirements, peer review, dependency checks and testing to the release process, and keep test data separate from live data.",
+        "priority": "high",
+        "effortDays": 5
+      }
+    },
+    {
+      "id": "IS27-INC",
+      "section": "Operation",
+      "text": "Is there an incident process that staff know, covering reporting, response, evidence, notification and lessons learned?",
+      "help": "Include the decision on whether to notify the ICO or clients, since those deadlines can be short.",
+      "reference": "Annex A 5.24 to 5.28",
+      "evidence": [
+        "Incident response plan",
+        "Incident log or exercise report"
+      ],
+      "weight": 5,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Prepare for incidents",
+        "detail": "Write a short response plan with contacts and severity levels, publish the reporting route, and rehearse a realistic scenario.",
+        "priority": "high",
+        "effortDays": 2.5
+      }
+    },
+    {
+      "id": "IS27-LESSON",
+      "section": "Operation",
+      "text": "After each notable incident, do you review the causes and update risks, controls or training?",
+      "help": "Keep the review factual and free from blame. The main question is what would make a repeat less likely.",
+      "reference": "Annex A 5.27",
+      "evidence": [
+        "Post-incident review",
+        "Updated risk register or control"
+      ],
+      "weight": 3,
+      "mandatory": false,
+      "allowNa": false,
+      "condition": {
+        "questionId": "IS27-INC",
+        "in": [
+          "yes",
+          "partial"
+        ]
+      },
+      "remediation": {
+        "title": "Hold post-incident reviews",
+        "detail": "Run a review within two weeks of each notable incident, record causes and actions, and confirm later that they were completed.",
+        "priority": "medium",
+        "effortDays": 0.5
+      }
+    },
+    {
+      "id": "IS27-BC",
+      "section": "Operation",
+      "text": "Have you planned and tested how security and essential IT services will be maintained during a disruption?",
+      "help": "Consider loss of a cloud provider, ransomware or loss of an office. Emergency access must still be controlled.",
+      "reference": "Annex A 5.29 and 5.30",
+      "evidence": [
+        "ICT continuity plan with recovery targets",
+        "Test report"
+      ],
+      "weight": 4,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Plan and test ICT continuity",
+        "detail": "Agree recovery times with the business, document recovery steps and emergency access, and test one serious scenario each year.",
+        "priority": "high",
+        "effortDays": 4
+      }
+    },
+    {
+      "id": "IS27-MONITOR",
+      "section": "Monitoring and measurement",
+      "text": "Do you measure whether controls and the security system are working, and report the results to people who can act?",
+      "help": "Choose measures that test results, such as leavers removed on time, instead of counting documents.",
+      "reference": "Clause 9.1",
+      "evidence": [
+        "Security metrics report",
+        "Actions raised from metrics"
+      ],
+      "weight": 4,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Define security measures",
+        "detail": "Select measures for the most important controls, state method and frequency, and include trends in leadership reports.",
+        "priority": "high",
+        "effortDays": 1.5
+      }
+    },
+    {
+      "id": "IS27-AUDIT",
+      "section": "Internal audit",
+      "text": "Have you completed an impartial internal audit of the security system and the controls you selected?",
+      "help": "The auditor should not have run the controls being checked. The programme should reach all parts of the scope over time.",
+      "reference": "Clause 9.2",
+      "evidence": [
+        "Internal audit programme",
+        "Audit report and findings log"
+      ],
+      "weight": 5,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Complete an internal audit",
+        "detail": "Plan coverage of clauses and applicable controls, appoint a competent independent auditor, sample evidence and report the findings.",
+        "priority": "critical",
+        "effortDays": 4
+      }
+    },
+    {
+      "id": "IS27-REVIEW",
+      "section": "Management review",
+      "text": "Has top management reviewed the security system using risk, incident, audit and performance information, and recorded its decisions?",
+      "help": "The review should reach conclusions about resources, risk and improvement. Keep the inputs with the minutes.",
+      "reference": "Clause 9.3",
+      "evidence": [
+        "Management review input pack",
+        "Minutes with decisions and actions"
+      ],
+      "weight": 5,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Hold a security management review",
+        "detail": "Prepare the input pack, meet with top management, record conclusions and resource decisions, and track each action.",
+        "priority": "critical",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "IS27-CAPA",
+      "section": "Nonconformity and corrective action",
+      "text": "Are security failures and audit findings recorded, traced to their causes, corrected and checked for effectiveness?",
+      "help": "Use the same process for audit findings, broken controls and missed procedures so that patterns become visible.",
+      "reference": "Clause 10.2",
+      "evidence": [
+        "Corrective action log",
+        "Evidence that actions were effective"
+      ],
+      "weight": 4,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Run a corrective action log",
+        "detail": "Record each finding with cause, action, owner and due date, and close it only after evidence shows that the action worked.",
+        "priority": "high",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "IS27-EXT",
+      "section": "External audit preparation",
+      "text": "Is an evidence index ready, and have you confirmed the scope, audit stages and accreditation of your certification body?",
+      "help": "The first stage tests readiness and the second tests operation. Ask what records will be sampled and who will be interviewed.",
+      "reference": "External audit preparation",
+      "evidence": [
+        "Evidence index mapped to controls",
+        "Certification body proposal with accreditation details"
+      ],
+      "weight": 3,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Prepare for the certification audit",
+        "detail": "Check the UKAS accreditation of the chosen body, agree the scope wording and dates, build an evidence index and brief interviewees.",
+        "priority": "medium",
+        "effortDays": 2
+      }
+    }
+  ]
+}

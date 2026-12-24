@@ -1,0 +1,142 @@
+[
+  {
+    "slug": "getting-started",
+    "title": "Set up your organisation in Certivanta Cloud",
+    "category": "Getting started",
+    "summary": "A short first-week plan for creating your workspace, inviting colleagues and starting your first assessment.",
+    "body": "Use this checklist to move from a new account to a useful first result.\n\n## Before you begin\nChoose one person to act as Organisation Administrator. Agree which business, sites and services you want to cover first.\n\n## First steps\n1. Complete your organisation profile, including its name, sector and approximate size.\n2. Turn on authenticator-app MFA for your own account.\n3. Invite a Compliance Manager and one other person who can provide evidence.\n4. Choose one guided assessment that matches your most urgent need.\n5. Add your most important assets and suppliers.\n6. Review the first actions and give each one an owner and due date.\n\n## A realistic first week\nStart with an accurate partial picture instead of waiting for every document. Draft answers can be saved and improved later. Use “Not sure” when nobody has checked the answer.\n\n## Important limit\nCertivanta Cloud supports internal readiness work. A result is an advisory indicator, not a certificate from an external body or legal advice.\n"
+  },
+  {
+    "slug": "user-roles",
+    "title": "Choose the right user role",
+    "category": "Getting started",
+    "summary": "Explains the six organisation roles and how to keep each person's access suited to their work.",
+    "body": "Give each person the role with the least access needed for their work.\n\n| Role | Intended use |\n|---|---|\n| Organisation Administrator | Manages the workspace, people and organisation settings |\n| Compliance Manager | Runs assessments, evidence, policies, registers and actions |\n| Internal Auditor | Plans and records audits and findings |\n| Department Manager | Coordinates work and training for their area |\n| Employee | Completes assigned training and policy acknowledgements |\n| Read-only Reviewer | Views permitted information without changing it |\n\n## Good practice\n- Keep at least two trusted Organisation Administrators, but avoid giving the role to everyone.\n- Use Read-only Reviewer for a person who only needs to inspect information.\n- Do not ask an auditor to audit work they manage.\n- Review roles when someone changes job and at least every six months.\n\nIf a person cannot open a page, check their role before sharing an account. Every user needs their own sign-in. Contact your Organisation Administrator if your work requires different access.\n\nWhen someone leaves, reassign their open work and remove their access no later than the end of their final working day.\n"
+  },
+  {
+    "slug": "complete-an-assessment",
+    "title": "Complete a guided assessment",
+    "category": "Assessments",
+    "summary": "How to answer guided questions, save a draft and prepare a reliable readiness result for review.",
+    "body": "Guided assessments break a topic into sections and suggest evidence for each question.\n\n## Start the assessment\n1. Choose the assessment and confirm what part of the organisation it covers.\n2. Read the question and its help text.\n3. Select In place, Partly in place, Not in place, Not sure or Not applicable, where offered.\n4. Add a short explanation when the answer needs context.\n5. Attach evidence that supports the answer.\n6. Continue through the sections, then check unanswered questions.\n7. Submit when the answers are ready for review.\n\nYou can save a draft and return later. Draft answers are not a finished result, so avoid sharing an early score as a final position.\n\n## Work with colleagues\nAsk the person who performs a task, not only the person who wrote the policy. If accounts differ, look for evidence before choosing an answer.\n\nSome questions appear only after a particular earlier answer. Recheck later questions if you change that earlier answer.\n"
+  },
+  {
+    "slug": "assessment-answers",
+    "title": "Choose yes, partial, no, unknown or not applicable",
+    "category": "Assessments",
+    "summary": "Clear definitions of the assessment answers, with examples that help teams answer consistently.",
+    "body": "Use the same meaning for each answer across your organisation.\n\n| Answer | Use it when |\n|---|---|\n| In place | The control is in place for the full agreed scope and can be shown to work |\n| Partly in place | Some of the control exists, or it covers only some people, systems or sites |\n| Not in place | You checked and the control is not in place |\n| Not sure | Nobody has confirmed the answer |\n| Not applicable | The question does not apply, and you can explain why |\n\n## Example\nSuppose the question asks whether MFA protects all cloud services. If email uses MFA but the finance system does not, choose Partly in place. If nobody has checked the finance system, choose Not sure until you find out.\n\nA future plan does not count as In place. Record the plan as an action and update the answer after the work has been completed and checked.\n\nNot applicable is available only for suitable questions. Do not use it for a control that is inconvenient, expensive or not yet started.\n"
+  },
+  {
+    "slug": "understand-blockers",
+    "title": "Why a blocker overrides a good average score",
+    "category": "Assessments",
+    "summary": "Explains mandatory questions, readiness blockers and why a high percentage may still need urgent work.",
+    "body": "Some questions cover controls that are too important to be hidden by a strong average. These are mandatory questions.\n\n## How a blocker appears\nIf a mandatory question is answered Partly in place, Not in place or Not sure, it is shown as a blocker. The blocker affects the readiness result regardless of the average from other questions.\n\nFor example, an organisation could answer In place to most questions but have no control over administrator accounts. The remaining good answers do not remove that risk.\n\n## What to do\n1. Open the blocked question and read the remediation advice.\n2. Confirm that the answer and scope are accurate.\n3. Create or update an action with an owner and due date.\n4. Complete the work and upload evidence.\n5. Update the answer and request review where needed.\n\nDo not change the answer only to improve the score. If the question truly does not apply and that answer is available, record a clear reason. Clearing every blocker still does not guarantee an external assessment result.\n"
+  },
+  {
+    "slug": "consultant-review",
+    "title": "Request consultant review and approval",
+    "category": "Assessments",
+    "summary": "How consultant review works, how to prepare and what an approved assessment does and does not mean.",
+    "body": "A consultant can review submitted answers and evidence before an assessment is approved. Availability can depend on your plan or service agreement.\n\n## Prepare for review\n- Answer every relevant question.\n- Explain Partly in place and Not applicable answers.\n- Check that evidence is readable, current and attached to the correct question.\n- Remove personal or confidential information that is not needed.\n- Name someone who can answer follow-up questions.\n\n## During the review\nThe consultant may ask for clearer evidence, a corrected answer or another action. Respond to each point and submit updated information. Keep the discussion with the assessment so the reason for a change remains clear.\n\n## After approval\nApproval means the review was completed based on the information supplied at that time. It does not mean that Certivanta has certified the organisation, checked every system or given legal advice. Review the assessment again after a significant change or on its next planned date.\n"
+  },
+  {
+    "slug": "compare-assessments",
+    "title": "Compare results over time",
+    "category": "Assessments",
+    "summary": "How to repeat an assessment, understand changes and avoid misleading comparisons between results.",
+    "body": "Repeat an assessment to see whether controls are improving and whether new gaps have appeared.\n\n## Make a useful comparison\n1. Choose the same assessment and a similar scope.\n2. Check answers again instead of copying them without review.\n3. Update expired evidence.\n4. Complete the new assessment and any planned review.\n5. Compare section results, blockers and individual answers.\n\n## Read the change carefully\nA lower score is not always bad news. It may show that the team investigated an answer that was previously guessed. A higher score is useful only when evidence supports it.\n\nNote differences in business scope, assessment version, number of Not applicable answers and major events between the two dates. If questions have changed, explain that before showing the trend to leaders.\n\nFocus the discussion on blockers removed, important actions completed and risks that remain. These usually say more than the percentage alone.\n"
+  },
+  {
+    "slug": "upload-evidence",
+    "title": "Upload and organise good evidence",
+    "category": "Evidence",
+    "summary": "What makes evidence useful, how to attach it and how to protect sensitive information in uploads.",
+    "body": "Evidence should help another person see that a control exists and works.\n\n## Add evidence\n1. Open the evidence library or the relevant assessment question.\n2. Upload the approved file or add the requested details.\n3. Use a clear title, such as “Administrator access review, November 2026”.\n4. Record its owner, relevant date and expiry date.\n5. Link it to the question or control it supports.\n\n## Useful examples\nA policy shows what should happen. A completed access review shows what did happen. Strong evidence often includes both.\n\nCheck that a screenshot shows the system, date and relevant setting. Remove unrelated customer details, passwords, access keys and private messages before upload.\n\n## Avoid duplicates\nReuse the same current record where it genuinely supports more than one question. Do not upload several copies with different names. Replace an outdated file while keeping any history your organisation needs.\n"
+  },
+  {
+    "slug": "evidence-expiry",
+    "title": "Manage evidence expiry and replacement",
+    "category": "Evidence",
+    "summary": "How to choose sensible expiry dates, respond to reminders and replace evidence without losing its context.",
+    "body": "An expiry date tells you when evidence needs another look. It does not always mean that the underlying control has failed.\n\n## Choose a date\nUse the real expiry date for certificates, insurance and contracts. For reviews and policies, use the next planned review date. For screenshots of important settings, a review every three to six months is a sensible starting point.\n\n## Replace expiring evidence\n1. Contact the evidence owner before the date passes.\n2. Check that the control still works.\n3. Obtain a new record that covers the current scope.\n4. Upload it with a clear title and new date.\n5. Check linked assessment answers and actions.\n\nDo not extend a date without checking the evidence. If a replacement cannot be provided, consider whether the assessment answer should become Partly in place or Not sure and create an action.\n\nOlder evidence may still be needed to show what was true at an earlier date. Follow your retention schedule before deletion.\n"
+  },
+  {
+    "slug": "manage-policies",
+    "title": "Create, approve and issue a policy",
+    "category": "Evidence",
+    "summary": "How to adapt a policy template, control its versions and collect acknowledgements from staff.",
+    "body": "Policy templates provide a starting point. They need choices and checks before they become your organisation's rules.\n\n## Prepare the policy\n1. Choose a template and read the whole document.\n2. Replace every item in square brackets with a decision.\n3. Confirm the owner, approver, effective date and review date.\n4. Remove controls you cannot follow or plan the work needed to meet them.\n5. Ask suitable specialists to check legal, HR or technical points.\n\n## Approve and issue\nSubmit the draft to the authorised person. Once approved, issue that version to the right staff. If acknowledgement is required, explain why the policy matters and where people can ask questions.\n\n## Update a policy\nCreate a new version for a material change and record what changed. Request approval and new acknowledgements where needed. Keep earlier versions so you can show which rules applied at a particular time.\n\nAn acknowledgement confirms receipt or acceptance as described on screen. It does not prove that someone understands or follows every rule.\n"
+  },
+  {
+    "slug": "risks-and-actions",
+    "title": "Record risks and manage actions",
+    "category": "Assessments",
+    "summary": "How to use the 5x5 risk matrix, assign work and show whether a treatment reduced the risk.",
+    "body": "Use the risk matrix to compare risks in a consistent way.\n\n## Record a risk\n1. Describe the cause, event and possible effect.\n2. Name an owner with authority to manage it.\n3. Score likelihood from 1 to 5.\n4. Score impact from 1 to 5.\n5. Multiply the two numbers to get a score from 1 to 25.\n6. Record existing controls and decide what more is needed.\n\nA likelihood of 4 and an impact of 5 gives a score of 20.\n\n## Add actions\nCreate a specific action, such as “Turn on MFA for the finance system”. Add one owner, a due date and the evidence expected at completion. Avoid vague actions such as “Improve security”.\n\nUpdate the remaining risk only after the control works. A completed task may not reduce the risk if the control was poorly designed or used by only some people. Review serious risks regularly even when all actions are closed.\n"
+  },
+  {
+    "slug": "audits-and-findings",
+    "title": "Run an audit and follow up findings",
+    "category": "Assessments",
+    "summary": "How to plan an internal audit, record evidence and move findings through corrective action to closure.",
+    "body": "Audits check whether an agreed process is followed and produces the intended result.\n\n## Plan the audit\nRecord the aim, scope, criteria, auditor and date. Choose an auditor who did not carry out or directly manage the work being checked. Prepare questions and a small sample based on risk.\n\n## Record a finding\nState three things:\n1. what was required;\n2. what evidence you found;\n3. how the evidence differs from the requirement.\n\nUse respectful, factual language. Link useful evidence and avoid unnecessary personal details.\n\n## Follow up\nAssign a corrective action to the process owner. Ask for the cause as well as the immediate fix. Before closing the finding, check that the agreed action was completed. Then return after a suitable period to see whether it worked.\n\nAn internal audit is based on a sample. It should not be presented as certification or a promise that no other problems exist.\n"
+  },
+  {
+    "slug": "business-registers",
+    "title": "Use the asset, supplier, incident and AI registers",
+    "category": "Evidence",
+    "summary": "Explains what belongs in each register and how to keep the information accurate enough for decisions.",
+    "body": "Registers give your team a shared view of important items and responsibilities.\n\n| Register | Include |\n|---|---|\n| Assets | Devices, software, services, owners, status and important dates |\n| Suppliers | Services, data access, risk, contract owner and review date |\n| Incidents | Timeline, effect, decisions, actions and lessons |\n| AI use cases | Tool, purpose, data, people affected, risk, owner and review date |\n\n## Keep entries useful\nStart with items that are important to customers, operations or sensitive data. Give every entry an owner. Review critical records at least quarterly and others at least yearly.\n\nDo not store passwords, access keys or full copies of sensitive incident data in a description field. Link approved evidence instead.\n\nIf a real incident is happening, follow your incident response plan and call the named contact. Adding a record to the register does not notify a regulator, insurer, customer or emergency service.\n"
+  },
+  {
+    "slug": "assign-academy-courses",
+    "title": "Assign Academy courses and track completion",
+    "category": "Training",
+    "summary": "How to choose courses, assign them to the right people and follow up overdue learning fairly.",
+    "body": "Use Academy courses to support induction, regular awareness and role-specific learning.\n\n## Assign a course\n1. Check the course audience, objectives and expected time.\n2. Select the people who need it because of their role or risk.\n3. Set a realistic due date.\n4. Explain why the course matters.\n5. Give employees paid working time to complete it.\n\n## Follow progress\nReview people who have not started, are close to the due date or need another assessment attempt. Contact them before escalating. They may need technical help, more time or an accessible alternative.\n\nCourse completion shows that the learner met the course requirements. Managers may still need to observe practical skills, especially for sensitive or safety-critical work.\n\nSet a refresher when knowledge or law changes, or according to your training plan. Do not assign every course to everyone. Too much irrelevant training can distract from the topics that matter.\n"
+  },
+  {
+    "slug": "verify-certificates",
+    "title": "Download and verify an Academy certificate",
+    "category": "Training",
+    "summary": "How learners obtain certificates and how another person can check a certificate's public verification record.",
+    "body": "An Academy certificate is issued after the learner meets the completion requirements shown in the course.\n\n## Download a certificate\nOpen the completed course or your training record and choose the certificate option. Check your name and the course title before sharing it. Contact your administrator if a detail is wrong.\n\n## Verify a certificate\nUse the public verification link or code shown on the certificate. Compare the learner, course and date on the verification page with the document you received. If they do not match, contact the organisation that supplied it.\n\nThe public page allows someone to check a certificate without giving them access to your workspace. Share a certificate only with people who have a reason to see it.\n\n## What it means\nThe certificate records completion of a Certivanta Academy course. It is not a professional licence, regulated qualification or certificate that an organisation meets a standard, unless a separate document from the relevant body says so.\n"
+  },
+  {
+    "slug": "create-reports",
+    "title": "Create PDF, Word, Excel and CSV reports",
+    "category": "Reports",
+    "summary": "How to choose the best export format, check a report and share it safely with leaders or reviewers.",
+    "body": "Choose a format based on how the reader will use the information.\n\n| Format | Best use |\n|---|---|\n| PDF | A fixed report for leaders or reviewers |\n| DOCX | A document that needs editing or comments |\n| XLSX | Tables that need filtering, sorting or calculations |\n| CSV | Simple data for another system |\n\n## Before exporting\nCheck the organisation, date, assessment scope and status. Draft information should be clearly described as a draft. Review blockers and unanswered questions as well as the overall result.\n\n## Before sharing\nOpen the file and check names, tables and dates. Remove information the reader does not need. Send Confidential reports through an approved secure method and confirm the recipient.\n\nAn exported file is a copy. It will not update when information changes in Certivanta Cloud. Add the report date to presentations and create a fresh export before an important decision.\n"
+  },
+  {
+    "slug": "certivanta-intelligence",
+    "title": "Use Certivanta Intelligence responsibly",
+    "category": "Assessments",
+    "summary": "How to ask useful questions, check source references and protect information when using the assistant.",
+    "body": "Certivanta Intelligence can help you find information, explain requirements and prepare draft text. Answers include source references so that you can check their basis.\n\n## Ask a useful question\nState the topic, your goal and the type of answer you need. For example: “Explain what evidence could support our access review question, using plain language.”\n\n## Check the answer\n1. Open the source references.\n2. Confirm that they support the statement.\n3. Check whether the information applies to your country, version and situation.\n4. Look for missing facts or uncertainty.\n5. Ask a qualified person before making a legal, employment or high-risk security decision.\n\nA reference makes an answer easier to check, but does not make it automatically correct. AI can misunderstand a document or leave out important context.\n\nDo not enter passwords, access keys or unnecessary personal data. Follow your AI acceptable use policy. The assistant should support your judgement, and a named person remains responsible for the final answer or approval.\n"
+  },
+  {
+    "slug": "workflow-automations",
+    "title": "Set up a workflow automation",
+    "category": "Account and security",
+    "summary": "How to plan, test and maintain automations for reminders, assignments and other repeatable compliance tasks.",
+    "body": "Workflow automations can reduce repeated manual work, such as following up a due action or an approaching evidence date. Options may vary by plan and permission.\n\n## Plan before you build\nWrite down what starts the workflow, which records it affects, what should happen and who owns it. Begin with a low-risk reminder instead of a change to important records.\n\n## Test safely\n1. Use a small test group or record.\n2. Check the trigger and conditions.\n3. Confirm that the correct person receives the result.\n4. Check what happens when information is missing.\n5. Turn on the workflow for wider use after the results are correct.\n\n## Maintain it\nReview active workflows every three months. Look for repeated messages, failed steps and owners who have left. Pause a workflow if it behaves unexpectedly, then complete urgent work manually.\n\nDo not use automation to approve a high-risk exception or make a significant decision about a person without suitable human review.\n"
+  },
+  {
+    "slug": "account-security-and-export",
+    "title": "Turn on MFA and export your data",
+    "category": "Account and security",
+    "summary": "How to protect your account with an authenticator app and prepare a safe export of workspace information.",
+    "body": "Protect your account before adding sensitive evidence.\n\n## Turn on authenticator-app MFA\n1. Open your account security settings.\n2. Start the MFA setup.\n3. Scan the displayed code with a trusted authenticator app.\n4. Enter the current code from the app to confirm it.\n5. Store any recovery information shown in an approved password manager.\n\nNever share an MFA code. If you lose your phone or receive an unexpected request, contact your Organisation Administrator promptly through a known route.\n\n## Export information\nUse the data export option if your role allows it. Decide what you need and where the file will be stored before starting. Exports can contain personal data, evidence details and security weaknesses.\n\nCheck that the export opens and contains the expected records. Restrict access, record why it was created and delete the copy when it is no longer needed. A normal report is useful for reading, while a data export is better for transfer or your own records.\n"
+  },
+  {
+    "slug": "compare-plans",
+    "title": "Choose or change your subscription plan",
+    "category": "Billing",
+    "summary": "How to compare Starter, Professional, Business and Enterprise plans and prepare for a plan change.",
+    "body": "Certivanta Cloud has four plan names: Starter, Professional, Business and Enterprise. Check the current pricing page or your order for the exact features, limits and terms.\n\n## Compare what you need\nThink about:\n- the number and type of users;\n- which assessments and registers you need;\n- training requirements;\n- reports, workflow automation and assistant use;\n- whether consultant review is included or purchased separately;\n- support and purchasing requirements.\n\nChoose the smallest plan that meets your current needs and allows for known growth. Do not buy extra capacity based only on a possible future use.\n\n## Before changing plan\nAsk the Organisation Administrator to confirm current use, the effective date and any price change. Before moving to a smaller plan, check whether users, active workflows or other features exceed its limits. Export important information if you are unsure how a change will affect access.\n\nContact support before confirming the change if an invoice, limit or renewal date is unclear.\n"
+  }
+]

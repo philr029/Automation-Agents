@@ -1,0 +1,313 @@
+{
+ "slug": "ai-for-it-administrators",
+ "title": "AI for IT Administrators",
+ "category": "Artificial Intelligence",
+ "level": "Intermediate",
+ "flagship": false,
+ "summary": "Deploy and govern AI services: identity, data boundaries, tenant controls, connector consent, logging, cost and lifecycle, with Microsoft 365 examples.",
+ "audience": "IT administrators, managed service staff and technical owners of business applications.",
+ "minutes": 60,
+ "priceGBP": 39.99,
+ "passMark": 70,
+ "refresherMonths": 24,
+ "reviewedOn": "2026-12-24",
+ "objectives": [
+  "Plan AI rollout around identity, licensing and data access",
+  "Reduce oversharing before enabling AI search",
+  "Govern connectors, extensions and agents",
+  "Monitor use, cost and lifecycle"
+ ],
+ "lessons": [
+  {
+   "slug": "identity-plans-and-data-boundaries",
+   "title": "Identity, plans and data boundaries",
+   "minutes": 20,
+   "blocks": [
+    {
+     "type": "text",
+     "md": "Treat an AI service like any other SaaS platform, then add the data questions. Use organisation accounts with single sign-on and multi-factor authentication, and tie access to joiner, mover and leaver processes.\n\nFor each service record: plan and contract, whether content is used for training, retention, data location, audit options and sub-processors. Read the terms for the plan you actually buy. Consumer and business terms differ.\n\nFor Microsoft, Learn documentation describes Copilot Chat included with eligible subscriptions and a licensed Microsoft 365 Copilot add-on that grounds answers in work data. Enterprise data protection applies to prompts and responses with Microsoft Entra sign-in. Interactions can be retained and audited with Microsoft Purview, depending on licence.\n\nWorked example: before a pilot of 15 users, create a security group, assign licences to the group, confirm MFA coverage, and write down how to remove access. When someone leaves the pilot, membership change handles it, with no manual list to forget.\n\nBlock or discourage unapproved tools through your existing controls, but always offer an approved one."
+    },
+    {
+     "type": "demo",
+     "title": "Onboard an AI service",
+     "steps": [
+      {
+       "title": "Review terms",
+       "detail": "Record training, retention, location and support terms for the chosen plan."
+      },
+      {
+       "title": "Connect identity",
+       "detail": "Enable single sign-on, require MFA and map access to groups."
+      },
+      {
+       "title": "Set defaults",
+       "detail": "Turn off features and connectors that are not yet approved."
+      },
+      {
+       "title": "Test logging",
+       "detail": "Perform an action and confirm that you can find it in the audit data."
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "quiz": {
+      "question": "Why assign AI licences through groups?",
+      "options": [
+       "It stops the service from storing any prompts sent by members",
+       "Group members gain administrator rights over the whole tenant",
+       "Access follows membership, which makes joiners and leavers manageable",
+       "Groups make each licence free for as long as the group exists"
+      ],
+      "answer": 2,
+      "explanation": "Group-based assignment is consistent and auditable."
+     }
+    }
+   ]
+  },
+  {
+   "slug": "oversharing-and-extensibility",
+   "title": "Oversharing and extensibility",
+   "minutes": 20,
+   "blocks": [
+    {
+     "type": "text",
+     "md": "AI search makes existing permission mistakes obvious. Before rollout, look for sites shared with all staff, anonymous links, ownerless teams and old guests. Microsoft's guidance points to SharePoint access controls, access reviews and Purview sensitivity labels and data loss prevention. Restricting discovery of a site can buy time, but it does not fix the permission.\n\nGovern **connectors, plug-ins and agents** like applications requesting access. Turn off user consent for broad permissions where your platform allows, run an approval queue and record owner, purpose, scopes and review date.\n\nGive agents identities. Microsoft states that Copilot Studio agents created from May 2026 receive Microsoft Entra Agent IDs, which helps with inventory and governance. Include agents in access reviews.\n\nWorked example: a request arrives for a connector with \"read and write all files\". The task is to summarise one library. Ask for a narrower scope, or decline and offer an upload-based route. Record the decision so that the same request is answered consistently next time."
+    },
+    {
+     "type": "scenario",
+     "title": "Copilot finds a payroll file",
+     "setup": "During a pilot, a user's question returns content from a payroll spreadsheet on a site shared with everyone.",
+     "choices": [
+      {
+       "text": "Restrict the site, correct permissions, assess exposure and check similar sites",
+       "outcome": "This contains the problem, establishes impact and looks for the same fault elsewhere.",
+       "best": true
+      },
+      {
+       "text": "Rename the spreadsheet so that the assistant is less likely to match the question",
+       "outcome": "Obscurity does not change who has access.",
+       "best": false
+      },
+      {
+       "text": "Remove that user from the pilot and leave the site permissions as they are",
+       "outcome": "Everyone can still open the file, with or without AI.",
+       "best": false
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "title": "Least privilege for admins too",
+     "md": "Use separate administrator accounts and do not run pilots from them."
+    }
+   ]
+  },
+  {
+   "slug": "monitoring-cost-and-lifecycle",
+   "title": "Monitoring, cost and lifecycle",
+   "minutes": 20,
+   "blocks": [
+    {
+     "type": "text",
+     "md": "Decide what you will watch: active users, connector grants, agent creation, data loss prevention events, unusual volumes and spend. Some AI features bill by consumption, so set budgets, alerts and caps where offered.\n\nVendors change models, features and defaults often. Subscribe to official release notes and the admin message centre, and name someone to read them weekly. Test changes that affect data access with a small ring of users first.\n\nWorked example: a release note says a chat feature can now reason over a user's whole mailbox. Even though permissions are unchanged, user expectations and risk are not. Update guidance, check retention settings and tell the help desk before people ask.\n\nPlan exit. Know how to export configuration and content, revoke consent, remove licences and delete data. Keep a runbook for AI incidents: disable the feature or agent, revoke tokens, preserve logs and escalate to the data protection lead."
+    },
+    {
+     "type": "check",
+     "quiz": {
+      "question": "A vendor expands what an assistant can read. What should IT do?",
+      "options": [
+       "Assess the change, adjust controls and tell users before relying on defaults",
+       "Cancel every AI contract until the vendor promises never to change again",
+       "Ask users to discover the change and report anything that surprises them",
+       "Nothing, because existing permissions mean there is no possible effect"
+      ],
+      "answer": 0,
+      "explanation": "Changed reach changes risk and support needs."
+     }
+    },
+    {
+     "type": "demo",
+     "title": "Monthly AI governance review",
+     "steps": [
+      {
+       "title": "Review inventory",
+       "detail": "Check new agents, connectors and owners."
+      },
+      {
+       "title": "Review access",
+       "detail": "Remove unused licences and excess grants."
+      },
+      {
+       "title": "Review signals",
+       "detail": "Look at alerts, spend and reported incidents."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "assessment": [
+  {
+   "question": "Which should be recorded for each AI service?",
+   "options": [
+    "The number of words in the longest answer yet produced",
+    "The favourite prompts of the people in the pilot group",
+    "Training use, retention, data location and audit options",
+    "The colour scheme and the default font of the interface"
+   ],
+   "answer": 2,
+   "explanation": "These determine whether the service suits your data."
+  },
+  {
+   "question": "What is the main remedy for oversharing?",
+   "options": [
+    "Renaming sensitive files with less obvious titles",
+    "Correcting permissions and reviewing access to sites",
+    "Licensing fewer people and keeping links open",
+    "Asking staff not to search for anything unusual"
+   ],
+   "answer": 1,
+   "explanation": "Hiding or limiting users does not fix access."
+  },
+  {
+   "question": "How should a broad connector request be handled?",
+   "options": [
+    "Allow any user to consent to whatever they like",
+    "Approve if the publisher's logo looks professional",
+    "Approve quickly so that users do not find a workaround",
+    "Review purpose and scope, and grant the minimum or decline"
+   ],
+   "answer": 3,
+   "explanation": "Consent governance prevents excessive access."
+  },
+  {
+   "question": "Why do agent identities matter?",
+   "options": [
+    "They let you inventory, restrict and review what each agent can do",
+    "They let agents sign contracts on behalf of the organisation",
+    "They remove the need to assign a human owner to an agent",
+    "They make agent actions invisible in the audit records"
+   ],
+   "answer": 0,
+   "explanation": "Identity supports governance and accountability."
+  },
+  {
+   "question": "What protects against surprise consumption charges?",
+   "options": [
+    "Checking the invoice once a year at the end of the contract",
+    "Budgets, alerts and spending caps where the platform offers them",
+    "Giving every user the same administrator role in the tenant",
+    "A verbal agreement with users to be careful with their requests"
+   ],
+   "answer": 1,
+   "explanation": "Active limits and alerts catch overspend early."
+  },
+  {
+   "question": "What does restricting discovery of a site do?",
+   "options": [
+    "Encrypts the files with a key that only the assistant holds",
+    "Removes all access rights from every member of that site for ever",
+    "Limits what appears in search and AI while permissions remain to be fixed",
+    "Deletes the documents so that they can never be found again"
+   ],
+   "answer": 2,
+   "explanation": "It is a temporary control, not remediation."
+  },
+  {
+   "question": "Which is a good rollout approach for new features?",
+   "options": [
+    "A small test ring first, then wider release with guidance",
+    "Only the administrators, who then keep it to themselves",
+    "No testing, since cloud features cannot cause any issues",
+    "Everyone at once, so that problems appear more quickly"
+   ],
+   "answer": 0,
+   "explanation": "A staged release limits the impact of any problem."
+  },
+  {
+   "question": "An AI agent is misbehaving. What is first?",
+   "options": [
+    "Wait for the vendor to publish a new release",
+    "Delete the audit data to protect users' privacy",
+    "Ask the agent to explain itself and continue",
+    "Disable it and revoke its access while keeping logs"
+   ],
+   "answer": 3,
+   "explanation": "Contain the harm first and preserve the evidence."
+  },
+  {
+   "question": "Why link AI access to joiner and leaver processes?",
+   "options": [
+    "So that licences are never removed once they are bought",
+    "So that new staff are automatically given admin rights",
+    "So that departed staff lose access promptly and reliably",
+    "So that the assistant learns each employee's preferences"
+   ],
+   "answer": 2,
+   "explanation": "Orphaned access is a common weakness."
+  },
+  {
+   "question": "Which statement about consumer and business terms is right?",
+   "options": [
+    "Business terms apply automatically to personal accounts",
+    "They are always identical across every supplier's products",
+    "Terms matter only for tools that are provided free",
+    "They can differ, so check the terms for the plan you buy"
+   ],
+   "answer": 3,
+   "explanation": "Data use and controls often differ by plan."
+  }
+ ],
+ "resources": [
+  {
+   "slug": "ai-service-onboarding-runbook",
+   "title": "AI service onboarding runbook",
+   "md": "# Onboarding\n| Item | Record |\n|---|---|\n| Plan and contract | |\n| Training use / retention / location | |\n| SSO and MFA | |\n| Access group | |\n| Features disabled by default | |\n| Connectors approved (scope, owner, review) | |\n| Audit and logs verified | |\n| Budget and alerts | |\n| Incident disable steps | |\n| Exit steps | |"
+  }
+ ],
+ "sources": [
+  {
+   "title": "Microsoft Copilot overview",
+   "publisher": "Microsoft Learn",
+   "url": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+   "version": "not stated",
+   "accessed": "2026-12-24"
+  },
+  {
+   "title": "Enterprise data protection in Microsoft Copilot and Microsoft Copilot Chat",
+   "publisher": "Microsoft Learn",
+   "url": "https://learn.microsoft.com/copilot/plan/enterprise-data-protection",
+   "version": "not stated",
+   "accessed": "2026-12-24"
+  },
+  {
+   "title": "How data is protected and audited in Microsoft 365 and Microsoft Copilot",
+   "publisher": "Microsoft Learn",
+   "url": "https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing",
+   "version": "not stated",
+   "accessed": "2026-12-24"
+  },
+  {
+   "title": "Agent identities and authentication for Copilot Studio",
+   "publisher": "Microsoft Learn",
+   "url": "https://learn.microsoft.com/microsoft-copilot-studio/govern-agents-identities-overview",
+   "version": "not stated",
+   "accessed": "2026-12-24"
+  },
+  {
+   "title": "Microsoft 365 Copilot release notes",
+   "publisher": "Microsoft Learn",
+   "url": "https://learn.microsoft.com/copilot/improve/release-notes",
+   "version": "not stated",
+   "accessed": "2026-12-24"
+  },
+  {
+   "title": "Guidelines for secure AI system development",
+   "publisher": "National Cyber Security Centre",
+   "url": "https://www.ncsc.gov.uk/collection/guidelines-secure-ai-system-development",
+   "version": "November 2023",
+   "accessed": "2026-12-24"
+  }
+ ]
+}

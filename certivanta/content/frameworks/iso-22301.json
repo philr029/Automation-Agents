@@ -1,0 +1,525 @@
+{
+  "code": "iso-22301",
+  "name": "ISO 22301 Business continuity management systems",
+  "shortName": "ISO 22301",
+  "version": "ISO 22301:2019 with Amendment 1:2024",
+  "effectiveDate": "2019-10",
+  "summary": "ISO 22301 describes how to prepare for disruption by understanding critical activities, choosing recovery strategies, writing usable plans and proving them through exercises.",
+  "who": "Organisations whose customers, patients, learners or regulators depend on services continuing through incidents such as cyber attacks, power loss or supplier failure.",
+  "kind": "iso",
+  "verifiedOn": "2026-12-24",
+  "stages": [
+    {
+      "title": "Scope and gap review",
+      "detail": "Agree what the system covers, buy the current edition of the standard, and compare present practice with it so that the work is sized honestly."
+    },
+    {
+      "title": "Analyse impact",
+      "detail": "Work out which activities matter most, how quickly they must return, and what people, systems and suppliers they rely on."
+    },
+    {
+      "title": "Plan and exercise",
+      "detail": "Choose recovery solutions, write short response plans, train the teams and test the arrangements against realistic scenarios."
+    },
+    {
+      "title": "Check and correct",
+      "detail": "Run the system for long enough to generate records, then complete an internal audit and a management review and act on what they find."
+    },
+    {
+      "title": "External audit",
+      "detail": "An independent certification body normally audits in two stages: first readiness and documentation, then how the system works in practice. Surveillance audits follow."
+    }
+  ],
+  "disclaimer": "This is an internal advisory readiness indicator based on your own answers. It is not a certification, an audit result or a statement of conformity with ISO 22301. Certification decisions are made only by independent certification bodies, and we recommend choosing one accredited by UKAS. The questions are our own wording and do not replace the published standard, which you should buy and read.",
+  "keyFacts": [
+    {
+      "label": "Current edition",
+      "value": "ISO 22301:2019, second edition, published October 2019, read together with Amendment 1:2024 on climate change."
+    },
+    {
+      "label": "Revision under way",
+      "value": "ISO lists a committee draft of a third edition that will replace the 2019 edition. No publication date or transition deadline has been confirmed."
+    },
+    {
+      "label": "What to do now",
+      "value": "Certification continues against the 2019 edition. No action is needed on the draft beyond monitoring it."
+    },
+    {
+      "label": "Proof matters",
+      "value": "Exercises and recovery tests are central. A plan that has never been tested is weak evidence of readiness."
+    }
+  ],
+  "sources": [
+    {
+      "title": "ISO 22301:2019 Business continuity management systems",
+      "publisher": "ISO",
+      "url": "https://www.iso.org/standard/22301",
+      "version": "Edition 2, 2019-10",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "ISO/CD 22301 (revision project)",
+      "publisher": "ISO",
+      "url": "https://www.iso.org/standard/93606.html",
+      "version": "Edition 3, committee draft",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "ISO 22301:2019/Amd 1:2024 Climate action changes",
+      "publisher": "ISO",
+      "url": "https://www.iso.org/standard/88412.html",
+      "version": "2024-02",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Joint ISO-IAF communique on climate change amendments to management system standards",
+      "publisher": "ISO and IAF",
+      "url": "https://committee.iso.org/files/live/sites/jtcg/files/news/Joint%20ISO-IAF%20Communique%20re%20Climate%20Change%20Amds%20to%20ISO%20MSS%20Feb%202024a.pdf",
+      "version": "February 2024",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Accreditation: certification bodies",
+      "publisher": "UKAS",
+      "url": "https://www.ukas.com/wp-content/uploads/2022/06/UKAS-Accreditation-Certification.pdf",
+      "version": "June 2022 (from file path)",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "questions": [
+    {
+      "id": "BC22-CONTEXT",
+      "section": "Context and scope",
+      "text": "Have you identified the external threats, dependencies, legal duties and stakeholder needs that shape your continuity arrangements?",
+      "help": "Include contract penalties, regulatory notification and climate-related disruption such as flooding or extreme heat.",
+      "reference": "Clauses 4.1 and 4.2",
+      "evidence": [
+        "Context and obligations register",
+        "Stakeholder analysis"
+      ],
+      "weight": 3,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Record the continuity context",
+        "detail": "List obligations, dependencies and stakeholder expectations with business leads, and note which affect recovery priorities.",
+        "priority": "medium",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "BC22-SCOPE",
+      "section": "Context and scope",
+      "text": "Does an approved scope state which products, services and locations your continuity arrangements protect, and what is left out?",
+      "help": "Exclusions must not undermine your ability to continue the services you say are covered.",
+      "reference": "Clause 4.3",
+      "evidence": [
+        "Approved scope statement",
+        "Justified list of exclusions"
+      ],
+      "weight": 5,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Define the continuity scope",
+        "detail": "Decide which services and sites need protection, record exclusions with reasons and obtain leadership approval.",
+        "priority": "critical",
+        "effortDays": 0.5
+      }
+    },
+    {
+      "id": "BC22-LEAD",
+      "section": "Leadership",
+      "text": "Do leaders sponsor business continuity and give named people the authority to act during a disruption?",
+      "help": "Authority matters outside office hours. Name deputies so that decisions do not wait for one person.",
+      "reference": "Clauses 5.1 and 5.3",
+      "evidence": [
+        "Continuity roles with deputies",
+        "Leadership minutes"
+      ],
+      "weight": 4,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Assign continuity authority",
+        "detail": "Appoint a leadership sponsor and response team, define spending and decision limits, and name deputies.",
+        "priority": "high",
+        "effortDays": 0.5
+      }
+    },
+    {
+      "id": "BC22-POLICY",
+      "section": "Leadership",
+      "text": "Has top management approved a business continuity policy that sets direction and is known to relevant staff?",
+      "help": "It can be brief, but it should connect to what the organisation does and commit to improvement.",
+      "reference": "Clause 5.2",
+      "evidence": [
+        "Approved continuity policy",
+        "Communication record"
+      ],
+      "weight": 3,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Approve a continuity policy",
+        "detail": "Draft a one page policy with purpose, responsibilities and commitments, then approve and communicate it.",
+        "priority": "high",
+        "effortDays": 0.5
+      }
+    },
+    {
+      "id": "BC22-RISKSYS",
+      "section": "Risks and opportunities",
+      "text": "Have you considered what might prevent the continuity system itself from working, and planned a response?",
+      "help": "This is separate from disruption risk. Examples include loss of the only trained coordinator or plans kept only on the failed network.",
+      "reference": "Clause 6.1",
+      "evidence": [
+        "Management system risk log",
+        "Actions with owners"
+      ],
+      "weight": 2,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Assess risks to the system",
+        "detail": "List weaknesses such as key person dependency or outdated contacts, and assign simple actions.",
+        "priority": "low",
+        "effortDays": 0.5
+      }
+    },
+    {
+      "id": "BC22-OBJ",
+      "section": "Objectives and KPIs",
+      "text": "Are there measurable continuity objectives, such as exercise completion or recovery performance, with owners and dates?",
+      "help": "Useful measures show ability to recover, not the number of plans written.",
+      "reference": "Clause 6.2",
+      "evidence": [
+        "Continuity objectives",
+        "Progress report"
+      ],
+      "weight": 3,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Set continuity objectives",
+        "detail": "Choose measures for exercise coverage, recovery times achieved and plan currency, and report them twice a year.",
+        "priority": "medium",
+        "effortDays": 0.5
+      }
+    },
+    {
+      "id": "BC22-COMP",
+      "section": "Resources, competence and awareness",
+      "text": "Do response team members have suitable training, and do all staff know what to do and where to get information in a disruption?",
+      "help": "Test whether staff can find the instructions when email and the intranet are unavailable.",
+      "reference": "Clauses 7.2 and 7.3",
+      "evidence": [
+        "Response team training records",
+        "Staff awareness material"
+      ],
+      "weight": 3,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Train responders and staff",
+        "detail": "Give role-based training to responders, issue a one page guide to staff and test understanding in an exercise.",
+        "priority": "medium",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "BC22-DOC",
+      "section": "Documented information",
+      "text": "Are plans and contact lists current, controlled and accessible even when your main systems are down?",
+      "help": "Keep protected offline or separate copies. Contact lists contain personal data, so limit access.",
+      "reference": "Clause 7.5",
+      "evidence": [
+        "Controlled plans with review dates",
+        "Evidence of offline access"
+      ],
+      "weight": 4,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Secure access to plans",
+        "detail": "Store controlled copies outside the main network, assign an owner to each and check contact details every quarter.",
+        "priority": "high",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "BC22-BIA",
+      "section": "Operation",
+      "text": "Have you carried out a business impact analysis that sets priorities and recovery times for your critical activities?",
+      "help": "Ask when the effect of a stoppage becomes unacceptable, not how soon managers would like everything restored.",
+      "reference": "Clause 8.2.2",
+      "evidence": [
+        "Business impact analysis",
+        "Approved recovery time priorities"
+      ],
+      "weight": 5,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Complete a business impact analysis",
+        "detail": "Interview activity owners, estimate impact over time, set recovery targets and dependencies, and challenge the results with leadership.",
+        "priority": "critical",
+        "effortDays": 4
+      }
+    },
+    {
+      "id": "BC22-RISK",
+      "section": "Operation",
+      "text": "Have you assessed the risk of disruption to the activities and resources that your analysis shows are critical?",
+      "help": "Consider cyber attack, loss of premises, staff absence, utilities and supplier failure.",
+      "reference": "Clause 8.2.3",
+      "evidence": [
+        "Disruption risk assessment",
+        "Treatment decisions"
+      ],
+      "weight": 5,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Assess disruption risks",
+        "detail": "Take the critical activities and their dependencies, assess credible threats and decide what to prevent, reduce or plan for.",
+        "priority": "critical",
+        "effortDays": 2
+      }
+    },
+    {
+      "id": "BC22-STRAT",
+      "section": "Operation",
+      "text": "Have you chosen and resourced recovery solutions that can meet the priorities you set?",
+      "help": "A recovery target without the backup, equipment, contract or people to achieve it is only a hope.",
+      "reference": "Clause 8.3",
+      "evidence": [
+        "Strategy options and decision record",
+        "Contracts or budget for recovery resources"
+      ],
+      "weight": 4,
+      "mandatory": false,
+      "allowNa": false,
+      "condition": {
+        "questionId": "BC22-BIA",
+        "in": [
+          "yes",
+          "partial"
+        ]
+      },
+      "remediation": {
+        "title": "Select recovery solutions",
+        "detail": "Compare each recovery target with present capability, evaluate options and cost, and obtain approval for the preferred one.",
+        "priority": "high",
+        "effortDays": 3
+      }
+    },
+    {
+      "id": "BC22-PLAN",
+      "section": "Operation",
+      "text": "Are there clear plans that tell teams how to activate, respond, recover and return to normal?",
+      "help": "Write for a tired person under pressure. Use short steps, contacts and decision points.",
+      "reference": "Clause 8.4",
+      "evidence": [
+        "Incident response and continuity plans",
+        "Plan distribution list"
+      ],
+      "weight": 5,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Write usable response plans",
+        "detail": "Create short plans for the response team and each critical activity, with triggers, actions, resources, contacts and stand-down steps.",
+        "priority": "critical",
+        "effortDays": 4
+      }
+    },
+    {
+      "id": "BC22-COMMS",
+      "section": "Operation",
+      "text": "Can you warn and update staff, customers, suppliers and authorities during a disruption, using alternative channels?",
+      "help": "Prepare draft messages and decide who may speak. Record what was said and when.",
+      "reference": "Clause 8.4.3",
+      "evidence": [
+        "Crisis communication plan",
+        "Test of alternative contact method"
+      ],
+      "weight": 3,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Prepare crisis communications",
+        "detail": "List audiences, channels, message owners and templates, then test an alternative channel with staff.",
+        "priority": "medium",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "BC22-SUPP",
+      "section": "Operation",
+      "text": "Do you understand the continuity arrangements of critical suppliers and have an alternative if one fails?",
+      "help": "Ask suppliers for recovery times and test results. Cloud providers can fail too, so consider export and alternative working.",
+      "reference": "Clause 8.3",
+      "evidence": [
+        "Critical supplier list",
+        "Supplier continuity evidence or fallback plan"
+      ],
+      "weight": 4,
+      "mandatory": false,
+      "allowNa": true,
+      "remediation": {
+        "title": "Assess supplier continuity",
+        "detail": "Identify suppliers that support critical activities, compare their recovery ability with your needs and plan alternatives.",
+        "priority": "high",
+        "effortDays": 2
+      }
+    },
+    {
+      "id": "BC22-EXERCISE",
+      "section": "Operation",
+      "text": "Do you exercise plans on a schedule using realistic scenarios and record whether recovery targets were met?",
+      "help": "Vary the scenarios and participants over time. A discussion exercise is a good start but should lead to practical tests.",
+      "reference": "Clause 8.5",
+      "evidence": [
+        "Exercise programme",
+        "Exercise reports with achieved recovery times"
+      ],
+      "weight": 5,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Run an exercise programme",
+        "detail": "Schedule a discussion exercise and a technical recovery test, set success criteria, and report honestly on results.",
+        "priority": "high",
+        "effortDays": 2
+      }
+    },
+    {
+      "id": "BC22-EXIMP",
+      "section": "Operation",
+      "text": "Are gaps found in exercises and real incidents assigned, corrected and tested again?",
+      "help": "Repeated findings suggest that the programme is not improving capability.",
+      "reference": "Clause 8.5",
+      "evidence": [
+        "Exercise action tracker",
+        "Retest record"
+      ],
+      "weight": 3,
+      "mandatory": false,
+      "allowNa": false,
+      "condition": {
+        "questionId": "BC22-EXERCISE",
+        "in": [
+          "yes",
+          "partial"
+        ]
+      },
+      "remediation": {
+        "title": "Close exercise actions",
+        "detail": "Log each gap with an owner and date, update plans and retest the corrected element at the next exercise.",
+        "priority": "medium",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "BC22-MONITOR",
+      "section": "Monitoring and measurement",
+      "text": "Do you regularly evaluate whether plans, analysis and recovery capability remain suitable, especially after change?",
+      "help": "New systems, moves and suppliers can make a plan wrong overnight. Set triggers as well as dates.",
+      "reference": "Clauses 8.6 and 9.1",
+      "evidence": [
+        "Plan review records",
+        "Continuity performance report"
+      ],
+      "weight": 3,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Schedule capability reviews",
+        "detail": "Review analysis and plans at least yearly and after major change, and report overdue updates and capability gaps.",
+        "priority": "medium",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "BC22-AUDIT",
+      "section": "Internal audit",
+      "text": "Has an impartial person audited the continuity system and reported the results to management?",
+      "help": "The auditor should look at exercises and records, not simply confirm that plans exist.",
+      "reference": "Clause 9.2",
+      "evidence": [
+        "Audit programme",
+        "Audit report and actions"
+      ],
+      "weight": 5,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Audit business continuity",
+        "detail": "Arrange an audit of the whole system by someone who did not write the plans, and track the findings.",
+        "priority": "critical",
+        "effortDays": 2.5
+      }
+    },
+    {
+      "id": "BC22-REVIEW",
+      "section": "Management review",
+      "text": "Has top management reviewed continuity performance, exercise results, risks and resources and recorded decisions?",
+      "help": "Leaders should decide whether gaps in recovery capability are funded or knowingly accepted.",
+      "reference": "Clause 9.3",
+      "evidence": [
+        "Management review minutes",
+        "Decisions on recovery gaps"
+      ],
+      "weight": 5,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Hold a continuity review",
+        "detail": "Present exercise, audit, change and risk information, and record decisions on capability, resources and improvement.",
+        "priority": "critical",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "BC22-CAPA",
+      "section": "Nonconformity and corrective action",
+      "text": "Are failures in the continuity system recorded, their causes addressed and the fixes checked?",
+      "help": "Missed exercises, outdated plans and failed recoveries all belong in the log.",
+      "reference": "Clause 10.1",
+      "evidence": [
+        "Corrective action log",
+        "Effectiveness checks"
+      ],
+      "weight": 3,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Track continuity corrections",
+        "detail": "Record failures with cause, action and owner, and verify through review or exercise that each fix works.",
+        "priority": "medium",
+        "effortDays": 0.5
+      }
+    },
+    {
+      "id": "BC22-EXT",
+      "section": "External audit preparation",
+      "text": "Are the scope, evidence, exercise records and certification body arrangements ready for an external audit?",
+      "help": "Certification bodies expect to see operation, so complete at least one meaningful exercise first.",
+      "reference": "External audit preparation",
+      "evidence": [
+        "Evidence index",
+        "Certification body proposal with accreditation details"
+      ],
+      "weight": 2,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Prepare the continuity audit",
+        "detail": "Assemble analysis, plans, exercise, audit and review records, and confirm UKAS accreditation, scope and dates with the body.",
+        "priority": "low",
+        "effortDays": 1
+      }
+    }
+  ]
+}

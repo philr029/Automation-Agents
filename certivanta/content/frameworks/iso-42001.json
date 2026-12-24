@@ -1,0 +1,669 @@
+{
+  "code": "iso-42001",
+  "name": "ISO/IEC 42001 Artificial intelligence management systems",
+  "shortName": "ISO/IEC 42001",
+  "version": "ISO/IEC 42001:2023 (first edition)",
+  "effectiveDate": "2023-12-18",
+  "summary": "ISO/IEC 42001 describes a management system for organisations that provide, develop or use artificial intelligence, so that risks and effects on people are understood and controlled.",
+  "who": "Organisations that build AI products, embed AI in services or rely on AI tools for decisions, and that want accountable and explainable governance.",
+  "kind": "iso",
+  "verifiedOn": "2026-12-24",
+  "stages": [
+    {
+      "title": "Scope and gap review",
+      "detail": "Agree what the system covers, buy the current edition of the standard, and compare present practice with it so that the work is sized honestly."
+    },
+    {
+      "title": "Inventory and assess",
+      "detail": "List every AI system, clarify your role for each, then assess risks to the organisation and effects on people and society."
+    },
+    {
+      "title": "Govern the life cycle",
+      "detail": "Apply controls to data, development, purchase, deployment, human oversight and monitoring, with records for each."
+    },
+    {
+      "title": "Check and correct",
+      "detail": "Run the system for long enough to generate records, then complete an internal audit and a management review and act on what they find."
+    },
+    {
+      "title": "External audit",
+      "detail": "An independent certification body normally audits in two stages: first readiness and documentation, then how the system works in practice. Surveillance audits follow."
+    }
+  ],
+  "disclaimer": "This is an internal advisory readiness indicator based on your own answers. It is not a certification, an audit result or a statement of conformity with ISO/IEC 42001. Certification decisions are made only by independent certification bodies, and we recommend choosing one accredited by UKAS. The questions are our own wording and do not replace the published standard, which you should buy and read.",
+  "keyFacts": [
+    {
+      "label": "Current edition",
+      "value": "ISO/IEC 42001:2023, first edition, published on 18 December 2023. We found no ISO amendment when we checked in December 2026."
+    },
+    {
+      "label": "UK and European adoption",
+      "value": "BSI lists BS EN ISO/IEC 42001:2026 as the adopted version. The adoption takes up the 2023 international edition, so check with BSI for the copy to buy."
+    },
+    {
+      "label": "Transition",
+      "value": "There is no transition in progress because this is the first edition."
+    },
+    {
+      "label": "Not a legal approval",
+      "value": "Certification does not show that an AI system is lawful. UK data protection, equality and sector rules, and the EU AI Act where it applies, need separate assessment."
+    },
+    {
+      "label": "Control reference set",
+      "value": "Annex A lists 38 controls. You choose what your risks require and explain the choice in a Statement of Applicability."
+    }
+  ],
+  "sources": [
+    {
+      "title": "ISO/IEC 42001:2023 AI management systems",
+      "publisher": "ISO",
+      "url": "https://www.iso.org/standard/42001",
+      "version": "Edition 1, 2023-12",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "AI management systems: What businesses need to know",
+      "publisher": "ISO",
+      "url": "https://www.iso.org/artificial-intelligence/ai-management-systems",
+      "version": "not stated",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "ISO/IEC 42001 explained",
+      "publisher": "ISO",
+      "url": "https://www.iso.org/insights/iso-42001-explained",
+      "version": "not stated",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "BS ISO/IEC 42001:2023 product page",
+      "publisher": "BSI",
+      "url": "https://knowledge.bsigroup.com/products/information-technology-artificial-intelligence-management-system",
+      "version": "2023; page notes later BS EN adoption",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Accreditation: certification bodies",
+      "publisher": "UKAS",
+      "url": "https://www.ukas.com/wp-content/uploads/2022/06/UKAS-Accreditation-Certification.pdf",
+      "version": "June 2022 (from file path)",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "questions": [
+    {
+      "id": "AI42-CONTEXT",
+      "section": "Context and scope",
+      "text": "Have you identified your role for each AI system, such as provider, developer or user, and the factors that affect its responsible use?",
+      "help": "Your role shapes your duties. One organisation can be a user of a purchased assistant and the provider of its own AI feature.",
+      "reference": "Clause 4.1",
+      "evidence": [
+        "AI role analysis",
+        "Context review with legal and market factors"
+      ],
+      "weight": 4,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Clarify AI roles and context",
+        "detail": "List AI systems, assign your role for each and record legal, market, technical and social factors with a review date.",
+        "priority": "high",
+        "effortDays": 1.5
+      }
+    },
+    {
+      "id": "AI42-PARTIES",
+      "section": "Context and scope",
+      "text": "Do you know who is affected by your AI systems and what customers, regulators, staff and the public expect?",
+      "help": "Include people who never use the system directly but are judged, ranked or influenced by it.",
+      "reference": "Clause 4.2",
+      "evidence": [
+        "Stakeholder map",
+        "Register of requirements"
+      ],
+      "weight": 3,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Map affected people",
+        "detail": "For each important AI system, list users and affected groups, their concerns, applicable requirements and how you will respond.",
+        "priority": "medium",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "AI42-SCOPE",
+      "section": "Context and scope",
+      "text": "Is there an approved scope that names the AI systems, activities and business units covered by the management system?",
+      "help": "Be precise about purchased tools and experiments. Unlisted trials often become live services.",
+      "reference": "Clause 4.3",
+      "evidence": [
+        "Approved scope statement",
+        "List of AI systems in scope"
+      ],
+      "weight": 5,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Define the AI management scope",
+        "detail": "Decide which AI activities and units are covered, note boundaries with suppliers and approve a clear statement.",
+        "priority": "critical",
+        "effortDays": 0.5
+      }
+    },
+    {
+      "id": "AI42-INVENT",
+      "section": "Context and scope",
+      "text": "Do you keep a complete inventory of AI systems and tools, including purchased features and staff use of general assistants?",
+      "help": "Check procurement records, browser tools and features added by existing software suppliers. Ask teams without blame.",
+      "reference": "AI system inventory",
+      "evidence": [
+        "AI system inventory with owners",
+        "Record of the last discovery exercise"
+      ],
+      "weight": 4,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Create an AI inventory",
+        "detail": "Survey teams and review software lists, then record purpose, owner, supplier, data, users and status for every AI system.",
+        "priority": "high",
+        "effortDays": 2
+      }
+    },
+    {
+      "id": "AI42-LEAD",
+      "section": "Leadership",
+      "text": "Do senior leaders make informed decisions about AI risk, resources and acceptable use?",
+      "help": "Leaders do not need to be data scientists, but they should understand limits, effects and the cost of oversight.",
+      "reference": "Clause 5.1",
+      "evidence": [
+        "AI steering group minutes",
+        "Leadership briefing records"
+      ],
+      "weight": 4,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Establish AI oversight",
+        "detail": "Create or extend a leadership group with authority to approve, restrict or stop AI use, supported by regular briefings.",
+        "priority": "high",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "AI42-POLICY",
+      "section": "Leadership",
+      "text": "Is there an approved AI policy that states how AI may be developed or used and how it links with security, privacy and other policies?",
+      "help": "The policy should help staff decide what is allowed today. Set a review date because AI use changes quickly.",
+      "reference": "Clause 5.2 and Annex A.2",
+      "evidence": [
+        "Approved AI policy",
+        "Links to related policies and review record"
+      ],
+      "weight": 5,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Approve an AI policy",
+        "detail": "Define principles, permitted and prohibited uses, approval routes and responsibilities, align it with related policies and communicate it.",
+        "priority": "critical",
+        "effortDays": 1.5
+      }
+    },
+    {
+      "id": "AI42-ROLES",
+      "section": "Leadership",
+      "text": "Are AI responsibilities assigned across the life cycle, from approval and data to monitoring and shutdown?",
+      "help": "Every live system needs an accountable owner who has authority to pause it.",
+      "reference": "Clause 5.3 and Annex A.3.2",
+      "evidence": [
+        "AI responsibility matrix",
+        "Named owner for each AI system"
+      ],
+      "weight": 3,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Assign AI responsibilities",
+        "detail": "Create a responsibility matrix covering approval, data, testing, operation, incidents and retirement, and confirm it with owners.",
+        "priority": "medium",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "AI42-CONCERN",
+      "section": "Leadership",
+      "text": "Can staff and others raise concerns about an AI system safely, and are those concerns investigated?",
+      "help": "Existing speak-up routes can be extended. Tell people what kind of AI concern is worth reporting.",
+      "reference": "Annex A.3.3",
+      "evidence": [
+        "Published reporting route",
+        "Concern log with outcomes"
+      ],
+      "weight": 3,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Open an AI concerns route",
+        "detail": "Extend your speak-up process to AI, explain confidentiality and protection, and assign trained people to investigate.",
+        "priority": "medium",
+        "effortDays": 0.5
+      }
+    },
+    {
+      "id": "AI42-RISKA",
+      "section": "Risks and opportunities",
+      "text": "Have you assessed the risks of your AI systems using a documented and repeatable method?",
+      "help": "Cover inaccurate output, bias, misuse, security, over-reliance, supplier change and loss of human skill.",
+      "reference": "Clause 6.1.2",
+      "evidence": [
+        "AI risk assessment method",
+        "Completed AI risk register"
+      ],
+      "weight": 5,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Complete AI risk assessments",
+        "detail": "Define criteria and scales, assess each AI system with its owner and technical input, and record results and priorities.",
+        "priority": "critical",
+        "effortDays": 3
+      }
+    },
+    {
+      "id": "AI42-SOA",
+      "section": "Risks and opportunities",
+      "text": "Is there a treatment plan and Statement of Applicability showing which AI controls you use, which you leave out and why?",
+      "help": "Compare your selected controls with the full Annex A set. Add controls of your own where a risk needs them.",
+      "reference": "Clause 6.1.3",
+      "evidence": [
+        "AI Statement of Applicability",
+        "Approved risk treatment plan"
+      ],
+      "weight": 5,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Prepare the AI control statement",
+        "detail": "Match controls to risks, compare them with Annex A, record reasons and status, and have management approve remaining risk.",
+        "priority": "critical",
+        "effortDays": 2.5
+      }
+    },
+    {
+      "id": "AI42-IMPACT",
+      "section": "Risks and opportunities",
+      "text": "Do you assess how each relevant AI system could affect individuals, groups and society before use and after major change?",
+      "help": "This looks outward at people, while a risk assessment also considers the organisation. It may inform but does not replace a DPIA.",
+      "reference": "Clause 6.1.4 and Annex A.5",
+      "evidence": [
+        "AI impact assessment process",
+        "Completed impact assessments"
+      ],
+      "weight": 5,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Introduce AI impact assessments",
+        "detail": "Create a template for intended use, affected people, benefits, foreseeable misuse, harm and mitigation, then complete it for higher risk systems first.",
+        "priority": "critical",
+        "effortDays": 3
+      }
+    },
+    {
+      "id": "AI42-OBJ",
+      "section": "Objectives and KPIs",
+      "text": "Have you set measurable objectives for responsible AI, with owners, dates and regular reporting?",
+      "help": "Examples include share of systems assessed, error rate by group or time to handle an AI concern.",
+      "reference": "Clause 6.2",
+      "evidence": [
+        "AI objectives and plan",
+        "KPI report"
+      ],
+      "weight": 3,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Set responsible AI objectives",
+        "detail": "Choose objectives linked to policy and top risks, define measures and targets, and report progress to the oversight group.",
+        "priority": "medium",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "AI42-RES",
+      "section": "Resources, competence and awareness",
+      "text": "Do you know and document the data, tools, computing and human expertise that each important AI system depends on?",
+      "help": "This record shows hidden dependencies, such as one engineer, one supplier or a dataset that will soon expire.",
+      "reference": "Annex A.4",
+      "evidence": [
+        "System resource record",
+        "Dependency list"
+      ],
+      "weight": 2,
+      "mandatory": false,
+      "allowNa": false,
+      "condition": {
+        "questionId": "AI42-INVENT",
+        "in": [
+          "yes",
+          "partial"
+        ]
+      },
+      "remediation": {
+        "title": "Document AI resources",
+        "detail": "For each important system, record data sources, tools, infrastructure and key people, and identify weak dependencies.",
+        "priority": "low",
+        "effortDays": 1.5
+      }
+    },
+    {
+      "id": "AI42-COMP",
+      "section": "Resources, competence and awareness",
+      "text": "Are people who build, buy, oversee or use AI trained for their role and aware of its limits?",
+      "help": "A reviewer needs enough skill and time to challenge an output. General staff need practical rules on data and checking.",
+      "reference": "Clauses 7.2 and 7.3",
+      "evidence": [
+        "Role-based AI training records",
+        "Skills assessment for overseers"
+      ],
+      "weight": 4,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Provide role-based AI training",
+        "detail": "Define skills for leaders, builders, reviewers and users, deliver suitable training and test practical judgement.",
+        "priority": "high",
+        "effortDays": 2
+      }
+    },
+    {
+      "id": "AI42-DOC",
+      "section": "Documented information",
+      "text": "Are AI records, including assessments, approvals, model versions and test results, controlled and retained?",
+      "help": "You should be able to show which version made a decision and what was known when it was approved.",
+      "reference": "Clause 7.5",
+      "evidence": [
+        "Controlled AI record repository",
+        "Version and approval history"
+      ],
+      "weight": 3,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Control AI records",
+        "detail": "Set required records by risk level, store them in one controlled location and link each to a system version.",
+        "priority": "medium",
+        "effortDays": 1.5
+      }
+    },
+    {
+      "id": "AI42-LIFE",
+      "section": "Operation",
+      "text": "Are AI systems developed or configured through defined stages with requirements, testing and approval before release?",
+      "help": "Applies to building models and to configuring or integrating purchased AI. Use not applicable only if you simply use unmodified tools.",
+      "reference": "Annex A.6",
+      "evidence": [
+        "AI life cycle procedure",
+        "Requirements, test and release records"
+      ],
+      "weight": 5,
+      "mandatory": false,
+      "allowNa": true,
+      "remediation": {
+        "title": "Define the AI life cycle",
+        "detail": "Set gates for requirements, data, build, testing, approval and retirement, with checks that increase with risk.",
+        "priority": "high",
+        "effortDays": 4
+      }
+    },
+    {
+      "id": "AI42-TEST",
+      "section": "Operation",
+      "text": "Is each AI system tested for accuracy, robustness, unfair results and misuse against criteria set in advance?",
+      "help": "Use data that resembles real use and look at results for different groups. Record limits that remain.",
+      "reference": "Annex A.6.2",
+      "evidence": [
+        "Test plan with acceptance criteria",
+        "Test results and known limitations"
+      ],
+      "weight": 4,
+      "mandatory": false,
+      "allowNa": false,
+      "condition": {
+        "questionId": "AI42-LIFE",
+        "in": [
+          "yes",
+          "partial"
+        ]
+      },
+      "remediation": {
+        "title": "Strengthen AI testing",
+        "detail": "Set pass criteria before testing, include edge cases, group comparisons and attempted misuse, and document accepted limits.",
+        "priority": "high",
+        "effortDays": 3
+      }
+    },
+    {
+      "id": "AI42-DATA",
+      "section": "Operation",
+      "text": "Do you know where AI data comes from, whether you may use it, and whether its quality is suitable for the purpose?",
+      "help": "Cover training, testing and prompt or reference data. Consider personal data, copyright, bias and preparation steps.",
+      "reference": "Annex A.7",
+      "evidence": [
+        "Dataset records with origin and permission",
+        "Data quality checks"
+      ],
+      "weight": 4,
+      "mandatory": false,
+      "allowNa": true,
+      "remediation": {
+        "title": "Govern AI data",
+        "detail": "Record source, rights, preparation, quality and known bias for each dataset, and prevent use until an owner approves it.",
+        "priority": "high",
+        "effortDays": 3
+      }
+    },
+    {
+      "id": "AI42-HUMAN",
+      "section": "Operation",
+      "text": "Are rules in place for responsible use, including when a person must review an output and can override it?",
+      "help": "Human oversight needs time, information and authority. A quick click to approve is not a meaningful check.",
+      "reference": "Annex A.9",
+      "evidence": [
+        "Responsible use procedure",
+        "Human review and override records"
+      ],
+      "weight": 5,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Design meaningful human oversight",
+        "detail": "Classify uses by consequence, define mandatory review points and authority to override, and sample whether reviewers do challenge outputs.",
+        "priority": "high",
+        "effortDays": 2
+      }
+    },
+    {
+      "id": "AI42-INFO",
+      "section": "Operation",
+      "text": "Are users and affected people told what they need to know about the AI system, its purpose and its limits?",
+      "help": "Match the information to the audience. People should know when they are dealing with AI and how to ask for help.",
+      "reference": "Annex A.8",
+      "evidence": [
+        "User information or transparency notice",
+        "Published contact or feedback route"
+      ],
+      "weight": 4,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Provide clear AI information",
+        "detail": "Write plain notices covering purpose, limits, human contact and reporting, and test them with real users.",
+        "priority": "high",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "AI42-SUPP",
+      "section": "Operation",
+      "text": "Do you assess AI suppliers and agree who is responsible for data, performance, changes, incidents and customer information?",
+      "help": "Check whether your input is used for training, where it goes and how you will hear about model changes.",
+      "reference": "Annex A.10",
+      "evidence": [
+        "AI supplier assessment",
+        "Contract with shared responsibilities"
+      ],
+      "weight": 4,
+      "mandatory": false,
+      "allowNa": true,
+      "remediation": {
+        "title": "Control AI suppliers",
+        "detail": "Use an AI supplier checklist, record the split of duties, agree change and incident notice, and review key suppliers yearly.",
+        "priority": "high",
+        "effortDays": 2
+      }
+    },
+    {
+      "id": "AI42-MONITORAI",
+      "section": "Operation",
+      "text": "Are live AI systems monitored for errors, changing performance and unexpected use, with logs and a way to stop them?",
+      "help": "Performance can worsen as data or supplier models change. Set thresholds that trigger review.",
+      "reference": "Annex A.6.2",
+      "evidence": [
+        "Monitoring dashboard or review log",
+        "Event logs and shutdown procedure"
+      ],
+      "weight": 4,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Monitor live AI systems",
+        "detail": "Define measures, thresholds, log retention, review frequency and shutdown steps for each live system, then test them.",
+        "priority": "high",
+        "effortDays": 2
+      }
+    },
+    {
+      "id": "AI42-INC",
+      "section": "Operation",
+      "text": "Is there a process for AI incidents that covers containment, correction and informing the people who need to know?",
+      "help": "Decide what counts as an AI incident, such as harmful advice, data exposure or systematic error.",
+      "reference": "Annex A.8.4",
+      "evidence": [
+        "AI incident procedure",
+        "Incident log or exercise record"
+      ],
+      "weight": 4,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Extend incident response to AI",
+        "detail": "Add AI examples, severity rules, technical contacts, notification decisions and rollback steps to the incident process and rehearse one.",
+        "priority": "high",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "AI42-MONITOR",
+      "section": "Monitoring and measurement",
+      "text": "Do you evaluate whether AI controls and objectives are working, and use the results to improve?",
+      "help": "This is about the management system as a whole. Combine system performance, overdue assessments, concerns and incidents.",
+      "reference": "Clause 9.1",
+      "evidence": [
+        "AI governance report",
+        "Actions based on results"
+      ],
+      "weight": 3,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Report on AI governance",
+        "detail": "Select a small set of governance measures, define collection and ownership, and review trends quarterly.",
+        "priority": "medium",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "AI42-AUDIT",
+      "section": "Internal audit",
+      "text": "Has the AI management system been internally audited by someone competent who was not involved in the work reviewed?",
+      "help": "The auditor may need technical support. Sample complete life cycles, from idea to live monitoring.",
+      "reference": "Clause 9.2",
+      "evidence": [
+        "Audit programme",
+        "Audit report with findings"
+      ],
+      "weight": 5,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Audit AI governance",
+        "detail": "Plan an audit of clauses and selected controls, appoint an impartial auditor with AI knowledge or support, and track findings.",
+        "priority": "critical",
+        "effortDays": 3
+      }
+    },
+    {
+      "id": "AI42-REVIEW",
+      "section": "Management review",
+      "text": "Has top management reviewed AI risks, impacts, incidents, performance and resources and recorded decisions?",
+      "help": "The review should decide whether any AI system needs restriction, more investment or retirement.",
+      "reference": "Clause 9.3",
+      "evidence": [
+        "Management review minutes",
+        "Decisions and action log"
+      ],
+      "weight": 5,
+      "mandatory": true,
+      "allowNa": false,
+      "remediation": {
+        "title": "Hold an AI management review",
+        "detail": "Prepare inventory, risk, impact, audit and incident data, and record leadership decisions with owners and dates.",
+        "priority": "critical",
+        "effortDays": 1
+      }
+    },
+    {
+      "id": "AI42-CAPA",
+      "section": "Nonconformity and corrective action",
+      "text": "Are AI control failures and audit findings investigated, corrected and checked to prevent recurrence?",
+      "help": "Examples include a tool released without approval or a missing impact assessment.",
+      "reference": "Clause 10.2",
+      "evidence": [
+        "Corrective action log",
+        "Effectiveness evidence"
+      ],
+      "weight": 4,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Track AI corrective actions",
+        "detail": "Use a single log for findings and control failures, address cause and similar cases, and verify the outcome.",
+        "priority": "high",
+        "effortDays": 0.5
+      }
+    },
+    {
+      "id": "AI42-EXT",
+      "section": "External audit preparation",
+      "text": "Have you confirmed a certification body with suitable accreditation for AI management systems and prepared an evidence index?",
+      "help": "Accreditation for this standard is newer than for security or quality, so check the scope of accreditation directly.",
+      "reference": "External audit preparation",
+      "evidence": [
+        "Accreditation scope check",
+        "Evidence index and audit plan"
+      ],
+      "weight": 2,
+      "mandatory": false,
+      "allowNa": false,
+      "remediation": {
+        "title": "Prepare for AI certification",
+        "detail": "Check the UKAS schedule of possible bodies for this standard, agree scope and dates, and organise evidence by clause and control.",
+        "priority": "low",
+        "effortDays": 1
+      }
+    }
+  ]
+}

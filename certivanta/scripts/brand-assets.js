@@ -1,0 +1,20 @@
+const {chromium}=require('playwright'),fs=require('fs');const R=process.cwd()+'/';
+const ring=(c,s=9)=>`<path d="M49.34 45.54A22 22 0 1 1 49.34 18.46" fill="none" stroke="${c}" stroke-width="${s}"/><path d="M55.77 22.36A22 22 0 0 1 55.77 41.64" fill="none" stroke="#10B981" stroke-width="${s}"/>`;
+const svg=(b,c,k=1)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">${b?`<rect width="64" height="64" rx="${k==1?14:0}" fill="${b}"/>`:''}<g transform="translate(32 32) scale(${b?(k==1?.72:.58):1}) translate(-34 -32)">${ring(c)}</g></svg>`;
+const font=fs.readFileSync(R+'node_modules/geist/dist/fonts/geist-sans/Geist-SemiBold.ttf').toString('base64');
+(async()=>{const b=await chromium.launch(),p=await b.newPage();
+const shot=async(html,w,h,out,t=false)=>{await p.setViewportSize({width:w,height:h});await p.setContent(`<style>@font-face{font-family:G;src:url(data:font/ttf;base64,${font})}*{margin:0;box-sizing:border-box}body{width:${w}px;height:${h}px;font-family:G;overflow:hidden}svg{display:block}</style>${html}`);await p.evaluate(()=>document.fonts.ready);await p.screenshot({path:R+out,omitBackground:t})};
+fs.writeFileSync(R+'public/icons/icon.svg',svg('#081426','#F8FAFC'));
+fs.writeFileSync(R+'brand/mark-light.svg',svg('','#2563EB'));fs.writeFileSync(R+'brand/mark-dark.svg',svg('','#F8FAFC'));fs.writeFileSync(R+'brand/mark-mono.svg',svg('','#081426').replace('#10B981','#081426'));
+for(const n of [192,512])await shot(svg('#081426','#F8FAFC').replace('<svg',`<svg width=${n} height=${n}`),n,n,`public/icons/icon-${n}.png`,true);
+await shot(svg('#081426','#F8FAFC',2).replace('<svg','<svg width=512 height=512'),512,512,'public/icons/maskable-512.png');
+await shot(svg('#081426','#F8FAFC',2).replace('<svg','<svg width=180 height=180'),180,180,'public/icons/apple-180.png');
+const lock=(c,m,h)=>`<div style="display:flex;align-items:center;gap:${h*.28}px;height:100%;justify-content:center;color:${c};font-size:${h}px;letter-spacing:-.035em">${svg('',m).replace('<svg',`<svg width=${h*1.12} height=${h*1.12}`)}Certivanta</div>`;
+await shot(lock('#081426','#2563EB',96),720,180,'brand/logo-light.png',true);await shot(lock('#F8FAFC','#F8FAFC',96),720,180,'brand/logo-dark.png',true);
+const seg=(n,bad,cx,cy,r,w)=>Array.from({length:n},(_,i)=>{const a=(i+.15)*2*Math.PI/n-Math.PI/2,z=(i+.85)*2*Math.PI/n-Math.PI/2,k=i===bad?r+w*.3:r;return `<path d="M${cx+k*Math.cos(a)} ${cy+k*Math.sin(a)}A${k} ${k} 0 0 1 ${cx+k*Math.cos(z)} ${cy+k*Math.sin(z)}" fill="none" stroke="${i===bad?'#FF7A7A':i>n-4?'#1F3A60':'#10B981'}" stroke-width="${i===bad?w*1.6:w}"/>`}).join('');
+const card=(w,h,t,fs2,rs)=>`<div style="background:#081426;color:#F8FAFC;width:${w}px;height:${h}px;position:relative"><svg style="position:absolute;right:${-rs*.18}px;top:${(h-rs)/2}px" width=${rs} height=${rs} viewBox="0 0 240 240">${seg(40,8,120,120,100,16)}</svg><div style="position:absolute;left:${w*.06}px;top:${h*.1}px;display:flex;gap:14px;align-items:center;font-size:${fs2*.5}px;letter-spacing:-.03em">${svg('','#F8FAFC').replace('<svg',`<svg width=${fs2*.6} height=${fs2*.6}`)}Certivanta</div><div style="position:absolute;left:${w*.06}px;bottom:${h*.1}px;width:${w*.6}px;font-size:${fs2}px;line-height:1.03;letter-spacing:-.04em">${t}</div></div>`;
+await shot(card(1584,396,'Training. Compliance. Confidence.',64,420),1584,396,'brand/social/linkedin-banner.png');
+await shot(card(1200,630,'Make compliance simpler. Make your business stronger.',72,600),1200,630,'brand/social/share-card.png');
+await shot(card(1080,1080,'A good average should never hide a failed requirement',92,760),1080,1080,'brand/social/square-post.png');
+await shot(svg('#081426','#F8FAFC',2).replace('<svg','<svg width=800 height=800'),800,800,'brand/social/profile.png');
+await b.close()})()

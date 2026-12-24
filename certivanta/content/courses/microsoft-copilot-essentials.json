@@ -1,0 +1,293 @@
+{
+ "slug": "microsoft-copilot-essentials",
+ "title": "Microsoft Copilot Essentials",
+ "category": "Artificial Intelligence",
+ "level": "Foundation",
+ "flagship": false,
+ "summary": "Understand the Microsoft Copilot experiences available at work, how they use organisational data and permissions, and how to prompt, check and govern them sensibly.",
+ "audience": "Microsoft 365 users and team leads preparing to use Copilot Chat or Copilot in Office applications.",
+ "minutes": 60,
+ "priceGBP": 34.99,
+ "passMark": 70,
+ "refresherMonths": 24,
+ "reviewedOn": "2026-12-24",
+ "objectives": [
+  "Distinguish Copilot Chat from the licensed Microsoft 365 Copilot experience",
+  "Explain how permissions affect what Copilot can surface",
+  "Write prompts that name the goal, context, source and expectations",
+  "Check generated content before sharing it"
+ ],
+ "lessons": [
+  {
+   "slug": "which-copilot-do-you-have",
+   "title": "Which Copilot do you have?",
+   "minutes": 20,
+   "blocks": [
+    {
+     "type": "text",
+     "md": "Microsoft uses the Copilot name for several experiences, and the labels have changed more than once. At the time of review, Microsoft Learn describes these broadly as follows.\n\n**Microsoft Copilot Chat** is included with eligible Microsoft 365 subscriptions. It is a chat experience that mainly uses web information. It can use your work content when you supply it, for example by uploading a file or working with content you have open in Outlook or Teams. Some features are subject to fair use limits.\n\nThe **Microsoft 365 Copilot** add-on licence adds grounding in your work data, such as email, files, meetings and chats that you can access, together with the fuller experience in applications including Word, Excel, PowerPoint and OneNote.\n\nSign in with your work account. Microsoft states that enterprise data protection applies to prompts and responses when you use a Microsoft Entra work account.\n\nWorked example: asking \"What did we agree with the Harrow client last month?\" can only be answered from your own emails and files if your experience can search them. Without that grounding, attach the meeting notes and ask about those."
+    },
+    {
+     "type": "demo",
+     "title": "Find out what your account can do",
+     "steps": [
+      {
+       "title": "Open the Copilot app",
+       "detail": "Sign in with your work account and note any protection indicator or licence label shown."
+      },
+      {
+       "title": "Ask about public information",
+       "detail": "Try a general question and notice that the answer cites web sources."
+      },
+      {
+       "title": "Attach a harmless file",
+       "detail": "Upload a non-sensitive document and ask for a three-point summary with the headings used."
+      },
+      {
+       "title": "Ask your administrator",
+       "detail": "Confirm which licence you hold and which data you are allowed to use."
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "quiz": {
+      "question": "A colleague without the add-on licence asks Copilot Chat to search all her emails in a way the plan does not provide. What should she expect?",
+      "options": [
+       "It will read the mailbox of every colleague to find the most complete answer",
+       "It will refuse all requests until the organisation buys a licence for everyone",
+       "It can use what she supplies or has open, within what her plan currently provides",
+       "It will silently create a new licence for her and charge it to the business"
+      ],
+      "answer": 2,
+      "explanation": "Grounding depends on licence and context. Copilot never grants access to data a user could not otherwise reach."
+     }
+    }
+   ]
+  },
+  {
+   "slug": "permissions-oversharing-and-prompting",
+   "title": "Permissions, oversharing and prompting",
+   "minutes": 20,
+   "blocks": [
+    {
+     "type": "text",
+     "md": "Copilot works within your existing permissions. That is reassuring and also the catch: if a salary spreadsheet was shared with \"everyone\" by mistake, Copilot can surface it to anyone who asks a related question. Microsoft calls this out as **oversharing**. Owners of SharePoint sites and Teams should review who has access, remove broad links and apply sensitivity labels where the organisation uses them.\n\nFor prompts, Microsoft's commonly taught pattern is **goal, context, source, expectations**:\n\n\"Summarise the risks (goal) for tomorrow's board meeting (context), using the attached project log (source), as five bullets with owners, no more than 120 words (expectations).\"\n\nWorked example: \"Write an update\" produces something bland. \"Draft a 150-word update to the trustees on the roof repair, using the contractor's email of 3 March, stating cost, date and one open question\" produces something you can check line by line against that email.\n\nIn a Teams meeting, summaries depend on the meeting being transcribed or recorded according to your tenant's settings. Tell attendees and follow your organisation's rules."
+    },
+    {
+     "type": "scenario",
+     "title": "An unexpected document appears",
+     "setup": "While preparing a report, Copilot cites a file of redundancy proposals that you did not know you could open.",
+     "choices": [
+      {
+       "text": "Keep quiet and delete the chat so that nobody can tell that you saw the information",
+       "outcome": "The oversharing remains and others can still find the file.",
+       "best": false
+      },
+      {
+       "text": "Stop using it, and tell the file owner or IT so that the permissions can be corrected",
+       "outcome": "Copilot has exposed an existing permission problem. Reporting it protects the people in the file.",
+       "best": true
+      },
+      {
+       "text": "Quote it in your report, since the system would not show it unless you were meant to see it",
+       "outcome": "Access by mistake is not authorisation. Using it could breach confidentiality and data protection.",
+       "best": false
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "title": "Fix access before rollout",
+     "md": "Ask site owners to review broad sharing before Copilot is widely enabled. It is far easier than tracing exposure afterwards."
+    }
+   ]
+  },
+  {
+   "slug": "checking-results-in-documents-data-and-mail",
+   "title": "Checking results in documents, data and mail",
+   "minutes": 20,
+   "blocks": [
+    {
+     "type": "text",
+     "md": "Generated content can be wrong, incomplete or oddly emphasised. Check in a way that fits the application.\n\n- **Word:** compare claims with the referenced files. Copilot may merge two versions of a plan into one that never existed.\n- **Excel:** work on a copy. Copilot can build formulas, tables, charts and PivotTables. Test a formula against a row you can calculate yourself, and check that the range includes all the data.\n- **PowerPoint:** check every number on every slide against its source and remove filler slides.\n- **Outlook:** read the whole draft, the recipient list and the tone before sending. A summary of a long thread can miss a late change of mind.\n\nWorked example: Copilot reports that sales rose 12 per cent. The source shows 1.2 per cent, or compares a full year with eleven months. Recalculate: new minus old, divided by old.\n\nOrganisations can audit and retain Copilot interactions with Microsoft Purview, depending on licence and configuration. Assume your prompts are business records and write them accordingly."
+    },
+    {
+     "type": "callout",
+     "title": "Product names move",
+     "md": "Menus and feature names change frequently. When guidance and your screen disagree, check Microsoft Learn or ask your administrator."
+    },
+    {
+     "type": "check",
+     "quiz": {
+      "question": "How should you check a Copilot-generated Excel formula?",
+      "options": [
+       "Format the result as currency and see whether the number looks about right",
+       "Accept it if Excel displays no error message in the cell after you press enter",
+       "Ask Copilot to rate its own formula and rely on a high score if it gives one",
+       "Test it on rows where you already know the correct result, and check its range"
+      ],
+      "answer": 3,
+      "explanation": "A formula can run without errors and still calculate the wrong thing."
+     }
+    }
+   ]
+  }
+ ],
+ "assessment": [
+  {
+   "question": "What mainly separates Copilot Chat from the Microsoft 365 Copilot add-on?",
+   "options": [
+    "Copilot Chat cannot be used by anyone who signs in with a work account",
+    "The add-on removes all need to check the accuracy of generated content",
+    "Copilot Chat can see every file in the tenant regardless of permissions",
+    "The add-on can ground answers in work data you have access to, across apps"
+   ],
+   "answer": 3,
+   "explanation": "The licensed experience adds work grounding and in-app features. Permissions and checking still apply."
+  },
+  {
+   "question": "Why does oversharing matter for Copilot?",
+   "options": [
+    "Content you can already access by mistake becomes much easier to find and repeat",
+    "Copilot changes file permissions to make documents available to more people",
+    "Only files stored on a local disk can be affected by the sharing settings",
+    "Oversharing stops Copilot from answering any question about shared files"
+   ],
+   "answer": 0,
+   "explanation": "Copilot respects permissions, so wrong permissions translate into easy discovery."
+  },
+  {
+   "question": "Which prompt follows goal, context, source and expectations?",
+   "options": [
+    "Actions actions actions, give me all of them now in whatever form you like",
+    "Summarise open actions for Friday's review from the attached log, as a table",
+    "Make this better, you know what I mean, and do it quickly if you possibly can",
+    "Tell me about the project and anything else that you might find interesting"
+   ],
+   "answer": 1,
+   "explanation": "It names what, why, from where and in what form."
+  },
+  {
+   "question": "Where should you experiment with AI edits to an important workbook?",
+   "options": [
+    "In a personal cloud account outside the organisation's managed storage",
+    "On the live file during month end, so that any problem is noticed quickly",
+    "On a copy, so that the original remains intact for comparison and recovery",
+    "In an email attachment sent to the finance director before any checking"
+   ],
+   "answer": 2,
+   "explanation": "A copy protects the record and allows before and after comparison."
+  },
+  {
+   "question": "What does Microsoft state about prompts when you use a work account?",
+   "options": [
+    "They can never be audited or retained by your own organisation",
+    "Enterprise data protection terms apply to prompts and responses",
+    "They are exempt from UK GDPR because a machine processes them",
+    "They are published openly on the web for other organisations to read"
+   ],
+   "answer": 1,
+   "explanation": "Enterprise data protection applies, and the organisation may audit and retain interactions."
+  },
+  {
+   "question": "A meeting summary names an action for someone who did not attend. What do you do?",
+   "options": [
+    "Send it anyway, since the named person can dispute it if they notice",
+    "Delete every action from the summary so that nobody can be misassigned",
+    "Assume the person joined secretly and leave the action against them",
+    "Check the transcript or notes and correct the action before circulating it"
+   ],
+   "answer": 3,
+   "explanation": "Misattribution happens. The person sending the summary is responsible for it."
+  },
+  {
+   "question": "What should happen when Copilot reveals a sensitive file you should not have?",
+   "options": [
+    "Ignore it, because permissions are never your responsibility to raise",
+    "Forward it to your team so that they know the permissions are wrong",
+    "Report it to the owner or IT and do not use or share the content",
+    "Save a personal copy as evidence and keep it for your own records"
+   ],
+   "answer": 2,
+   "explanation": "Reporting allows the access to be fixed without spreading the data."
+  },
+  {
+   "question": "Which statement about fair use limits is correct at the time of review?",
+   "options": [
+    "Some Copilot Chat features have limits that Microsoft may change",
+    "Limits are fixed by UK law and printed on each licence invoice",
+    "Every user has unlimited access to every feature at all times",
+    "Administrators choose the exact numbers for Microsoft's limits"
+   ],
+   "answer": 0,
+   "explanation": "Microsoft applies and manages fair use limits and does not publish fixed numbers."
+  },
+  {
+   "question": "Before emailing a Copilot draft you should:",
+   "options": [
+    "shorten it to one sentence so that mistakes are less likely",
+    "read it fully and check recipients, facts, tone and attachments",
+    "send it at once, because the draft used your own mailbox data",
+    "add a line saying that any errors are the fault of the software"
+   ],
+   "answer": 1,
+   "explanation": "You are the sender and remain accountable for the content."
+  },
+  {
+   "question": "Who should usually review access to a Teams or SharePoint site?",
+   "options": [
+    "Nobody, since access is corrected automatically every night",
+    "Only the newest member of the team, during their first week",
+    "External guests, who are best placed to see what is exposed",
+    "The site or team owners, with support from IT where needed"
+   ],
+   "answer": 3,
+   "explanation": "Owners understand who should have access and can remove excess permissions."
+  }
+ ],
+ "resources": [
+  {
+   "slug": "copilot-readiness-and-prompt-card",
+   "title": "Copilot readiness and prompt card",
+   "md": "# Before you start\n- [ ] Signed in with my work account\n- [ ] I know which licence and features I have\n- [ ] I know what data I may use\n\n# Prompt card\n- Goal:\n- Context:\n- Source (files, mails, meetings):\n- Expectations (length, format, tone):\n\n# Before you share\n- [ ] Claims checked against sources\n- [ ] Figures recalculated\n- [ ] Nothing sensitive that the audience should not see\n\n# Site owner access check\n- [ ] \"Everyone\" and anonymous links reviewed\n- [ ] Leavers and old guests removed"
+  }
+ ],
+ "sources": [
+  {
+   "title": "Microsoft Copilot overview",
+   "publisher": "Microsoft Learn",
+   "url": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+   "version": "not stated",
+   "accessed": "2026-12-24"
+  },
+  {
+   "title": "Enterprise data protection in Microsoft Copilot and Microsoft Copilot Chat",
+   "publisher": "Microsoft Learn",
+   "url": "https://learn.microsoft.com/copilot/plan/enterprise-data-protection",
+   "version": "not stated",
+   "accessed": "2026-12-24"
+  },
+  {
+   "title": "How data is protected and audited in Microsoft 365 and Microsoft Copilot",
+   "publisher": "Microsoft Learn",
+   "url": "https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing",
+   "version": "not stated",
+   "accessed": "2026-12-24"
+  },
+  {
+   "title": "Microsoft 365 Copilot release notes",
+   "publisher": "Microsoft Learn",
+   "url": "https://learn.microsoft.com/copilot/improve/release-notes",
+   "version": "not stated",
+   "accessed": "2026-12-24"
+  },
+  {
+   "title": "Guidance on AI and data protection",
+   "publisher": "Information Commissioner's Office",
+   "url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/guidance-on-ai-and-data-protection/",
+   "version": "not stated",
+   "accessed": "2026-12-24"
+  }
+ ]
+}

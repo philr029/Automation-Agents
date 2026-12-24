@@ -1,0 +1,571 @@
+{
+  "slug": "cybersecurity-awareness",
+  "title": "Cyber Security Awareness",
+  "category": "Cybersecurity",
+  "level": "Foundation",
+  "flagship": true,
+  "summary": "The everyday habits that stop most attacks on small organisations: spotting scams, securing accounts and devices, handling data and reporting problems quickly.",
+  "audience": "All staff, volunteers and contractors who use email, cloud services or work devices. No technical knowledge is needed.",
+  "minutes": 70,
+  "priceGBP": 39.99,
+  "passMark": 80,
+  "refresherMonths": 12,
+  "reviewedOn": "2026-12-24",
+  "objectives": [
+    "Recognise the most common ways attackers reach small UK organisations",
+    "Protect accounts with passkeys, strong passwords and multi-factor authentication",
+    "Keep devices, software and working locations secure",
+    "Handle personal and business information carefully",
+    "Report suspected incidents quickly to the right people"
+  ],
+  "lessons": [
+    {
+      "slug": "why-it-matters",
+      "title": "Why you are a target",
+      "minutes": 10,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Attackers rarely pick a business by name. Most attacks are **automated or sent in bulk**: thousands of emails, texts and login attempts, waiting for one to work. A twelve-person lettings agency in Leeds is attractive because it holds tenant identity documents, moves deposits and sends invoices that people expect to pay.\n\nThink about what you hold that someone else would want:\n\n- **Money movement**: payroll, supplier payments, refunds, deposits\n- **Personal information**: customer and staff records, health details, ID copies\n- **Access**: your mailbox can be used to deceive your own clients\n- **Availability**: if your files are locked, you may pay to get them back\n\nMost successful attacks use a small set of routes: a convincing message, a reused or guessed password, a device or application that has not been updated, or a file shared more widely than intended. None of these needs a genius to exploit, and each has a practical defence.\n\nYour role is not to become a security expert. It is to **slow down at the right moments**, use the protections your organisation provides, and speak up early. A report made in the first ten minutes can often prevent a loss that a report made the next morning cannot."
+        },
+        {
+          "type": "demo",
+          "title": "How one click can become a loss",
+          "steps": [
+            {
+              "title": "A believable message",
+              "detail": "A bookkeeper receives an email that looks like a shared document from a known supplier and follows the link."
+            },
+            {
+              "title": "Credentials captured",
+              "detail": "The link opens a copy of a sign-in page. The password typed there goes straight to the attacker."
+            },
+            {
+              "title": "Quiet access",
+              "detail": "The attacker signs in, reads past invoices and creates a mailbox rule that hides replies from the supplier."
+            },
+            {
+              "title": "The payment",
+              "detail": "A genuine-looking message announces new bank details, and the next invoice is paid to the criminal."
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "title": "Where the chain could have broken",
+          "md": "Multi-factor authentication, a passkey, a phone call to a known number before changing bank details, or an early report would each have stopped or limited this loss. Layers matter because no single one is perfect."
+        },
+        {
+          "type": "check",
+          "quiz": {
+            "question": "Why would criminals bother with a very small organisation?",
+            "options": [
+              "Bulk attacks reach everyone, and small firms still move money and hold data",
+              "Small firms are only attacked when a competitor pays someone to do it",
+              "They normally ignore small firms, as there is nothing there that is worth taking",
+              "Only firms that advertise online can be reached by criminals"
+            ],
+            "answer": 0,
+            "explanation": "Most attacks are untargeted and automated. Any organisation with email, a bank account and records has something of value."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "spotting-scams",
+      "title": "Spotting phishing and scams",
+      "minutes": 12,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "**Phishing** is a message designed to make you act before you think. It can arrive by email, text, phone call, QR code, chat app or social media. Good phishing no longer relies on bad spelling; many messages are fluent, personal and well timed, and generative AI makes them cheaper to produce.\n\nJudge the **request**, not the polish. Warning signs include:\n\n- **Urgency or secrecy**: \"today\", \"before 3pm\", \"do not mention this yet\"\n- **A change to the normal process**: new bank details, gift cards, a different login page\n- **Authority or emotion**: a director, the bank, HMRC, a fear of penalty or a promise of money\n- **Unexpected links, attachments or codes**, including a request to read back a one-time code\n\nWhen something feels off, **check through a separate route you already trust**. If your managing director emails asking for an urgent transfer, ring the number you have on file, not the number in the email. If a delivery company texts about a fee, open its app or type its address yourself.\n\nForward suspicious emails to **report@phishing.gov.uk** and suspicious texts free of charge to **7726**, then tell your own IT contact as your procedure requires. If you have already clicked or typed a password, say so at once. That is useful information, not a confession."
+        },
+        {
+          "type": "scenario",
+          "title": "The director's urgent request",
+          "setup": "You work in accounts at a small marketing firm. An email from your managing director, sent from a slightly unusual address, asks you to pay a new supplier 4,800 pounds within the hour and says she is in a meeting and cannot take calls.",
+          "choices": [
+            {
+              "text": "Reply to the email asking her to confirm that the request is genuine",
+              "outcome": "A criminal controls that address or mailbox, so you will receive a confident confirmation that proves nothing.",
+              "best": false
+            },
+            {
+              "text": "Hold the payment, ring her on the number already on file, and report the email",
+              "outcome": "A two-minute check confirms whether it is real. If she cannot be reached, the payment waits and your IT contact can block the sender for others.",
+              "best": true
+            },
+            {
+              "text": "Pay it now because delaying a director would look unhelpful",
+              "outcome": "The money is likely to leave the country quickly and may not be recoverable. Pressure is the point of the scam.",
+              "best": false
+            },
+            {
+              "text": "Delete the email quietly so that nobody is bothered by it",
+              "outcome": "You avoid this loss, but colleagues may receive the same message and nobody knows to warn them.",
+              "best": false
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "quiz": {
+            "question": "Which check is reliable when a supplier emails new bank details?",
+            "options": [
+              "Reply to the email and ask them to confirm the new account details",
+              "Ring the telephone number printed in the email signature",
+              "Check that the logo and layout match previous invoices",
+              "Ring a contact using a number you already held before the email"
+            ],
+            "answer": 3,
+            "explanation": "Only a route that the sender of the message could not have supplied is independent. Logos, signatures and replies can all be controlled by an attacker."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "accounts",
+      "title": "Securing your accounts",
+      "minutes": 12,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Your email account is the key to most others, because password reset links arrive there. Protect it first.\n\n**Passkeys** are the preferred option wherever a service offers them. A passkey uses a cryptographic key held on your phone, laptop, security key or password manager, unlocked with your fingerprint, face or PIN. There is nothing to type, and it only works on the genuine website, which defeats most phishing. The NCSC recommends passkeys where available.\n\nWhere you still need a **password**:\n\n- Make it long and unique. **Three random words**, such as an unrelated object, place and animal, are memorable and hard to guess\n- Never reuse a work password on another site\n- Let a **password manager** approved by your organisation remember the rest\n- Change it if you have reason to think it is exposed, not on a fixed timetable\n\nThen switch on **multi-factor authentication (MFA)**. It adds a second proof, such as an authenticator app, so a stolen password is not enough on its own. Never approve a prompt you did not start, and never read a code to someone who calls you. A real support desk does not need it. An unexpected prompt means someone may already have your password: decline it and report it."
+        },
+        {
+          "type": "demo",
+          "title": "Setting up a new work account safely",
+          "steps": [
+            {
+              "title": "Choose a passkey if offered",
+              "detail": "Follow the service's security settings, create the passkey on your work device and confirm with your screen lock."
+            },
+            {
+              "title": "Otherwise generate a password",
+              "detail": "Use the approved password manager, or three random words for the few you must remember."
+            },
+            {
+              "title": "Turn on MFA",
+              "detail": "Enrol an authenticator app or security key, which are stronger than codes sent by text."
+            },
+            {
+              "title": "Record recovery options",
+              "detail": "Store backup codes where your organisation tells you, never in an email to yourself."
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "quiz": {
+            "question": "A sign-in approval appears on your phone while you are making tea. What should you do?",
+            "options": [
+              "Approve it, since it is probably a background sync",
+              "Decline it, then report it and change the password",
+              "Ignore it and wait to see whether it happens again",
+              "Approve it once and see which device appears"
+            ],
+            "answer": 1,
+            "explanation": "An unrequested prompt usually means somebody has your password. Declining blocks them, and reporting lets your administrator check for other activity."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "devices",
+      "title": "Keeping devices and software safe",
+      "minutes": 10,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Attackers exploit known weaknesses in software that has not been updated. When your laptop or phone asks to restart for updates, do it the same day where you can. Do not postpone for weeks, and tell IT if a device or application can no longer be updated, because unsupported software should be removed or isolated.\n\nGood device habits are simple:\n\n- **Lock the screen** whenever you step away, even in the office\n- Use a strong PIN, password or biometric unlock on every device that reaches work data\n- Install applications only from your organisation's approved list or the official app store\n- Do not switch off antivirus or firewall protection to make something work\n- Do not plug in USB sticks or chargers of unknown origin\n- Use an ordinary account for daily work; **administrator rights** are for administration only\n\nPersonal phones count if they access work email or files. Your organisation may require a screen lock, current updates and the ability to remove work data if the phone is lost.\n\nReport a **lost or stolen device immediately**, including a personal one with work email. IT can sign out sessions, lock or wipe the device and check for misuse. Hoping it turns up gives a finder or thief time, and may delay a legal deadline for assessing a data breach."
+        },
+        {
+          "type": "scenario",
+          "title": "The update that keeps interrupting",
+          "setup": "A care coordinator at a domiciliary care provider has postponed a laptop update for three weeks because it always appears just before the morning rota is sent.",
+          "choices": [
+            {
+              "text": "Keep postponing until the quieter period at the end of next month",
+              "outcome": "Known weaknesses stay open for weeks, on a laptop that holds details about vulnerable people.",
+              "best": false
+            },
+            {
+              "text": "Disable automatic updates so that the pop-ups stop appearing",
+              "outcome": "The interruptions end, but the laptop quietly falls further behind and nobody notices until something goes wrong.",
+              "best": false
+            },
+            {
+              "text": "Restart at lunchtime today and ask IT if updates can run out of hours",
+              "outcome": "Security fixes are applied promptly and the underlying scheduling problem gets solved, so it does not happen again.",
+              "best": true
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "quiz": {
+            "question": "Which account should you use for ordinary daily work?",
+            "options": [
+              "An administrator account, so software installs easily",
+              "A shared office account that everyone knows",
+              "A standard account without administrator rights",
+              "Whichever account is already signed in at the time"
+            ],
+            "answer": 2,
+            "explanation": "Malware runs with the rights of the signed-in user. A standard account limits the damage, and individual accounts show who did what."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "information",
+      "title": "Handling information and sharing",
+      "minutes": 10,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Personal data is any information about an identifiable person: a name with an email address, a rota, a photograph, a case note. UK data protection law expects you to use only what you need, keep it accurate and secure, and not keep it longer than necessary.\n\nPractical habits prevent most everyday breaches:\n\n- **Check recipients** before sending, especially where autocomplete suggests names\n- Use **BCC** or a proper mailing tool for group emails to members of the public\n- Share a **link to named people** instead of attaching files or using \"anyone with the link\"\n- Keep work data out of personal email, personal cloud storage and unapproved apps\n- Do not paste customer or staff information into an **AI tool** your organisation has not approved\n- Clear desks and collect printing promptly; shred what you no longer need\n\nFor example, a physiotherapy clinic receptionist emailing an appointment change to 40 patients with every address visible has disclosed who attends the clinic. That is a personal data breach even though nobody was hacked.\n\nIf information reaches the wrong person, report it straight away. Your organisation decides whether to ask for deletion, tell affected people or notify the ICO, and it has a limited time to do so."
+        },
+        {
+          "type": "callout",
+          "title": "Before you share, ask three questions",
+          "md": "**Who** needs this? **How much** of it do they need? **How long** should they have access? Answering these usually leads to a smaller, safer share with an expiry date."
+        },
+        {
+          "type": "check",
+          "quiz": {
+            "question": "You emailed a spreadsheet of staff salaries to the wrong external address. What comes first?",
+            "options": [
+              "Send a polite recall request and tell nobody if it works",
+              "Report it now, with what was sent, to whom and when",
+              "Wait to see whether the recipient replies or complains",
+              "Delete the sent item so the mistake is not repeated"
+            ],
+            "answer": 1,
+            "explanation": "Recall often fails outside your organisation and cannot be relied on. Prompt reporting lets the business contain the breach and meet any notification deadline."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "away-from-office",
+      "title": "Working away from the office",
+      "minutes": 8,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Homes, trains, client sites and cafes bring different risks: people can see your screen, hear your calls, or pick up a bag. The habits are straightforward.\n\n**At home**, change your router's default administrator password and keep its software current. Do not let family members use your work laptop. Put paperwork away at the end of the day and take calls about people where you cannot be overheard.\n\n**Out and about**, keep your device with you, angle your screen away or use a privacy filter, and avoid discussing named individuals in public. Public wifi is commonly usable for modern encrypted services, but you may not know who runs the network. If in doubt, use your phone's hotspot, follow your organisation's VPN rule and never ignore a certificate warning.\n\n**Video meetings** need care too. Check who is in the lobby, share a single window rather than your whole screen, and close notifications that might display another client's details.\n\n**Travelling abroad** may need approval, particularly with personal data or to certain countries. Ask before you pack, because your organisation might provide a different device or restrict access."
+        },
+        {
+          "type": "scenario",
+          "title": "Working on the train",
+          "setup": "You are finishing a disciplinary report on a crowded train. The person next to you can clearly see your screen and you have forty minutes until the deadline.",
+          "choices": [
+            {
+              "text": "Close the report, do non-sensitive tasks and finish it somewhere private",
+              "outcome": "Confidential information about a colleague is not exposed. Telling the person waiting for it early keeps expectations realistic.",
+              "best": true
+            },
+            {
+              "text": "Lower the screen brightness and reduce the font size as you type",
+              "outcome": "The neighbour can still read it with little effort, so the information is still exposed.",
+              "best": false
+            },
+            {
+              "text": "Carry on, since a stranger is unlikely to know the person named",
+              "outcome": "You cannot know that, and disclosure to a stranger is still a failure to keep the information secure.",
+              "best": false
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "quiz": {
+            "question": "A browser shows a certificate warning on public wifi. What is the right response?",
+            "options": [
+              "Continue, because warnings are usually harmless",
+              "Continue, but type the password more quickly",
+              "Stop, do not proceed, and use another connection",
+              "Switch browsers and accept the warning there"
+            ],
+            "answer": 2,
+            "explanation": "A certificate warning means the browser cannot confirm it is talking to the real site. Someone may be intercepting the connection."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "reporting",
+      "title": "Reporting incidents",
+      "minutes": 8,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "An **incident** is anything that has harmed, or might harm, information or systems: a clicked link, an unexpected MFA prompt, a lost phone, a misdirected email, strange files, a ransom note or a payment to the wrong account.\n\nReport **immediately** through your organisation's route. Give the facts you have:\n\n- What happened and when you noticed it\n- Which device, account or information is involved\n- What you clicked, typed, sent or approved\n- What you have done since\n\nDo not investigate by yourself, delete evidence or reply to an attacker. If your device is behaving as though it has ransomware, disconnect it from the network (turn off wifi, unplug the cable) and leave it powered on unless IT tells you otherwise.\n\nIf money has been sent, **ring your bank at once** using the number on your card or statement. Fraud and cyber crime in England, Wales and Northern Ireland is reported to **Report Fraud** (formerly Action Fraud) at reportfraud.police.uk or 0300 123 2040. In Scotland, contact Police Scotland on 101. Your organisation also considers whether a personal data breach must be reported to the ICO, generally within **72 hours** of becoming aware of it."
+        },
+        {
+          "type": "demo",
+          "title": "The first ten minutes after clicking a bad link",
+          "steps": [
+            {
+              "title": "Stop interacting",
+              "detail": "Close the page. Do not enter anything further, download files or reply to the sender."
+            },
+            {
+              "title": "Report it",
+              "detail": "Contact IT or your nominated person by phone if your email may be affected."
+            },
+            {
+              "title": "Secure the account",
+              "detail": "From a trusted device, change the password and sign out other sessions, following IT's instructions."
+            },
+            {
+              "title": "Write it down",
+              "detail": "Note the time, the message and your actions while they are fresh."
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "quiz": {
+            "question": "Why report a mistake even when nothing seems to have happened?",
+            "options": [
+              "Early action can contain harm that is not yet visible",
+              "It is only needed so that the person can be disciplined",
+              "Nothing needs reporting until damage has been proven",
+              "IT can only help once a week has passed without issues"
+            ],
+            "answer": 0,
+            "explanation": "Attackers often wait quietly. Early reports let the organisation reset access, warn others and keep within legal deadlines."
+          }
+        }
+      ]
+    }
+  ],
+  "assessment": [
+    {
+      "question": "Which message deserves the most suspicion?",
+      "options": [
+        "The monthly newsletter from a professional society that you joined last year",
+        "A calendar reminder for a meeting you arranged yourself",
+        "An automatic out-of-office reply from a known colleague",
+        "An unexpected request to change bank details by this afternoon"
+      ],
+      "answer": 3,
+      "explanation": "A change to where money goes combined with time pressure is the classic pattern of payment fraud."
+    },
+    {
+      "question": "What makes a passkey resistant to phishing?",
+      "options": [
+        "It is a longer password that you memorise more carefully",
+        "It only works with the genuine website it was created for",
+        "It is sent to you by text each time that you sign in",
+        "It expires every thirty days and must be recreated"
+      ],
+      "answer": 1,
+      "explanation": "The key is bound to the real site, so a look-alike page cannot obtain anything usable, and there is no secret to type."
+    },
+    {
+      "question": "Which password follows current NCSC advice?",
+      "options": [
+        "Your pet's name with the current year and a symbol",
+        "One complex password reused across every work system",
+        "Three unrelated random words used on one account only",
+        "A short word with letters swapped for similar numbers"
+      ],
+      "answer": 2,
+      "explanation": "Length and uniqueness matter most. Personal facts and predictable substitutions are easy for attacking tools to guess."
+    },
+    {
+      "question": "When should a password normally be changed?",
+      "options": [
+        "Every thirty days, whether or not anything has happened",
+        "At the start of each new financial year only",
+        "Never, even if the service reports that it was stolen",
+        "When there is reason to believe it has been exposed"
+      ],
+      "answer": 3,
+      "explanation": "Forced regular changes encourage weak, predictable passwords. Change on evidence of compromise."
+    },
+    {
+      "question": "Someone phones claiming to be IT and asks for your MFA code. What do you do?",
+      "options": [
+        "Refuse, end the call and report it through a known number",
+        "Read the code out, as IT staff need it to help you",
+        "Send the code by text so there is a written record",
+        "Give only the first half of the code, as a sensible precaution"
+      ],
+      "answer": 0,
+      "explanation": "The code is your second proof of identity. Genuine support staff do not need it, so a request is a strong sign of an attack."
+    },
+    {
+      "question": "Why install updates promptly?",
+      "options": [
+        "They close weaknesses that attackers already know about",
+        "They mainly change the colours and menus to improve appearance",
+        "They remove the need for any other security measure",
+        "They are only relevant to servers, not to laptops"
+      ],
+      "answer": 0,
+      "explanation": "Once a fix is published, the weakness is widely known. Delay leaves that door open."
+    },
+    {
+      "question": "A colleague asks to borrow your login to finish a task. What is best?",
+      "options": [
+        "Decline and ask IT to give them their own access",
+        "Share it, then change it at the end of the month",
+        "Type it in for them so they never see it written",
+        "Share it if they are more senior than you are"
+      ],
+      "answer": 0,
+      "explanation": "Shared credentials remove accountability and spread access. Individual access can be granted and removed properly."
+    },
+    {
+      "question": "Which is the safest way to share a file of client details with one accountant?",
+      "options": [
+        "A link restricted to that named person, with an expiry",
+        "A link that anyone can open, sent to their work email",
+        "An attachment sent from your personal email account",
+        "A copy left on an unlabelled USB stick at reception"
+      ],
+      "answer": 0,
+      "explanation": "Named access can be checked and revoked. Open links, personal email and loose media cannot be controlled."
+    },
+    {
+      "question": "A personal phone with work email is stolen. When should you tell your organisation?",
+      "options": [
+        "After a week, in case the phone is handed back",
+        "Only if the thief sends messages from your account",
+        "Straight away, even though the phone belongs to you",
+        "There is no need because it is your own property"
+      ],
+      "answer": 2,
+      "explanation": "Work data is at risk regardless of who owns the handset. Early notice allows sessions to be revoked."
+    },
+    {
+      "question": "Within what period must a notifiable personal data breach usually reach the ICO?",
+      "options": [
+        "28 days of the end of the month in which it occurred",
+        "72 hours of the organisation becoming aware of it",
+        "24 hours of the person who caused it going home",
+        "One year, as part of the annual data protection review"
+      ],
+      "answer": 1,
+      "explanation": "Where a breach is likely to risk people's rights and freedoms, it must be reported without undue delay and where feasible within 72 hours. Staff delay eats into that time."
+    },
+    {
+      "question": "Where should a suspicious text message be forwarded?",
+      "options": [
+        "To 999, as an emergency",
+        "To 7726, free of charge",
+        "Back to the sender",
+        "To 118 118 for tracing"
+      ],
+      "answer": 1,
+      "explanation": "7726 passes the text to your mobile provider so it can investigate and block malicious senders."
+    },
+    {
+      "question": "Which is the current national service for reporting fraud in England, Wales and Northern Ireland?",
+      "options": [
+        "Citizens Advice",
+        "Report Fraud",
+        "Trading Standards",
+        "Companies House"
+      ],
+      "answer": 1,
+      "explanation": "Report Fraud replaced Action Fraud and is run by City of London Police. In Scotland, contact Police Scotland on 101."
+    },
+    {
+      "question": "Your screen shows a ransom note. What is the best immediate action?",
+      "options": [
+        "Pay quickly before the amount shown goes up",
+        "Restart several times until the message disappears",
+        "Disconnect from the network and contact IT by phone",
+        "Email the whole company from the same computer"
+      ],
+      "answer": 2,
+      "explanation": "Disconnecting limits spread. Payment gives no guarantee, and using the infected machine can make things worse."
+    },
+    {
+      "question": "Which information may be entered into a public AI tool that your organisation has not approved?",
+      "options": [
+        "A customer complaint including their name and address",
+        "Staff sickness notes that you want summarised",
+        "An unpublished contract with a client's pricing",
+        "General wording with no personal or confidential content"
+      ],
+      "answer": 3,
+      "explanation": "Information entered into unapproved tools may be stored or processed outside your control. Keep personal and confidential material out."
+    }
+  ],
+  "resources": [
+    {
+      "slug": "daily-checklist",
+      "title": "Daily security checklist",
+      "md": "## Daily security checklist\n\n**Start of day**\n- [ ] Updates installed or scheduled for today\n- [ ] Signed in with my own account, not a shared one\n\n**Through the day**\n- [ ] Screen locked whenever I leave it\n- [ ] Unexpected requests for money, data or codes checked through a known route\n- [ ] Files shared with named people only, with the minimum information\n- [ ] MFA prompts approved only when I started the sign-in\n\n**End of day**\n- [ ] Paperwork locked away or shredded\n- [ ] Devices stored securely\n\n**Report immediately** if you clicked, typed, sent, approved or lost something."
+    },
+    {
+      "slug": "incident-card",
+      "title": "Incident reporting card",
+      "md": "## Incident reporting card\n\nComplete and keep near your desk.\n\n| Who | Contact |\n|---|---|\n| IT support (phone) | |\n| Data protection lead | |\n| Manager or deputy | |\n| Bank fraud line | |\n\n**Say:** what happened, when, which device or account, what you clicked or sent, what you did next.\n\n**External reporting:** suspicious email to report@phishing.gov.uk; suspicious text to 7726; fraud to Report Fraud on 0300 123 2040 (Police Scotland 101 in Scotland)."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Phishing attacks: defending your organisation",
+      "publisher": "National Cyber Security Centre",
+      "url": "https://www.ncsc.gov.uk/guidance/phishing",
+      "version": "not stated",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Passkeys: what you need to know",
+      "publisher": "National Cyber Security Centre",
+      "url": "https://www.ncsc.gov.uk/passkeys",
+      "version": "2026",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Three random words or #thinkrandom",
+      "publisher": "National Cyber Security Centre",
+      "url": "https://www.ncsc.gov.uk/blog-post/three-random-words-or-thinkrandom-0",
+      "version": "not stated",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Report a scam email",
+      "publisher": "National Cyber Security Centre",
+      "url": "https://www.ncsc.gov.uk/report-scam-email",
+      "version": "not stated",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Report a scam text message",
+      "publisher": "National Cyber Security Centre",
+      "url": "https://www.ncsc.gov.uk/collection/phishing-scams/report-scam-text-message",
+      "version": "not stated",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Report Fraud service goes live",
+      "publisher": "Report Fraud, City of London Police",
+      "url": "https://www.reportfraud.police.uk/news/report-fraud-service-goes-live/",
+      "version": "December 2025",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Personal data breaches: a guide",
+      "publisher": "Information Commissioner's Office",
+      "url": "https://ico.org.uk/for-organisations/report-a-breach/personal-data-breach/personal-data-breaches-a-guide/",
+      "version": "not stated",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Cyber Essentials Requirements for IT Infrastructure",
+      "publisher": "National Cyber Security Centre",
+      "url": "https://www.ncsc.gov.uk/files/cyber-essentials-requirements-for-it-infrastructure-v3-3.pdf",
+      "version": "v3.3, applies from 27 April 2026",
+      "accessed": "2026-12-24"
+    }
+  ]
+}

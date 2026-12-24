@@ -1,0 +1,17 @@
+import { readFile } from "node:fs/promises";
+import path from "node:path";
+import { brand } from "@/lib/brand";
+import { framework, policyTemplates } from "@/lib/content";
+import { fmtDate } from "@/lib/format";
+import { documentDocx, tableXlsx } from "@/lib/reports/office";
+import { documentPdf } from "@/lib/reports/pdf";
+import { download, refuse } from "@/lib/respond";
+const policy = async (slug: string) => { const t = policyTemplates().find((x) => x.slug === slug)!; return documentDocx({ title: t.title, org: "[Your organisation]", body: t.body.replace(/\{\{(\w+)\}\}/g, (_, k: string) => `[${k.replaceAll("_", " ")}]`), meta: ["Template. Fill in the parts in square brackets.", "Have a competent person check it before you use it.", `From ${brand.name}`] }); };
+export async function GET(_: Request, { params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  if (slug === "cyber-essentials-checklist") { const f = framework("cyber-essentials")!, body = [...new Set(f.questions.map((q) => q.section))].map((s) => `## ${s}\n\n${f.questions.filter((q) => q.section === s).map((q) => `### ${q.text}\n\n${q.mandatory ? "**Fix this before you apply.** " : ""}Useful records:\n\n${q.evidence.map((e) => `- ${e}`).join("\n")}`).join("\n\n")}`).join("\n\n"); return download(await documentPdf({ title: "Cyber Essentials preparation checklist", org: brand.name, body, meta: [`Prepared against: ${f.version}`, `Last researched ${fmtDate(f.verifiedOn)}. Check IASME and the NCSC for changes.`, "These are our own questions. They are not the official question set."] }), "Cyber Essentials checklist", "pdf"); }
+  if (slug === "ai-acceptable-use-policy" || slug === "internal-audit-procedure") return download(await policy(slug), slug.replaceAll("-", " "), "docx");
+  if (slug === "risk-register") return download(await tableXlsx([{ name: "Register", header: ["Risk", "Cause", "Owner", "Likelihood (1 to 5)", "Impact (1 to 5)", "Score", "What we do about it", "Likelihood after", "Impact after", "Score after", "Decision", "Next review"], rows: [["Example: a phishing email leads to a false supplier payment", "No second check on bank changes", "Finance lead", 4, 5, 20, "Phone the supplier on a known number before changing details", 2, 5, 10, "Reduce", ""], ["Example: backups cannot be restored", "Restores have never been tested", "IT lead", 3, 5, 15, "Test a restore every quarter", 2, 5, 10, "Reduce", ""]] }, { name: "Scoring guide", header: ["Score", "Likelihood", "Impact"], rows: [[1, "Rare: would surprise us", "Negligible: an hour's inconvenience"], [2, "Unlikely: could happen in some years", "Minor: fixed within a day"], [3, "Possible: could happen this year", "Moderate: customers notice"], [4, "Likely: expect it this year", "Major: serious cost or a regulator is told"], [5, "Almost certain: happens now", "Severe: threatens the organisation"]] }, { name: "How to use", header: ["Guidance"], rows: [["Multiply likelihood by impact. Treat 15 or more as needing a decision from a director."], ["Score twice: before and after the measures you have in place."], ["Give every risk one named owner and a review date."], ["Definitions are examples. Change them to fit your organisation."]] }]), "Risk register", "xlsx");
+  if (slug === "sample-report") return download(await readFile(path.join(process.cwd(), "content/sample-report.pdf")), "Sample readiness report", "pdf");
+  return refuse(404, "Not found");
+}
