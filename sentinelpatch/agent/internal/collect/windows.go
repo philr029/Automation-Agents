@@ -271,6 +271,18 @@ func com(f func() error) error {
 	defer ole.CoUninitialize()
 	return f()
 }
+
+// explain adds the Windows error number, which the COM library leaves out when Windows gives no description.
+func explain(err error) error {
+	var e *ole.OleError
+	if errors.As(err, &e) {
+		if x, ok := e.SubError().(ole.EXCEPINFO); ok && x.SCODE() != 0 {
+			return fmt.Errorf("Windows error 0x%08X", x.SCODE())
+		}
+		return fmt.Errorf("Windows error 0x%08X", uint32(e.Code()))
+	}
+	return err
+}
 func create(name string) (*ole.IDispatch, error) {
 	u, err := oleutil.CreateObject(name)
 	if err != nil {
@@ -394,7 +406,7 @@ func updates(i *inventory.Inventory) {
 	if err != nil {
 		i.MissingUpdates = []inventory.Update{}
 		i.UpdateScan.Detail = "Windows Update could not complete the check."
-		i.Note("Update check", err)
+		i.Note("Update check", explain(err))
 	}
 }
 func list(u *ole.IDispatch, name string, each func(any)) {
