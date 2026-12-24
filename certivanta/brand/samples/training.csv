@@ -1,0 +1,23 @@
+﻿Section,Column 1,Column 2,Column 3,Column 4,Column 5,Column 6,Column 7
+Summary,Measure,Value
+Summary,Assigned,69
+Summary,Completed,54
+Summary,Overdue,5
+Summary,Completion,78%
+Completion by department,Area,Score %,Note
+Completion by department,Finance,80,10 assigned
+Completion by department,Operations,72,25 assigned
+Completion by department,People,75,8 assigned
+Completion by department,Sales,83,12 assigned
+Completion by department,Technology,85,14 assigned
+By course,Course,Assigned,Completed,Average score
+By course,AI Fundamentals for Business,24,16,84%
+By course,Cyber Security Awareness,40,34,87%
+By course,ISO/IEC 27001 Awareness,5,4,86%
+Overdue,Person,Department,Course,Due
+Overdue,Dina Farah,People,Cyber Security Awareness,16 Dec 2026
+Overdue,Hannah Cole,Operations,Cyber Security Awareness,16 Dec 2026
+Overdue,Isla Reid,Operations,Cyber Security Awareness,16 Dec 2026
+Overdue,Keira Walsh,Sales,Cyber Security Awareness,16 Dec 2026
+Overdue,Quinn Blake,Operations,Cyber Security Awareness,16 Dec 2026
+Limitations,Certificates show completion of Certivanta courses. They are not accredited qualifications.

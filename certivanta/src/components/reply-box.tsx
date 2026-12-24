@@ -1,0 +1,4 @@
+"use client";
+import { useRef } from "react";
+import { ActionForm, Area, Tick, type FormAction } from "./client";
+export function ReplyBox({ action, templates }: { action: FormAction; templates: { id: string; title: string; body: string }[] }) { const box = useRef<HTMLDivElement>(null); return <div ref={box}><label className="mb-4 block"><span className="font-display text-[0.94rem] font-medium">Start from a template</span><select className="control mt-1" defaultValue="" onChange={(e) => { const t = templates.find((x) => x.id === e.target.value), a = box.current?.querySelector("textarea"); if (t && a) { a.value = t.body; a.focus(); } }}><option value="">None</option>{templates.map((t) => <option key={t.id} value={t.id}>{t.title}</option>)}</select></label><ActionForm action={action} submit="Send"><Area name="body" label="Message" rows={6} required /><Tick name="internal" label="Internal note" help="Only your team sees it." /></ActionForm></div>; }

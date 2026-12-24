@@ -1,0 +1,50 @@
+﻿Section,Column 1,Column 2,Column 3,Column 4,Column 5,Column 6,Column 7
+Position at a glance,Measure,Value
+Position at a glance,Frameworks assessed,6
+Position at a glance,Blockers,23
+Position at a glance,Overdue actions,2
+Position at a glance,Risks at 15 or more,3
+Position at a glance,Framework,Readiness,Status,Confidence
+Position at a glance,AI Governance,67%,4 blockers: not ready,18%
+Position at a glance,AI Maturity,42%,2 blockers: not ready,0%
+Position at a glance,Cyber Essentials,91%,3 blockers: not ready,59%
+Position at a glance,Cyber Essentials Plus,75%,4 blockers: not ready,0%
+Position at a glance,ISO/IEC 27001,70%,6 blockers: not ready,27%
+Position at a glance,ISO 9001,72%,4 blockers: not ready,19%
+What is stopping you,Framework,Requirement,Next step
+What is stopping you,AI Governance,Have you checked whether AI makes or strongly influences decisions about individuals?,Map AI involvement in decisions
+What is stopping you,AI Governance,"Can a trained person review, change and overrule AI output before it affects someone?",Introduce meaningful human review
+What is stopping you,AI Governance,Is a DPIA completed before starting AI processing likely to create high risk to people?,Screen AI uses for DPIAs
+What is stopping you,AI Governance,Are AI systems designed on the assumption that prompt injection may succeed?,Limit the impact of prompt injection
+What is stopping you,AI Maturity,Is a named senior person accountable for how AI is used?,Appoint an accountable AI lead
+What is stopping you,AI Maturity,Is there an up-to-date register of AI uses with risk levels and owners?,Create an AI use-case register
+What is stopping you,Cyber Essentials,Is each open incoming firewall rule approved by a named person with the business reason recorded?,Document and tidy firewall rules
+What is stopping you,Cyber Essentials,"Has unsupported software been removed, or moved to a separate network with no internet traffic in or out?",Remove or isolate old software
+What is stopping you,Cyber Essentials,"Do administrators use a separate account for admin work, never for email or web browsing?",Separate admin and everyday accounts
+What is stopping you,Cyber Essentials Plus,"Do you hold a current Cyber Essentials certificate, or have a plan to complete it before the technical audit?",Plan both stages together
+What is stopping you,Cyber Essentials Plus,"Can you give the assessor a complete device list, grouped by type and exact operating system version?",Prepare a sampling-ready register
+What is stopping you,Cyber Essentials Plus,"If you rely on approved-app control, can you show that an unapproved app is blocked?",Prove application control works
+What is stopping you,Cyber Essentials Plus,Can you demonstrate an MFA prompt for an ordinary user and an administrator on every cloud service?,Rehearse the MFA demonstration
+What is stopping you,ISO/IEC 27001,Have you completed an information security risk assessment covering the full scope and recorded the results?,Complete the risk assessment
+What is stopping you,ISO/IEC 27001,"Do you have a treatment plan and a Statement of Applicability that explains which controls you use, which you leave out and why?",Prepare the Statement of Applicability
+What is stopping you,ISO/IEC 27001,"Have you set security objectives that can be measured and that have owners, dates and regular reporting?",Set security objectives
+What is stopping you,ISO/IEC 27001,Have you completed an impartial internal audit of the security system and the controls you selected?,Complete an internal audit
+What is stopping you,ISO/IEC 27001,"Has top management reviewed the security system using risk, incident, audit and performance information, and recorded its decisions?",Hold a security management review
+What is stopping you,ISO/IEC 27001,"Are security failures and audit findings recorded, traced to their causes, corrected and checked for effectiveness?",Run a corrective action log
+What is stopping you,ISO 9001,"Is there a written scope that states the products, services and sites covered, and justifies any requirement you treat as not applicable?",Write and approve the scope
+What is stopping you,Showing the first 20 of 23. The full list is in each framework's own report.
+Top risks,Ref,Risk,Before,After,Treatment,Owner,Review
+Top risks,R-001,Unsupported warehouse terminals are compromised and stop dispatch,20,16,Reduce,Liam Frost,7 Jan 2027
+Top risks,R-002,Staff paste customer addresses into unapproved AI tools,20,16,Reduce,Tom Ellery,14 Jan 2027
+Top risks,R-003,A phishing email leads to a fraudulent supplier payment,20,15,Reduce,Daniel Reyes,23 Jan 2027
+Top risks,R-004,The transport planning system fails during peak season,15,12,Reduce,Owen Price,18 Dec 2026
+Top risks,R-007,Route optimisation gives unsafe driving schedules without a human check,15,10,Reduce,Owen Price,2 Feb 2027
+Overdue actions,Ref,Action,Owner,Priority,Due,Status
+Overdue actions,A-006,Repeat the backup restore test,Liam Frost,High,15 Dec 2026,Open
+Overdue actions,A-002,Create separate administrator accounts for IT staff,Liam Frost,Critical,20 Dec 2026,Open
+Training,54 of 69 assignments are complete. 5 are overdue.
+Methodology,"Each question carries a weight from 1 to 5. In place earns the full weight, partly in place earns half, and not in place, not sure and unanswered earn nothing. Not applicable questions are left out. Scores round down."
+Methodology,"Some requirements are mandatory. If any mandatory requirement is not fully in place it is shown as a blocker, and the overall status is not ready, however high the score is."
+Methodology,"Confidence shows how much of the answer is proven: verified by a reviewer counts in full, current linked evidence counts for 60%, and an unsupported answer counts for nothing."
+Limitations,"This is an advisory readiness report based on information supplied by the organisation on the date shown. It is not a certificate, an accredited audit or legal advice. Only an accredited or licensed certification body can make a certification decision."
+Limitations,"The work did not include intrusive testing, and answers without evidence have not been independently confirmed. Conditions may have changed since the date of this report."

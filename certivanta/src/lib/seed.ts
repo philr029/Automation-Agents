@@ -3,6 +3,7 @@ import { seedCourses, framework, policyTemplates } from "./content";
 import { hashPassword } from "./crypto";
 import { asService, type Query } from "./db";
 import { addDays, addMonths, fillTemplate, today } from "./format";
+import { eraseOrganisations } from "./erase";
 import { nextId } from "./ids";
 import { cacheResult, loadAssessment, saveVersion } from "./assessments";
 import { buildReport, saveReport } from "./reports/data";
@@ -185,9 +186,6 @@ export async function seedBusiness(q: Query) {
 export async function resetDemo() {
   if (process.env.DEMO_MODE !== "true") throw new Error("Demo reset only works in demo mode");
   await asService(async (q) => {
-    await q("delete from subscriptions where org_id in (select id from organisations where is_demo)");
-    // People are referenced by registers, so registers go first.
-    for (const t of ["findings", "audits", "evidence", "controls", "risks", "actions", "policies", "assets", "suppliers", "incidents", "ai_use_cases", "objectives", "management_reviews", "org_frameworks", "files"]) await q(`delete from ${t} where org_id in (select id from organisations where is_demo)`);
-    await q("delete from organisations where is_demo"); await seedDemo(q);
+    await eraseOrganisations(q, (await q("select id from organisations where is_demo")).map((o) => o.id), false); await seedDemo(q);
   });
 }

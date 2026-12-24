@@ -1,0 +1,55 @@
+﻿Section,Column 1,Column 2,Column 3,Column 4,Column 5,Column 6,Column 7
+Executive summary,3 blockers: not ready,"The average is 91%, but 3 mandatory requirements are not in place. Fix these first."
+Executive summary,Measure,Value
+Executive summary,Readiness,91%
+Executive summary,Blockers,3
+Executive summary,Completeness,100%
+Executive summary,Confidence,59%
+Executive summary,"Readiness band: Strong preparation. Assessment RA-002, status: Submitted."
+Scope,"The whole organisation: head office, two depots and home workers."
+Scope,"Framework: Cyber Essentials Readiness, version Requirements for IT Infrastructure v3.3 (Danzell question set). Requirements last researched on 24 Dec 2026."
+Results by section,Area,Score %,Note
+Results by section,Scope,93,
+Results by section,Firewalls,93,1 blocker
+Results by section,Secure configuration,100,
+Results by section,Security update management,81,1 blocker
+Results by section,User access control,86,1 blocker
+Results by section,Malware protection,100,
+Results by section,Cloud services and MFA,100,
+Results by section,Governance and preparation,76,
+Blockers,Reference,Requirement,Answer,What to do
+Blockers,Firewalls,Is each open incoming firewall rule approved by a named person with the business reason recorded?,Partly in place,Document and tidy firewall rules
+Blockers,Security update management,"Has unsupported software been removed, or moved to a separate network with no internet traffic in or out?",Not in place,Remove or isolate old software
+Blockers,User access control,"Do administrators use a separate account for admin work, never for email or web browsing?",Not in place,Separate admin and everyday accounts
+Findings,ID,Section,Question,Answer,Note
+Findings,CE-SC-06,Scope,"Do you keep a record of personally owned devices that staff use to reach work email, files or systems?",Partly in place,Known gap. Work is planned.
+Findings,CE-FW-05,Firewalls,Is each open incoming firewall rule approved by a named person with the business reason recorded?,Partly in place,Known gap. Work is planned.
+Findings,CE-UP-06,Security update management,"Has unsupported software been removed, or moved to a separate network with no internet traffic in or out?",Not in place,Known gap. Work is planned.
+Findings,CE-AC-05,User access control,"Do administrators use a separate account for admin work, never for email or web browsing?",Not in place,Known gap. Work is planned.
+Findings,CE-GV-03,Governance and preparation,Do you keep backup copies of important data and test that you can restore them?,Partly in place,Known gap. Work is planned.
+Findings,CE-GV-04,Governance and preparation,Have you compared your answers with the current question set and gathered evidence for each one?,Partly in place,Known gap. Work is planned.
+Recommendations,Priority,Action,Detail,Effort
+Recommendations,Blocker,Separate admin and everyday accounts,Create a dedicated admin account for each person who needs one and remove admin rights from everyday accounts. Do not give the admin account a mailbox.,1 day
+Recommendations,Blocker,Remove or isolate old software,"Uninstall software that no longer receives fixes. If the business depends on it, move it to a separate network that blocks all internet traffic and set a replacement date.",5 days
+Recommendations,Blocker,Document and tidy firewall rules,"List each incoming rule with its purpose, owner and approval date. Delete any rule nobody can explain, and repeat the review at least once a year.",1 day
+Recommendations,High,Identify personal devices in use,"Check sign-in reports for unfamiliar devices, ask staff what they use, and record each approved device. Block any that you do not want to support.",1 day
+Recommendations,High,Do a dry run,"Download the current question set from IASME, draft honest answers and link each one to evidence. Fix gaps before you submit, as time for corrections afterwards is short.",1 day
+Recommendations,Medium,Set up and test backups,"Identify your essential data, back it up automatically and keep one copy separate from your main systems. Test a restore at least twice a year.",2 days
+Evidence references,Ref,Evidence,Supports,Expires
+Evidence references,E-001,Cyber Essentials scope statement,"CE-SC-01, CE-SC-02",20 Oct 2027
+Evidence references,E-002,Asset register export,"CE-SC-03, CE-UP-01",14 Mar 2027
+Evidence references,E-003,Office firewall configuration review,"CE-FW-01, CE-FW-02, CE-FW-04",23 May 2027
+Evidence references,E-004,Laptop build standard,"CE-CF-01, CE-CF-02, CE-CF-04",22 Jul 2027
+Evidence references,E-005,"Joiner, mover and leaver procedure","CE-AC-01, CE-AC-03",31 Aug 2027
+Evidence references,E-006,Malware protection status export,"CE-MW-01, CE-MW-02",11 Jan 2027
+Evidence references,E-007,"Password policy, signed","CE-AC-07, CE-AC-08",2 Jul 2027
+Evidence references,E-008,"Patch report, last month","CE-UP-02, CE-UP-03",2 Jan 2027
+Responsibilities and target dates,Ref,Action,Owner,Priority,Due,Status
+Responsibilities and target dates,A-002,Create separate administrator accounts for IT staff,Liam Frost,Critical,20 Dec 2026,Open
+Responsibilities and target dates,A-003,Record a business reason for each open firewall rule,Liam Frost,High,30 Dec 2026,In progress
+Responsibilities and target dates,A-001,Replace nine warehouse terminals running unsupported software,Liam Frost,Critical,5 Jan 2027,In progress
+Methodology,"Each question carries a weight from 1 to 5. In place earns the full weight, partly in place earns half, and not in place, not sure and unanswered earn nothing. Not applicable questions are left out. Scores round down."
+Methodology,"Some requirements are mandatory. If any mandatory requirement is not fully in place it is shown as a blocker, and the overall status is not ready, however high the score is."
+Methodology,"Confidence shows how much of the answer is proven: verified by a reviewer counts in full, current linked evidence counts for 60%, and an unsupported answer counts for nothing."
+Limitations,"This is an advisory readiness report based on information supplied by the organisation for Cyber Essentials Readiness on the date shown. It is not a certificate, an accredited audit or legal advice. Only an accredited or licensed certification body can make a certification decision."
+Limitations,"The work did not include intrusive testing, and answers without evidence have not been independently confirmed. Conditions may have changed since the date of this report."

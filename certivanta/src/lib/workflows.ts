@@ -2,9 +2,11 @@ import "server-only";
 import { asService, type Query } from "./db";
 import { addDays, fmtDate, today } from "./format";
 import { brand } from "./brand";
+import { eraseOrganisations } from "./erase";
 import { nextId } from "./ids";
 import { loadAssessment } from "./assessments";
 import { buildReport, saveReport } from "./reports/data";
+import { removeObject } from "./storage";
 import { sendHook } from "./webhooks";
 
 export const triggers = {
@@ -68,7 +70,7 @@ export async function emit(kind: "findings" | "risks" | "incidents" | "assessmen
 }
 /** Time-based triggers. Run daily by the scheduler (POST /api/cron). Safe to run as often as you like. */
 export async function runScheduled() {
-  return asService(async (q) => {
+  const { files, ...done } = await asService(async (q) => {
     let ran = 0; const t = today();
     const windows = (trigger: Trigger, d: number) => `(select coalesce(max((condition->>'days')::int), ${d}) from workflows w where w.org_id = x.org_id and w.trigger = '${trigger}' and w.enabled)`;
     for (const x of await q(`select x.* from evidence x where x.archived_at is null and x.status = 'current' and x.expires_on between $1::date and $1::date + ${windows("evidence.expiring", 30)}`, [t])) ran += await dispatch(q, { orgId: x.org_id, trigger: "evidence.expiring", entityId: x.id, dedupe: `${x.id}:${x.expires_on}`, title: `${x.ref} expires on ${fmtDate(x.expires_on)}: ${x.title}`, detail: "Replace this evidence so the requirements it supports stay backed.", href: `/app/evidence/${x.id}`, ownerId: x.owner_id, due: x.expires_on, sourceType: "evidence" });
@@ -80,11 +82,15 @@ export async function runScheduled() {
     const purged = await purge(q);
     return { workflowsRun: ran, refreshersCreated: refreshed.length, ...purged };
   });
+  for (const k of files) await removeObject(k);
+  return done;
 }
 /** Applies the retention periods set out in PRIVACY.md. */
 async function purge(q: Query) {
   const leads = await q("delete from leads where delete_after < current_date and status <> 'converted' returning id");
   await q("delete from sessions where expires_at < now() - interval '30 days'"); await q("delete from auth_tokens where expires_at < now() - interval '7 days'"); await q("delete from rate_limits where window_start < now() - interval '1 day'"); await q("delete from notifications where created_at < now() - interval '180 days'");
   const logs = await q("delete from audit_log a using organisations o where o.id = a.org_id and a.at < now() - make_interval(months => o.retention_months) returning a.id");
-  return { leadsPurged: leads.length, logRowsPurged: logs.length };
+  const due = await q("select id, name from organisations where deletion_requested_at < now() - interval '30 days'"), files = await eraseOrganisations(q, due.map((o) => o.id));
+  for (const o of due) await q("insert into audit_log (actor, action, entity, entity_id) values ('Scheduled job', 'organisation.erased', 'organisations', $1)", [o.id]);
+  return { files, organisationsErased: due.length, leadsPurged: leads.length, logRowsPurged: logs.length };
 }

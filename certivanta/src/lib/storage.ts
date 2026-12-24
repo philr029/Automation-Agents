@@ -21,7 +21,7 @@ const types: Record<string, { mime: string; ok: (b: Uint8Array) => boolean }> = 
 function isText(b: Uint8Array) { try { return !new TextDecoder("utf-8", { fatal: true }).decode(b).includes("\0"); } catch { return false; } }
 export const acceptedExtensions = Object.keys(types).map((x) => "." + x).join(",");
 
-const local = () => path.resolve(process.env.STORAGE_DIR ?? ".data/storage");
+const local = () => path.resolve(/*turbopackIgnore: true*/ process.env.STORAGE_DIR ?? ".data/storage");
 const supa = () => ({ base: `${process.env.SUPABASE_URL}/storage/v1/object/${process.env.SUPABASE_BUCKET ?? "evidence"}`, headers: { authorization: `Bearer ${process.env.SUPABASE_SERVICE_ROLE_KEY}` } });
 const remote = () => process.env.STORAGE_DRIVER === "supabase";
 const safeKey = (k: string) => { if (!/^[0-9a-f-]{36}\/[0-9a-f-]{36}$/.test(k)) throw new Error("Bad storage key"); return k; };

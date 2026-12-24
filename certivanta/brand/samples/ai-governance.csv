@@ -1,0 +1,60 @@
+﻿Section,Column 1,Column 2,Column 3,Column 4,Column 5,Column 6,Column 7
+Executive summary,4 blockers: not ready,"The average is 67%, but 4 mandatory requirements are not in place. Fix these first."
+Executive summary,Measure,Value
+Executive summary,Readiness,67%
+Executive summary,Blockers,4
+Executive summary,Completeness,100%
+Executive summary,Confidence,18%
+Executive summary,"Readiness band: Progressing. Assessment RA-006, status: Approved."
+Scope,All departments
+Scope,"Framework: AI Governance Assessment, version 1.0. Requirements last researched on 24 Dec 2026."
+Results by section,Area,Score %,Note
+Results by section,Inventory,77,
+Results by section,Risk classification,75,1 blocker
+Results by section,Acceptable use,18,
+Results by section,Human oversight,50,1 blocker
+Results by section,DPIA and UK GDPR,82,1 blocker
+Results by section,Vendor assessment,75,
+Results by section,Transparency,78,
+Results by section,Monitoring,100,
+Results by section,Security,47,1 blocker
+Results by section,Incidents,100,
+Blockers,Reference,Requirement,Answer,What to do
+Blockers,UK GDPR Articles 22A to 22D,Have you checked whether AI makes or strongly influences decisions about individuals?,Partly in place,Map AI involvement in decisions
+Blockers,UK GDPR Article 22A; ISO/IEC 42001 Annex A,"Can a trained person review, change and overrule AI output before it affects someone?",Not in place,Introduce meaningful human review
+Blockers,UK GDPR Article 35,Is a DPIA completed before starting AI processing likely to create high risk to people?,Partly in place,Screen AI uses for DPIAs
+Blockers,OWASP LLM01:2026,Are AI systems designed on the assumption that prompt injection may succeed?,Partly in place,Limit the impact of prompt injection
+Findings,ID,Section,Question,Answer,Note
+Findings,AIG-02,Inventory,Does each AI use have a named business owner?,Partly in place,Known gap. Work is planned.
+Findings,AIG-04,Risk classification,Have you checked whether AI makes or strongly influences decisions about individuals?,Partly in place,Known gap. Work is planned.
+Findings,AIG-05,Risk classification,Have you recorded whether the EU AI Act could apply to you?,Partly in place,Known gap. Work is planned.
+Findings,AIG-07,Acceptable use,Is there an approved AI acceptable use policy that staff have acknowledged?,Not in place,Known gap. Work is planned.
+Findings,AIG-08,Acceptable use,Are prohibited AI uses written down with clear examples?,Partly in place,Known gap. Work is planned.
+Findings,AIG-09,Human oversight,"Can a trained person review, change and overrule AI output before it affects someone?",Not in place,Known gap. Work is planned.
+Findings,AIG-11,DPIA and UK GDPR,Is a DPIA completed before starting AI processing likely to create high risk to people?,Partly in place,Known gap. Work is planned.
+Findings,AIG-14,Vendor assessment,Do you assess AI suppliers before buying or switching on a feature?,Partly in place,Known gap. Work is planned.
+Findings,AIG-17,Transparency,Can you explain important AI-assisted results in plain language?,Partly in place,Known gap. Work is planned.
+Findings,AIG-20,Security,Are AI systems designed on the assumption that prompt injection may succeed?,Partly in place,Known gap. Work is planned.
+Findings,AIG-21,Security,Do AI agents and connectors have only the access they need?,Not in place,Known gap. Work is planned.
+Findings,AIG-23,Security,"Are sensitive prompts, outputs and connected data protected from exposure?",Partly in place,Known gap. Work is planned.
+Recommendations,Priority,Action,Detail,Effort
+Recommendations,Blocker,Map AI involvement in decisions,"For each use affecting people, draw the decision steps, show where AI contributes and note whether a person can truly change the outcome.",2 days
+Recommendations,Blocker,Introduce meaningful human review,"Define who reviews which outputs, what they must examine and their power to overrule. Sample cases to detect routine approval.",3 days
+Recommendations,Blocker,Screen AI uses for DPIAs,"Add screening to the approval process, complete overdue DPIAs and hold launch until high risks have been reduced or the ICO consulted.",5 days
+Recommendations,Blocker,Limit the impact of prompt injection,"Separate untrusted content, restrict tools and data, require approval for consequential actions, monitor behaviour and test with malicious examples.",5 days
+Recommendations,Critical,Reduce AI agent permissions,"Remove unused connectors, replace shared administrator access, set limits and require a person to approve high-impact actions.",3 days
+Recommendations,High,Assign an owner to every AI use,"Nominate a manager who controls the business process, explain the duties and suspend uses that nobody will own.",1 day
+Recommendations,High,Complete an EU AI Act scope check,"List EU customers and uses of AI output in the EU, decide your likely role and take legal advice where the answer is unclear.",2 days
+Recommendations,High,Issue an AI acceptable use policy,"Adapt the Certivanta template, approve it, brief staff with practical examples and record acknowledgements.",2 days
+Recommendations,High,Add AI questions to supplier checks,"Create a short questionnaire, apply it first to suppliers handling personal or confidential data and record the approval decision.",2 days
+Recommendations,High,Reduce sensitive data exposure in AI,"Shorten retention, restrict logs, remove secrets, preserve document permissions in search and test access between users.",3 days
+Recommendations,Medium,Publish a prohibited uses list,"Agree the list with leadership, HR and data protection contacts, then include it in policy and induction material.",1 day
+Recommendations,Medium,Prepare plain-language explanations,"Write a standard explanation for each higher-risk use, test it with someone outside the project and keep it current.",2 days
+Evidence references,Ref,Evidence,Supports,Expires
+Evidence references,E-013,AI tool inventory,"AIG-02, AIG-03",24 Mar 2027
+Responsibilities and target dates,None recorded.
+Methodology,"Each question carries a weight from 1 to 5. In place earns the full weight, partly in place earns half, and not in place, not sure and unanswered earn nothing. Not applicable questions are left out. Scores round down."
+Methodology,"Some requirements are mandatory. If any mandatory requirement is not fully in place it is shown as a blocker, and the overall status is not ready, however high the score is."
+Methodology,"Confidence shows how much of the answer is proven: verified by a reviewer counts in full, current linked evidence counts for 60%, and an unsupported answer counts for nothing."
+Limitations,"This is an advisory readiness report based on information supplied by the organisation for AI Governance Assessment on the date shown. It is not a certificate, an accredited audit or legal advice. Only an accredited or licensed certification body can make a certification decision."
+Limitations,"The work did not include intrusive testing, and answers without evidence have not been independently confirmed. Conditions may have changed since the date of this report."

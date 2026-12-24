@@ -1,0 +1,49 @@
+﻿Section,Column 1,Column 2,Column 3,Column 4,Column 5,Column 6,Column 7
+Executive summary,4 blockers: not ready,"The average is 75%, but 4 mandatory requirements are not in place. Fix these first."
+Executive summary,Measure,Value
+Executive summary,Readiness,75%
+Executive summary,Blockers,4
+Executive summary,Completeness,95%
+Executive summary,Confidence,0%
+Executive summary,"Readiness band: Progressing. Assessment RA-003, status: Draft."
+Scope,Sample of 12 devices
+Scope,"Framework: Cyber Essentials Plus Audit Preparation, version Requirements for IT Infrastructure v3.3, Plus Test Specification v3.2. Requirements last researched on 24 Dec 2026."
+Results by section,Area,Score %,Note
+Results by section,Eligibility and timing,80,1 blocker
+Results by section,Device sampling,50,1 blocker
+Results by section,Patch evidence,50,
+Results by section,Endpoint protection evidence,84,1 blocker
+Results by section,Configuration records,100,
+Results by section,Account separation,100,
+Results by section,MFA demonstration,75,1 blocker
+Results by section,Vulnerability scan preparation,61,
+Results by section,Remediation and retest,75,
+Results by section,Assessor meeting preparation,100,
+Blockers,Reference,Requirement,Answer,What to do
+Blockers,Scope,"Do you hold a current Cyber Essentials certificate, or have a plan to complete it before the technical audit?",Partly in place,Plan both stages together
+Blockers,Scope,"Can you give the assessor a complete device list, grouped by type and exact operating system version?",Not in place,Prepare a sampling-ready register
+Blockers,Malware protection,"If you rely on approved-app control, can you show that an unapproved app is blocked?",Partly in place,Prove application control works
+Blockers,User access control,Can you demonstrate an MFA prompt for an ordinary user and an administrator on every cloud service?,Partly in place,Rehearse the MFA demonstration
+Findings,ID,Section,Question,Answer,Note
+Findings,CEP-ET-01,Eligibility and timing,"Do you hold a current Cyber Essentials certificate, or have a plan to complete it before the technical audit?",Partly in place,Known gap. Work is planned.
+Findings,CEP-DS-01,Device sampling,"Can you give the assessor a complete device list, grouped by type and exact operating system version?",Not in place,Known gap. Work is planned.
+Findings,CEP-DS-03,Device sampling,"Can sampled devices and their users be available on the audit day, including remote staff?",Partly in place,Known gap. Work is planned.
+Findings,CEP-EP-03,Endpoint protection evidence,"If you rely on approved-app control, can you show that an unapproved app is blocked?",Partly in place,Known gap. Work is planned.
+Findings,CEP-MF-01,MFA demonstration,Can you demonstrate an MFA prompt for an ordinary user and an administrator on every cloud service?,Partly in place,Known gap. Work is planned.
+Findings,CEP-VS-01,Vulnerability scan preparation,Have you run your own internal scan with full device access and fixed the critical and high findings?,Not in place,Known gap. Work is planned.
+Findings,CEP-RR-01,Remediation and retest,Have you reserved people and time to fix problems across the whole scope within 30 days?,Partly in place,Known gap. Work is planned.
+Recommendations,Priority,Action,Detail,Effort
+Recommendations,Blocker,Plan both stages together,"Find the issue date of your certificate, mark the 3-month limit and book the audit early enough to leave time for repairs and a retest.",0.5 days
+Recommendations,Blocker,Prepare a sampling-ready register,"Export device type, operating system edition and exact version, then group and count them. Reconcile the list with sign-in records.",1 day
+Recommendations,Blocker,Rehearse the MFA demonstration,"For each cloud service, name an ordinary user and an administrator. Sign in from a fresh private window and correct any service that does not prompt.",1 day
+Recommendations,Blocker,Prove application control works,Try to install or run an unapproved app on each device type and save the result. Tighten the policy where it is allowed.,1 day
+Recommendations,High,Plan the repair window,"Name who fixes what, reserve support time straight after the audit and set internal targets well inside the 30 days.",0.5 days
+Recommendations,High,Run a practice internal scan,"Ask your IT provider or adviser to scan a representative set of devices with administrator credentials. Fix critical and high findings everywhere, then scan again.",2 days
+Recommendations,Medium,Arrange availability,"Tell staff the audit dates, name stand-ins for each device group and test the remote session tool in advance.",0.5 days
+Evidence references,None recorded.
+Responsibilities and target dates,None recorded.
+Methodology,"Each question carries a weight from 1 to 5. In place earns the full weight, partly in place earns half, and not in place, not sure and unanswered earn nothing. Not applicable questions are left out. Scores round down."
+Methodology,"Some requirements are mandatory. If any mandatory requirement is not fully in place it is shown as a blocker, and the overall status is not ready, however high the score is."
+Methodology,"Confidence shows how much of the answer is proven: verified by a reviewer counts in full, current linked evidence counts for 60%, and an unsupported answer counts for nothing."
+Limitations,"This is an advisory readiness report based on information supplied by the organisation for Cyber Essentials Plus Audit Preparation on the date shown. It is not a certificate, an accredited audit or legal advice. Only an accredited or licensed certification body can make a certification decision."
+Limitations,"The work did not include intrusive testing, and answers without evidence have not been independently confirmed. Conditions may have changed since the date of this report."
