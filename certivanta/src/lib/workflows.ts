@@ -5,6 +5,7 @@ import { brand } from "./brand";
 import { nextId } from "./ids";
 import { loadAssessment } from "./assessments";
 import { buildReport, saveReport } from "./reports/data";
+import { sendHook } from "./webhooks";
 
 export const triggers = {
   "evidence.expiring": "Evidence is about to expire", "finding.created": "An audit finding is raised", "training.overdue": "Training is overdue",
@@ -62,6 +63,7 @@ export async function emit(kind: "findings" | "risks" | "incidents" | "assessmen
       if (kind === "incidents") { const [i] = await q("select * from incidents where id = $1", [id]); if (i) await dispatch(q, { orgId: i.org_id, trigger: "incident.reported", entityId: id, dedupe: id, title: `Incident ${i.ref}: ${i.title}`, detail: i.personal_data ? "Personal data may be involved. Decide on ICO reporting promptly." : "Reported and waiting for triage.", href: `/app/incidents/${id}`, ownerId: i.owner_id, severity: i.severity, sourceType: "incidents" }); }
       if (kind === "assessments") { const [a] = await q("select * from assessments where id = $1", [id]); if (a) await dispatch(q, { orgId: a.org_id, trigger: "assessment.submitted", entityId: id, dedupe: `${id}:${a.submitted_at?.toISOString()}`, title: `${a.title} is ready for review`, detail: `Submitted at ${a.score}% with ${a.blockers} blockers.`, href: `/app/assessments/${id}`, sourceType: "assessments" }); }
     });
+    if (kind !== "assessments") { const [r] = await asService((q) => q(`select org_id, ref${kind === "risks" ? ", escalated_at > now() - interval '1 minute' as raised" : ", true as raised"} from ${kind} where id = $1`, [id])); if (r?.raised) await sendHook(r.org_id, kind === "risks" ? "risk.critical" : kind === "findings" ? "finding.recorded" : "incident.recorded", r.ref, `/app/${kind}/${id}`); }
   } catch (e) { console.error("workflow failed", kind, id, e); }
 }
 /** Time-based triggers. Run daily by the scheduler (POST /api/cron). Safe to run as often as you like. */

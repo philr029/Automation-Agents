@@ -1,0 +1,4 @@
+import { signedFileUrl } from "@/lib/storage";
+import { fmtDateTime } from "@/lib/format";
+import { cx } from "./ui";
+export const Thread = ({ rows, userId, me }: { rows: Record<string, any>[]; userId: string; me: (r: Record<string, any>) => boolean }) => <ol className="grid gap-4">{rows.map((m) => <li key={m.id} className={cx("max-w-2xl rounded-panel p-4", m.internal ? "border border-dashed border-line-strong bg-warn-soft" : me(m) ? "justify-self-end bg-accent-soft" : "border bg-surface")}><p className="small">{m.internal && "Internal note, "}{m.author_name}, {fmtDateTime(m.created_at)}</p><p className="mt-1 whitespace-pre-wrap break-words">{m.body}</p>{m.file_id && <a className="link mt-2 inline-block" href={signedFileUrl(m.file_id, userId)}>Download {m.file_name ?? "attachment"}</a>}</li>)}</ol>;

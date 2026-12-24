@@ -1,0 +1,12 @@
+import Link from "next/link";
+import { ActionForm, Area, Input, Select } from "@/components/client";
+import { Empty, Head, LinkButton, Panel, Status } from "@/components/ui";
+import { dbFor, requireOrg } from "@/lib/auth";
+import { fmtDateTime } from "@/lib/format";
+import { ticketStatus } from "@/lib/status";
+import { acceptedExtensions } from "@/lib/storage";
+import { raiseTicket } from "./actions";
+export const metadata = { title: "Support" };
+export default async function Page() { const s = await requireOrg(), rows = await dbFor(s, (q) => q("select t.*, u.name from tickets t left join users u on u.id = t.requester_id where t.org_id = $1 order by t.updated_at desc limit 100", [s.org.id])), canUpload = s.org.role !== "employee" && s.org.role !== "reviewer";
+  return <><Head title="Support" intro="Search the help centre first, ask the assistant, or send us a message." actions={<><LinkButton kind="secondary" href="/help">Help centre</LinkButton><LinkButton kind="secondary" href="/app/assistant">Ask the assistant</LinkButton><LinkButton kind="secondary" href="/status">Service status</LinkButton></>} /><div className="grid gap-6 lg:grid-cols-[1fr_24rem]"><section><h2 className="mb-3">Your requests</h2>{rows.length ? <ul className="panel divide-y">{rows.map((t) => <li key={t.id} className="flex flex-wrap items-center justify-between gap-3 p-4"><div><Link className="link font-display font-medium" href={`/app/support/${t.id}`}>{t.subject}</Link><p className="small">{t.ref}, {t.type === "feature" ? "idea" : "support"}, {t.name}, {fmtDateTime(t.updated_at)}</p></div><Status tone={ticketStatus[t.status]?.[1]}>{ticketStatus[t.status]?.[0] ?? t.status}</Status></li>)}</ul> : <Empty title="No requests yet">When you contact us, the conversation is kept here.</Empty>}</section>
+    <Panel title="Contact support"><ActionForm action={raiseTicket} submit="Send"><Select name="type" label="What is it?" options={[{ value: "support", label: "I need help" }, { value: "feature", label: "I have an idea" }]} /><Input name="subject" label="Subject" required /><Area name="body" label="Details" help="Do not include passwords." required /><Select name="priority" label="How urgent?" options={[["low", "Not urgent"], ["normal", "Normal"], ["high", "Blocking our work"], ["urgent", "Security concern or outage"]].map(([value, label]) => ({ value: value!, label: label! }))} defaultValue="normal" />{canUpload && <Input name="file" type="file" label="Attachment" optional accept={acceptedExtensions} />}</ActionForm></Panel></div></>; }

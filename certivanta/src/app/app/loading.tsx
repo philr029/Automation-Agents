@@ -1,0 +1,1 @@
+export default function Loading() { return <div role="status" className="grid gap-4"><span className="sr-only">Loading</span><div className="h-9 w-64 animate-pulse rounded bg-sunken" /><div className="h-5 w-96 max-w-full animate-pulse rounded bg-sunken" /><div className="mt-3 h-72 animate-pulse rounded-panel bg-sunken" /></div>; }

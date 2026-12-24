@@ -1,0 +1,71 @@
+@import "tailwindcss";
+@theme {
+  --color-page: light-dark(#f8fafc, #081426); --color-surface: light-dark(#ffffff, #0e1f38); --color-sunken: light-dark(#eef2f7, #172c4b);
+  --color-accent: #2563eb; --color-accent-hover: #1d4ed8; --color-accent-soft: light-dark(#dce8ff, #172c4b); --color-success: #10b981;
+  --color-success-soft: light-dark(#d3f5e8, #172c4b); --color-warn-soft: light-dark(#ffefcf, #172c4b); --color-danger-soft: light-dark(#ffe1e1, #172c4b);
+  --color-warn: light-dark(#d98a00, #ffc766); --color-danger: light-dark(#dc2626, #ff7a7a);
+  --color-ink: light-dark(#081426, #f8fafc); --color-muted: light-dark(#4b5a70, #9dabbe); --color-link: light-dark(#1d4ed8, #8db4ff);
+  --color-ink-success: light-dark(#046c4e, #5fe0b5); --color-ink-warn: light-dark(#8a5100, #ffc766); --color-ink-danger: light-dark(#b91c1c, #ff9d9d);
+  --color-line: light-dark(#dde4ed, #1f3a60); --color-line-strong: light-dark(#64748b, #7e8ea6); --color-navy: #081426; --color-navy-raised: #0e1f38;
+  --font-sans: "Inter Variable", system-ui, sans-serif; --font-display: var(--font-geist-sans), system-ui, sans-serif; --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --radius-control: 6px; --radius-panel: 10px;
+  --breakpoint-xs: 26rem;
+}
+@layer base {
+  :root { color-scheme: light dark; }
+  :root[data-theme="light"] { color-scheme: light; } :root[data-theme="dark"], .on-navy { color-scheme: dark; }
+  html { scroll-padding-top: 5.5rem; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-page text-ink font-sans antialiased; line-height: 1.6; }
+  *, ::before, ::after { border-color: var(--color-line); }
+  h1, h2, h3, h4 { @apply font-display font-semibold text-ink; text-wrap: balance; }
+  h1 { font-size: clamp(2rem, 1.4rem + 2.4vw, 3.25rem); line-height: 1.06; letter-spacing: -0.032em; }
+  h2 { font-size: clamp(1.5rem, 1.25rem + 1.1vw, 2.25rem); line-height: 1.12; letter-spacing: -0.025em; }
+  h3 { font-size: 1.25rem; line-height: 1.3; letter-spacing: -0.012em; }
+  .app h1 { font-size: clamp(1.6rem, 1.4rem + 0.8vw, 2.1rem); } .app h2 { font-size: 1.2rem; line-height: 1.3; letter-spacing: -0.012em; } .app h3 { font-size: 1rem; letter-spacing: 0; }
+  p { text-wrap: pretty; }
+  :focus-visible { outline: 3px solid light-dark(#2563eb, #8db4ff); outline-offset: 2px; border-radius: 4px; }
+  ::selection { background: #2563eb; color: #fff; }
+  button, [type="submit"], select, summary, label[for] { cursor: pointer; } :disabled { cursor: not-allowed; }
+  input[type="checkbox"], input[type="radio"] { accent-color: #2563eb; width: 1.15rem; height: 1.15rem; flex: none; }
+}
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-[76rem] px-5 sm:px-8; }
+  .on-navy { @apply bg-navy text-ink; }
+  .panel { @apply bg-surface border rounded-panel; }
+  .control { @apply w-full min-h-11 bg-surface border border-line-strong rounded-control px-3 py-2 text-[0.95rem] text-ink; }
+  .control[aria-invalid="true"] { border-color: var(--color-danger); border-width: 2px; }
+  .control::placeholder { color: var(--color-muted); opacity: 1; }
+  .btn { @apply inline-flex items-center justify-center gap-2 min-h-11 rounded-control px-4 font-display font-medium text-[0.94rem] leading-tight no-underline; transition: background-color .15s, border-color .15s, transform .1s; }
+  .btn:active { transform: translateY(1px); } .btn:disabled { opacity: .55; }
+  .btn-primary { @apply bg-accent text-white; } .btn-primary:hover { background: var(--color-accent-hover); }
+  .btn-secondary { @apply bg-surface text-ink border border-line-strong; } .btn-secondary:hover { background: var(--color-sunken); }
+  .btn-quiet { @apply text-link px-2; } .btn-quiet:hover { background: var(--color-sunken); }
+  .btn-danger { @apply bg-surface text-ink-danger border; border-color: var(--color-danger); } .btn-danger:hover { background: var(--color-danger-soft); }
+  .link { @apply text-link underline; text-underline-offset: 3px; text-decoration-thickness: 1px; } .link:hover { text-decoration-thickness: 2px; }
+  .data { @apply font-mono text-[0.8rem] text-muted; font-variant-numeric: tabular-nums; }
+  .small { @apply text-[0.84rem] text-muted; }
+  .lead { @apply text-muted; font-size: clamp(1.06rem, 1rem + .35vw, 1.25rem); line-height: 1.55; }
+  .prose { @apply max-w-[68ch]; } .prose > * + * { margin-top: 1.05em; } .prose h2 { font-size: 1.6rem; margin-top: 1.9em; } .prose h3 { margin-top: 1.6em; }
+  .prose ul { list-style: disc; padding-left: 1.3em; } .prose ol { list-style: decimal; padding-left: 1.4em; } .prose li + li { margin-top: .4em; } .prose li::marker { color: var(--color-link); }
+  .prose blockquote { border-left: 3px solid var(--color-accent); padding-left: 1em; color: var(--color-muted); }
+  .prose code { @apply font-mono text-[.88em] bg-sunken rounded px-1; overflow-wrap: anywhere; }
+  table.grid-table { @apply w-full text-left text-[0.92rem]; border-collapse: collapse; }
+  .grid-table th { @apply font-display font-medium text-muted text-[0.82rem] py-2.5 px-3 border-b whitespace-nowrap; } .grid-table td { @apply py-3 px-3 border-b align-top; }
+  .grid-table tbody tr:last-child td { border-bottom: 0; } .grid-table tbody tr:hover { background: color-mix(in srgb, var(--color-sunken) 45%, transparent); }
+  .scroll-x { overflow-x: auto; scrollbar-width: thin; }
+  /* Tables become labelled rows on small screens. */
+  @media (max-width: 47.99rem) { .stack-table thead { position: absolute; clip-path: inset(50%); height: 1px; overflow: hidden; } .stack-table tr { display: grid; grid-template-columns: 1fr 1fr; gap: .35rem 1rem; padding: .9rem 1rem; border-bottom: 1px solid var(--color-line); } .stack-table tbody tr:last-child { border-bottom: 0; } .stack-table td { display: block; border: 0; padding: 0; min-width: 0; overflow-wrap: anywhere; } .stack-table td.primary { grid-column: 1 / -1; } .stack-table td[data-label]::before { content: attr(data-label); display: block; font-size: .74rem; color: var(--color-muted); } .stack-table td:empty { display: none; } }
+  .skip { position: absolute; left: -999px; } .skip:focus { left: 1rem; top: 1rem; z-index: 100; @apply bg-accent text-white px-4 py-3 rounded-control; }
+}
+@layer utilities { .pop { transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .25s ease-out; } }
+/* Entrance on scroll. Content is visible without it, so nothing depends on scripts or animation support. */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  @supports (animation-timeline: view()) { .reveal { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; } }
+  .page-in { animation: fade .22s ease-out; }
+  @keyframes rise { from { opacity: .001; transform: translateY(26px); } } @keyframes fade { from { opacity: 0; } }
+  .seg { transition: stroke .35s, transform .35s, opacity .35s; } .draw .seg { animation: seg-in .5s ease-out backwards; animation-delay: calc(var(--i) * 14ms); } @keyframes seg-in { from { opacity: 0; } }
+}
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+@media print { .no-print { display: none !important; } }
+dialog { margin: auto; } dialog::backdrop { background: rgb(8 20 38 / .55); }
